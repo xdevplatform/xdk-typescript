@@ -11,28 +11,27 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
-CreateByParticipantIdRequest,
-
-CreateByParticipantIdResponse,
 
 GetEventsResponse,
 
 GetEventsByIdResponse,
 
 DeleteEventsResponse,
+CreateByConversationIdRequest,
+
+CreateByConversationIdResponse,
+CreateByParticipantIdRequest,
+
+CreateByParticipantIdResponse,
+
+GetEventsByConversationIdResponse,
+
 CreateConversationRequest,
 
 CreateConversationResponse,
 
-GetEventsByConversationIdResponse,
-CreateByConversationIdRequest,
-
-CreateByConversationIdResponse,
-
 GetEventsByParticipantIdResponse,
-
 } from './models.js';
-
 
 
 /**
@@ -145,6 +144,7 @@ export interface GetEventsByIdOptions {
 
 
 
+
 /**
  * Options for getEventsByConversationId method
  * 
@@ -206,6 +206,7 @@ export interface GetEventsByConversationIdOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
+
 
 
 
@@ -273,7 +274,6 @@ export interface GetEventsByParticipantIdOptions {
 
 
 
-
 /**
  * Client for direct messages operations
  * 
@@ -319,118 +319,6 @@ export class DirectMessagesClient {
         }
         
         return normalized as T;
-    }
-
-
-  /**
-   * Create DM Message by Participant ID
-   * Sends a new direct message to a specific participant by their ID.
-
-
-   * @param participantId participant_id
-
-
-
-
-   * @param body At least one of `text`, `attachments` is required.
-
-   * @returns {Promise<CreateByParticipantIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createByParticipantId(
-        
-        
-        participantId: string,
-        
-        
-        
-        
-        body: CreateByParticipantIdRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createByParticipantId(
-        
-        
-        participantId: string,
-        
-        
-        
-        
-        body: CreateByParticipantIdRequest,
-        
-        
-    ): Promise<CreateByParticipantIdResponse>;
-    // Implementation
-    async createByParticipantId(
-        
-        
-        
-        participantId: string,
-        
-        
-        
-        
-        
-        
-        body: CreateByParticipantIdRequest,
-        
-        
-        
-    ): Promise<CreateByParticipantIdResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/dm_conversations/with/{participant_id}/messages';
-        
-        
-        path = path.replace('{participant_id}', encodeURIComponent(String(participantId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateByParticipantIdResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
     }
 
 
@@ -669,7 +557,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
                     
                 },
                 
@@ -890,7 +778,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
                     
                 },
                 
@@ -992,7 +880,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'dm.write'],
+                    'OAuth2UserToken': ['dm.write', 'dm.read'],
                     
                 },
                 
@@ -1018,55 +906,75 @@ export class DirectMessagesClient {
 
 
   /**
-   * Create DM Conversation
-   * Initiates a new direct message conversation with specified participants.
+   * Create DM Message by Conversation ID
+   * Sends a new direct message to a specific conversation by its ID.
+
+
+   * @param dmConversationId dm_conversation_id
 
 
 
-   * @param body Request body
 
-   * @returns {Promise<CreateConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @param body At least one of `text`, `attachments` is required.
+
+   * @returns {Promise<CreateByConversationIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    createConversation(
+    createByConversationId(
+        
+        
+        dmConversationId: string,
         
         
         
-        body: CreateConversationRequest,
+        
+        body: CreateByConversationIdRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    createConversation(
+    createByConversationId(
+        
+        
+        dmConversationId: string,
         
         
         
-        body: CreateConversationRequest,
+        
+        body: CreateByConversationIdRequest,
         
         
-    ): Promise<CreateConversationResponse>;
+    ): Promise<CreateByConversationIdResponse>;
     // Implementation
-    async createConversation(
+    async createByConversationId(
+        
+        
+        
+        dmConversationId: string,
         
         
         
         
         
         
-        body: CreateConversationRequest,
+        body: CreateByConversationIdRequest,
         
         
         
-    ): Promise<CreateConversationResponse | Response> {
+    ): Promise<CreateByConversationIdResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations';
+        let path = '/2/dm_conversations/{dm_conversation_id}/messages';
+        
+        
+        path = path.replace('{dm_conversation_id}', encodeURIComponent(String(dmConversationId)));
+        
         
 
         // Build query parameters
@@ -1084,7 +992,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
                     
                 },
                 
@@ -1101,7 +1009,119 @@ export class DirectMessagesClient {
             
         };
 
-        return this.client.request<CreateConversationResponse>(
+        return this.client.request<CreateByConversationIdResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create DM Message by Participant ID
+   * Sends a new direct message to a specific participant by their ID.
+
+
+   * @param participantId participant_id
+
+
+
+
+   * @param body At least one of `text`, `attachments` is required.
+
+   * @returns {Promise<CreateByParticipantIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createByParticipantId(
+        
+        
+        participantId: string,
+        
+        
+        
+        
+        body: CreateByParticipantIdRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createByParticipantId(
+        
+        
+        participantId: string,
+        
+        
+        
+        
+        body: CreateByParticipantIdRequest,
+        
+        
+    ): Promise<CreateByParticipantIdResponse>;
+    // Implementation
+    async createByParticipantId(
+        
+        
+        
+        participantId: string,
+        
+        
+        
+        
+        
+        
+        body: CreateByParticipantIdRequest,
+        
+        
+        
+    ): Promise<CreateByParticipantIdResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/dm_conversations/with/{participant_id}/messages';
+        
+        
+        path = path.replace('{participant_id}', encodeURIComponent(String(participantId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateByParticipantIdResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1364,7 +1384,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.read'],
+                    'OAuth2UserToken': ['dm.read', 'tweet.read', 'users.read'],
                     
                 },
                 
@@ -1390,75 +1410,191 @@ export class DirectMessagesClient {
 
 
   /**
-   * Create DM Message by Conversation ID
-   * Sends a new direct message to a specific conversation by its ID.
+   * Download DM Media
+   * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
 
 
-   * @param dmConversationId dm_conversation_id
+   * @param dmId dm_id
+
+
+
+   * @param mediaId media_id
+
+
+
+   * @param resourceId resource_id
 
 
 
 
-   * @param body At least one of `text`, `attachments` is required.
-
-   * @returns {Promise<CreateByConversationIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    createByConversationId(
+    dmConversationsMediaDownload(
         
         
-        dmConversationId: string,
+        dmId: string,
         
         
         
+        mediaId: string,
         
-        body: CreateByConversationIdRequest,
+        
+        
+        resourceId: string,
+        
+        
+        
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    createByConversationId(
+    dmConversationsMediaDownload(
         
         
-        dmConversationId: string,
+        dmId: string,
+        
+        
+        
+        mediaId: string,
+        
+        
+        
+        resourceId: string,
         
         
         
         
-        body: CreateByConversationIdRequest,
         
-        
-    ): Promise<CreateByConversationIdResponse>;
+    ): Promise<ArrayBuffer>;
     // Implementation
-    async createByConversationId(
+    async dmConversationsMediaDownload(
         
         
         
-        dmConversationId: string,
+        dmId: string,
+        
+        
+        
+        mediaId: string,
+        
+        
+        
+        resourceId: string,
         
         
         
         
         
         
-        body: CreateByConversationIdRequest,
         
         
-        
-    ): Promise<CreateByConversationIdResponse | Response> {
+    ): Promise<ArrayBuffer | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations/{dm_conversation_id}/messages';
+        let path = '/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}';
         
         
-        path = path.replace('{dm_conversation_id}', encodeURIComponent(String(dmConversationId)));
+        path = path.replace('{dm_id}', encodeURIComponent(String(dmId)));
         
+        
+        
+        path = path.replace('{media_id}', encodeURIComponent(String(mediaId)));
+        
+        
+        
+        path = path.replace('{resource_id}', encodeURIComponent(String(resourceId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.read'],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<ArrayBuffer>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            { ...finalRequestOptions, binary: true }
+        );
+    }
+
+
+  /**
+   * Create DM Conversation
+   * Initiates a new direct message conversation with specified participants.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createConversation(
+        
+        
+        
+        body: CreateConversationRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createConversation(
+        
+        
+        
+        body: CreateConversationRequest,
+        
+        
+    ): Promise<CreateConversationResponse>;
+    // Implementation
+    async createConversation(
+        
+        
+        
+        
+        
+        
+        body: CreateConversationRequest,
+        
+        
+        
+    ): Promise<CreateConversationResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/dm_conversations';
         
 
         // Build query parameters
@@ -1476,7 +1612,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
                     
                 },
                 
@@ -1493,7 +1629,7 @@ export class DirectMessagesClient {
             
         };
 
-        return this.client.request<CreateByConversationIdResponse>(
+        return this.client.request<CreateConversationResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1756,7 +1892,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -1777,142 +1913,6 @@ export class DirectMessagesClient {
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Download DM Media
-   * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
-
-
-   * @param dmId dm_id
-
-
-
-   * @param mediaId media_id
-
-
-
-   * @param resourceId resource_id
-
-
-
-
-   * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    dmConversationsMediaDownload(
-        
-        
-        dmId: string,
-        
-        
-        
-        mediaId: string,
-        
-        
-        
-        resourceId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    dmConversationsMediaDownload(
-        
-        
-        dmId: string,
-        
-        
-        
-        mediaId: string,
-        
-        
-        
-        resourceId: string,
-        
-        
-        
-        
-        
-    ): Promise<ArrayBuffer>;
-    // Implementation
-    async dmConversationsMediaDownload(
-        
-        
-        
-        dmId: string,
-        
-        
-        
-        mediaId: string,
-        
-        
-        
-        resourceId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<ArrayBuffer | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}';
-        
-        
-        path = path.replace('{dm_id}', encodeURIComponent(String(dmId)));
-        
-        
-        
-        path = path.replace('{media_id}', encodeURIComponent(String(mediaId)));
-        
-        
-        
-        path = path.replace('{resource_id}', encodeURIComponent(String(resourceId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.read'],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<ArrayBuffer>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            { ...finalRequestOptions, binary: true }
         );
     }
 

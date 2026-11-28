@@ -13,10 +13,6 @@ import { EventDrivenStream, StreamEvent } from './event_driven_stream.js';
 import {
 
 
-  CreateByParticipantIdResponse,
-
-
-
   GetEventsResponse,
 
 
@@ -29,7 +25,11 @@ import {
 
 
 
-  CreateConversationResponse,
+  CreateByConversationIdResponse,
+
+
+
+  CreateByParticipantIdResponse,
 
 
 
@@ -37,41 +37,16 @@ import {
 
 
 
-  CreateByConversationIdResponse,
+
+
+  CreateConversationResponse,
 
 
 
   GetEventsByParticipantIdResponse,
 
-
-
 } from './models.js';
 
-/**
- * Options for createByParticipantId method
- * 
- * @public
- */
-export interface CreateByParticipantIdStreamingOptions {
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
 /**
  * Options for getEvents method
  * 
@@ -142,6 +117,8 @@ export interface GetEventsStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -197,6 +174,8 @@ export interface GetEventsByIdStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -222,15 +201,17 @@ export interface DeleteEventsStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for createConversation method
+ * Options for createByConversationId method
  * 
  * @public
  */
-export interface CreateConversationStreamingOptions {
+export interface CreateByConversationIdStreamingOptions {
     
     
     /** Additional request options */
@@ -247,6 +228,35 @@ export interface CreateConversationStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for createByParticipantId method
+ * 
+ * @public
+ */
+export interface CreateByParticipantIdStreamingOptions {
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -320,15 +330,17 @@ export interface GetEventsByConversationIdStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for createByConversationId method
+ * Options for dmConversationsMediaDownload method
  * 
  * @public
  */
-export interface CreateByConversationIdStreamingOptions {
+export interface DmConversationsMediaDownloadStreamingOptions {
     
     
     /** Additional request options */
@@ -345,6 +357,35 @@ export interface CreateByConversationIdStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for createConversation method
+ * 
+ * @public
+ */
+export interface CreateConversationStreamingOptions {
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -418,31 +459,8 @@ export interface GetEventsByParticipantIdStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for dmConversationsMediaDownload method
- * 
- * @public
- */
-export interface DmConversationsMediaDownloadStreamingOptions {
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -509,105 +527,6 @@ export class DirectMessagesClient {
 
 
 
-
-
-
-    /**
-     * Create DM Message by Participant ID
-     * Sends a new direct message to a specific participant by their ID.
-     * 
-     * @returns Promise with the API response
-     */
-    async createByParticipantId(
-        
-        
-        
-        participantId: string,
-        
-        
-        
-        
-        
-        
-        body: any,
-        
-        
-        options: CreateByParticipantIdStreamingOptions = {}
-    ): Promise<CreateByParticipantIdResponse> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'createByParticipantId');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const normalizedOptions = options || {};
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/dm_conversations/with/{participant_id}/messages';
-        
-        
-        path = path.replace('{participant_id}', encodeURIComponent(String(participantId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<CreateByParticipantIdResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
 
 
 
@@ -840,7 +759,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
                     
                 },
                 
@@ -1042,7 +961,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
                     
                 },
                 
@@ -1137,7 +1056,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'dm.write'],
+                    'OAuth2UserToken': ['dm.write', 'dm.read'],
                     
                 },
                 
@@ -1163,12 +1082,16 @@ export class DirectMessagesClient {
 
 
     /**
-     * Create DM Conversation
-     * Initiates a new direct message conversation with specified participants.
+     * Create DM Message by Conversation ID
+     * Sends a new direct message to a specific conversation by its ID.
      * 
      * @returns Promise with the API response
      */
-    async createConversation(
+    async createByConversationId(
+        
+        
+        
+        dmConversationId: string,
         
         
         
@@ -1178,8 +1101,8 @@ export class DirectMessagesClient {
         body: any,
         
         
-        options: CreateConversationStreamingOptions = {}
-    ): Promise<CreateConversationResponse> {
+        options: CreateByConversationIdStreamingOptions = {}
+    ): Promise<CreateByConversationIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1192,7 +1115,7 @@ export class DirectMessagesClient {
         requiredAuthTypes.push('UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'createConversation');
+        this.client.validateAuthentication(requiredAuthTypes, 'createByConversationId');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -1206,7 +1129,11 @@ export class DirectMessagesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations';
+        let path = '/2/dm_conversations/{dm_conversation_id}/messages';
+        
+        
+        path = path.replace('{dm_conversation_id}', encodeURIComponent(String(dmConversationId)));
+        
         
 
         // Build query parameters
@@ -1228,7 +1155,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
                     
                 },
                 
@@ -1244,7 +1171,106 @@ export class DirectMessagesClient {
         };
 
         // Make the request
-        return this.client.request<CreateConversationResponse>(
+        return this.client.request<CreateByConversationIdResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
+     * Create DM Message by Participant ID
+     * Sends a new direct message to a specific participant by their ID.
+     * 
+     * @returns Promise with the API response
+     */
+    async createByParticipantId(
+        
+        
+        
+        participantId: string,
+        
+        
+        
+        
+        
+        
+        body: any,
+        
+        
+        options: CreateByParticipantIdStreamingOptions = {}
+    ): Promise<CreateByParticipantIdResponse> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'createByParticipantId');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const normalizedOptions = options || {};
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/dm_conversations/with/{participant_id}/messages';
+        
+        
+        path = path.replace('{participant_id}', encodeURIComponent(String(participantId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<CreateByParticipantIdResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1490,7 +1516,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.read'],
+                    'OAuth2UserToken': ['dm.read', 'tweet.read', 'users.read'],
                     
                 },
                 
@@ -1516,27 +1542,33 @@ export class DirectMessagesClient {
 
 
     /**
-     * Create DM Message by Conversation ID
-     * Sends a new direct message to a specific conversation by its ID.
+     * Download DM Media
+     * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
      * 
      * @returns Promise with the API response
      */
-    async createByConversationId(
+    async dmConversationsMediaDownload(
         
         
         
-        dmConversationId: string,
+        dmId: string,
+        
+        
+        
+        mediaId: string,
+        
+        
+        
+        resourceId: string,
         
         
         
         
         
         
-        body: any,
         
-        
-        options: CreateByConversationIdStreamingOptions = {}
-    ): Promise<CreateByConversationIdResponse> {
+        options: DmConversationsMediaDownloadStreamingOptions = {}
+    ): Promise<any> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1545,11 +1577,7 @@ export class DirectMessagesClient {
         requiredAuthTypes.push('OAuth2UserToken');
         
         
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'createByConversationId');
+        this.client.validateAuthentication(requiredAuthTypes, 'dmConversationsMediaDownload');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -1563,11 +1591,102 @@ export class DirectMessagesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations/{dm_conversation_id}/messages';
+        let path = '/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}';
         
         
-        path = path.replace('{dm_conversation_id}', encodeURIComponent(String(dmConversationId)));
+        path = path.replace('{dm_id}', encodeURIComponent(String(dmId)));
         
+        
+        
+        path = path.replace('{media_id}', encodeURIComponent(String(mediaId)));
+        
+        
+        
+        path = path.replace('{resource_id}', encodeURIComponent(String(resourceId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.read'],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<any>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
+     * Create DM Conversation
+     * Initiates a new direct message conversation with specified participants.
+     * 
+     * @returns Promise with the API response
+     */
+    async createConversation(
+        
+        
+        
+        
+        
+        
+        body: any,
+        
+        
+        options: CreateConversationStreamingOptions = {}
+    ): Promise<CreateConversationResponse> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'createConversation');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const normalizedOptions = options || {};
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/dm_conversations';
         
 
         // Build query parameters
@@ -1589,7 +1708,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
                     
                 },
                 
@@ -1605,7 +1724,7 @@ export class DirectMessagesClient {
         };
 
         // Make the request
-        return this.client.request<CreateByConversationIdResponse>(
+        return this.client.request<CreateConversationResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1851,7 +1970,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -1868,107 +1987,6 @@ export class DirectMessagesClient {
 
         // Make the request
         return this.client.request<GetEventsByParticipantIdResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-
-    /**
-     * Download DM Media
-     * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
-     * 
-     * @returns Promise with the API response
-     */
-    async dmConversationsMediaDownload(
-        
-        
-        
-        dmId: string,
-        
-        
-        
-        mediaId: string,
-        
-        
-        
-        resourceId: string,
-        
-        
-        
-        
-        
-        
-        
-        options: DmConversationsMediaDownloadStreamingOptions = {}
-    ): Promise<any> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'dmConversationsMediaDownload');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const normalizedOptions = options || {};
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}';
-        
-        
-        path = path.replace('{dm_id}', encodeURIComponent(String(dmId)));
-        
-        
-        
-        path = path.replace('{media_id}', encodeURIComponent(String(mediaId)));
-        
-        
-        
-        path = path.replace('{resource_id}', encodeURIComponent(String(resourceId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.read'],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<any>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

@@ -7,15 +7,6 @@
 import type * as Schemas from '../schemas.js';
 
 
-
-/**
- * Response for delete
- *
- * @public
- */
-export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
-
-
 /**
  * Request for evaluate
  *
@@ -30,6 +21,15 @@ export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
  * @public
  */
 export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
+
+
+
+/**
+ * Response for delete
+ *
+ * @public
+ */
+export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
 
 
 /**

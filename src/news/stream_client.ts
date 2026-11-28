@@ -61,6 +61,8 @@ export interface SearchStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -92,6 +94,8 @@ export interface GetStreamingOptions {
     maxReconnectAttempts?: number;
     /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
     reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
@@ -425,7 +429,7 @@ export class NewsClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read'],
                     
                 },
                 

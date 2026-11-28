@@ -30,12 +30,12 @@ describe('BotsClient Structure', () => {
 
   
   
-  it('should have rotateBotToken method with correct signature', () => {
+  it('should have get method with correct signature', () => {
     // Check method exists
-    expect(BotsClient.prototype).toHaveProperty('rotateBotToken');
+    expect(BotsClient.prototype).toHaveProperty('get');
     
     // Check method is callable
-    const method = botsClient.rotateBotToken;
+    const method = botsClient.get;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -45,8 +45,6 @@ describe('BotsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'id',
       
     ];
     
@@ -61,8 +59,8 @@ describe('BotsClient Structure', () => {
     }
   });
 
-  it('should have rotateBotToken method with return type annotation', () => {
-    const method = botsClient.rotateBotToken;
+  it('should have get method with return type annotation', () => {
+    const method = botsClient.get;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -71,12 +69,12 @@ describe('BotsClient Structure', () => {
   
 
   
-  it('should have revokeBotToken method with correct signature', () => {
+  it('should have createBot method with correct signature', () => {
     // Check method exists
-    expect(BotsClient.prototype).toHaveProperty('revokeBotToken');
+    expect(BotsClient.prototype).toHaveProperty('createBot');
     
     // Check method is callable
-    const method = botsClient.revokeBotToken;
+    const method = botsClient.createBot;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -86,8 +84,6 @@ describe('BotsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'id',
       
     ];
     
@@ -102,8 +98,8 @@ describe('BotsClient Structure', () => {
     }
   });
 
-  it('should have revokeBotToken method with return type annotation', () => {
-    const method = botsClient.revokeBotToken;
+  it('should have createBot method with return type annotation', () => {
+    const method = botsClient.createBot;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -194,12 +190,12 @@ describe('BotsClient Structure', () => {
   
 
   
-  it('should have get method with correct signature', () => {
+  it('should have rotateBotToken method with correct signature', () => {
     // Check method exists
-    expect(BotsClient.prototype).toHaveProperty('get');
+    expect(BotsClient.prototype).toHaveProperty('rotateBotToken');
     
     // Check method is callable
-    const method = botsClient.get;
+    const method = botsClient.rotateBotToken;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -209,6 +205,8 @@ describe('BotsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'id',
       
     ];
     
@@ -223,8 +221,8 @@ describe('BotsClient Structure', () => {
     }
   });
 
-  it('should have get method with return type annotation', () => {
-    const method = botsClient.get;
+  it('should have rotateBotToken method with return type annotation', () => {
+    const method = botsClient.rotateBotToken;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -233,12 +231,12 @@ describe('BotsClient Structure', () => {
   
 
   
-  it('should have createBot method with correct signature', () => {
+  it('should have revokeBotToken method with correct signature', () => {
     // Check method exists
-    expect(BotsClient.prototype).toHaveProperty('createBot');
+    expect(BotsClient.prototype).toHaveProperty('revokeBotToken');
     
     // Check method is callable
-    const method = botsClient.createBot;
+    const method = botsClient.revokeBotToken;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -248,6 +246,8 @@ describe('BotsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'id',
       
     ];
     
@@ -262,8 +262,8 @@ describe('BotsClient Structure', () => {
     }
   });
 
-  it('should have createBot method with return type annotation', () => {
-    const method = botsClient.createBot;
+  it('should have revokeBotToken method with return type annotation', () => {
+    const method = botsClient.revokeBotToken;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -276,17 +276,17 @@ describe('BotsClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'rotateBotToken',
+      'get',
       
-      'revokeBotToken',
+      'createBot',
       
       'updateBot',
       
       'deleteBot',
       
-      'get',
+      'rotateBotToken',
       
-      'createBot',
+      'revokeBotToken',
       
     ];
 
