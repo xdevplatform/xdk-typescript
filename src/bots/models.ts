@@ -7,31 +7,6 @@
 import type * as Schemas from '../schemas.js';
 
 
-
-/**
- * Response for get
- *
- * @public
- */
-export type GetResponse = Schemas.GetBotsResponse;
-
-
-/**
- * Request for createBot
- *
- * @public
- */
-export type CreateBotRequest = Schemas.CreateBotRequest;
-
-
-/**
- * Response for createBot
- *
- * @public
- */
-export type CreateBotResponse = Schemas.CreateBotResponse;
-
-
 /**
  * Request for updateBot
  *
@@ -55,6 +30,31 @@ export type UpdateBotResponse = Schemas.UpdateBotResponse;
  * @public
  */
 export type DeleteBotResponse = Schemas.DeleteBotResponse;
+
+
+
+/**
+ * Response for get
+ *
+ * @public
+ */
+export type GetResponse = Schemas.GetBotsResponse;
+
+
+/**
+ * Request for createBot
+ *
+ * @public
+ */
+export type CreateBotRequest = Schemas.CreateBotRequest;
+
+
+/**
+ * Response for createBot
+ *
+ * @public
+ */
+export type CreateBotResponse = Schemas.CreateBotResponse;
 
 
 /**

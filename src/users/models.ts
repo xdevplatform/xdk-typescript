@@ -9,29 +9,56 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Response for unrepostPost
+ *
+ * @public
+ */
+export type UnrepostPostResponse = Schemas.UnrepostPostResponse;
+
+
+
+/**
+ * Response for getMe
+ *
+ * @public
+ */
+export type GetMeResponse = Schemas.GetUsersMeResponse;
+
+
+
+/**
+ * Response for getAffiliates
+ *
+ * @public
+ */
+export type GetAffiliatesResponse = Schemas.GetUsersAffiliatesResponse;
+
+
+
+/**
+ * Response for getRepostsOfMe
+ *
+ * @public
+ */
+export type GetRepostsOfMeResponse = Schemas.GetUsersRepostsOfMeResponse;
+
+
+
+/**
+ * Response for getById
+ *
+ * @public
+ */
+export type GetByIdResponse = Schemas.GetUsersByIdResponse;
+
+
+
+/**
  * Response for getLikedPosts
  *
  * @public
  */
 export type GetLikedPostsResponse = Schemas.GetUsersLikedPostsResponse;
-
-
-
-/**
- * Response for search
- *
- * @public
- */
-export type SearchResponse = Schemas.SearchUsersResponse;
-
-
-
-/**
- * Response for deleteBookmark
- *
- * @public
- */
-export type DeleteBookmarkResponse = Schemas.DeleteUsersBookmarkResponse;
 
 
 
@@ -45,20 +72,11 @@ export type GetByUsernamesResponse = Schemas.GetUsersByUsernamesResponse;
 
 
 /**
- * Response for getByUsername
+ * Response for getBookmarksByFolderId
  *
  * @public
  */
-export type GetByUsernameResponse = Schemas.GetUsersByUsernameResponse;
-
-
-
-/**
- * Response for getFollowers
- *
- * @public
- */
-export type GetFollowersResponse = Schemas.GetUsersFollowersResponse;
+export type GetBookmarksByFolderIdResponse = Schemas.GetUsersBookmarksByFolderIdResponse;
 
 
 
@@ -70,13 +88,38 @@ export type GetFollowersResponse = Schemas.GetUsersFollowersResponse;
 export type GetPublicKeysResponse = Schemas.GetUsersPublicKeysResponse;
 
 
-
 /**
- * Response for getById
+ * Request for likePost
  *
  * @public
  */
-export type GetByIdResponse = Schemas.GetUsersByIdResponse;
+export type LikePostRequest = Schemas.LikePostRequest;
+
+
+/**
+ * Response for likePost
+ *
+ * @public
+ */
+export type LikePostResponse = Schemas.LikePostResponse;
+
+
+
+/**
+ * Response for idUnblock
+ *
+ * @public
+ */
+export type IdUnblockResponse = Schemas.UsersIdUnblockResponse;
+
+
+
+/**
+ * Response for unfollowUser
+ *
+ * @public
+ */
+export type UnfollowUserResponse = Schemas.UnfollowUserResponse;
 
 
 
@@ -106,140 +149,27 @@ export type IdBlockResponse = Schemas.UsersIdBlockResponse;
 
 
 /**
- * Response for getAffiliates
+ * Response for getPinnedLists
  *
  * @public
  */
-export type GetAffiliatesResponse = Schemas.GetUsersAffiliatesResponse;
-
+export type GetPinnedListsResponse = Schemas.GetUsersPinnedListsResponse;
 
 
 /**
- * Response for getBookmarkFolders
+ * Request for pinList
  *
  * @public
  */
-export type GetBookmarkFoldersResponse = Schemas.GetUsersBookmarkFoldersResponse;
+export type PinListRequest = Schemas.PinListRequest;
 
 
 /**
- * Request for createBookmarkFolder
+ * Response for pinList
  *
  * @public
  */
-export type CreateBookmarkFolderRequest = Schemas.CreateUsersBookmarkFolderRequest;
-
-
-/**
- * Response for createBookmarkFolder
- *
- * @public
- */
-export type CreateBookmarkFolderResponse = Schemas.CreateUsersBookmarkFolderResponse;
-
-
-/**
- * Request for repostPost
- *
- * @public
- */
-export type RepostPostRequest = Schemas.RepostPostRequest;
-
-
-/**
- * Response for repostPost
- *
- * @public
- */
-export type RepostPostResponse = Schemas.RepostPostResponse;
-
-
-
-/**
- * Response for getTimeline
- *
- * @public
- */
-export type GetTimelineResponse = Schemas.GetUsersTimelineResponse;
-
-
-
-/**
- * Response for getFollowing
- *
- * @public
- */
-export type GetFollowingResponse = Schemas.GetUsersFollowingResponse;
-
-
-/**
- * Request for followUser
- *
- * @public
- */
-export type FollowUserRequest = Schemas.FollowUserRequest;
-
-
-/**
- * Response for followUser
- *
- * @public
- */
-export type FollowUserResponse = Schemas.FollowUserResponse;
-
-
-
-/**
- * Response for getPosts
- *
- * @public
- */
-export type GetPostsResponse = Schemas.GetUsersPostsResponse;
-
-
-
-/**
- * Response for getMeFollowers
- *
- * @public
- */
-export type GetMeFollowersResponse = Schemas.GetUsersMeFollowersResponse;
-
-
-
-/**
- * Response for getRepostsOfMe
- *
- * @public
- */
-export type GetRepostsOfMeResponse = Schemas.GetUsersRepostsOfMeResponse;
-
-
-
-/**
- * Response for getBookmarksByFolderId
- *
- * @public
- */
-export type GetBookmarksByFolderIdResponse = Schemas.GetUsersBookmarksByFolderIdResponse;
-
-
-
-/**
- * Response for blockDms
- *
- * @public
- */
-export type BlockDmsResponse = Schemas.BlockUsersDmsResponse;
-
-
-
-/**
- * Response for getMentions
- *
- * @public
- */
-export type GetMentionsResponse = Schemas.GetUsersMentionsResponse;
+export type PinListResponse = Schemas.PinListResponse;
 
 
 
@@ -269,76 +199,6 @@ export type MuteUserResponse = Schemas.MuteUserResponse;
 
 
 /**
- * Response for getPinnedLists
- *
- * @public
- */
-export type GetPinnedListsResponse = Schemas.GetUsersPinnedListsResponse;
-
-
-/**
- * Request for pinList
- *
- * @public
- */
-export type PinListRequest = Schemas.PinListRequest;
-
-
-/**
- * Response for pinList
- *
- * @public
- */
-export type PinListResponse = Schemas.PinListResponse;
-
-
-
-/**
- * Response for unrepostPost
- *
- * @public
- */
-export type UnrepostPostResponse = Schemas.UnrepostPostResponse;
-
-
-
-/**
- * Response for getMe
- *
- * @public
- */
-export type GetMeResponse = Schemas.GetUsersMeResponse;
-
-
-
-/**
- * Response for idUnblock
- *
- * @public
- */
-export type IdUnblockResponse = Schemas.UsersIdUnblockResponse;
-
-
-
-/**
- * Response for getMeFollowing
- *
- * @public
- */
-export type GetMeFollowingResponse = Schemas.GetUsersMeFollowingResponse;
-
-
-
-/**
- * Response for getListMemberships
- *
- * @public
- */
-export type GetListMembershipsResponse = Schemas.GetUsersListMembershipsResponse;
-
-
-
-/**
  * Response for unmuteUser
  *
  * @public
@@ -348,63 +208,20 @@ export type UnmuteUserResponse = Schemas.UnmuteUserResponse;
 
 
 /**
- * Response for getOwnedLists
+ * Response for unlikePost
  *
  * @public
  */
-export type GetOwnedListsResponse = Schemas.GetUsersOwnedListsResponse;
+export type UnlikePostResponse = Schemas.UnlikePostResponse;
 
 
 
 /**
- * Response for getPublicKey
+ * Response for getByUsername
  *
  * @public
  */
-export type GetPublicKeyResponse = Schemas.GetUsersPublicKeyResponse;
-
-
-
-/**
- * Response for unblockDms
- *
- * @public
- */
-export type UnblockDmsResponse = Schemas.UnblockUsersDmsResponse;
-
-
-
-/**
- * Response for unfollowList
- *
- * @public
- */
-export type UnfollowListResponse = Schemas.UnfollowListResponse;
-
-
-/**
- * Request for likePost
- *
- * @public
- */
-export type LikePostRequest = Schemas.LikePostRequest;
-
-
-/**
- * Response for likePost
- *
- * @public
- */
-export type LikePostResponse = Schemas.LikePostResponse;
-
-
-
-/**
- * Response for getByIds
- *
- * @public
- */
-export type GetByIdsResponse = Schemas.GetUsersByIdsResponse;
+export type GetByUsernameResponse = Schemas.GetUsersByUsernameResponse;
 
 
 
@@ -434,29 +251,20 @@ export type CreateBookmarkResponse = Schemas.CreateUsersBookmarkResponse;
 
 
 /**
- * Response for unfollowUser
+ * Response for search
  *
  * @public
  */
-export type UnfollowUserResponse = Schemas.UnfollowUserResponse;
+export type SearchResponse = Schemas.SearchUsersResponse;
 
 
 
 /**
- * Response for unlikePost
+ * Response for blockDms
  *
  * @public
  */
-export type UnlikePostResponse = Schemas.UnlikePostResponse;
-
-
-
-/**
- * Response for unpinList
- *
- * @public
- */
-export type UnpinListResponse = Schemas.UnpinListResponse;
+export type BlockDmsResponse = Schemas.BlockUsersDmsResponse;
 
 
 
@@ -482,4 +290,196 @@ export type FollowListRequest = Schemas.FollowListRequest;
  * @public
  */
 export type FollowListResponse = Schemas.FollowListResponse;
+
+
+
+/**
+ * Response for getOwnedLists
+ *
+ * @public
+ */
+export type GetOwnedListsResponse = Schemas.GetUsersOwnedListsResponse;
+
+
+
+/**
+ * Response for getMeFollowers
+ *
+ * @public
+ */
+export type GetMeFollowersResponse = Schemas.GetUsersMeFollowersResponse;
+
+
+
+/**
+ * Response for unpinList
+ *
+ * @public
+ */
+export type UnpinListResponse = Schemas.UnpinListResponse;
+
+
+
+/**
+ * Response for deleteBookmark
+ *
+ * @public
+ */
+export type DeleteBookmarkResponse = Schemas.DeleteUsersBookmarkResponse;
+
+
+
+/**
+ * Response for unblockDms
+ *
+ * @public
+ */
+export type UnblockDmsResponse = Schemas.UnblockUsersDmsResponse;
+
+
+
+/**
+ * Response for getTimeline
+ *
+ * @public
+ */
+export type GetTimelineResponse = Schemas.GetUsersTimelineResponse;
+
+
+/**
+ * Request for repostPost
+ *
+ * @public
+ */
+export type RepostPostRequest = Schemas.RepostPostRequest;
+
+
+/**
+ * Response for repostPost
+ *
+ * @public
+ */
+export type RepostPostResponse = Schemas.RepostPostResponse;
+
+
+
+/**
+ * Response for getMentions
+ *
+ * @public
+ */
+export type GetMentionsResponse = Schemas.GetUsersMentionsResponse;
+
+
+
+/**
+ * Response for getByIds
+ *
+ * @public
+ */
+export type GetByIdsResponse = Schemas.GetUsersByIdsResponse;
+
+
+
+/**
+ * Response for getListMemberships
+ *
+ * @public
+ */
+export type GetListMembershipsResponse = Schemas.GetUsersListMembershipsResponse;
+
+
+
+/**
+ * Response for getMeFollowing
+ *
+ * @public
+ */
+export type GetMeFollowingResponse = Schemas.GetUsersMeFollowingResponse;
+
+
+
+/**
+ * Response for getFollowers
+ *
+ * @public
+ */
+export type GetFollowersResponse = Schemas.GetUsersFollowersResponse;
+
+
+
+/**
+ * Response for unfollowList
+ *
+ * @public
+ */
+export type UnfollowListResponse = Schemas.UnfollowListResponse;
+
+
+
+/**
+ * Response for getPosts
+ *
+ * @public
+ */
+export type GetPostsResponse = Schemas.GetUsersPostsResponse;
+
+
+
+/**
+ * Response for getPublicKey
+ *
+ * @public
+ */
+export type GetPublicKeyResponse = Schemas.GetUsersPublicKeyResponse;
+
+
+
+/**
+ * Response for getBookmarkFolders
+ *
+ * @public
+ */
+export type GetBookmarkFoldersResponse = Schemas.GetUsersBookmarkFoldersResponse;
+
+
+/**
+ * Request for createBookmarkFolder
+ *
+ * @public
+ */
+export type CreateBookmarkFolderRequest = Schemas.CreateUsersBookmarkFolderRequest;
+
+
+/**
+ * Response for createBookmarkFolder
+ *
+ * @public
+ */
+export type CreateBookmarkFolderResponse = Schemas.CreateUsersBookmarkFolderResponse;
+
+
+
+/**
+ * Response for getFollowing
+ *
+ * @public
+ */
+export type GetFollowingResponse = Schemas.GetUsersFollowingResponse;
+
+
+/**
+ * Request for followUser
+ *
+ * @public
+ */
+export type FollowUserRequest = Schemas.FollowUserRequest;
+
+
+/**
+ * Response for followUser
+ *
+ * @public
+ */
+export type FollowUserResponse = Schemas.FollowUserResponse;
 

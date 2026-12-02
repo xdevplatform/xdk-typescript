@@ -9,15 +9,6 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for getEvents
- *
- * @public
- */
-export type GetEventsResponse = Schemas.GetDirectMessagesEventsResponse;
-
-
-
-/**
  * Response for getEventsById
  *
  * @public
@@ -34,20 +25,13 @@ export type GetEventsByIdResponse = Schemas.GetDirectMessagesEventsByIdResponse;
 export type DeleteEventsResponse = Schemas.DeleteDirectMessagesEventsResponse;
 
 
+
 /**
- * Request for createByConversationId
+ * Response for getEvents
  *
  * @public
  */
-export type CreateByConversationIdRequest = Schemas.CreateDirectMessagesByConversationIdRequest;
-
-
-/**
- * Response for createByConversationId
- *
- * @public
- */
-export type CreateByConversationIdResponse = Schemas.CreateDirectMessagesByConversationIdResponse;
+export type GetEventsResponse = Schemas.GetDirectMessagesEventsResponse;
 
 
 /**
@@ -64,17 +48,6 @@ export type CreateByParticipantIdRequest = Schemas.CreateDirectMessagesByPartici
  * @public
  */
 export type CreateByParticipantIdResponse = Schemas.CreateDirectMessagesByParticipantIdResponse;
-
-
-
-/**
- * Response for getEventsByConversationId
- *
- * @public
- */
-export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsByConversationIdResponse;
-
-
 
 
 /**
@@ -95,9 +68,36 @@ export type CreateConversationResponse = Schemas.CreateDirectMessagesConversatio
 
 
 /**
+ * Response for getEventsByConversationId
+ *
+ * @public
+ */
+export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsByConversationIdResponse;
+
+
+
+/**
  * Response for getEventsByParticipantId
  *
  * @public
  */
 export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
+
+
+/**
+ * Request for createByConversationId
+ *
+ * @public
+ */
+export type CreateByConversationIdRequest = Schemas.CreateDirectMessagesByConversationIdRequest;
+
+
+/**
+ * Response for createByConversationId
+ *
+ * @public
+ */
+export type CreateByConversationIdResponse = Schemas.CreateDirectMessagesByConversationIdResponse;
+
+
 

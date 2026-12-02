@@ -9,15 +9,6 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for getSubscriptionCount
- *
- * @public
- */
-export type GetSubscriptionCountResponse = Schemas.GetAccountActivitySubscriptionCountResponse;
-
-
-
-/**
  * Response for deleteSubscription
  *
  * @public
@@ -57,4 +48,13 @@ export type CreateSubscriptionRequest = Schemas.CreateAccountActivitySubscriptio
  * @public
  */
 export type CreateSubscriptionResponse = Schemas.CreateAccountActivitySubscriptionResponse;
+
+
+
+/**
+ * Response for getSubscriptionCount
+ *
+ * @public
+ */
+export type GetSubscriptionCountResponse = Schemas.GetAccountActivitySubscriptionCountResponse;
 

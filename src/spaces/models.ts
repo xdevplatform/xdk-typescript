@@ -9,20 +9,11 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for getPosts
+ * Response for getByCreatorIds
  *
  * @public
  */
-export type GetPostsResponse = Schemas.GetSpacesPostsResponse;
-
-
-
-/**
- * Response for getById
- *
- * @public
- */
-export type GetByIdResponse = Schemas.GetSpacesByIdResponse;
+export type GetByCreatorIdsResponse = Schemas.GetSpacesByCreatorIdsResponse;
 
 
 
@@ -36,11 +27,20 @@ export type SearchResponse = Schemas.SearchSpacesResponse;
 
 
 /**
- * Response for getByCreatorIds
+ * Response for getBuyers
  *
  * @public
  */
-export type GetByCreatorIdsResponse = Schemas.GetSpacesByCreatorIdsResponse;
+export type GetBuyersResponse = Schemas.GetSpacesBuyersResponse;
+
+
+
+/**
+ * Response for getPosts
+ *
+ * @public
+ */
+export type GetPostsResponse = Schemas.GetSpacesPostsResponse;
 
 
 
@@ -54,9 +54,9 @@ export type GetByIdsResponse = Schemas.GetSpacesByIdsResponse;
 
 
 /**
- * Response for getBuyers
+ * Response for getById
  *
  * @public
  */
-export type GetBuyersResponse = Schemas.GetSpacesBuyersResponse;
+export type GetByIdResponse = Schemas.GetSpacesByIdResponse;
 

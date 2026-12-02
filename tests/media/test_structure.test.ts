@@ -30,6 +30,129 @@ describe('MediaClient Structure', () => {
 
   
   
+  it('should have createSubtitles method with correct signature', () => {
+    // Check method exists
+    expect(MediaClient.prototype).toHaveProperty('createSubtitles');
+    
+    // Check method is callable
+    const method = mediaClient.createSubtitles;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createSubtitles method with return type annotation', () => {
+    const method = mediaClient.createSubtitles;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deleteSubtitles method with correct signature', () => {
+    // Check method exists
+    expect(MediaClient.prototype).toHaveProperty('deleteSubtitles');
+    
+    // Check method is callable
+    const method = mediaClient.deleteSubtitles;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deleteSubtitles method with return type annotation', () => {
+    const method = mediaClient.deleteSubtitles;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getAnalytics method with correct signature', () => {
+    // Check method exists
+    expect(MediaClient.prototype).toHaveProperty('getAnalytics');
+    
+    // Check method is callable
+    const method = mediaClient.getAnalytics;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'mediaKeys',
+      
+      'startTime',
+      
+      'endTime',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getAnalytics method with return type annotation', () => {
+    const method = mediaClient.getAnalytics;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
   it('should have getUploadStatus method with correct signature', () => {
     // Check method exists
     expect(MediaClient.prototype).toHaveProperty('getUploadStatus');
@@ -110,12 +233,12 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have createSubtitles method with correct signature', () => {
+  it('should have getLibraryCategories method with correct signature', () => {
     // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('createSubtitles');
+    expect(MediaClient.prototype).toHaveProperty('getLibraryCategories');
     
     // Check method is callable
-    const method = mediaClient.createSubtitles;
+    const method = mediaClient.getLibraryCategories;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -139,8 +262,8 @@ describe('MediaClient Structure', () => {
     }
   });
 
-  it('should have createSubtitles method with return type annotation', () => {
-    const method = mediaClient.createSubtitles;
+  it('should have getLibraryCategories method with return type annotation', () => {
+    const method = mediaClient.getLibraryCategories;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -149,12 +272,12 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have deleteSubtitles method with correct signature', () => {
+  it('should have getByKey method with correct signature', () => {
     // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('deleteSubtitles');
+    expect(MediaClient.prototype).toHaveProperty('getByKey');
     
     // Check method is callable
-    const method = mediaClient.deleteSubtitles;
+    const method = mediaClient.getByKey;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -164,6 +287,8 @@ describe('MediaClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'mediaKey',
       
     ];
     
@@ -178,8 +303,49 @@ describe('MediaClient Structure', () => {
     }
   });
 
-  it('should have deleteSubtitles method with return type annotation', () => {
-    const method = mediaClient.deleteSubtitles;
+  it('should have getByKey method with return type annotation', () => {
+    const method = mediaClient.getByKey;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have appendUpload method with correct signature', () => {
+    // Check method exists
+    expect(MediaClient.prototype).toHaveProperty('appendUpload');
+    
+    // Check method is callable
+    const method = mediaClient.appendUpload;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have appendUpload method with return type annotation', () => {
+    const method = mediaClient.appendUpload;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -266,12 +432,12 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have getLibraryCategories method with correct signature', () => {
+  it('should have addPostToAmplifyPrograms method with correct signature', () => {
     // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('getLibraryCategories');
+    expect(MediaClient.prototype).toHaveProperty('addPostToAmplifyPrograms');
     
     // Check method is callable
-    const method = mediaClient.getLibraryCategories;
+    const method = mediaClient.addPostToAmplifyPrograms;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -295,8 +461,8 @@ describe('MediaClient Structure', () => {
     }
   });
 
-  it('should have getLibraryCategories method with return type annotation', () => {
-    const method = mediaClient.getLibraryCategories;
+  it('should have addPostToAmplifyPrograms method with return type annotation', () => {
+    const method = mediaClient.addPostToAmplifyPrograms;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -305,12 +471,12 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have finalizeUpload method with correct signature', () => {
+  it('should have getAmplifyProgramPosts method with correct signature', () => {
     // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('finalizeUpload');
+    expect(MediaClient.prototype).toHaveProperty('getAmplifyProgramPosts');
     
     // Check method is callable
-    const method = mediaClient.finalizeUpload;
+    const method = mediaClient.getAmplifyProgramPosts;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -321,7 +487,7 @@ describe('MediaClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'id',
+      'programId',
       
     ];
     
@@ -336,8 +502,8 @@ describe('MediaClient Structure', () => {
     }
   });
 
-  it('should have finalizeUpload method with return type annotation', () => {
-    const method = mediaClient.finalizeUpload;
+  it('should have getAmplifyProgramPosts method with return type annotation', () => {
+    const method = mediaClient.getAmplifyProgramPosts;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -387,12 +553,12 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have getByKey method with correct signature', () => {
+  it('should have finalizeUpload method with correct signature', () => {
     // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('getByKey');
+    expect(MediaClient.prototype).toHaveProperty('finalizeUpload');
     
     // Check method is callable
-    const method = mediaClient.getByKey;
+    const method = mediaClient.finalizeUpload;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -403,7 +569,7 @@ describe('MediaClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'mediaKey',
+      'id',
       
     ];
     
@@ -418,8 +584,8 @@ describe('MediaClient Structure', () => {
     }
   });
 
-  it('should have getByKey method with return type annotation', () => {
-    const method = mediaClient.getByKey;
+  it('should have finalizeUpload method with return type annotation', () => {
+    const method = mediaClient.finalizeUpload;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -469,12 +635,12 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have addPostToAmplifyPrograms method with correct signature', () => {
+  it('should have addToLibrary method with correct signature', () => {
     // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('addPostToAmplifyPrograms');
+    expect(MediaClient.prototype).toHaveProperty('addToLibrary');
     
     // Check method is callable
-    const method = mediaClient.addPostToAmplifyPrograms;
+    const method = mediaClient.addToLibrary;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -498,8 +664,47 @@ describe('MediaClient Structure', () => {
     }
   });
 
-  it('should have addPostToAmplifyPrograms method with return type annotation', () => {
-    const method = mediaClient.addPostToAmplifyPrograms;
+  it('should have addToLibrary method with return type annotation', () => {
+    const method = mediaClient.addToLibrary;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have createMetadata method with correct signature', () => {
+    // Check method exists
+    expect(MediaClient.prototype).toHaveProperty('createMetadata');
+    
+    // Check method is callable
+    const method = mediaClient.createMetadata;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createMetadata method with return type annotation', () => {
+    const method = mediaClient.createMetadata;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -590,252 +795,47 @@ describe('MediaClient Structure', () => {
   
 
   
-  it('should have addToLibrary method with correct signature', () => {
-    // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('addToLibrary');
-    
-    // Check method is callable
-    const method = mediaClient.addToLibrary;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have addToLibrary method with return type annotation', () => {
-    const method = mediaClient.addToLibrary;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getAmplifyProgramPosts method with correct signature', () => {
-    // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('getAmplifyProgramPosts');
-    
-    // Check method is callable
-    const method = mediaClient.getAmplifyProgramPosts;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'programId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getAmplifyProgramPosts method with return type annotation', () => {
-    const method = mediaClient.getAmplifyProgramPosts;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have appendUpload method with correct signature', () => {
-    // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('appendUpload');
-    
-    // Check method is callable
-    const method = mediaClient.appendUpload;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have appendUpload method with return type annotation', () => {
-    const method = mediaClient.appendUpload;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have createMetadata method with correct signature', () => {
-    // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('createMetadata');
-    
-    // Check method is callable
-    const method = mediaClient.createMetadata;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createMetadata method with return type annotation', () => {
-    const method = mediaClient.createMetadata;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getAnalytics method with correct signature', () => {
-    // Check method exists
-    expect(MediaClient.prototype).toHaveProperty('getAnalytics');
-    
-    // Check method is callable
-    const method = mediaClient.getAnalytics;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'mediaKeys',
-      
-      'startTime',
-      
-      'endTime',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getAnalytics method with return type annotation', () => {
-    const method = mediaClient.getAnalytics;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
 
   it('should have all expected methods', () => {
     const expectedMethods = [
-      
-      'getUploadStatus',
-      
-      'upload',
       
       'createSubtitles',
       
       'deleteSubtitles',
       
+      'getAnalytics',
+      
+      'getUploadStatus',
+      
+      'upload',
+      
+      'getLibraryCategories',
+      
+      'getByKey',
+      
+      'appendUpload',
+      
       'initializeUpload',
       
       'getAmplifyPrograms',
       
-      'getLibraryCategories',
+      'addPostToAmplifyPrograms',
       
-      'finalizeUpload',
+      'getAmplifyProgramPosts',
       
       'getAmplifyProgram',
       
-      'getByKey',
+      'finalizeUpload',
       
       'getByKeys',
       
-      'addPostToAmplifyPrograms',
+      'addToLibrary',
+      
+      'createMetadata',
       
       'updateInLibrary',
       
       'removeFromLibrary',
-      
-      'addToLibrary',
-      
-      'getAmplifyProgramPosts',
-      
-      'appendUpload',
-      
-      'createMetadata',
-      
-      'getAnalytics',
       
     ];
 

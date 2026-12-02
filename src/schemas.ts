@@ -9985,7 +9985,7 @@ export interface RemoveChatGroupMembersGroupKeyRotationData {
   encryptedDescription?: string;
   /** Re-encrypted group title with new conversation key. */
   encryptedTitle?: string;
-  /** Message keys re-encrypted with the rotated conversation key. */
+  /** Pin keys re-wrapped with the rotated conversation key. */
   rotatedPmkBundle?: Array<RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle>;
 }
 
@@ -10011,8 +10011,12 @@ export interface RemoveChatGroupMembersGroupKeyRotationDataConversationParticipa
  * @public
  */
 export interface RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle {
-  /** Base64-encoded message key, encrypted with the new conversation key. */
-  base64EncodedEncryptedPmk: string;
+  /** Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key. */
+  base64EncodedEncryptedEditMessageKey?: string;
+  /** Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key. */
+  base64EncodedEncryptedMessageKey?: string;
+  /** Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key. */
+  base64EncodedEncryptedPmk?: string;
   /** Sequence ID of the message the key belongs to. */
   messageSequenceId: string;
   /** Sequence ID of the key's origin event. */
@@ -12120,7 +12124,7 @@ export interface UpdateChatGroupRequest {
   groupName?: string;
   /** The group values this request changes. */
   modifiedFields: Array<"group_name" | "group_avatar_url" | "group_description">;
-  /** Message keys re-encrypted with the rotated conversation key. */
+  /** Pin keys re-wrapped with the rotated conversation key. */
   rotatedPmkBundle?: Array<UpdateChatGroupRotatedPmkBundle>;
 }
 
@@ -12155,8 +12159,12 @@ export interface UpdateChatGroupResponseData {
  * @public
  */
 export interface UpdateChatGroupRotatedPmkBundle {
-  /** Base64-encoded message key, encrypted with the new conversation key. */
-  base64EncodedEncryptedPmk: string;
+  /** Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key. */
+  base64EncodedEncryptedEditMessageKey?: string;
+  /** Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key. */
+  base64EncodedEncryptedMessageKey?: string;
+  /** Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key. */
+  base64EncodedEncryptedPmk?: string;
   /** Sequence ID of the message the key belongs to. */
   messageSequenceId: string;
   /** Sequence ID of the key's origin event. */
