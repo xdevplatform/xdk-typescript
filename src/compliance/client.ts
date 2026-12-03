@@ -12,39 +12,18 @@ import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSn
 import type * as Schemas from '../schemas.js';
 import {
 
-UploadJobSubmissionResponse,
-
 GetJobsResponse,
 CreateJobsRequest,
 
 CreateJobsResponse,
 
+
+UploadJobSubmissionResponse,
+
 GetJobsByIdResponse,
 
 DeleteJobsByIdResponse,
-
 } from './models.js';
-
-
-/**
- * Options for uploadJobSubmission method
- * 
- * @public
- */
-export interface UploadJobSubmissionOptions {
-    
-    
-    /** A comma separated list of ComplianceJob fields to display. 
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
 
 
 /**
@@ -96,6 +75,48 @@ export interface CreateJobsOptions {
 
 
 /**
+ * Options for downloadJobResults method
+ * 
+ * @public
+ */
+export interface DownloadJobResultsOptions {
+    
+    
+    /** A comma separated list of ComplianceJob fields to display. 
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+
+
+/**
+ * Options for uploadJobSubmission method
+ * 
+ * @public
+ */
+export interface UploadJobSubmissionOptions {
+    
+    
+    /** A comma separated list of ComplianceJob fields to display. 
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+
+
+/**
  * Options for getJobsById method
  * 
  * @public
@@ -122,27 +143,6 @@ export interface GetJobsByIdOptions {
  * @public
  */
 export interface DeleteJobsByIdOptions {
-    
-    
-    /** A comma separated list of ComplianceJob fields to display. 
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-/**
- * Options for downloadJobResults method
- * 
- * @public
- */
-export interface DownloadJobResultsOptions {
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -204,177 +204,6 @@ export class ComplianceClient {
         }
         
         return normalized as T;
-    }
-
-
-  /**
-   * Upload Compliance Job Submission
-   * Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
-
-
-   * @param id id
-
-
-
-
-   * @param token Signed upload token from the job's upload_url.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UploadJobSubmissionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    uploadJobSubmission(
-        
-        
-        id: string,
-        
-        
-        
-        
-        token: string,
-        
-        
-        
-        body: any,
-        
-        
-        options: UploadJobSubmissionOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    uploadJobSubmission(
-        
-        
-        id: string,
-        
-        
-        
-        
-        token: string,
-        
-        
-        
-        body: any,
-        
-        
-        options?: UploadJobSubmissionOptions
-        
-    ): Promise<UploadJobSubmissionResponse>;
-    // Implementation
-    async uploadJobSubmission(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        body: any,
-        
-        
-        
-        options: UploadJobSubmissionOptions = {}
-        
-    ): Promise<UploadJobSubmissionResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'compliance_job.fields': 'complianceJobFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            complianceJobFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/compliance/jobs/{id}/upload';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (token !== undefined) {
-            
-            params.append('token', String(token));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (complianceJobFields !== undefined && complianceJobFields.length > 0) {
-            
-            
-            params.append('compliance_job.fields', normalizeFields(complianceJobFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            headers: { 'Content-Type': 'application/octet-stream' },
-            body: body as any,
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<UploadJobSubmissionResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
     }
 
 
@@ -659,6 +488,337 @@ export class ComplianceClient {
 
 
   /**
+   * Download Compliance Job Results
+   * Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
+
+
+   * @param id id
+
+
+
+
+   * @param token Signed download token from the job's download_url.
+
+
+
+   * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    downloadJobResults(
+        
+        
+        id: string,
+        
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        options: DownloadJobResultsOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    downloadJobResults(
+        
+        
+        id: string,
+        
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        options?: DownloadJobResultsOptions
+        
+    ): Promise<ArrayBuffer>;
+    // Implementation
+    async downloadJobResults(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        
+        
+        options: DownloadJobResultsOptions = {}
+        
+    ): Promise<ArrayBuffer | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'compliance_job.fields': 'complianceJobFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            complianceJobFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/compliance/jobs/{id}/download';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (token !== undefined) {
+            
+            params.append('token', String(token));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (complianceJobFields !== undefined && complianceJobFields.length > 0) {
+            
+            
+            params.append('compliance_job.fields', normalizeFields(complianceJobFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<ArrayBuffer>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            { ...finalRequestOptions, binary: true }
+        );
+    }
+
+
+  /**
+   * Upload Compliance Job Submission
+   * Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
+
+
+   * @param id id
+
+
+
+
+   * @param token Signed upload token from the job's upload_url.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UploadJobSubmissionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    uploadJobSubmission(
+        
+        
+        id: string,
+        
+        
+        
+        
+        token: string,
+        
+        
+        
+        body: any,
+        
+        
+        options: UploadJobSubmissionOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    uploadJobSubmission(
+        
+        
+        id: string,
+        
+        
+        
+        
+        token: string,
+        
+        
+        
+        body: any,
+        
+        
+        options?: UploadJobSubmissionOptions
+        
+    ): Promise<UploadJobSubmissionResponse>;
+    // Implementation
+    async uploadJobSubmission(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        body: any,
+        
+        
+        
+        options: UploadJobSubmissionOptions = {}
+        
+    ): Promise<UploadJobSubmissionResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'compliance_job.fields': 'complianceJobFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            complianceJobFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/compliance/jobs/{id}/upload';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (token !== undefined) {
+            
+            params.append('token', String(token));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (complianceJobFields !== undefined && complianceJobFields.length > 0) {
+            
+            
+            params.append('compliance_job.fields', normalizeFields(complianceJobFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            headers: { 'Content-Type': 'application/octet-stream' },
+            body: body as any,
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<UploadJobSubmissionResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
    * Get Compliance Job by ID
    * Retrieves details of a specific Compliance Job by its ID.
 
@@ -920,166 +1080,6 @@ export class ComplianceClient {
             'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Download Compliance Job Results
-   * Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
-
-
-   * @param id id
-
-
-
-
-   * @param token Signed download token from the job's download_url.
-
-
-
-   * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    downloadJobResults(
-        
-        
-        id: string,
-        
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        options: DownloadJobResultsOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    downloadJobResults(
-        
-        
-        id: string,
-        
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        options?: DownloadJobResultsOptions
-        
-    ): Promise<ArrayBuffer>;
-    // Implementation
-    async downloadJobResults(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        
-        
-        options: DownloadJobResultsOptions = {}
-        
-    ): Promise<ArrayBuffer | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'compliance_job.fields': 'complianceJobFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            complianceJobFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/compliance/jobs/{id}/download';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (token !== undefined) {
-            
-            params.append('token', String(token));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (complianceJobFields !== undefined && complianceJobFields.length > 0) {
-            
-            
-            params.append('compliance_job.fields', normalizeFields(complianceJobFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<ArrayBuffer>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            { ...finalRequestOptions, binary: true }
         );
     }
 

@@ -12,55 +12,19 @@ import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSn
 import type * as Schemas from '../schemas.js';
 import {
 
-ListUserResponse,
-CreateUserBroadcastRequest,
+GetBroadcastResponse,
+UpdateBroadcastRequest,
 
-CreateUserBroadcastResponse,
+UpdateBroadcastResponse,
+
+DeleteBroadcastResponse,
+
+UnmuteChatUserResponse,
 
 ListResponse,
 CreateBroadcastRequest,
 
 CreateBroadcastResponse,
-UpdateBroadcastStateRequest,
-
-UpdateBroadcastStateResponse,
-
-GetScheduledBroadcastResponse,
-UpdateScheduledBroadcastRequest,
-
-UpdateScheduledBroadcastResponse,
-
-DeleteScheduledBroadcastResponse,
-
-UnmuteChatUserResponse,
-
-GetSourceStreamKeyResponse,
-
-GetBroadcastChatResponse,
-SendBroadcastChatRequest,
-
-SendBroadcastChatResponse,
-
-GoLiveScheduledBroadcastResponse,
-
-DeleteBroadcastChatMessageResponse,
-
-ListUserSourcesResponse,
-CreateUserSourceRequest,
-
-CreateUserSourceResponse,
-
-GetUserBroadcastResponse,
-
-DeleteUserBroadcastResponse,
-MuteBroadcastChatUserRequest,
-
-MuteBroadcastChatUserResponse,
-
-ListScheduledResponse,
-CreateScheduledBroadcastRequest,
-
-CreateScheduledBroadcastResponse,
 
 GetSourceResponse,
 UpdateSourceRequest,
@@ -69,15 +33,34 @@ UpdateSourceResponse,
 
 DeleteSourceResponse,
 
-GetBroadcastResponse,
-UpdateBroadcastRequest,
+UnmuteBroadcastChatUserResponse,
 
-UpdateBroadcastResponse,
+ListSourcesResponse,
+CreateSourceRequest,
 
-DeleteBroadcastResponse,
+CreateSourceResponse,
+
+GoLiveScheduledBroadcastResponse,
+
+RemoveChatModeratorResponse,
 UpdateUserBroadcastStateRequest,
 
 UpdateUserBroadcastStateResponse,
+
+ListUserResponse,
+CreateUserBroadcastRequest,
+
+CreateUserBroadcastResponse,
+
+GetBroadcastChatResponse,
+SendBroadcastChatRequest,
+
+SendBroadcastChatResponse,
+
+GetChatModeratorsResponse,
+AddChatModeratorRequest,
+
+AddChatModeratorResponse,
 
 GetUserSourceResponse,
 UpdateUserSourceRequest,
@@ -86,21 +69,17 @@ UpdateUserSourceResponse,
 
 DeleteUserSourceResponse,
 
-ListLiveCategoriesResponse,
+ListScheduledResponse,
+CreateScheduledBroadcastRequest,
 
-GetChatModeratorsResponse,
-AddChatModeratorRequest,
+CreateScheduledBroadcastResponse,
 
-AddChatModeratorResponse,
+ListUserSourcesResponse,
+CreateUserSourceRequest,
 
-UnmuteBroadcastChatUserResponse,
+CreateUserSourceResponse,
 
-ListSourcesResponse,
-CreateSourceRequest,
-
-CreateSourceResponse,
-
-RemoveChatModeratorResponse,
+GetSourceStreamKeyResponse,
 
 GetRegionResponse,
 
@@ -108,20 +87,41 @@ GetChatMutedUsersResponse,
 MuteChatUserRequest,
 
 MuteChatUserResponse,
+
+GetScheduledBroadcastResponse,
+UpdateScheduledBroadcastRequest,
+
+UpdateScheduledBroadcastResponse,
+
+DeleteScheduledBroadcastResponse,
+MuteBroadcastChatUserRequest,
+
+MuteBroadcastChatUserResponse,
+UpdateBroadcastStateRequest,
+
+UpdateBroadcastStateResponse,
+
+DeleteBroadcastChatMessageResponse,
+
+ListLiveCategoriesResponse,
+
+GetUserBroadcastResponse,
+
+DeleteUserBroadcastResponse,
 } from './models.js';
 
 
 /**
- * Options for listUser method
+ * Options for getBroadcast method
  * 
  * @public
  */
-export interface ListUserOptions {
+export interface GetBroadcastOptions {
     
     
-    /** `next_token.offset` from the previous page. Empty reads the first page. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
+    /** A comma separated list of Broadcast fields to display. 
+     * Also accepts: broadcast.fields or proper camelCase (e.g., broadcastFields) */
+    broadcastFields?: Array<"available_for_replay" | "broadcast_id" | "chat_option" | "created_at_ms" | "end_ms" | "height" | "id" | "image_url" | "image_url_medium" | "image_url_small" | "is_high_latency" | "language" | "live_category_id" | "media_key" | "scheduled_end_ms" | "scheduled_start_ms" | "share_url" | "source_id" | "start_ms" | "state" | "title" | "total_watched" | "total_watching" | "tweet_id" | "twitter_user_id" | "updated_at_ms" | "width">;
     
     
     
@@ -131,6 +131,34 @@ export interface ListUserOptions {
     [key: string]: any;
 }
 
+
+
+
+/**
+ * Options for unmuteChatUser method
+ * 
+ * @public
+ */
+export interface UnmuteChatUserOptions {
+    
+    
+    /** A live broadcast whose host's chats the user is unmuted in. Cannot be combined with `host_id`. 
+     * Also accepts: broadcast_id or proper camelCase (e.g., broadcastId) */
+    broadcastId?: string;
+    
+    
+    
+    /** The host whose chats the user is unmuted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`. A 64-bit signed integer. 
+     * Also accepts: host_id or proper camelCase (e.g., hostId) */
+    hostId?: string;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 /**
@@ -176,38 +204,23 @@ export interface ListOptions {
 
 
 
-/**
- * Options for deleteScheduledBroadcast method
- * 
- * @public
- */
-export interface DeleteScheduledBroadcastOptions {
-    
-    
-    /** Deprecated: recurring schedules are being retired and `true` will be rejected. 
-     * Also accepts: roll_forward or proper camelCase (e.g., rollForward) */
-    rollForward?: boolean;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
+
+
+
+
 
 
 /**
- * Options for unmuteChatUser method
+ * Options for listUser method
  * 
  * @public
  */
-export interface UnmuteChatUserOptions {
+export interface ListUserOptions {
     
     
-    /** A broadcast whose host's chats the user is unmuted in. 
-     * Also accepts: broadcast_id or proper camelCase (e.g., broadcastId) */
-    broadcastId?: string;
+    /** `next_token.offset` from the previous page. Empty reads the first page. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
     
     
     
@@ -265,7 +278,37 @@ export interface GetBroadcastChatOptions {
 
 
 
-
+/**
+ * Options for getChatModerators method
+ * 
+ * @public
+ */
+export interface GetChatModeratorsOptions {
+    
+    
+    /** A comma separated list of User fields to display. 
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    
+    
+    
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    
+    
+    
+    /** A comma separated list of Post fields to display. 
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 
@@ -309,72 +352,6 @@ export interface ListScheduledOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
-
-
-
-
-
-
-/**
- * Options for getBroadcast method
- * 
- * @public
- */
-export interface GetBroadcastOptions {
-    
-    
-    /** A comma separated list of Broadcast fields to display. 
-     * Also accepts: broadcast.fields or proper camelCase (e.g., broadcastFields) */
-    broadcastFields?: Array<"available_for_replay" | "broadcast_id" | "chat_option" | "created_at_ms" | "end_ms" | "height" | "id" | "image_url" | "image_url_medium" | "image_url_small" | "is_high_latency" | "language" | "live_category_id" | "media_key" | "scheduled_end_ms" | "scheduled_start_ms" | "share_url" | "source_id" | "start_ms" | "state" | "title" | "total_watched" | "total_watching" | "tweet_id" | "twitter_user_id" | "updated_at_ms" | "width">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-
-
-
-
-
-
-/**
- * Options for getChatModerators method
- * 
- * @public
- */
-export interface GetChatModeratorsOptions {
-    
-    
-    /** A comma separated list of User fields to display. 
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    
-    
-    
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    
-    
-    
-    /** A comma separated list of Post fields to display. 
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
 
 
 
@@ -429,6 +406,35 @@ export interface GetChatMutedUsersOptions {
 
 
 
+
+/**
+ * Options for deleteScheduledBroadcast method
+ * 
+ * @public
+ */
+export interface DeleteScheduledBroadcastOptions {
+    
+    
+    /** Deprecated: recurring schedules are being retired and `true` will be rejected. 
+     * Also accepts: roll_forward or proper camelCase (e.g., rollForward) */
+    rollForward?: boolean;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+
+
+
+
+
+
+
+
+
 /**
  * Client for broadcasts operations
  * 
@@ -478,8 +484,8 @@ export class BroadcastsClient {
 
 
   /**
-   * List a User's Broadcasts
-   * Returns the authenticated user's broadcasts, 100 per page. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts.
+   * Get a Broadcast
+   * Returns a broadcast owned by the authenticated user.
 
 
    * @param id id
@@ -487,58 +493,58 @@ export class BroadcastsClient {
 
 
 
-   * @returns {Promise<ListUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    listUser(
+    getBroadcast(
         
         
-        id: Schemas.UserId,
+        id: string,
         
         
         
         
         
-        options: ListUserOptions & { requestOptions: { raw: true } }
+        options: GetBroadcastOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    listUser(
+    getBroadcast(
         
         
-        id: Schemas.UserId,
+        id: string,
         
         
         
         
         
-        options?: ListUserOptions
+        options?: GetBroadcastOptions
         
-    ): Promise<ListUserResponse>;
+    ): Promise<GetBroadcastResponse>;
     // Implementation
-    async listUser(
+    async getBroadcast(
         
         
         
-        id: Schemas.UserId,
-        
-        
-        
-        
+        id: string,
         
         
         
         
-        options: ListUserOptions = {}
         
-    ): Promise<ListUserResponse | Response> {
+        
+        
+        
+        options: GetBroadcastOptions = {}
+        
+    ): Promise<GetBroadcastResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'pagination_token': 'paginationToken',
+            'broadcast.fields': 'broadcastFields',
             
             
         };
@@ -549,7 +555,7 @@ export class BroadcastsClient {
         const {
             
             
-            paginationToken = undefined,
+            broadcastFields = [],
             
             
             
@@ -558,7 +564,7 @@ export class BroadcastsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/users/{id}/broadcasts';
+        let path = '/2/broadcasts/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -571,9 +577,11 @@ export class BroadcastsClient {
         
         
         
-        if (paginationToken !== undefined) {
+        if (broadcastFields !== undefined && broadcastFields.length > 0) {
             
-            params.append('pagination_token', String(paginationToken));
+            
+            params.append('broadcast.fields', normalizeFields(broadcastFields).join(','));
+            
             
         }
         
@@ -606,7 +614,7 @@ export class BroadcastsClient {
             
         };
 
-        return this.client.request<ListUserResponse>(
+        return this.client.request<GetBroadcastResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -615,8 +623,8 @@ export class BroadcastsClient {
 
 
   /**
-   * Create a Broadcast on a User's Source
-   * Creates a broadcast on one of the authenticated user's sources. `id` must be the authenticated user. The broadcast is `NOT_STARTED` and posts nothing until it is published with PUT /2/users/:id/broadcasts/:broadcast_id/state; one that is never published is deleted after 7 days. When the source already has a running broadcast, that broadcast is returned.
+   * Update a Broadcast
+   * Changes the title, chat option or live category of one of the authenticated user's broadcasts and returns the broadcast. Send at least one of `title`, `chat_option` and `live_category_id`; fields left out keep their values. A broadcast can be updated before it starts, while it is live and after it has ended. A 409 `conflict` means the broadcast can't be edited, for example because it was deleted or moderated.
 
 
    * @param id id
@@ -626,60 +634,60 @@ export class BroadcastsClient {
 
    * @param body Request body
 
-   * @returns {Promise<CreateUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<UpdateBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    createUserBroadcast(
+    updateBroadcast(
         
         
-        id: Schemas.UserId,
+        id: string,
         
         
         
         
-        body: CreateUserBroadcastRequest,
+        body: UpdateBroadcastRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    createUserBroadcast(
+    updateBroadcast(
         
         
-        id: Schemas.UserId,
+        id: string,
         
         
         
         
-        body: CreateUserBroadcastRequest,
+        body: UpdateBroadcastRequest,
         
         
-    ): Promise<CreateUserBroadcastResponse>;
+    ): Promise<UpdateBroadcastResponse>;
     // Implementation
-    async createUserBroadcast(
+    async updateBroadcast(
         
         
         
-        id: Schemas.UserId,
+        id: string,
         
         
         
         
         
         
-        body: CreateUserBroadcastRequest,
+        body: UpdateBroadcastRequest,
         
         
         
-    ): Promise<CreateUserBroadcastResponse | Response> {
+    ): Promise<UpdateBroadcastResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/users/{id}/broadcasts';
+        let path = '/2/broadcasts/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -694,6 +702,108 @@ export class BroadcastsClient {
         const finalRequestOptions: RequestOptions = {
             
             body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UpdateBroadcastResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete a Broadcast
+   * Deletes one of the authenticated user's broadcasts, scheduled or ended, including its replay. A running broadcast must be ended first.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<DeleteBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteBroadcast(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteBroadcast(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<DeleteBroadcastResponse>;
+    // Implementation
+    async deleteBroadcast(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<DeleteBroadcastResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
             
             
             // Pass security requirements for smart auth selection
@@ -718,8 +828,164 @@ export class BroadcastsClient {
             
         };
 
-        return this.client.request<CreateUserBroadcastResponse>(
-            'POST',
+        return this.client.request<DeleteBroadcastResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Unmute a User in Chat
+   * Allows a muted user to post messages in a broadcaster's chats again. Without `broadcast_id` or `host_id`, the user is unmuted in the authenticated user's own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to unmute the user in that host's chats.
+
+
+   * @param userId A 64-bit signed integer.
+
+
+
+
+   * @returns {Promise<UnmuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    unmuteChatUser(
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        options: UnmuteChatUserOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    unmuteChatUser(
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        options?: UnmuteChatUserOptions
+        
+    ): Promise<UnmuteChatUserResponse>;
+    // Implementation
+    async unmuteChatUser(
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: UnmuteChatUserOptions = {}
+        
+    ): Promise<UnmuteChatUserResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'broadcast_id': 'broadcastId',
+            
+            
+            
+            'host_id': 'hostId',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            broadcastId = undefined,
+            
+            
+            
+            hostId = undefined,
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/chat/mutes/{user_id}';
+        
+        
+        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (broadcastId !== undefined) {
+            
+            params.append('broadcast_id', String(broadcastId));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (hostId !== undefined) {
+            
+            params.append('host_id', String(hostId));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<UnmuteChatUserResponse>(
+            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -997,8 +1263,1093 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
 
   /**
-   * End a Broadcast
-   * Ends one of the authenticated user's broadcasts. Only `state: END` is supported.
+   * Get a Stream Source
+   * Returns one of the authenticated user's stream sources. Poll it after starting an encoder and wait for `is_stream_active` before going live. The stream key is not included; read it with GET /2/sources/:id/stream_key.
+
+
+   * @param id Source id (19 digits), from GET /2/sources.
+
+
+
+
+   * @returns {Promise<GetSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getSource(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getSource(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<GetSourceResponse>;
+    // Implementation
+    async getSource(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GetSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/sources/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GetSourceResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Rename a Stream Source
+   * Renames one of the authenticated user's stream sources.
+
+
+   * @param id Source id (19 digits), from GET /2/sources.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UpdateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    updateSource(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UpdateSourceRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    updateSource(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UpdateSourceRequest,
+        
+        
+    ): Promise<UpdateSourceResponse>;
+    // Implementation
+    async updateSource(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: UpdateSourceRequest,
+        
+        
+        
+    ): Promise<UpdateSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/sources/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UpdateSourceResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete a Stream Source
+   * Deletes one of the authenticated user's stream sources.
+
+
+   * @param id Source id (19 digits), from GET /2/sources.
+
+
+
+
+   * @returns {Promise<DeleteSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteSource(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteSource(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<DeleteSourceResponse>;
+    // Implementation
+    async deleteSource(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<DeleteSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/sources/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeleteSourceResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Unmute a User in a Broadcast Chat
+   * Allows a muted user to post messages in a running broadcast chat again. The authenticated user must be the broadcast host or a moderator.
+
+
+   * @param id id
+
+
+
+   * @param userId A 64-bit signed integer.
+
+
+
+
+   * @returns {Promise<UnmuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    unmuteBroadcastChatUser(
+        
+        
+        id: string,
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    unmuteBroadcastChatUser(
+        
+        
+        id: string,
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+    ): Promise<UnmuteBroadcastChatUserResponse>;
+    // Implementation
+    async unmuteBroadcastChatUser(
+        
+        
+        
+        id: string,
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<UnmuteBroadcastChatUserResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/{id}/chat/mutes/{user_id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UnmuteBroadcastChatUserResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * List Stream Sources
+   * Returns the authenticated user's RTMP/RTMPS stream sources. A source's `id` is the `source_id` that POST /2/broadcasts and scheduled broadcasts take. Stream keys are not included; read one with GET /2/sources/:id/stream_key.
+
+
+
+   * @returns {Promise<ListSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    listSources(
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    listSources(
+        
+        
+        
+        
+    ): Promise<ListSourcesResponse>;
+    // Implementation
+    async listSources(
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<ListSourcesResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/sources';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<ListSourcesResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create a Stream Source
+   * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. Push an encoder to `rtmps_url` with the returned `stream_key`. This is the only response that includes the stream key; read it later with GET /2/sources/:id/stream_key.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createSource(
+        
+        
+        
+        body: CreateSourceRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createSource(
+        
+        
+        
+        body: CreateSourceRequest,
+        
+        
+    ): Promise<CreateSourceResponse>;
+    // Implementation
+    async createSource(
+        
+        
+        
+        
+        
+        
+        body: CreateSourceRequest,
+        
+        
+        
+    ): Promise<CreateSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/sources';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateSourceResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Go Live on a Scheduled Broadcast
+   * Publishes a schedule that was created or updated with `manual_publish: true`. Without that flag the coordinator auto-publishes at start and this call is rejected.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<GoLiveScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    goLiveScheduledBroadcast(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    goLiveScheduledBroadcast(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<GoLiveScheduledBroadcastResponse>;
+    // Implementation
+    async goLiveScheduledBroadcast(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GoLiveScheduledBroadcastResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/scheduled/{id}/live';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GoLiveScheduledBroadcastResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Remove a Chat Moderator
+   * Removes a moderator from the authenticated broadcaster's persistent list and returns the updated moderator user IDs.
+
+
+   * @param userId A 64-bit signed integer.
+
+
+
+
+   * @returns {Promise<RemoveChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    removeChatModerator(
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    removeChatModerator(
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+    ): Promise<RemoveChatModeratorResponse>;
+    // Implementation
+    async removeChatModerator(
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<RemoveChatModeratorResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/chat/moderators/{user_id}';
+        
+        
+        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RemoveChatModeratorResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Publish or End a User's Broadcast
+   * Publishes or ends one of the authenticated user's broadcasts. `id` must be the authenticated user. `PUBLISH` takes a broadcast created with POST /2/users/:id/broadcasts live once its source is receiving video, and posts it unless `should_not_tweet` is true. `END` ends the broadcast. Deprecated: use PUT /2/broadcasts/:id/state to end a broadcast.
+
+
+   * @param id id
+
+
+
+   * @param broadcastId broadcast_id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UpdateUserBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    updateUserBroadcastState(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        broadcastId: string,
+        
+        
+        
+        
+        body: UpdateUserBroadcastStateRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    updateUserBroadcastState(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        broadcastId: string,
+        
+        
+        
+        
+        body: UpdateUserBroadcastStateRequest,
+        
+        
+    ): Promise<UpdateUserBroadcastStateResponse>;
+    // Implementation
+    async updateUserBroadcastState(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        broadcastId: string,
+        
+        
+        
+        
+        
+        
+        body: UpdateUserBroadcastStateRequest,
+        
+        
+        
+    ): Promise<UpdateUserBroadcastStateResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/broadcasts/{broadcast_id}/state';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{broadcast_id}', encodeURIComponent(String(broadcastId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UpdateUserBroadcastStateResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * List a User's Broadcasts
+   * Returns the authenticated user's broadcasts, 100 per page. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<ListUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    listUser(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        options: ListUserOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    listUser(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        options?: ListUserOptions
+        
+    ): Promise<ListUserResponse>;
+    // Implementation
+    async listUser(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: ListUserOptions = {}
+        
+    ): Promise<ListUserResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/broadcasts';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<ListUserResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create a Broadcast on a User's Source
+   * Creates a broadcast on one of the authenticated user's sources. `id` must be the authenticated user. The broadcast is `NOT_STARTED` and posts nothing until it is published with PUT /2/users/:id/broadcasts/:broadcast_id/state; one that is never published is deleted after 7 days. When the source already has a running broadcast, that broadcast is returned.
 
 
    * @param id id
@@ -1008,60 +2359,1496 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
    * @param body Request body
 
-   * @returns {Promise<UpdateBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<CreateUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    updateBroadcastState(
+    createUserBroadcast(
         
         
-        id: string,
+        id: Schemas.UserId,
         
         
         
         
-        body: UpdateBroadcastStateRequest,
+        body: CreateUserBroadcastRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    updateBroadcastState(
+    createUserBroadcast(
         
         
-        id: string,
+        id: Schemas.UserId,
         
         
         
         
-        body: UpdateBroadcastStateRequest,
+        body: CreateUserBroadcastRequest,
         
         
-    ): Promise<UpdateBroadcastStateResponse>;
+    ): Promise<CreateUserBroadcastResponse>;
     // Implementation
-    async updateBroadcastState(
+    async createUserBroadcast(
         
         
         
-        id: string,
+        id: Schemas.UserId,
         
         
         
         
         
         
-        body: UpdateBroadcastStateRequest,
+        body: CreateUserBroadcastRequest,
         
         
         
-    ): Promise<UpdateBroadcastStateResponse | Response> {
+    ): Promise<CreateUserBroadcastResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/broadcasts/{id}/state';
+        let path = '/2/users/{id}/broadcasts';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateUserBroadcastResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Broadcast Chat History
+   * Returns newest-first chat messages for a broadcast owned by the authenticated user.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<GetBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getBroadcastChat(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: GetBroadcastChatOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getBroadcastChat(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options?: GetBroadcastChatOptions
+        
+    ): Promise<GetBroadcastChatResponse>;
+    // Implementation
+    async getBroadcastChat(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetBroadcastChatOptions = {}
+        
+    ): Promise<GetBroadcastChatResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'max_results': 'maxResults',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            'broadcast_chat_message.fields': 'broadcastChatMessageFields',
+            
+            
+            
+            
+            
+            'user.fields': 'userFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            maxResults = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            broadcastChatMessageFields = [],
+            
+            
+            
+            expansions = [],
+            
+            
+            
+            userFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/{id}/chat';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (broadcastChatMessageFields !== undefined && broadcastChatMessageFields.length > 0) {
+            
+            
+            params.append('broadcast_chat_message.fields', normalizeFields(broadcastChatMessageFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (expansions !== undefined && expansions.length > 0) {
+            
+            
+            params.append('expansions', expansions.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetBroadcastChatResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Send a Chat Message to a Live Broadcast
+   * Posts a chat message to a running broadcast, attributed to the authenticated user.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<SendBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    sendBroadcastChat(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: SendBroadcastChatRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    sendBroadcastChat(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: SendBroadcastChatRequest,
+        
+        
+    ): Promise<SendBroadcastChatResponse>;
+    // Implementation
+    async sendBroadcastChat(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: SendBroadcastChatRequest,
+        
+        
+        
+    ): Promise<SendBroadcastChatResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/{id}/chat';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<SendBroadcastChatResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Chat Moderators
+   * Returns the authenticated broadcaster's persistent moderators as User resources. The list applies to all of their current and future broadcast chats.
+
+
+
+   * @returns {Promise<GetChatModeratorsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getChatModerators(
+        
+        
+        
+        
+        options: GetChatModeratorsOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getChatModerators(
+        
+        
+        
+        
+        options?: GetChatModeratorsOptions
+        
+    ): Promise<GetChatModeratorsResponse>;
+    // Implementation
+    async getChatModerators(
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetChatModeratorsOptions = {}
+        
+    ): Promise<GetChatModeratorsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'user.fields': 'userFields',
+            
+            
+            
+            
+            
+            'post.fields': 'postFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            userFields = [],
+            
+            
+            
+            expansions = [],
+            
+            
+            
+            postFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/chat/moderators';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (expansions !== undefined && expansions.length > 0) {
+            
+            
+            params.append('expansions', expansions.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (postFields !== undefined && postFields.length > 0) {
+            
+            
+            params.append('post.fields', normalizeFields(postFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'users.read', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetChatModeratorsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Add a Chat Moderator
+   * Adds a moderator to the authenticated broadcaster's persistent list and returns the updated moderator user IDs. The list applies to all current and future broadcast chats.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<AddChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    addChatModerator(
+        
+        
+        
+        body: AddChatModeratorRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    addChatModerator(
+        
+        
+        
+        body: AddChatModeratorRequest,
+        
+        
+    ): Promise<AddChatModeratorResponse>;
+    // Implementation
+    async addChatModerator(
+        
+        
+        
+        
+        
+        
+        body: AddChatModeratorRequest,
+        
+        
+        
+    ): Promise<AddChatModeratorResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/chat/moderators';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<AddChatModeratorResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get a User's Stream Source
+   * Returns one of the authenticated user's stream sources. `id` must be the authenticated user.
+
+
+   * @param id id
+
+
+
+   * @param sourceId source_id
+
+
+
+
+   * @returns {Promise<GetUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+    ): Promise<GetUserSourceResponse>;
+    // Implementation
+    async getUserSource(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GetUserSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/sources/{source_id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{source_id}', encodeURIComponent(String(sourceId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GetUserSourceResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Rename a User's Stream Source
+   * Renames one of the authenticated user's stream sources. `id` must be the authenticated user.
+
+
+   * @param id id
+
+
+
+   * @param sourceId source_id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UpdateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    updateUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        body: UpdateUserSourceRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    updateUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        body: UpdateUserSourceRequest,
+        
+        
+    ): Promise<UpdateUserSourceResponse>;
+    // Implementation
+    async updateUserSource(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+        
+        body: UpdateUserSourceRequest,
+        
+        
+        
+    ): Promise<UpdateUserSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/sources/{source_id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{source_id}', encodeURIComponent(String(sourceId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UpdateUserSourceResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete a User's Stream Source
+   * Deletes one of the authenticated user's stream sources. `id` must be the authenticated user. Success is an empty object.
+
+
+   * @param id id
+
+
+
+   * @param sourceId source_id
+
+
+
+
+   * @returns {Promise<DeleteUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+    ): Promise<DeleteUserSourceResponse>;
+    // Implementation
+    async deleteUserSource(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        sourceId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<DeleteUserSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/sources/{source_id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{source_id}', encodeURIComponent(String(sourceId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeleteUserSourceResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * List Scheduled Broadcasts
+   * Returns scheduled broadcasts owned by the authenticated user.
+
+
+
+   * @returns {Promise<ListScheduledResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    listScheduled(
+        
+        
+        
+        
+        options: ListScheduledOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    listScheduled(
+        
+        
+        
+        
+        options?: ListScheduledOptions
+        
+    ): Promise<ListScheduledResponse>;
+    // Implementation
+    async listScheduled(
+        
+        
+        
+        
+        
+        
+        
+        
+        options: ListScheduledOptions = {}
+        
+    ): Promise<ListScheduledResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'max_results': 'maxResults',
+            
+            
+            
+            'oldest_start_time': 'oldestStartTime',
+            
+            
+            
+            'newest_start_time': 'newestStartTime',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            maxResults = undefined,
+            
+            
+            
+            oldestStartTime = undefined,
+            
+            
+            
+            newestStartTime = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/scheduled';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (oldestStartTime !== undefined) {
+            
+            params.append('oldest_start_time', String(oldestStartTime));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (newestStartTime !== undefined) {
+            
+            params.append('newest_start_time', String(newestStartTime));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<ListScheduledResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create a Scheduled Broadcast
+   * Schedules a broadcast for the authenticated user on one of their sources: `source_id` is required. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createScheduledBroadcast(
+        
+        
+        
+        body: CreateScheduledBroadcastRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createScheduledBroadcast(
+        
+        
+        
+        body: CreateScheduledBroadcastRequest,
+        
+        
+    ): Promise<CreateScheduledBroadcastResponse>;
+    // Implementation
+    async createScheduledBroadcast(
+        
+        
+        
+        
+        
+        
+        body: CreateScheduledBroadcastRequest,
+        
+        
+        
+    ): Promise<CreateScheduledBroadcastResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/scheduled';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateScheduledBroadcastResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * List a User's Stream Sources
+   * Returns the authenticated user's RTMP/RTMPS stream sources (empty array if none). `id` must be the authenticated user.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<ListUserSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    listUserSources(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    listUserSources(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+    ): Promise<ListUserSourcesResponse>;
+    // Implementation
+    async listUserSources(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<ListUserSourcesResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/sources';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<ListUserSourcesResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create a Stream Source for a User
+   * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. `id` must be the authenticated user.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        body: CreateUserSourceRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createUserSource(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        body: CreateUserSourceRequest,
+        
+        
+    ): Promise<CreateUserSourceResponse>;
+    // Implementation
+    async createUserSource(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        
+        body: CreateUserSourceRequest,
+        
+        
+        
+    ): Promise<CreateUserSourceResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/sources';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1100,8 +3887,481 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
             
         };
 
-        return this.client.request<UpdateBroadcastStateResponse>(
-            'PUT',
+        return this.client.request<CreateUserSourceResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get a Stream Source's Stream Key
+   * Returns the stream key of one of the authenticated user's stream sources. The stream key is a credential: anyone with it can stream to the source, so keep it out of logs, URLs and client-side code.
+
+
+   * @param id Source id (19 digits), from GET /2/sources.
+
+
+
+
+   * @returns {Promise<GetSourceStreamKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getSourceStreamKey(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getSourceStreamKey(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<GetSourceStreamKeyResponse>;
+    // Implementation
+    async getSourceStreamKey(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GetSourceStreamKeyResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/sources/{id}/stream_key';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GetSourceStreamKeyResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get the Ingest Region
+   * Returns the ingest region nearest the server handling the request. Pass it as `region` when creating a stream source to ingest there.
+
+
+
+   * @returns {Promise<GetRegionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getRegion(
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getRegion(
+        
+        
+        
+        
+    ): Promise<GetRegionResponse>;
+    // Implementation
+    async getRegion(
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GetRegionResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/region';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GetRegionResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Muted Chat Users
+   * Returns the users muted in the authenticated broadcaster's chat, with the expiry time of timed mutes. Mutes apply to all of their broadcasts. Expired timed mutes are omitted. Use `expansions=user_id` to include the muted users.
+
+
+
+   * @returns {Promise<GetChatMutedUsersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getChatMutedUsers(
+        
+        
+        
+        
+        options: GetChatMutedUsersOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getChatMutedUsers(
+        
+        
+        
+        
+        options?: GetChatMutedUsersOptions
+        
+    ): Promise<GetChatMutedUsersResponse>;
+    // Implementation
+    async getChatMutedUsers(
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetChatMutedUsersOptions = {}
+        
+    ): Promise<GetChatMutedUsersResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'max_results': 'maxResults',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            'broadcast_chat_mute.fields': 'broadcastChatMuteFields',
+            
+            
+            
+            
+            
+            'user.fields': 'userFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            maxResults = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            broadcastChatMuteFields = [],
+            
+            
+            
+            expansions = [],
+            
+            
+            
+            userFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/chat/mutes';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (broadcastChatMuteFields !== undefined && broadcastChatMuteFields.length > 0) {
+            
+            
+            params.append('broadcast_chat_mute.fields', normalizeFields(broadcastChatMuteFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (expansions !== undefined && expansions.length > 0) {
+            
+            
+            params.append('expansions', expansions.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetChatMutedUsersResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Mute or Time Out a User in Chat
+   * Prevents a user from posting messages in all of a broadcaster's chats. Without `broadcast_id` or `host_id`, the user is muted in the authenticated user's own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to mute the user in that host's chats. When `end_at_ms` is provided, the mute expires at that time.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<MuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    muteChatUser(
+        
+        
+        
+        body: MuteChatUserRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    muteChatUser(
+        
+        
+        
+        body: MuteChatUserRequest,
+        
+        
+    ): Promise<MuteChatUserResponse>;
+    // Implementation
+    async muteChatUser(
+        
+        
+        
+        
+        
+        
+        body: MuteChatUserRequest,
+        
+        
+        
+    ): Promise<MuteChatUserResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/broadcasts/chat/mutes';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<MuteChatUserResponse>(
+            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1460,464 +4720,8 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
 
   /**
-   * Unmute a User in Chat
-   * Allows a muted user to post messages in a broadcaster's chats again. Without `broadcast_id`, the user is unmuted in the authenticated user's own chats. Moderators pass `broadcast_id` to unmute the user in that broadcast host's chats.
-
-
-   * @param userId A 64-bit signed integer.
-
-
-
-
-   * @returns {Promise<UnmuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    unmuteChatUser(
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        options: UnmuteChatUserOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    unmuteChatUser(
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        options?: UnmuteChatUserOptions
-        
-    ): Promise<UnmuteChatUserResponse>;
-    // Implementation
-    async unmuteChatUser(
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-        options: UnmuteChatUserOptions = {}
-        
-    ): Promise<UnmuteChatUserResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'broadcast_id': 'broadcastId',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            broadcastId = undefined,
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/chat/mutes/{user_id}';
-        
-        
-        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (broadcastId !== undefined) {
-            
-            params.append('broadcast_id', String(broadcastId));
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<UnmuteChatUserResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get a Stream Source's Stream Key
-   * Returns the stream key of one of the authenticated user's stream sources. The stream key is a credential: anyone with it can stream to the source, so keep it out of logs, URLs and client-side code.
-
-
-   * @param id Source id (19 digits), from GET /2/sources.
-
-
-
-
-   * @returns {Promise<GetSourceStreamKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getSourceStreamKey(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getSourceStreamKey(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<GetSourceStreamKeyResponse>;
-    // Implementation
-    async getSourceStreamKey(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetSourceStreamKeyResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/sources/{id}/stream_key';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetSourceStreamKeyResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Broadcast Chat History
-   * Returns newest-first chat messages for a broadcast owned by the authenticated user.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<GetBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getBroadcastChat(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: GetBroadcastChatOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getBroadcastChat(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options?: GetBroadcastChatOptions
-        
-    ): Promise<GetBroadcastChatResponse>;
-    // Implementation
-    async getBroadcastChat(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetBroadcastChatOptions = {}
-        
-    ): Promise<GetBroadcastChatResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'broadcast_chat_message.fields': 'broadcastChatMessageFields',
-            
-            
-            
-            
-            
-            'user.fields': 'userFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            broadcastChatMessageFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            userFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/{id}/chat';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (broadcastChatMessageFields !== undefined && broadcastChatMessageFields.length > 0) {
-            
-            
-            params.append('broadcast_chat_message.fields', normalizeFields(broadcastChatMessageFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            
-            params.append('expansions', expansions.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetBroadcastChatResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Send a Chat Message to a Live Broadcast
-   * Posts a chat message to a running broadcast, attributed to the authenticated user.
+   * Mute or Time Out a User in a Broadcast Chat
+   * Prevents a user from posting further messages in a running broadcast chat. When `end_at_ms` is provided, the mute expires at that time. The authenticated user must be the broadcast host or a moderator.
 
 
    * @param id id
@@ -1927,10 +4731,10 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
    * @param body Request body
 
-   * @returns {Promise<SendBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<MuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    sendBroadcastChat(
+    muteBroadcastChatUser(
         
         
         id: string,
@@ -1938,14 +4742,14 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
         
         
-        body: SendBroadcastChatRequest,
+        body: MuteBroadcastChatUserRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    sendBroadcastChat(
+    muteBroadcastChatUser(
         
         
         id: string,
@@ -1953,12 +4757,12 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
         
         
-        body: SendBroadcastChatRequest,
+        body: MuteBroadcastChatUserRequest,
         
         
-    ): Promise<SendBroadcastChatResponse>;
+    ): Promise<MuteBroadcastChatUserResponse>;
     // Implementation
-    async sendBroadcastChat(
+    async muteBroadcastChatUser(
         
         
         
@@ -1969,18 +4773,18 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
         
         
-        body: SendBroadcastChatRequest,
+        body: MuteBroadcastChatUserRequest,
         
         
         
-    ): Promise<SendBroadcastChatResponse | Response> {
+    ): Promise<MuteBroadcastChatUserResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/broadcasts/{id}/chat';
+        let path = '/2/broadcasts/{id}/chat/mutes';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -2002,7 +4806,7 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
                 
                 {
                     
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
                     
                 },
                 
@@ -2019,7 +4823,7 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
             
         };
 
-        return this.client.request<SendBroadcastChatResponse>(
+        return this.client.request<MuteBroadcastChatUserResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -2028,8 +4832,8 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
 
   /**
-   * Go Live on a Scheduled Broadcast
-   * Publishes a schedule that was created or updated with `manual_publish: true`. Without that flag the coordinator auto-publishes at start and this call is rejected.
+   * End a Broadcast
+   * Ends one of the authenticated user's broadcasts. Only `state: END` is supported.
 
 
    * @param id id
@@ -2037,23 +4841,27 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
 
 
-   * @returns {Promise<GoLiveScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @param body Request body
+
+   * @returns {Promise<UpdateBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    goLiveScheduledBroadcast(
+    updateBroadcastState(
         
         
         id: string,
         
         
         
+        
+        body: UpdateBroadcastStateRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    goLiveScheduledBroadcast(
+    updateBroadcastState(
         
         
         id: string,
@@ -2061,10 +4869,12 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
         
         
+        body: UpdateBroadcastStateRequest,
         
-    ): Promise<GoLiveScheduledBroadcastResponse>;
+        
+    ): Promise<UpdateBroadcastStateResponse>;
     // Implementation
-    async goLiveScheduledBroadcast(
+    async updateBroadcastState(
         
         
         
@@ -2075,16 +4885,18 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
         
         
+        body: UpdateBroadcastStateRequest,
         
         
-    ): Promise<GoLiveScheduledBroadcastResponse | Response> {
+        
+    ): Promise<UpdateBroadcastStateResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/broadcasts/scheduled/{id}/live';
+        let path = '/2/broadcasts/{id}/state';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -2098,13 +4910,15 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
             
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
             
             // Pass security requirements for smart auth selection
             security: [
                 
                 {
                     
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
+                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
                     
                 },
                 
@@ -2121,8 +4935,8 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
             
         };
 
-        return this.client.request<GoLiveScheduledBroadcastResponse>(
-            'POST',
+        return this.client.request<UpdateBroadcastStateResponse>(
+            'PUT',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -2252,23 +5066,15 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
 
   /**
-   * List a User's Stream Sources
-   * Returns the authenticated user's RTMP/RTMPS stream sources (empty array if none). `id` must be the authenticated user.
-
-
-   * @param id id
+   * List Live Categories
+   * Returns the live categories a host can pick when going live, in display order. Pass a category's `id` as `live_category_id` on POST /2/broadcasts. Ids are permanent; names can change, so store the id and show the current name. The whole list is returned in one response, without paging.
 
 
 
-
-   * @returns {Promise<ListUserSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<ListLiveCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    listUserSources(
-        
-        
-        id: Schemas.UserId,
-        
+    listLiveCategories(
         
         
         
@@ -2277,22 +5083,14 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    listUserSources(
-        
-        
-        id: Schemas.UserId,
+    listLiveCategories(
         
         
         
         
-        
-    ): Promise<ListUserSourcesResponse>;
+    ): Promise<ListLiveCategoriesResponse>;
     // Implementation
-    async listUserSources(
-        
-        
-        
-        id: Schemas.UserId,
+    async listLiveCategories(
         
         
         
@@ -2301,18 +5099,14 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
         
         
         
-    ): Promise<ListUserSourcesResponse | Response> {
+    ): Promise<ListLiveCategoriesResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/users/{id}/sources';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/broadcasts/categories';
         
 
         // Build query parameters
@@ -2336,117 +5130,11 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
                     
                     'UserToken': [],
                     
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<ListUserSourcesResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create a Stream Source for a User
-   * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. `id` must be the authenticated user.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        
-        body: CreateUserSourceRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        
-        body: CreateUserSourceRequest,
-        
-        
-    ): Promise<CreateUserSourceResponse>;
-    // Implementation
-    async createUserSource(
-        
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        
-        
-        
-        body: CreateUserSourceRequest,
-        
-        
-        
-    ): Promise<CreateUserSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/{id}/sources';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
                 },
                 
                 {
                     
-                    'UserToken': [],
+                    'BearerToken': [],
                     
                 }
                 
@@ -2457,8 +5145,8 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
             
         };
 
-        return this.client.request<CreateUserSourceResponse>(
-            'POST',
+        return this.client.request<ListLiveCategoriesResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -2703,2669 +5391,6 @@ At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagi
 
         return this.client.request<DeleteUserBroadcastResponse>(
             'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Mute or Time Out a User in a Broadcast Chat
-   * Prevents a user from posting further messages in a running broadcast chat. When `end_at_ms` is provided, the mute expires at that time. The authenticated user must be the broadcast host or a moderator.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<MuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    muteBroadcastChatUser(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: MuteBroadcastChatUserRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    muteBroadcastChatUser(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: MuteBroadcastChatUserRequest,
-        
-        
-    ): Promise<MuteBroadcastChatUserResponse>;
-    // Implementation
-    async muteBroadcastChatUser(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: MuteBroadcastChatUserRequest,
-        
-        
-        
-    ): Promise<MuteBroadcastChatUserResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/{id}/chat/mutes';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<MuteBroadcastChatUserResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * List Scheduled Broadcasts
-   * Returns scheduled broadcasts owned by the authenticated user.
-
-
-
-   * @returns {Promise<ListScheduledResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    listScheduled(
-        
-        
-        
-        
-        options: ListScheduledOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    listScheduled(
-        
-        
-        
-        
-        options?: ListScheduledOptions
-        
-    ): Promise<ListScheduledResponse>;
-    // Implementation
-    async listScheduled(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: ListScheduledOptions = {}
-        
-    ): Promise<ListScheduledResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'oldest_start_time': 'oldestStartTime',
-            
-            
-            
-            'newest_start_time': 'newestStartTime',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            maxResults = undefined,
-            
-            
-            
-            oldestStartTime = undefined,
-            
-            
-            
-            newestStartTime = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/scheduled';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (oldestStartTime !== undefined) {
-            
-            params.append('oldest_start_time', String(oldestStartTime));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (newestStartTime !== undefined) {
-            
-            params.append('newest_start_time', String(newestStartTime));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<ListScheduledResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create a Scheduled Broadcast
-   * Schedules a broadcast for the authenticated user on one of their sources: `source_id` is required. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createScheduledBroadcast(
-        
-        
-        
-        body: CreateScheduledBroadcastRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createScheduledBroadcast(
-        
-        
-        
-        body: CreateScheduledBroadcastRequest,
-        
-        
-    ): Promise<CreateScheduledBroadcastResponse>;
-    // Implementation
-    async createScheduledBroadcast(
-        
-        
-        
-        
-        
-        
-        body: CreateScheduledBroadcastRequest,
-        
-        
-        
-    ): Promise<CreateScheduledBroadcastResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/scheduled';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateScheduledBroadcastResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get a Stream Source
-   * Returns one of the authenticated user's stream sources. Poll it after starting an encoder and wait for `is_stream_active` before going live. The stream key is not included; read it with GET /2/sources/:id/stream_key.
-
-
-   * @param id Source id (19 digits), from GET /2/sources.
-
-
-
-
-   * @returns {Promise<GetSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getSource(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getSource(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<GetSourceResponse>;
-    // Implementation
-    async getSource(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/sources/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetSourceResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Rename a Stream Source
-   * Renames one of the authenticated user's stream sources.
-
-
-   * @param id Source id (19 digits), from GET /2/sources.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UpdateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateSource(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateSourceRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateSource(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateSourceRequest,
-        
-        
-    ): Promise<UpdateSourceResponse>;
-    // Implementation
-    async updateSource(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateSourceRequest,
-        
-        
-        
-    ): Promise<UpdateSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/sources/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateSourceResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete a Stream Source
-   * Deletes one of the authenticated user's stream sources.
-
-
-   * @param id Source id (19 digits), from GET /2/sources.
-
-
-
-
-   * @returns {Promise<DeleteSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    deleteSource(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    deleteSource(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<DeleteSourceResponse>;
-    // Implementation
-    async deleteSource(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<DeleteSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/sources/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteSourceResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get a Broadcast
-   * Returns a broadcast owned by the authenticated user.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<GetBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getBroadcast(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: GetBroadcastOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getBroadcast(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options?: GetBroadcastOptions
-        
-    ): Promise<GetBroadcastResponse>;
-    // Implementation
-    async getBroadcast(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetBroadcastOptions = {}
-        
-    ): Promise<GetBroadcastResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'broadcast.fields': 'broadcastFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            broadcastFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (broadcastFields !== undefined && broadcastFields.length > 0) {
-            
-            
-            params.append('broadcast.fields', normalizeFields(broadcastFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetBroadcastResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Update a Broadcast
-   * Changes the title, chat option or live category of one of the authenticated user's broadcasts and returns the broadcast. Send at least one of `title`, `chat_option` and `live_category_id`; fields left out keep their values. A broadcast can be updated before it starts, while it is live and after it has ended. A 409 `conflict` means the broadcast can't be edited, for example because it was deleted or moderated.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UpdateBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateBroadcast(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateBroadcastRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateBroadcast(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateBroadcastRequest,
-        
-        
-    ): Promise<UpdateBroadcastResponse>;
-    // Implementation
-    async updateBroadcast(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateBroadcastRequest,
-        
-        
-        
-    ): Promise<UpdateBroadcastResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateBroadcastResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete a Broadcast
-   * Deletes one of the authenticated user's broadcasts, scheduled or ended, including its replay. A running broadcast must be ended first.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<DeleteBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    deleteBroadcast(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    deleteBroadcast(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<DeleteBroadcastResponse>;
-    // Implementation
-    async deleteBroadcast(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<DeleteBroadcastResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteBroadcastResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Publish or End a User's Broadcast
-   * Publishes or ends one of the authenticated user's broadcasts. `id` must be the authenticated user. `PUBLISH` takes a broadcast created with POST /2/users/:id/broadcasts live once its source is receiving video, and posts it unless `should_not_tweet` is true. `END` ends the broadcast. Deprecated: use PUT /2/broadcasts/:id/state to end a broadcast.
-
-
-   * @param id id
-
-
-
-   * @param broadcastId broadcast_id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UpdateUserBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateUserBroadcastState(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        broadcastId: string,
-        
-        
-        
-        
-        body: UpdateUserBroadcastStateRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateUserBroadcastState(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        broadcastId: string,
-        
-        
-        
-        
-        body: UpdateUserBroadcastStateRequest,
-        
-        
-    ): Promise<UpdateUserBroadcastStateResponse>;
-    // Implementation
-    async updateUserBroadcastState(
-        
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        broadcastId: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateUserBroadcastStateRequest,
-        
-        
-        
-    ): Promise<UpdateUserBroadcastStateResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/{id}/broadcasts/{broadcast_id}/state';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{broadcast_id}', encodeURIComponent(String(broadcastId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateUserBroadcastStateResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get a User's Stream Source
-   * Returns one of the authenticated user's stream sources. `id` must be the authenticated user.
-
-
-   * @param id id
-
-
-
-   * @param sourceId source_id
-
-
-
-
-   * @returns {Promise<GetUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-    ): Promise<GetUserSourceResponse>;
-    // Implementation
-    async getUserSource(
-        
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetUserSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/{id}/sources/{source_id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{source_id}', encodeURIComponent(String(sourceId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetUserSourceResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Rename a User's Stream Source
-   * Renames one of the authenticated user's stream sources. `id` must be the authenticated user.
-
-
-   * @param id id
-
-
-
-   * @param sourceId source_id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UpdateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        body: UpdateUserSourceRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        body: UpdateUserSourceRequest,
-        
-        
-    ): Promise<UpdateUserSourceResponse>;
-    // Implementation
-    async updateUserSource(
-        
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateUserSourceRequest,
-        
-        
-        
-    ): Promise<UpdateUserSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/{id}/sources/{source_id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{source_id}', encodeURIComponent(String(sourceId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateUserSourceResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete a User's Stream Source
-   * Deletes one of the authenticated user's stream sources. `id` must be the authenticated user. Success is an empty object.
-
-
-   * @param id id
-
-
-
-   * @param sourceId source_id
-
-
-
-
-   * @returns {Promise<DeleteUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    deleteUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    deleteUserSource(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-    ): Promise<DeleteUserSourceResponse>;
-    // Implementation
-    async deleteUserSource(
-        
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        sourceId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<DeleteUserSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/{id}/sources/{source_id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{source_id}', encodeURIComponent(String(sourceId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteUserSourceResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * List Live Categories
-   * Returns the live categories a host can pick when going live, in display order. Pass a category's `id` as `live_category_id` on POST /2/broadcasts. Ids are permanent; names can change, so store the id and show the current name. The whole list is returned in one response, without paging.
-
-
-
-   * @returns {Promise<ListLiveCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    listLiveCategories(
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    listLiveCategories(
-        
-        
-        
-        
-    ): Promise<ListLiveCategoriesResponse>;
-    // Implementation
-    async listLiveCategories(
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<ListLiveCategoriesResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/categories';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<ListLiveCategoriesResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Chat Moderators
-   * Returns the authenticated broadcaster's persistent moderators as User resources. The list applies to all of their current and future broadcast chats.
-
-
-
-   * @returns {Promise<GetChatModeratorsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getChatModerators(
-        
-        
-        
-        
-        options: GetChatModeratorsOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getChatModerators(
-        
-        
-        
-        
-        options?: GetChatModeratorsOptions
-        
-    ): Promise<GetChatModeratorsResponse>;
-    // Implementation
-    async getChatModerators(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetChatModeratorsOptions = {}
-        
-    ): Promise<GetChatModeratorsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'user.fields': 'userFields',
-            
-            
-            
-            
-            
-            'post.fields': 'postFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            userFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            postFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/chat/moderators';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            
-            params.append('expansions', expansions.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (postFields !== undefined && postFields.length > 0) {
-            
-            
-            params.append('post.fields', normalizeFields(postFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'broadcast.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetChatModeratorsResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Add a Chat Moderator
-   * Adds a moderator to the authenticated broadcaster's persistent list and returns the updated moderator user IDs. The list applies to all current and future broadcast chats.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<AddChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    addChatModerator(
-        
-        
-        
-        body: AddChatModeratorRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    addChatModerator(
-        
-        
-        
-        body: AddChatModeratorRequest,
-        
-        
-    ): Promise<AddChatModeratorResponse>;
-    // Implementation
-    async addChatModerator(
-        
-        
-        
-        
-        
-        
-        body: AddChatModeratorRequest,
-        
-        
-        
-    ): Promise<AddChatModeratorResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/chat/moderators';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<AddChatModeratorResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Unmute a User in a Broadcast Chat
-   * Allows a muted user to post messages in a running broadcast chat again. The authenticated user must be the broadcast host or a moderator.
-
-
-   * @param id id
-
-
-
-   * @param userId A 64-bit signed integer.
-
-
-
-
-   * @returns {Promise<UnmuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    unmuteBroadcastChatUser(
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    unmuteBroadcastChatUser(
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-    ): Promise<UnmuteBroadcastChatUserResponse>;
-    // Implementation
-    async unmuteBroadcastChatUser(
-        
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<UnmuteBroadcastChatUserResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/{id}/chat/mutes/{user_id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UnmuteBroadcastChatUserResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * List Stream Sources
-   * Returns the authenticated user's RTMP/RTMPS stream sources. A source's `id` is the `source_id` that POST /2/broadcasts and scheduled broadcasts take. Stream keys are not included; read one with GET /2/sources/:id/stream_key.
-
-
-
-   * @returns {Promise<ListSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    listSources(
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    listSources(
-        
-        
-        
-        
-    ): Promise<ListSourcesResponse>;
-    // Implementation
-    async listSources(
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<ListSourcesResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/sources';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<ListSourcesResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create a Stream Source
-   * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. Push an encoder to `rtmps_url` with the returned `stream_key`. This is the only response that includes the stream key; read it later with GET /2/sources/:id/stream_key.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createSource(
-        
-        
-        
-        body: CreateSourceRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createSource(
-        
-        
-        
-        body: CreateSourceRequest,
-        
-        
-    ): Promise<CreateSourceResponse>;
-    // Implementation
-    async createSource(
-        
-        
-        
-        
-        
-        
-        body: CreateSourceRequest,
-        
-        
-        
-    ): Promise<CreateSourceResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/sources';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateSourceResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Remove a Chat Moderator
-   * Removes a moderator from the authenticated broadcaster's persistent list and returns the updated moderator user IDs.
-
-
-   * @param userId A 64-bit signed integer.
-
-
-
-
-   * @returns {Promise<RemoveChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    removeChatModerator(
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    removeChatModerator(
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-    ): Promise<RemoveChatModeratorResponse>;
-    // Implementation
-    async removeChatModerator(
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<RemoveChatModeratorResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/chat/moderators/{user_id}';
-        
-        
-        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.write', 'broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<RemoveChatModeratorResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get the Ingest Region
-   * Returns the ingest region nearest the server handling the request. Pass it as `region` when creating a stream source to ingest there.
-
-
-
-   * @returns {Promise<GetRegionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getRegion(
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getRegion(
-        
-        
-        
-        
-    ): Promise<GetRegionResponse>;
-    // Implementation
-    async getRegion(
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetRegionResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/region';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetRegionResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Muted Chat Users
-   * Returns the users muted in the authenticated broadcaster's chat, with the expiry time of timed mutes. Mutes apply to all of their broadcasts. Expired timed mutes are omitted. Use `expansions=user_id` to include the muted users.
-
-
-
-   * @returns {Promise<GetChatMutedUsersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getChatMutedUsers(
-        
-        
-        
-        
-        options: GetChatMutedUsersOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getChatMutedUsers(
-        
-        
-        
-        
-        options?: GetChatMutedUsersOptions
-        
-    ): Promise<GetChatMutedUsersResponse>;
-    // Implementation
-    async getChatMutedUsers(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetChatMutedUsersOptions = {}
-        
-    ): Promise<GetChatMutedUsersResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'broadcast_chat_mute.fields': 'broadcastChatMuteFields',
-            
-            
-            
-            
-            
-            'user.fields': 'userFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            broadcastChatMuteFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            userFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/chat/mutes';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (broadcastChatMuteFields !== undefined && broadcastChatMuteFields.length > 0) {
-            
-            
-            params.append('broadcast_chat_mute.fields', normalizeFields(broadcastChatMuteFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            
-            params.append('expansions', expansions.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetChatMutedUsersResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Mute or Time Out a User in Chat
-   * Prevents a user from posting messages in all of a broadcaster's chats. Without `broadcast_id`, the user is muted in the authenticated user's own chats. Moderators pass `broadcast_id` to mute the user in that broadcast host's chats. When `end_at_ms` is provided, the mute expires at that time.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<MuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    muteChatUser(
-        
-        
-        
-        body: MuteChatUserRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    muteChatUser(
-        
-        
-        
-        body: MuteChatUserRequest,
-        
-        
-    ): Promise<MuteChatUserResponse>;
-    // Implementation
-    async muteChatUser(
-        
-        
-        
-        
-        
-        
-        body: MuteChatUserRequest,
-        
-        
-        
-    ): Promise<MuteChatUserResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/broadcasts/chat/mutes';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['broadcast.read', 'broadcast.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<MuteChatUserResponse>(
-            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

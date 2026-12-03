@@ -8828,10 +8828,12 @@ export interface MuteChatConversationResponseData {
  * @public
  */
 export interface MuteChatUserRequest {
-  /** A broadcast whose host's chats the user is muted in. Required with `message_id`. */
+  /** A live broadcast whose host's chats the user is muted in. Required with `message_id`. Cannot be combined with `host_id`. */
   broadcastId?: string;
   /** The Unix timestamp in milliseconds when the mute expires. Omit this field to mute indefinitely. */
   endAtMs?: string;
+  /** The host whose chats the user is muted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`. */
+  hostId?: string;
   /** A chat message in `broadcast_id` to remove while muting the user. */
   messageId?: string;
   /** The user to mute. */

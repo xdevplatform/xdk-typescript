@@ -9,6 +9,15 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Response for deleteByEndpoint
+ *
+ * @public
+ */
+export type DeleteByEndpointResponse = Schemas.DeleteConnectionsByEndpointResponse;
+
+
+
+/**
  * Response for deleteAll
  *
  * @public
@@ -39,13 +48,4 @@ export type DeleteByUuidsRequest = Schemas.DeleteConnectionsByUuidsRequest;
  * @public
  */
 export type DeleteByUuidsResponse = Schemas.DeleteConnectionsByUuidsResponse;
-
-
-
-/**
- * Response for deleteByEndpoint
- *
- * @public
- */
-export type DeleteByEndpointResponse = Schemas.DeleteConnectionsByEndpointResponse;
 

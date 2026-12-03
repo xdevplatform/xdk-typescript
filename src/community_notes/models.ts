@@ -34,15 +34,6 @@ export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
 
 
 /**
- * Response for delete
- *
- * @public
- */
-export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
-
-
-
-/**
  * Response for searchWritten
  *
  * @public
@@ -64,4 +55,13 @@ export type CreateRequest = Schemas.CreateCommunityNotesRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateCommunityNotesResponse;
+
+
+
+/**
+ * Response for delete
+ *
+ * @public
+ */
+export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
 

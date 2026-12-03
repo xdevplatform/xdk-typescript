@@ -16,20 +16,29 @@ import type * as Schemas from '../schemas.js';
 export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
 
 
+
 /**
- * Request for createWebhookReplayJob
+ * Response for get
  *
  * @public
  */
-export type CreateWebhookReplayJobRequest = Schemas.CreateWebhookReplayJobRequest;
+export type GetResponse = Schemas.GetWebhooksResponse;
 
 
 /**
- * Response for createWebhookReplayJob
+ * Request for create
  *
  * @public
  */
-export type CreateWebhookReplayJobResponse = Schemas.CreateWebhookReplayJobResponse;
+export type CreateRequest = Schemas.CreateWebhooksRequest;
+
+
+/**
+ * Response for create
+ *
+ * @public
+ */
+export type CreateResponse = Schemas.CreateWebhooksResponse;
 
 
 
@@ -68,27 +77,18 @@ export type ValidateResponse = Schemas.ValidateWebhooksResponse;
 export type DeleteResponse = Schemas.DeleteWebhooksResponse;
 
 
-
 /**
- * Response for get
+ * Request for createWebhookReplayJob
  *
  * @public
  */
-export type GetResponse = Schemas.GetWebhooksResponse;
+export type CreateWebhookReplayJobRequest = Schemas.CreateWebhookReplayJobRequest;
 
 
 /**
- * Request for create
+ * Response for createWebhookReplayJob
  *
  * @public
  */
-export type CreateRequest = Schemas.CreateWebhooksRequest;
-
-
-/**
- * Response for create
- *
- * @public
- */
-export type CreateResponse = Schemas.CreateWebhooksResponse;
+export type CreateWebhookReplayJobResponse = Schemas.CreateWebhookReplayJobResponse;
 

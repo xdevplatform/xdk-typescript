@@ -17,7 +17,11 @@ import {
 
 
 
-  CreateWebhookReplayJobResponse,
+  GetResponse,
+
+
+
+  CreateResponse,
 
 
 
@@ -37,11 +41,7 @@ import {
 
 
 
-  GetResponse,
-
-
-
-  CreateResponse,
+  CreateWebhookReplayJobResponse,
 
 } from './models.js';
 
@@ -73,11 +73,44 @@ export interface GetStreamLinksStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for createWebhookReplayJob method
+ * Options for get method
  * 
  * @public
  */
-export interface CreateWebhookReplayJobStreamingOptions {
+export interface GetStreamingOptions {
+    
+    
+    /** A comma separated list of WebhookConfig fields to display. 
+     * Also accepts: webhook_config.fields or proper camelCase (e.g., webhookConfigFields) */
+    webhookConfigFields?: Array<"created_at" | "id" | "url" | "valid">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for create method
+ * 
+ * @public
+ */
+export interface CreateStreamingOptions {
     
     
     /** Additional request options */
@@ -208,44 +241,11 @@ export interface DeleteStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for get method
+ * Options for createWebhookReplayJob method
  * 
  * @public
  */
-export interface GetStreamingOptions {
-    
-    
-    /** A comma separated list of WebhookConfig fields to display. 
-     * Also accepts: webhook_config.fields or proper camelCase (e.g., webhookConfigFields) */
-    webhookConfigFields?: Array<"created_at" | "id" | "url" | "valid">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for create method
- * 
- * @public
- */
-export interface CreateStreamingOptions {
+export interface CreateWebhookReplayJobStreamingOptions {
     
     
     /** Additional request options */
@@ -408,12 +408,138 @@ export class WebhooksClient {
 
 
     /**
-     * Create Replay Job for Webhook
-     * Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.
+     * Get Webhook
+     * Get a list of webhook configs associated with a client app.
      * 
      * @returns Promise with the API response
      */
-    async createWebhookReplayJob(
+    async get(
+        
+        
+        
+        
+        
+        
+        
+        options: GetStreamingOptions = {}
+    ): Promise<GetResponse> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        
+        requiredAuthTypes.push('BearerToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'get');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'webhook_config.fields': 'webhookConfigFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const {
+            
+            
+            webhookConfigFields = [],
+            
+            
+            
+            headers = {},
+            signal,
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/webhooks';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        
+        if (webhookConfigFields !== undefined && webhookConfigFields.length > 0) {
+            
+            params.append('webhook_config.fields', webhookConfigFields.join(','));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<GetResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
+     * Create Webhook
+     * Creates a new webhook configuration.
+     * 
+     * @returns Promise with the API response
+     */
+    async create(
         
         
         
@@ -423,17 +549,25 @@ export class WebhooksClient {
         body: any,
         
         
-        options: CreateWebhookReplayJobStreamingOptions = {}
-    ): Promise<CreateWebhookReplayJobResponse> {
+        options: CreateStreamingOptions = {}
+    ): Promise<CreateResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
         
         
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'createWebhookReplayJob');
+        this.client.validateAuthentication(requiredAuthTypes, 'create');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -447,7 +581,7 @@ export class WebhooksClient {
         
 
         // Build the path with path parameters
-        let path = '/2/webhooks/replay';
+        let path = '/2/webhooks';
         
 
         // Build query parameters
@@ -469,6 +603,18 @@ export class WebhooksClient {
                 
                 {
                     
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                },
+                
+                {
+                    
                     'BearerToken': [],
                     
                 }
@@ -479,7 +625,7 @@ export class WebhooksClient {
         };
 
         // Make the request
-        return this.client.request<CreateWebhookReplayJobResponse>(
+        return this.client.request<CreateResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -869,138 +1015,12 @@ export class WebhooksClient {
 
 
     /**
-     * Get Webhook
-     * Get a list of webhook configs associated with a client app.
+     * Create Replay Job for Webhook
+     * Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.
      * 
      * @returns Promise with the API response
      */
-    async get(
-        
-        
-        
-        
-        
-        
-        
-        options: GetStreamingOptions = {}
-    ): Promise<GetResponse> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        
-        requiredAuthTypes.push('BearerToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'get');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'webhook_config.fields': 'webhookConfigFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const {
-            
-            
-            webhookConfigFields = [],
-            
-            
-            
-            headers = {},
-            signal,
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/webhooks';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        
-        if (webhookConfigFields !== undefined && webhookConfigFields.length > 0) {
-            
-            params.append('webhook_config.fields', webhookConfigFields.join(','));
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<GetResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-
-    /**
-     * Create Webhook
-     * Creates a new webhook configuration.
-     * 
-     * @returns Promise with the API response
-     */
-    async create(
+    async createWebhookReplayJob(
         
         
         
@@ -1010,25 +1030,17 @@ export class WebhooksClient {
         body: any,
         
         
-        options: CreateStreamingOptions = {}
-    ): Promise<CreateResponse> {
+        options: CreateWebhookReplayJobStreamingOptions = {}
+    ): Promise<CreateWebhookReplayJobResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
         
         
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'create');
+        this.client.validateAuthentication(requiredAuthTypes, 'createWebhookReplayJob');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -1042,7 +1054,7 @@ export class WebhooksClient {
         
 
         // Build the path with path parameters
-        let path = '/2/webhooks';
+        let path = '/2/webhooks/replay';
         
 
         // Build query parameters
@@ -1064,18 +1076,6 @@ export class WebhooksClient {
                 
                 {
                     
-                    'OAuth2UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                },
-                
-                {
-                    
                     'BearerToken': [],
                     
                 }
@@ -1086,7 +1086,7 @@ export class WebhooksClient {
         };
 
         // Make the request
-        return this.client.request<CreateResponse>(
+        return this.client.request<CreateWebhookReplayJobResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
