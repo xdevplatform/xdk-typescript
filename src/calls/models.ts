@@ -8,19 +8,19 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Request for createCall
+ * Request for joinCall
  *
  * @public
  */
-export type CreateCallRequest = Schemas.CreateCallRequest;
+export type JoinCallRequest = Schemas.JoinCallRequest;
 
 
 /**
- * Response for createCall
+ * Response for joinCall
  *
  * @public
  */
-export type CreateCallResponse = Schemas.CreateCallResponse;
+export type JoinCallResponse = Schemas.JoinCallResponse;
 
 
 
@@ -67,44 +67,19 @@ export type GetCallResponse = Schemas.GetCallResponse;
 
 
 /**
- * Request for joinCall
+ * Request for createCall
  *
  * @public
  */
-export type JoinCallRequest = Schemas.JoinCallRequest;
+export type CreateCallRequest = Schemas.CreateCallRequest;
 
 
 /**
- * Response for joinCall
+ * Response for createCall
  *
  * @public
  */
-export type JoinCallResponse = Schemas.JoinCallResponse;
-
-
-/**
- * Request for respondToScheduledCall
- *
- * @public
- */
-export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
-
-
-/**
- * Response for respondToScheduledCall
- *
- * @public
- */
-export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
-
-
-
-/**
- * Response for leaveCall
- *
- * @public
- */
-export type LeaveCallResponse = Schemas.LeaveCallResponse;
+export type CreateCallResponse = Schemas.CreateCallResponse;
 
 
 
@@ -130,4 +105,29 @@ export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
  * @public
  */
 export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
+
+
+
+/**
+ * Response for leaveCall
+ *
+ * @public
+ */
+export type LeaveCallResponse = Schemas.LeaveCallResponse;
+
+
+/**
+ * Request for respondToScheduledCall
+ *
+ * @public
+ */
+export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
+
+
+/**
+ * Response for respondToScheduledCall
+ *
+ * @public
+ */
+export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
 

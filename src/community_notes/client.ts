@@ -11,18 +11,18 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
-EvaluateRequest,
 
-EvaluateResponse,
+DeleteResponse,
 
 SearchEligiblePostsResponse,
 
 SearchWrittenResponse,
+EvaluateRequest,
+
+EvaluateResponse,
 CreateRequest,
 
 CreateResponse,
-
-DeleteResponse,
 } from './models.js';
 
 
@@ -181,55 +181,67 @@ export class CommunityNotesClient {
 
 
   /**
-   * Evaluate a Community Note
-   * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
+   * Delete a Community Note
+   * Deletes a community note.
+
+
+   * @param id id
 
 
 
-   * @param body Request body
 
-   * @returns {Promise<EvaluateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    evaluate(
+    delete(
+        
+        
+        id: Schemas.NoteId,
         
         
         
-        body: EvaluateRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    evaluate(
+    delete(
+        
+        
+        id: Schemas.NoteId,
         
         
         
-        body: EvaluateRequest,
         
         
-    ): Promise<EvaluateResponse>;
+    ): Promise<DeleteResponse>;
     // Implementation
-    async evaluate(
+    async delete(
+        
+        
+        
+        id: Schemas.NoteId,
         
         
         
         
         
         
-        body: EvaluateRequest,
         
         
-        
-    ): Promise<EvaluateResponse | Response> {
+    ): Promise<DeleteResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/notes/evaluate';
+        let path = '/2/notes/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
@@ -238,8 +250,6 @@ export class CommunityNotesClient {
 
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
             
             
             // Pass security requirements for smart auth selection
@@ -264,8 +274,8 @@ export class CommunityNotesClient {
             
         };
 
-        return this.client.request<EvaluateResponse>(
-            'POST',
+        return this.client.request<DeleteResponse>(
+            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -763,6 +773,98 @@ export class CommunityNotesClient {
 
 
   /**
+   * Evaluate a Community Note
+   * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<EvaluateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    evaluate(
+        
+        
+        
+        body: EvaluateRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    evaluate(
+        
+        
+        
+        body: EvaluateRequest,
+        
+        
+    ): Promise<EvaluateResponse>;
+    // Implementation
+    async evaluate(
+        
+        
+        
+        
+        
+        
+        body: EvaluateRequest,
+        
+        
+        
+    ): Promise<EvaluateResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/notes/evaluate';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<EvaluateResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
    * Create a Community Note
    * Creates a Community Note on a Post. With test_mode set to true, the note is only for testing and is not publicly visible.
 
@@ -848,108 +950,6 @@ export class CommunityNotesClient {
 
         return this.client.request<CreateResponse>(
             'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete a Community Note
-   * Deletes a community note.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    delete(
-        
-        
-        id: Schemas.NoteId,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    delete(
-        
-        
-        id: Schemas.NoteId,
-        
-        
-        
-        
-        
-    ): Promise<DeleteResponse>;
-    // Implementation
-    async delete(
-        
-        
-        
-        id: Schemas.NoteId,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<DeleteResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/notes/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteResponse>(
-            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

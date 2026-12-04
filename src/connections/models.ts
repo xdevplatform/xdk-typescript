@@ -18,15 +18,6 @@ export type DeleteByEndpointResponse = Schemas.DeleteConnectionsByEndpointRespon
 
 
 /**
- * Response for deleteAll
- *
- * @public
- */
-export type DeleteAllResponse = Schemas.DeleteAllConnectionsResponse;
-
-
-
-/**
  * Response for getConnectionHistory
  *
  * @public
@@ -48,4 +39,13 @@ export type DeleteByUuidsRequest = Schemas.DeleteConnectionsByUuidsRequest;
  * @public
  */
 export type DeleteByUuidsResponse = Schemas.DeleteConnectionsByUuidsResponse;
+
+
+
+/**
+ * Response for deleteAll
+ *
+ * @public
+ */
+export type DeleteAllResponse = Schemas.DeleteAllConnectionsResponse;
 

@@ -13,11 +13,11 @@ import { EventDrivenStream, StreamEvent } from './event_driven_stream.js';
 import {
 
 
-  GetJobsResponse,
+  GetJobsByIdResponse,
 
 
 
-  CreateJobsResponse,
+  DeleteJobsByIdResponse,
 
 
 
@@ -27,26 +27,20 @@ import {
 
 
 
-  GetJobsByIdResponse,
+  GetJobsResponse,
 
 
 
-  DeleteJobsByIdResponse,
+  CreateJobsResponse,
 
 } from './models.js';
 
 /**
- * Options for getJobs method
+ * Options for getJobsById method
  * 
  * @public
  */
-export interface GetJobsStreamingOptions {
-    
-    
-    /** status 
-     * Also accepts: status or proper camelCase (e.g., status) */
-    status?: "created" | "in_progress" | "failed" | "complete";
-    
+export interface GetJobsByIdStreamingOptions {
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -75,11 +69,11 @@ export interface GetJobsStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for createJobs method
+ * Options for deleteJobsById method
  * 
  * @public
  */
-export interface CreateJobsStreamingOptions {
+export interface DeleteJobsByIdStreamingOptions {
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -174,11 +168,17 @@ export interface UploadJobSubmissionStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getJobsById method
+ * Options for getJobs method
  * 
  * @public
  */
-export interface GetJobsByIdStreamingOptions {
+export interface GetJobsStreamingOptions {
+    
+    
+    /** status 
+     * Also accepts: status or proper camelCase (e.g., status) */
+    status?: "created" | "in_progress" | "failed" | "complete";
+    
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -207,11 +207,11 @@ export interface GetJobsByIdStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for deleteJobsById method
+ * Options for createJobs method
  * 
  * @public
  */
-export interface DeleteJobsByIdStreamingOptions {
+export interface CreateJobsStreamingOptions {
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -297,25 +297,25 @@ export class ComplianceClient {
 
 
     /**
-     * Get Compliance Jobs
-     * Retrieves a list of Compliance Jobs filtered by job type and optional status.
+     * Get Compliance Job by ID
+     * Retrieves details of a specific Compliance Job by its ID.
      * 
      * @returns Promise with the API response
      */
-    async getJobs(
+    async getJobsById(
+        
+        
+        
+        id: string,
         
         
         
         
         
-        type: "tweets" | "users",
         
         
-        
-        
-        
-        options: GetJobsStreamingOptions = {}
-    ): Promise<GetJobsResponse> {
+        options: GetJobsByIdStreamingOptions = {}
+    ): Promise<GetJobsByIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -324,14 +324,12 @@ export class ComplianceClient {
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'getJobs');
+        this.client.validateAuthentication(requiredAuthTypes, 'getJobsById');
         
 
         // Normalize options to handle both camelCase and original API parameter names
         
         const paramMappings: Record<string, string> = {
-            
-            
             
             
             'compliance_job.fields': 'complianceJobFields',
@@ -346,10 +344,6 @@ export class ComplianceClient {
         const {
             
             
-            status = undefined,
-            
-            
-            
             complianceJobFields = [],
             
             
@@ -361,35 +355,15 @@ export class ComplianceClient {
         
 
         // Build the path with path parameters
-        let path = '/2/compliance/jobs';
+        let path = '/2/compliance/jobs/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
         const params = new URLSearchParams();
-        
-        
-        
-        
-        
-        
-        if (type !== undefined) {
-            params.append('type', String(type));
-        }
-        
-        
-        
-        
-        
-        
-        
-        
-        if (status !== undefined) {
-            
-            params.append('status', String(status));
-            
-        }
-        
-        
         
         
         
@@ -427,7 +401,7 @@ export class ComplianceClient {
         };
 
         // Make the request
-        return this.client.request<GetJobsResponse>(
+        return this.client.request<GetJobsByIdResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -437,23 +411,25 @@ export class ComplianceClient {
 
 
     /**
-     * Create Compliance Job
-     * Creates a new Compliance Job for the specified job type.
+     * Cancel Compliance Job
+     * Cancels a Compliance Job that has not finished processing; its status becomes failed and a new job of the same type can be created.
      * 
      * @returns Promise with the API response
      */
-    async createJobs(
+    async deleteJobsById(
+        
+        
+        
+        id: string,
         
         
         
         
         
         
-        body: any,
         
-        
-        options: CreateJobsStreamingOptions = {}
-    ): Promise<CreateJobsResponse> {
+        options: DeleteJobsByIdStreamingOptions = {}
+    ): Promise<DeleteJobsByIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -462,7 +438,7 @@ export class ComplianceClient {
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'createJobs');
+        this.client.validateAuthentication(requiredAuthTypes, 'deleteJobsById');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -493,7 +469,11 @@ export class ComplianceClient {
         
 
         // Build the path with path parameters
-        let path = '/2/compliance/jobs';
+        let path = '/2/compliance/jobs/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
@@ -520,8 +500,6 @@ export class ComplianceClient {
             },
             signal: signal,
             
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
             
             security: [
                 
@@ -537,8 +515,8 @@ export class ComplianceClient {
         };
 
         // Make the request
-        return this.client.request<CreateJobsResponse>(
-            'POST',
+        return this.client.request<DeleteJobsByIdResponse>(
+            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -811,25 +789,25 @@ export class ComplianceClient {
 
 
     /**
-     * Get Compliance Job by ID
-     * Retrieves details of a specific Compliance Job by its ID.
+     * Get Compliance Jobs
+     * Retrieves a list of Compliance Jobs filtered by job type and optional status.
      * 
      * @returns Promise with the API response
      */
-    async getJobsById(
-        
-        
-        
-        id: string,
+    async getJobs(
         
         
         
         
         
+        type: "tweets" | "users",
         
         
-        options: GetJobsByIdStreamingOptions = {}
-    ): Promise<GetJobsByIdResponse> {
+        
+        
+        
+        options: GetJobsStreamingOptions = {}
+    ): Promise<GetJobsResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -838,12 +816,14 @@ export class ComplianceClient {
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'getJobsById');
+        this.client.validateAuthentication(requiredAuthTypes, 'getJobs');
         
 
         // Normalize options to handle both camelCase and original API parameter names
         
         const paramMappings: Record<string, string> = {
+            
+            
             
             
             'compliance_job.fields': 'complianceJobFields',
@@ -858,6 +838,10 @@ export class ComplianceClient {
         const {
             
             
+            status = undefined,
+            
+            
+            
             complianceJobFields = [],
             
             
@@ -869,15 +853,35 @@ export class ComplianceClient {
         
 
         // Build the path with path parameters
-        let path = '/2/compliance/jobs/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/compliance/jobs';
         
 
         // Build query parameters
         const params = new URLSearchParams();
+        
+        
+        
+        
+        
+        
+        if (type !== undefined) {
+            params.append('type', String(type));
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        if (status !== undefined) {
+            
+            params.append('status', String(status));
+            
+        }
+        
+        
         
         
         
@@ -915,7 +919,7 @@ export class ComplianceClient {
         };
 
         // Make the request
-        return this.client.request<GetJobsByIdResponse>(
+        return this.client.request<GetJobsResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -925,25 +929,23 @@ export class ComplianceClient {
 
 
     /**
-     * Cancel Compliance Job
-     * Cancels a Compliance Job that has not finished processing; its status becomes failed and a new job of the same type can be created.
+     * Create Compliance Job
+     * Creates a new Compliance Job for the specified job type.
      * 
      * @returns Promise with the API response
      */
-    async deleteJobsById(
-        
-        
-        
-        id: string,
+    async createJobs(
         
         
         
         
         
         
+        body: any,
         
-        options: DeleteJobsByIdStreamingOptions = {}
-    ): Promise<DeleteJobsByIdResponse> {
+        
+        options: CreateJobsStreamingOptions = {}
+    ): Promise<CreateJobsResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -952,7 +954,7 @@ export class ComplianceClient {
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'deleteJobsById');
+        this.client.validateAuthentication(requiredAuthTypes, 'createJobs');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -983,11 +985,7 @@ export class ComplianceClient {
         
 
         // Build the path with path parameters
-        let path = '/2/compliance/jobs/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/compliance/jobs';
         
 
         // Build query parameters
@@ -1014,6 +1012,8 @@ export class ComplianceClient {
             },
             signal: signal,
             
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
             
             security: [
                 
@@ -1029,8 +1029,8 @@ export class ComplianceClient {
         };
 
         // Make the request
-        return this.client.request<DeleteJobsByIdResponse>(
-            'DELETE',
+        return this.client.request<CreateJobsResponse>(
+            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

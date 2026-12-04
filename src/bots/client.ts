@@ -11,6 +11,11 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
+RotateBotTokenRequest,
+
+RotateBotTokenResponse,
+
+RevokeBotTokenResponse,
 UpdateBotRequest,
 
 UpdateBotResponse,
@@ -21,12 +26,9 @@ GetResponse,
 CreateBotRequest,
 
 CreateBotResponse,
-RotateBotTokenRequest,
-
-RotateBotTokenResponse,
-
-RevokeBotTokenResponse,
 } from './models.js';
+
+
 
 
 
@@ -62,8 +64,6 @@ export interface GetOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
-
-
 
 
 
@@ -113,6 +113,214 @@ export class BotsClient {
         }
         
         return normalized as T;
+    }
+
+
+  /**
+   * Rotate Bot Token
+   * Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<RotateBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    rotateBotToken(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RotateBotTokenRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    rotateBotToken(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RotateBotTokenRequest,
+        
+        
+    ): Promise<RotateBotTokenResponse>;
+    // Implementation
+    async rotateBotToken(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: RotateBotTokenRequest,
+        
+        
+        
+    ): Promise<RotateBotTokenResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/bots/{id}/token';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RotateBotTokenResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Revoke Bot Token
+   * Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<RevokeBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    revokeBotToken(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    revokeBotToken(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<RevokeBotTokenResponse>;
+    // Implementation
+    async revokeBotToken(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<RevokeBotTokenResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/bots/{id}/token';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RevokeBotTokenResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
     }
 
 
@@ -563,214 +771,6 @@ export class BotsClient {
 
         return this.client.request<CreateBotResponse>(
             'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Rotate Bot Token
-   * Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<RotateBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    rotateBotToken(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RotateBotTokenRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    rotateBotToken(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RotateBotTokenRequest,
-        
-        
-    ): Promise<RotateBotTokenResponse>;
-    // Implementation
-    async rotateBotToken(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: RotateBotTokenRequest,
-        
-        
-        
-    ): Promise<RotateBotTokenResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/bots/{id}/token';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<RotateBotTokenResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Revoke Bot Token
-   * Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<RevokeBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    revokeBotToken(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    revokeBotToken(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<RevokeBotTokenResponse>;
-    // Implementation
-    async revokeBotToken(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<RevokeBotTokenResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/bots/{id}/token';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<RevokeBotTokenResponse>(
-            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

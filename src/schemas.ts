@@ -1328,6 +1328,21 @@ export interface ChatConversationInvite {
 
 
 /**
+ * Schema type for ChatConversationKey
+ *
+ * @public
+ */
+export interface ChatConversationKey {
+  /** Public ID of the conversation this key belongs to (hyphen-joined for 1:1 chats, g-prefixed for groups). */
+  conversationId?: string;
+  /** Base64-encoded Thrift MessageEvent wrapping a ConversationKeyChangeEvent. Decode and decrypt client-side with the Chat XDK. */
+  encodedEvent?: string;
+  /** Version identifier of this conversation encryption key. */
+  keyVersion?: string;
+}
+
+
+/**
  * Unique identifiers of Users who asked to join this group and are awaiting approval. Returned only to callers who can add members.
  *
  * @public
@@ -1702,6 +1717,19 @@ export interface Connection {
   disconnectedAt?: string;
   endpointName?: string;
   id?: string;
+}
+
+
+/**
+ * Schema type for ConversationKeyOutOfDateProblem
+ *
+ * @public
+ */
+export interface ConversationKeyOutOfDateProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/conversation-key-out-of-date";
 }
 
 
@@ -5989,6 +6017,18 @@ export interface GetChatConversationEventsResponse {
 
 
 /**
+ * Schema type for GetChatConversationKeysResponse
+ *
+ * @public
+ */
+export interface GetChatConversationKeysResponse {
+  data?: Array<ChatConversationKey>;
+  errors?: Array<Problem>;
+  meta?: { resultCount?: number; };
+}
+
+
+/**
  * Schema type for GetChatConversationPinnedMessagesResponse
  *
  * @public
@@ -9602,7 +9642,7 @@ export interface PostWithheldComplianceSchema {
  *
  * @public
  */
-export type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | ChatPermissionsUnavailableProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
+export type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
 
 
 /**
@@ -9638,6 +9678,19 @@ export interface PublicKey {
  * @public
  */
 export type PublicKeyId = string;
+
+
+/**
+ * Schema type for RecipientKeyChangedProblem
+ *
+ * @public
+ */
+export interface RecipientKeyChangedProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/recipient-key-changed";
+}
 
 
 /**
@@ -10958,6 +11011,19 @@ export interface StreamPostsSampleResponse {
  * @public
  */
 export type StreamUsersComplianceResponse = { data: UserComplianceData; } | { errors: Array<Problem>; };
+
+
+/**
+ * Schema type for TooManyRequestsProblem
+ *
+ * @public
+ */
+export interface TooManyRequestsProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/too-many-requests";
+}
 
 
 /**

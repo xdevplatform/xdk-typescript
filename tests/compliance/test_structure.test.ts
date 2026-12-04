@@ -30,12 +30,12 @@ describe('ComplianceClient Structure', () => {
 
   
   
-  it('should have getJobs method with correct signature', () => {
+  it('should have getJobsById method with correct signature', () => {
     // Check method exists
-    expect(ComplianceClient.prototype).toHaveProperty('getJobs');
+    expect(ComplianceClient.prototype).toHaveProperty('getJobsById');
     
     // Check method is callable
-    const method = complianceClient.getJobs;
+    const method = complianceClient.getJobsById;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -46,7 +46,7 @@ describe('ComplianceClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'type',
+      'id',
       
     ];
     
@@ -61,8 +61,8 @@ describe('ComplianceClient Structure', () => {
     }
   });
 
-  it('should have getJobs method with return type annotation', () => {
-    const method = complianceClient.getJobs;
+  it('should have getJobsById method with return type annotation', () => {
+    const method = complianceClient.getJobsById;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -71,12 +71,12 @@ describe('ComplianceClient Structure', () => {
   
 
   
-  it('should have createJobs method with correct signature', () => {
+  it('should have deleteJobsById method with correct signature', () => {
     // Check method exists
-    expect(ComplianceClient.prototype).toHaveProperty('createJobs');
+    expect(ComplianceClient.prototype).toHaveProperty('deleteJobsById');
     
     // Check method is callable
-    const method = complianceClient.createJobs;
+    const method = complianceClient.deleteJobsById;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -86,6 +86,8 @@ describe('ComplianceClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'id',
       
     ];
     
@@ -100,8 +102,8 @@ describe('ComplianceClient Structure', () => {
     }
   });
 
-  it('should have createJobs method with return type annotation', () => {
-    const method = complianceClient.createJobs;
+  it('should have deleteJobsById method with return type annotation', () => {
+    const method = complianceClient.deleteJobsById;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -196,12 +198,12 @@ describe('ComplianceClient Structure', () => {
   
 
   
-  it('should have getJobsById method with correct signature', () => {
+  it('should have getJobs method with correct signature', () => {
     // Check method exists
-    expect(ComplianceClient.prototype).toHaveProperty('getJobsById');
+    expect(ComplianceClient.prototype).toHaveProperty('getJobs');
     
     // Check method is callable
-    const method = complianceClient.getJobsById;
+    const method = complianceClient.getJobs;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -212,7 +214,7 @@ describe('ComplianceClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'id',
+      'type',
       
     ];
     
@@ -227,8 +229,8 @@ describe('ComplianceClient Structure', () => {
     }
   });
 
-  it('should have getJobsById method with return type annotation', () => {
-    const method = complianceClient.getJobsById;
+  it('should have getJobs method with return type annotation', () => {
+    const method = complianceClient.getJobs;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -237,12 +239,12 @@ describe('ComplianceClient Structure', () => {
   
 
   
-  it('should have deleteJobsById method with correct signature', () => {
+  it('should have createJobs method with correct signature', () => {
     // Check method exists
-    expect(ComplianceClient.prototype).toHaveProperty('deleteJobsById');
+    expect(ComplianceClient.prototype).toHaveProperty('createJobs');
     
     // Check method is callable
-    const method = complianceClient.deleteJobsById;
+    const method = complianceClient.createJobs;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -252,8 +254,6 @@ describe('ComplianceClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'id',
       
     ];
     
@@ -268,8 +268,8 @@ describe('ComplianceClient Structure', () => {
     }
   });
 
-  it('should have deleteJobsById method with return type annotation', () => {
-    const method = complianceClient.deleteJobsById;
+  it('should have createJobs method with return type annotation', () => {
+    const method = complianceClient.createJobs;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -282,17 +282,17 @@ describe('ComplianceClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'getJobs',
+      'getJobsById',
       
-      'createJobs',
+      'deleteJobsById',
       
       'downloadJobResults',
       
       'uploadJobSubmission',
       
-      'getJobsById',
+      'getJobs',
       
-      'deleteJobsById',
+      'createJobs',
       
     ];
 

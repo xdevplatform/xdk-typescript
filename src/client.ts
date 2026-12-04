@@ -17,75 +17,7 @@ import {
 
 
 
-import { WebhooksClient } from "./webhooks/index.js";
-
-
-
-import { ListsClient } from "./lists/index.js";
-
-
-
-import { ArticlesClient } from "./articles/index.js";
-
-
-
-import { ComplianceClient } from "./compliance/index.js";
-
-
-
-import { CallsClient } from "./calls/index.js";
-
-
-
-import { AccountActivityClient } from "./account_activity/index.js";
-
-
-
-import { AccountClient } from "./account/index.js";
-
-
-
 import { NewsClient } from "./news/index.js";
-
-
-
-import { BroadcastsClient } from "./broadcasts/index.js";
-
-
-
-import { BotsClient } from "./bots/index.js";
-
-
-
-import { ConnectionsClient } from "./connections/index.js";
-
-
-
-import { UsageClient } from "./usage/index.js";
-
-
-
-import { DirectMessagesClient } from "./direct_messages/index.js";
-
-
-
-import { StreamClient } from "./stream/client.js";
-
-
-
-import { GeneralClient } from "./general/index.js";
-
-
-
-import { ChatClient } from "./chat/index.js";
-
-
-
-import { SpacesClient } from "./spaces/index.js";
-
-
-
-import { MediaClient } from "./media/index.js";
 
 
 
@@ -93,7 +25,63 @@ import { CommunitiesClient } from "./communities/index.js";
 
 
 
+import { AccountActivityClient } from "./account_activity/index.js";
+
+
+
+import { BroadcastsClient } from "./broadcasts/index.js";
+
+
+
+import { DirectMessagesClient } from "./direct_messages/index.js";
+
+
+
+import { WebhooksClient } from "./webhooks/index.js";
+
+
+
+import { BotsClient } from "./bots/index.js";
+
+
+
+import { MediaClient } from "./media/index.js";
+
+
+
 import { PostsClient } from "./posts/index.js";
+
+
+
+import { CallsClient } from "./calls/index.js";
+
+
+
+import { SpacesClient } from "./spaces/index.js";
+
+
+
+import { UsersClient } from "./users/index.js";
+
+
+
+import { ListsClient } from "./lists/index.js";
+
+
+
+import { TrendsClient } from "./trends/index.js";
+
+
+
+import { GeneralClient } from "./general/index.js";
+
+
+
+import { ArticlesClient } from "./articles/index.js";
+
+
+
+import { ConnectionsClient } from "./connections/index.js";
 
 
 
@@ -105,11 +93,23 @@ import { ActivityClient } from "./activity/index.js";
 
 
 
-import { TrendsClient } from "./trends/index.js";
+import { AccountClient } from "./account/index.js";
 
 
 
-import { UsersClient } from "./users/index.js";
+import { StreamClient } from "./stream/client.js";
+
+
+
+import { ChatClient } from "./chat/index.js";
+
+
+
+import { ComplianceClient } from "./compliance/index.js";
+
+
+
+import { UsageClient } from "./usage/index.js";
 
 
 
@@ -135,6 +135,8 @@ export interface ClientConfig {
   retry?: boolean;
   /** Maximum number of retry attempts */
   maxRetries?: number;
+  /** Optional X API minor version to send via the `x-api-minor-version` header */
+  apiMinorVersion?: number | string;
 }
 
 /**
@@ -145,14 +147,82 @@ export class ApiError extends Error {
   public readonly statusText: string;
   public readonly headers: Headers;
   public readonly data?: any;
+  public readonly requestId?: string;
+  public readonly retryAfter?: number;
+  public readonly apiVersion?: string;
+  public readonly errorType?: string;
+  public readonly title?: string;
+  public readonly detail?: string;
+  public readonly missingScopes: string[];
+  public readonly providedAuthType?: string;
+  public readonly supportedAuthTypes: string[];
+  public readonly used?: number;
+  public readonly cap?: number;
+  public readonly billingUrl?: string;
+  public readonly limitScope?: string;
+  public readonly limitWindow?: string;
+  public readonly limit?: number;
+  public readonly remaining?: number;
+  public readonly reset?: number;
 
   constructor(message: string, status: number, statusText: string, headers: Headers, data?: any) {
-    super(message);
+    const reqId = headers?.get?.('x-request-id') || undefined;
+    const formattedMessage =
+      reqId && !message.includes(reqId) ? `${message} (x-request-id: ${reqId})` : message;
+    super(formattedMessage);
     this.name = 'ApiError';
     this.status = status;
     this.statusText = statusText;
     this.headers = headers;
     this.data = data;
+    this.requestId = reqId;
+    this.apiVersion = headers?.get?.('api-version') || undefined;
+
+    const retryHeader = headers?.get?.('retry-after');
+    let parsedRetryAfter: number | undefined;
+    if (retryHeader !== null && retryHeader !== undefined && retryHeader !== '') {
+      const n = Number(retryHeader);
+      if (Number.isFinite(n)) {
+        parsedRetryAfter = n;
+      }
+    }
+
+    const obj = data && typeof data === 'object' && !Array.isArray(data) ? data : undefined;
+    const strField = (k: string): string | undefined =>
+      typeof obj?.[k] === 'string' && obj[k].length > 0 ? obj[k] : undefined;
+    const strList = (k: string): string[] =>
+      Array.isArray(obj?.[k]) ? obj[k].filter((v: unknown): v is string => typeof v === 'string') : [];
+    const numField = (k: string): number | undefined => {
+      const v = obj?.[k];
+      if (typeof v === 'number' && Number.isFinite(v)) return v;
+      if (typeof v === 'string' && /^-?\d+$/.test(v.trim())) return Number(v.trim());
+      return undefined;
+    };
+
+    this.errorType = strField('type');
+    this.title = strField('title');
+    this.detail = strField('detail');
+    this.missingScopes = strList('missing_scopes');
+    this.providedAuthType = strField('provided_auth_type');
+    this.supportedAuthTypes = strList('supported_auth_types');
+    this.used = numField('used');
+    this.cap = numField('cap');
+    this.billingUrl = strField('billing_url');
+    this.limitScope = strField('limit_scope');
+    this.limitWindow = strField('limit_window');
+    this.limit = numField('limit');
+    this.remaining = numField('remaining');
+    this.reset = numField('reset');
+    if (parsedRetryAfter === undefined) {
+      const bodyRetry = obj?.retry_after;
+      if (typeof bodyRetry === 'number' && Number.isFinite(bodyRetry)) {
+        parsedRetryAfter = bodyRetry;
+      } else if (typeof bodyRetry === 'string' && bodyRetry.trim() !== '') {
+        const n = Number(bodyRetry);
+        if (Number.isFinite(n)) parsedRetryAfter = n;
+      }
+    }
+    this.retryAfter = parsedRetryAfter;
   }
 }
 
@@ -350,65 +420,56 @@ export class Client {
   readonly httpClient = httpClient;
 
 
-  /** webhooks client */
-  readonly webhooks: WebhooksClient;
-
-  /** lists client */
-  readonly lists: ListsClient;
-
-  /** articles client */
-  readonly articles: ArticlesClient;
-
-  /** compliance client */
-  readonly compliance: ComplianceClient;
-
-  /** calls client */
-  readonly calls: CallsClient;
-
-  /** account activity client */
-  readonly accountActivity: AccountActivityClient;
-
-  /** account client */
-  readonly account: AccountClient;
-
   /** news client */
   readonly news: NewsClient;
-
-  /** broadcasts client */
-  readonly broadcasts: BroadcastsClient;
-
-  /** bots client */
-  readonly bots: BotsClient;
-
-  /** connections client */
-  readonly connections: ConnectionsClient;
-
-  /** usage client */
-  readonly usage: UsageClient;
-
-  /** direct messages client */
-  readonly directMessages: DirectMessagesClient;
-
-  /** stream client */
-  readonly stream: StreamClient;
-
-  /** general client */
-  readonly general: GeneralClient;
-
-  /** chat client */
-  readonly chat: ChatClient;
-
-  /** spaces client */
-  readonly spaces: SpacesClient;
-
-  /** media client */
-  readonly media: MediaClient;
 
   /** communities client */
   readonly communities: CommunitiesClient;
 
+  /** account activity client */
+  readonly accountActivity: AccountActivityClient;
+
+  /** broadcasts client */
+  readonly broadcasts: BroadcastsClient;
+
+  /** direct messages client */
+  readonly directMessages: DirectMessagesClient;
+
+  /** webhooks client */
+  readonly webhooks: WebhooksClient;
+
+  /** bots client */
+  readonly bots: BotsClient;
+
+  /** media client */
+  readonly media: MediaClient;
+
   /** posts client */
   readonly posts: PostsClient;
+
+  /** calls client */
+  readonly calls: CallsClient;
+
+  /** spaces client */
+  readonly spaces: SpacesClient;
+
+  /** users client */
+  readonly users: UsersClient;
+
+  /** lists client */
+  readonly lists: ListsClient;
+
+  /** trends client */
+  readonly trends: TrendsClient;
+
+  /** general client */
+  readonly general: GeneralClient;
+
+  /** articles client */
+  readonly articles: ArticlesClient;
+
+  /** connections client */
+  readonly connections: ConnectionsClient;
 
   /** community notes client */
   readonly communityNotes: CommunityNotesClient;
@@ -416,11 +477,20 @@ export class Client {
   /** activity client */
   readonly activity: ActivityClient;
 
-  /** trends client */
-  readonly trends: TrendsClient;
+  /** account client */
+  readonly account: AccountClient;
 
-  /** users client */
-  readonly users: UsersClient;
+  /** stream client */
+  readonly stream: StreamClient;
+
+  /** chat client */
+  readonly chat: ChatClient;
+
+  /** compliance client */
+  readonly compliance: ComplianceClient;
+
+  /** usage client */
+  readonly usage: UsageClient;
 
 
   /**
@@ -469,63 +539,68 @@ export class Client {
     this.maxRetries = (config as ClientConfig)?.maxRetries ?? 3;
     
     // Initialize headers
+    const customHeaders = (config as ClientConfig)?.headers || {};
+    const apiMinorVersion = (config as ClientConfig)?.apiMinorVersion;
     const defaultHeaders: Record<string, string> = {
-      'User-Agent': 'xdk-typescript/0.9.2',
+      'User-Agent': 'xdk-typescript/0.10.0',
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      ...((config as ClientConfig)?.headers || {}),
+      ...(apiMinorVersion !== undefined && apiMinorVersion !== null && String(apiMinorVersion) !== ''
+        ? { 'x-api-minor-version': String(apiMinorVersion) }
+        : {}),
+      ...customHeaders,
     };
     
     this.headers = httpClient.createHeaders(defaultHeaders);
 
 
-    this.webhooks = new WebhooksClient(this);
-
-    this.lists = new ListsClient(this);
-
-    this.articles = new ArticlesClient(this);
-
-    this.compliance = new ComplianceClient(this);
-
-    this.calls = new CallsClient(this);
-
-    this.accountActivity = new AccountActivityClient(this);
-
-    this.account = new AccountClient(this);
-
     this.news = new NewsClient(this);
-
-    this.broadcasts = new BroadcastsClient(this);
-
-    this.bots = new BotsClient(this);
-
-    this.connections = new ConnectionsClient(this);
-
-    this.usage = new UsageClient(this);
-
-    this.directMessages = new DirectMessagesClient(this);
-
-    this.stream = new StreamClient(this);
-
-    this.general = new GeneralClient(this);
-
-    this.chat = new ChatClient(this);
-
-    this.spaces = new SpacesClient(this);
-
-    this.media = new MediaClient(this);
 
     this.communities = new CommunitiesClient(this);
 
+    this.accountActivity = new AccountActivityClient(this);
+
+    this.broadcasts = new BroadcastsClient(this);
+
+    this.directMessages = new DirectMessagesClient(this);
+
+    this.webhooks = new WebhooksClient(this);
+
+    this.bots = new BotsClient(this);
+
+    this.media = new MediaClient(this);
+
     this.posts = new PostsClient(this);
+
+    this.calls = new CallsClient(this);
+
+    this.spaces = new SpacesClient(this);
+
+    this.users = new UsersClient(this);
+
+    this.lists = new ListsClient(this);
+
+    this.trends = new TrendsClient(this);
+
+    this.general = new GeneralClient(this);
+
+    this.articles = new ArticlesClient(this);
+
+    this.connections = new ConnectionsClient(this);
 
     this.communityNotes = new CommunityNotesClient(this);
 
     this.activity = new ActivityClient(this);
 
-    this.trends = new TrendsClient(this);
+    this.account = new AccountClient(this);
 
-    this.users = new UsersClient(this);
+    this.stream = new StreamClient(this);
+
+    this.chat = new ChatClient(this);
+
+    this.compliance = new ComplianceClient(this);
+
+    this.usage = new UsageClient(this);
 
   }
 

@@ -11,9 +11,9 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
-CreateCallRequest,
+JoinCallRequest,
 
-CreateCallResponse,
+JoinCallResponse,
 
 GetScheduledCallResponse,
 UpdateScheduledCallRequest,
@@ -23,19 +23,19 @@ UpdateScheduledCallResponse,
 CancelScheduledCallResponse,
 
 GetCallResponse,
-JoinCallRequest,
+CreateCallRequest,
 
-JoinCallResponse,
-RespondToScheduledCallRequest,
-
-RespondToScheduledCallResponse,
-
-LeaveCallResponse,
+CreateCallResponse,
 
 ListScheduledResponse,
 ScheduleCallRequest,
 
 ScheduleCallResponse,
+
+LeaveCallResponse,
+RespondToScheduledCallRequest,
+
+RespondToScheduledCallResponse,
 } from './models.js';
 
 
@@ -147,8 +147,6 @@ export interface GetCallOptions {
 
 
 
-
-
 /**
  * Options for listScheduled method
  * 
@@ -208,6 +206,8 @@ export interface ListScheduledOptions {
 
 
 
+
+
 /**
  * Client for calls operations
  * 
@@ -257,55 +257,75 @@ export class CallsClient {
 
 
   /**
-   * Create a Call
-   * Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
+   * Join a Call
+   * Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
+
+
+   * @param id id
+
 
 
 
    * @param body Request body
 
-   * @returns {Promise<CreateCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    createCall(
+    joinCall(
+        
+        
+        id: string,
         
         
         
-        body: CreateCallRequest,
+        
+        body: JoinCallRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    createCall(
+    joinCall(
+        
+        
+        id: string,
         
         
         
-        body: CreateCallRequest,
+        
+        body: JoinCallRequest,
         
         
-    ): Promise<CreateCallResponse>;
+    ): Promise<JoinCallResponse>;
     // Implementation
-    async createCall(
+    async joinCall(
+        
+        
+        
+        id: string,
         
         
         
         
         
         
-        body: CreateCallRequest,
+        body: JoinCallRequest,
         
         
         
-    ): Promise<CreateCallResponse | Response> {
+    ): Promise<JoinCallResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/calls';
+        let path = '/2/calls/{id}/join';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
@@ -323,13 +343,7 @@ export class CallsClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['calls.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
+                    'OAuth2UserToken': ['calls.join'],
                     
                 }
                 
@@ -340,7 +354,7 @@ export class CallsClient {
             
         };
 
-        return this.client.request<CreateCallResponse>(
+        return this.client.request<JoinCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1013,181 +1027,55 @@ export class CallsClient {
 
 
   /**
-   * Join a Call
-   * Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
-
-
-   * @param id id
-
+   * Create a Call
+   * Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
 
 
 
    * @param body Request body
 
-   * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<CreateCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    joinCall(
-        
-        
-        id: string,
+    createCall(
         
         
         
-        
-        body: JoinCallRequest,
+        body: CreateCallRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    joinCall(
-        
-        
-        id: string,
+    createCall(
         
         
         
+        body: CreateCallRequest,
         
-        body: JoinCallRequest,
         
-        
-    ): Promise<JoinCallResponse>;
+    ): Promise<CreateCallResponse>;
     // Implementation
-    async joinCall(
-        
-        
-        
-        id: string,
+    async createCall(
         
         
         
         
         
         
-        body: JoinCallRequest,
+        body: CreateCallRequest,
         
         
         
-    ): Promise<JoinCallResponse | Response> {
+    ): Promise<CreateCallResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/calls/{id}/join';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['calls.join'],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<JoinCallResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Respond to a Scheduled Call
-   * Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<RespondToScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    respondToScheduledCall(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RespondToScheduledCallRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    respondToScheduledCall(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RespondToScheduledCallRequest,
-        
-        
-    ): Promise<RespondToScheduledCallResponse>;
-    // Implementation
-    async respondToScheduledCall(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: RespondToScheduledCallRequest,
-        
-        
-        
-    ): Promise<RespondToScheduledCallResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/calls/scheduled/{id}/rsvp';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/calls';
         
 
         // Build query parameters
@@ -1222,103 +1110,7 @@ export class CallsClient {
             
         };
 
-        return this.client.request<RespondToScheduledCallResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Leave a Call
-   * Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<LeaveCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    leaveCall(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    leaveCall(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<LeaveCallResponse>;
-    // Implementation
-    async leaveCall(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<LeaveCallResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/calls/{id}/leave';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['calls.join'],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<LeaveCallResponse>(
+        return this.client.request<CreateCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1650,6 +1442,214 @@ When both are provided, `start_time` must be earlier than `end_time`.
         };
 
         return this.client.request<ScheduleCallResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Leave a Call
+   * Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<LeaveCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    leaveCall(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    leaveCall(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<LeaveCallResponse>;
+    // Implementation
+    async leaveCall(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<LeaveCallResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/calls/{id}/leave';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['calls.join'],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<LeaveCallResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Respond to a Scheduled Call
+   * Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<RespondToScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    respondToScheduledCall(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RespondToScheduledCallRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    respondToScheduledCall(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RespondToScheduledCallRequest,
+        
+        
+    ): Promise<RespondToScheduledCallResponse>;
+    // Implementation
+    async respondToScheduledCall(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: RespondToScheduledCallRequest,
+        
+        
+        
+    ): Promise<RespondToScheduledCallResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/calls/scheduled/{id}/rsvp';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['calls.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RespondToScheduledCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

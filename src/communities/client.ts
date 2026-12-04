@@ -241,7 +241,7 @@ export class CommunitiesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'list.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'list.read'],
                     
                 },
                 

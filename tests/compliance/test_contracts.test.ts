@@ -54,7 +54,7 @@ describe('ComplianceClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for getJobs', async () => {
+  it('should have correct request structure for getJobsById', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -86,7 +86,7 @@ describe('ComplianceClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_type',
+      'test_id',
       
       
       ];
@@ -95,7 +95,7 @@ describe('ComplianceClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (complianceClient as any)['getJobs'];
+      const method = (complianceClient as any)['getJobsById'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -107,7 +107,7 @@ describe('ComplianceClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/compliance/jobs';
+      const expectedPath = '/2/compliance/jobs/{id}';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -120,7 +120,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for getJobs', async () => {
+  it('should handle required parameters correctly for getJobsById', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -139,7 +139,7 @@ describe('ComplianceClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (complianceClient as any)['getJobs'];
+      const method = (complianceClient as any)['getJobsById'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -147,7 +147,7 @@ describe('ComplianceClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_type',
+      'test_id',
       
       
       ];
@@ -164,7 +164,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for getJobs', async () => {
+  it('should validate response structure for getJobsById', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -195,13 +195,13 @@ describe('ComplianceClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_type',
+      'test_id',
       
       
       ];
       const options: any = {};
 
-      const method = (complianceClient as any)['getJobs'];
+      const method = (complianceClient as any)['getJobsById'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -218,9 +218,9 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for getJobs', async () => {
+  it('should execute real TCP loopback roundtrip for getJobsById', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}],\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -231,9 +231,9 @@ describe('ComplianceClient Contracts', () => {
       
       
       
+      'test_id',
       
       
-      'test_type',
       
       
       
@@ -242,7 +242,7 @@ describe('ComplianceClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackCompliance as any)['getJobs'];
+    const method = (loopbackCompliance as any)['getJobsById'];
     const result = await method.apply(loopbackCompliance, callArgs);
     expect(result).toBeDefined();
 
@@ -257,7 +257,7 @@ describe('ComplianceClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for createJobs', async () => {
+  it('should have correct request structure for deleteJobsById', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -288,13 +288,17 @@ describe('ComplianceClient Contracts', () => {
       // Build required parameter arguments
       const requiredArgs: any[] = [
       
+      
+      'test_id',
+      
+      
       ];
       
       // Build options object (empty for required params test, optional params go here)
       const options: any = {};
       
       // Call the method
-      const method = (complianceClient as any)['createJobs'];
+      const method = (complianceClient as any)['deleteJobsById'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -306,7 +310,7 @@ describe('ComplianceClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/compliance/jobs';
+      const expectedPath = '/2/compliance/jobs/{id}';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -319,7 +323,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for createJobs', async () => {
+  it('should handle required parameters correctly for deleteJobsById', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -338,12 +342,16 @@ describe('ComplianceClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (complianceClient as any)['createJobs'];
+      const method = (complianceClient as any)['deleteJobsById'];
       
       
       // Method has required parameters - verify it can be called with proper args
       // Build required parameter arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
+      
+      
+      'test_id',
+      
       
       ];
       
@@ -359,7 +367,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for createJobs', async () => {
+  it('should validate response structure for deleteJobsById', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -389,10 +397,14 @@ describe('ComplianceClient Contracts', () => {
       // Build arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
       
+      
+      'test_id',
+      
+      
       ];
       const options: any = {};
 
-      const method = (complianceClient as any)['createJobs'];
+      const method = (complianceClient as any)['deleteJobsById'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -409,7 +421,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for createJobs', async () => {
+  it('should execute real TCP loopback roundtrip for deleteJobsById', async () => {
     loopbackServer.reset();
     const fullMockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
     
@@ -422,18 +434,18 @@ describe('ComplianceClient Contracts', () => {
       
       
       
+      'test_id',
       
       
       
       
-      JSON.parse("{\"name\":\"test_value\",\"resumable\":true,\"type\":\"tweets\"}"),
       
       
       
       {},
     ];
 
-    const method = (loopbackCompliance as any)['createJobs'];
+    const method = (loopbackCompliance as any)['deleteJobsById'];
     const result = await method.apply(loopbackCompliance, callArgs);
     expect(result).toBeDefined();
 
@@ -441,7 +453,7 @@ describe('ComplianceClient Contracts', () => {
 
     const recorded = loopbackServer.lastRequest();
     expect(recorded).toBeDefined();
-    expect(recorded!.method).toBe('POST');
+    expect(recorded!.method).toBe('DELETE');
     
     expect(recorded!.firstHeader('authorization')).toBeTruthy();
     
@@ -884,7 +896,7 @@ describe('ComplianceClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for getJobsById', async () => {
+  it('should have correct request structure for getJobs', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -916,7 +928,7 @@ describe('ComplianceClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      'test_type',
       
       
       ];
@@ -925,7 +937,7 @@ describe('ComplianceClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (complianceClient as any)['getJobsById'];
+      const method = (complianceClient as any)['getJobs'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -937,7 +949,7 @@ describe('ComplianceClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/compliance/jobs/{id}';
+      const expectedPath = '/2/compliance/jobs';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -950,7 +962,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for getJobsById', async () => {
+  it('should handle required parameters correctly for getJobs', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -969,7 +981,7 @@ describe('ComplianceClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (complianceClient as any)['getJobsById'];
+      const method = (complianceClient as any)['getJobs'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -977,7 +989,7 @@ describe('ComplianceClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      'test_type',
       
       
       ];
@@ -994,7 +1006,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for getJobsById', async () => {
+  it('should validate response structure for getJobs', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1025,13 +1037,13 @@ describe('ComplianceClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      'test_type',
       
       
       ];
       const options: any = {};
 
-      const method = (complianceClient as any)['getJobsById'];
+      const method = (complianceClient as any)['getJobs'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -1048,9 +1060,9 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for getJobsById', async () => {
+  it('should execute real TCP loopback roundtrip for getJobs', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
+    const fullMockJson = "{\"data\":[{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}],\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -1061,9 +1073,9 @@ describe('ComplianceClient Contracts', () => {
       
       
       
-      'test_id',
       
       
+      'test_type',
       
       
       
@@ -1072,7 +1084,7 @@ describe('ComplianceClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackCompliance as any)['getJobsById'];
+    const method = (loopbackCompliance as any)['getJobs'];
     const result = await method.apply(loopbackCompliance, callArgs);
     expect(result).toBeDefined();
 
@@ -1087,7 +1099,7 @@ describe('ComplianceClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for deleteJobsById', async () => {
+  it('should have correct request structure for createJobs', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1118,17 +1130,13 @@ describe('ComplianceClient Contracts', () => {
       // Build required parameter arguments
       const requiredArgs: any[] = [
       
-      
-      'test_id',
-      
-      
       ];
       
       // Build options object (empty for required params test, optional params go here)
       const options: any = {};
       
       // Call the method
-      const method = (complianceClient as any)['deleteJobsById'];
+      const method = (complianceClient as any)['createJobs'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -1140,7 +1148,7 @@ describe('ComplianceClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/compliance/jobs/{id}';
+      const expectedPath = '/2/compliance/jobs';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -1153,7 +1161,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for deleteJobsById', async () => {
+  it('should handle required parameters correctly for createJobs', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1172,16 +1180,12 @@ describe('ComplianceClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (complianceClient as any)['deleteJobsById'];
+      const method = (complianceClient as any)['createJobs'];
       
       
       // Method has required parameters - verify it can be called with proper args
       // Build required parameter arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
-      
-      
-      'test_id',
-      
       
       ];
       
@@ -1197,7 +1201,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for deleteJobsById', async () => {
+  it('should validate response structure for createJobs', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1227,14 +1231,10 @@ describe('ComplianceClient Contracts', () => {
       // Build arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
       
-      
-      'test_id',
-      
-      
       ];
       const options: any = {};
 
-      const method = (complianceClient as any)['deleteJobsById'];
+      const method = (complianceClient as any)['createJobs'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -1251,7 +1251,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for deleteJobsById', async () => {
+  it('should execute real TCP loopback roundtrip for createJobs', async () => {
     loopbackServer.reset();
     const fullMockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
     
@@ -1264,18 +1264,18 @@ describe('ComplianceClient Contracts', () => {
       
       
       
-      'test_id',
       
       
       
       
+      JSON.parse("{\"name\":\"test_value\",\"resumable\":true,\"type\":\"tweets\"}"),
       
       
       
       {},
     ];
 
-    const method = (loopbackCompliance as any)['deleteJobsById'];
+    const method = (loopbackCompliance as any)['createJobs'];
     const result = await method.apply(loopbackCompliance, callArgs);
     expect(result).toBeDefined();
 
@@ -1283,7 +1283,7 @@ describe('ComplianceClient Contracts', () => {
 
     const recorded = loopbackServer.lastRequest();
     expect(recorded).toBeDefined();
-    expect(recorded!.method).toBe('DELETE');
+    expect(recorded!.method).toBe('POST');
     
     expect(recorded!.firstHeader('authorization')).toBeTruthy();
     
