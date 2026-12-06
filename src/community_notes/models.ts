@@ -18,20 +18,27 @@ export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
 
 
 /**
- * Response for searchEligiblePosts
- *
- * @public
- */
-export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
-
-
-
-/**
  * Response for searchWritten
  *
  * @public
  */
 export type SearchWrittenResponse = Schemas.SearchCommunityNotesWrittenResponse;
+
+
+/**
+ * Request for create
+ *
+ * @public
+ */
+export type CreateRequest = Schemas.CreateCommunityNotesRequest;
+
+
+/**
+ * Response for create
+ *
+ * @public
+ */
+export type CreateResponse = Schemas.CreateCommunityNotesResponse;
 
 
 /**
@@ -50,18 +57,11 @@ export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
 export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
 
 
+
 /**
- * Request for create
+ * Response for searchEligiblePosts
  *
  * @public
  */
-export type CreateRequest = Schemas.CreateCommunityNotesRequest;
-
-
-/**
- * Response for create
- *
- * @public
- */
-export type CreateResponse = Schemas.CreateCommunityNotesResponse;
+export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
 

@@ -7,20 +7,13 @@
 import type * as Schemas from '../schemas.js';
 
 
+
 /**
- * Request for joinCall
+ * Response for getCall
  *
  * @public
  */
-export type JoinCallRequest = Schemas.JoinCallRequest;
-
-
-/**
- * Response for joinCall
- *
- * @public
- */
-export type JoinCallResponse = Schemas.JoinCallResponse;
+export type GetCallResponse = Schemas.GetCallResponse;
 
 
 
@@ -59,11 +52,11 @@ export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
 
 
 /**
- * Response for getCall
+ * Response for leaveCall
  *
  * @public
  */
-export type GetCallResponse = Schemas.GetCallResponse;
+export type LeaveCallResponse = Schemas.LeaveCallResponse;
 
 
 /**
@@ -107,13 +100,20 @@ export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
 export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
 
 
-
 /**
- * Response for leaveCall
+ * Request for joinCall
  *
  * @public
  */
-export type LeaveCallResponse = Schemas.LeaveCallResponse;
+export type JoinCallRequest = Schemas.JoinCallRequest;
+
+
+/**
+ * Response for joinCall
+ *
+ * @public
+ */
+export type JoinCallResponse = Schemas.JoinCallResponse;
 
 
 /**

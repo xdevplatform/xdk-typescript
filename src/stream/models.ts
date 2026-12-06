@@ -9,74 +9,20 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for likesFirehose
+ * Response for postsFirehoseKo
  *
  * @public
  */
-export type LikesFirehoseResponse = Schemas.StreamLikesFirehoseResponse;
+export type PostsFirehoseKoResponse = Schemas.StreamPostsFirehoseKoResponse;
 
 
 
 /**
- * Response for postsFirehoseEn
+ * Response for usersCompliance
  *
  * @public
  */
-export type PostsFirehoseEnResponse = Schemas.StreamPostsFirehoseEnResponse;
-
-
-
-/**
- * Response for postsFirehosePt
- *
- * @public
- */
-export type PostsFirehosePtResponse = Schemas.StreamPostsFirehosePtResponse;
-
-
-
-/**
- * Response for likesCompliance
- *
- * @public
- */
-export type LikesComplianceResponse = Schemas.StreamLikesComplianceResponse;
-
-
-
-/**
- * Response for likesSample10
- *
- * @public
- */
-export type LikesSample10Response = Schemas.StreamLikesSample10Response;
-
-
-
-/**
- * Response for postsCompliance
- *
- * @public
- */
-export type PostsComplianceResponse = Schemas.StreamPostsComplianceResponse;
-
-
-
-/**
- * Response for activity
- *
- * @public
- */
-export type ActivityResponse = Schemas.ActivityStreamResponse;
-
-
-
-/**
- * Response for postsFirehose
- *
- * @public
- */
-export type PostsFirehoseResponse = Schemas.StreamPostsFirehoseResponse;
+export type UsersComplianceResponse = Schemas.StreamUsersComplianceResponse;
 
 
 
@@ -90,6 +36,42 @@ export type PostsSample10Response = Schemas.StreamPostsSample10Response;
 
 
 /**
+ * Response for likesSample10
+ *
+ * @public
+ */
+export type LikesSample10Response = Schemas.StreamLikesSample10Response;
+
+
+
+/**
+ * Response for getRuleCounts
+ *
+ * @public
+ */
+export type GetRuleCountsResponse = Schemas.GetRuleCountsResponse;
+
+
+
+/**
+ * Response for activity
+ *
+ * @public
+ */
+export type ActivityResponse = Schemas.ActivityStreamResponse;
+
+
+
+/**
+ * Response for postsSample
+ *
+ * @public
+ */
+export type PostsSampleResponse = Schemas.StreamPostsSampleResponse;
+
+
+
+/**
  * Response for postsFirehoseJa
  *
  * @public
@@ -99,11 +81,47 @@ export type PostsFirehoseJaResponse = Schemas.StreamPostsFirehoseJaResponse;
 
 
 /**
- * Response for usersCompliance
+ * Response for postsCompliance
  *
  * @public
  */
-export type UsersComplianceResponse = Schemas.StreamUsersComplianceResponse;
+export type PostsComplianceResponse = Schemas.StreamPostsComplianceResponse;
+
+
+
+/**
+ * Response for likesCompliance
+ *
+ * @public
+ */
+export type LikesComplianceResponse = Schemas.StreamLikesComplianceResponse;
+
+
+
+/**
+ * Response for likesFirehose
+ *
+ * @public
+ */
+export type LikesFirehoseResponse = Schemas.StreamLikesFirehoseResponse;
+
+
+
+/**
+ * Response for posts
+ *
+ * @public
+ */
+export type PostsResponse = Schemas.StreamPostsResponse;
+
+
+
+/**
+ * Response for postsFirehosePt
+ *
+ * @public
+ */
+export type PostsFirehosePtResponse = Schemas.StreamPostsFirehosePtResponse;
 
 
 
@@ -133,33 +151,6 @@ export type UpdateRulesResponse = Schemas.UpdateRulesResponse;
 
 
 /**
- * Response for postsSample
- *
- * @public
- */
-export type PostsSampleResponse = Schemas.StreamPostsSampleResponse;
-
-
-
-/**
- * Response for postsFirehoseKo
- *
- * @public
- */
-export type PostsFirehoseKoResponse = Schemas.StreamPostsFirehoseKoResponse;
-
-
-
-/**
- * Response for posts
- *
- * @public
- */
-export type PostsResponse = Schemas.StreamPostsResponse;
-
-
-
-/**
  * Response for labelsCompliance
  *
  * @public
@@ -169,9 +160,18 @@ export type LabelsComplianceResponse = Schemas.StreamLabelsComplianceResponse;
 
 
 /**
- * Response for getRuleCounts
+ * Response for postsFirehoseEn
  *
  * @public
  */
-export type GetRuleCountsResponse = Schemas.GetRuleCountsResponse;
+export type PostsFirehoseEnResponse = Schemas.StreamPostsFirehoseEnResponse;
+
+
+
+/**
+ * Response for postsFirehose
+ *
+ * @public
+ */
+export type PostsFirehoseResponse = Schemas.StreamPostsFirehoseResponse;
 

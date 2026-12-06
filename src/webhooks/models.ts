@@ -7,40 +7,6 @@
 import type * as Schemas from '../schemas.js';
 
 
-/**
- * Request for createWebhookReplayJob
- *
- * @public
- */
-export type CreateWebhookReplayJobRequest = Schemas.CreateWebhookReplayJobRequest;
-
-
-/**
- * Response for createWebhookReplayJob
- *
- * @public
- */
-export type CreateWebhookReplayJobResponse = Schemas.CreateWebhookReplayJobResponse;
-
-
-
-/**
- * Response for validate
- *
- * @public
- */
-export type ValidateResponse = Schemas.ValidateWebhooksResponse;
-
-
-
-/**
- * Response for delete
- *
- * @public
- */
-export type DeleteResponse = Schemas.DeleteWebhooksResponse;
-
-
 
 /**
  * Response for getStreamLinks
@@ -48,24 +14,6 @@ export type DeleteResponse = Schemas.DeleteWebhooksResponse;
  * @public
  */
 export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
-
-
-
-/**
- * Response for createStreamLink
- *
- * @public
- */
-export type CreateStreamLinkResponse = Schemas.CreateWebhooksStreamLinkResponse;
-
-
-
-/**
- * Response for deleteStreamLink
- *
- * @public
- */
-export type DeleteStreamLinkResponse = Schemas.DeleteWebhooksStreamLinkResponse;
 
 
 
@@ -91,4 +39,56 @@ export type CreateRequest = Schemas.CreateWebhooksRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateWebhooksResponse;
+
+
+/**
+ * Request for createWebhookReplayJob
+ *
+ * @public
+ */
+export type CreateWebhookReplayJobRequest = Schemas.CreateWebhookReplayJobRequest;
+
+
+/**
+ * Response for createWebhookReplayJob
+ *
+ * @public
+ */
+export type CreateWebhookReplayJobResponse = Schemas.CreateWebhookReplayJobResponse;
+
+
+
+/**
+ * Response for createStreamLink
+ *
+ * @public
+ */
+export type CreateStreamLinkResponse = Schemas.CreateWebhooksStreamLinkResponse;
+
+
+
+/**
+ * Response for deleteStreamLink
+ *
+ * @public
+ */
+export type DeleteStreamLinkResponse = Schemas.DeleteWebhooksStreamLinkResponse;
+
+
+
+/**
+ * Response for validate
+ *
+ * @public
+ */
+export type ValidateResponse = Schemas.ValidateWebhooksResponse;
+
+
+
+/**
+ * Response for delete
+ *
+ * @public
+ */
+export type DeleteResponse = Schemas.DeleteWebhooksResponse;
 

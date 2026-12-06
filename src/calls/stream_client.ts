@@ -13,7 +13,7 @@ import { EventDrivenStream, StreamEvent } from './event_driven_stream.js';
 import {
 
 
-  JoinCallResponse,
+  GetCallResponse,
 
 
 
@@ -29,7 +29,7 @@ import {
 
 
 
-  GetCallResponse,
+  LeaveCallResponse,
 
 
 
@@ -45,7 +45,7 @@ import {
 
 
 
-  LeaveCallResponse,
+  JoinCallResponse,
 
 
 
@@ -54,11 +54,29 @@ import {
 } from './models.js';
 
 /**
- * Options for joinCall method
+ * Options for getCall method
  * 
  * @public
  */
-export interface JoinCallStreamingOptions {
+export interface GetCallStreamingOptions {
+    
+    
+    /** A comma separated list of Call fields to display. 
+     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
+    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
+    
+    
+    
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"host_id">;
+    
+    
+    
+    /** A comma separated list of User fields to display. 
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    
     
     
     /** Additional request options */
@@ -204,29 +222,11 @@ export interface CancelScheduledCallStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getCall method
+ * Options for leaveCall method
  * 
  * @public
  */
-export interface GetCallStreamingOptions {
-    
-    
-    /** A comma separated list of Call fields to display. 
-     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
-    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
-    
-    
-    
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"host_id">;
-    
-    
-    
-    /** A comma separated list of User fields to display. 
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    
+export interface LeaveCallStreamingOptions {
     
     
     /** Additional request options */
@@ -372,11 +372,11 @@ export interface ScheduleCallStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for leaveCall method
+ * Options for joinCall method
  * 
  * @public
  */
-export interface LeaveCallStreamingOptions {
+export interface JoinCallStreamingOptions {
     
     
     /** Additional request options */
@@ -495,12 +495,12 @@ export class CallsClient {
 
 
     /**
-     * Join a Call
-     * Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
+     * Get a Call
+     * Returns a call's title, join policy, host and participant count, and whether the authenticated user may join it without asking the host.
      * 
      * @returns Promise with the API response
      */
-    async joinCall(
+    async getCall(
         
         
         
@@ -511,11 +511,9 @@ export class CallsClient {
         
         
         
-        body: any,
         
-        
-        options: JoinCallStreamingOptions = {}
-    ): Promise<JoinCallResponse> {
+        options: GetCallStreamingOptions = {}
+    ): Promise<GetCallResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -524,21 +522,56 @@ export class CallsClient {
         requiredAuthTypes.push('OAuth2UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'joinCall');
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'getCall');
         
 
         // Normalize options to handle both camelCase and original API parameter names
         
-        const normalizedOptions = options || {};
+        const paramMappings: Record<string, string> = {
+            
+            
+            'call.fields': 'callFields',
+            
+            
+            
+            
+            
+            'user.fields': 'userFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
         
 
         // Destructure options (exclude path parameters, they're already function params)
         
-        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
+        const {
+            
+            
+            callFields = [],
+            
+            
+            
+            expansions = [],
+            
+            
+            
+            userFields = [],
+            
+            
+            
+            headers = {},
+            signal,
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
         
 
         // Build the path with path parameters
-        let path = '/2/calls/{id}/join';
+        let path = '/2/calls/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -547,6 +580,42 @@ export class CallsClient {
 
         // Build query parameters
         const params = new URLSearchParams();
+        
+        
+        
+        
+        
+        if (callFields !== undefined && callFields.length > 0) {
+            
+            params.append('call.fields', callFields.join(','));
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        if (expansions !== undefined && expansions.length > 0) {
+            
+            params.append('expansions', expansions.join(','));
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            params.append('user.fields', userFields.join(','));
+            
+        }
+        
+        
         
 
         // Prepare request options
@@ -557,14 +626,18 @@ export class CallsClient {
             },
             signal: signal,
             
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
             
             security: [
                 
                 {
                     
-                    'OAuth2UserToken': ['calls.join'],
+                    'OAuth2UserToken': ['calls.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
                     
                 }
                 
@@ -574,8 +647,8 @@ export class CallsClient {
         };
 
         // Make the request
-        return this.client.request<JoinCallResponse>(
-            'POST',
+        return this.client.request<GetCallResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1027,12 +1100,12 @@ export class CallsClient {
 
 
     /**
-     * Get a Call
-     * Returns a call's title, join policy, host and participant count, and whether the authenticated user may join it without asking the host.
+     * Leave a Call
+     * Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.
      * 
      * @returns Promise with the API response
      */
-    async getCall(
+    async leaveCall(
         
         
         
@@ -1044,8 +1117,8 @@ export class CallsClient {
         
         
         
-        options: GetCallStreamingOptions = {}
-    ): Promise<GetCallResponse> {
+        options: LeaveCallStreamingOptions = {}
+    ): Promise<LeaveCallResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1054,56 +1127,21 @@ export class CallsClient {
         requiredAuthTypes.push('OAuth2UserToken');
         
         
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'getCall');
+        this.client.validateAuthentication(requiredAuthTypes, 'leaveCall');
         
 
         // Normalize options to handle both camelCase and original API parameter names
         
-        const paramMappings: Record<string, string> = {
-            
-            
-            'call.fields': 'callFields',
-            
-            
-            
-            
-            
-            'user.fields': 'userFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        const normalizedOptions = options || {};
         
 
         // Destructure options (exclude path parameters, they're already function params)
         
-        const {
-            
-            
-            callFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            userFields = [],
-            
-            
-            
-            headers = {},
-            signal,
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
+        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
         
 
         // Build the path with path parameters
-        let path = '/2/calls/{id}';
+        let path = '/2/calls/{id}/leave';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1112,42 +1150,6 @@ export class CallsClient {
 
         // Build query parameters
         const params = new URLSearchParams();
-        
-        
-        
-        
-        
-        if (callFields !== undefined && callFields.length > 0) {
-            
-            params.append('call.fields', callFields.join(','));
-            
-        }
-        
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            params.append('expansions', expansions.join(','));
-            
-        }
-        
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            params.append('user.fields', userFields.join(','));
-            
-        }
-        
-        
         
 
         // Prepare request options
@@ -1163,13 +1165,7 @@ export class CallsClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['calls.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
+                    'OAuth2UserToken': ['calls.join'],
                     
                 }
                 
@@ -1179,8 +1175,8 @@ export class CallsClient {
         };
 
         // Make the request
-        return this.client.request<GetCallResponse>(
-            'GET',
+        return this.client.request<LeaveCallResponse>(
+            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1607,12 +1603,12 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
     /**
-     * Leave a Call
-     * Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.
+     * Join a Call
+     * Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
      * 
      * @returns Promise with the API response
      */
-    async leaveCall(
+    async joinCall(
         
         
         
@@ -1623,9 +1619,11 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
+        body: any,
         
-        options: LeaveCallStreamingOptions = {}
-    ): Promise<LeaveCallResponse> {
+        
+        options: JoinCallStreamingOptions = {}
+    ): Promise<JoinCallResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1634,7 +1632,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
         requiredAuthTypes.push('OAuth2UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'leaveCall');
+        this.client.validateAuthentication(requiredAuthTypes, 'joinCall');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -1648,7 +1646,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
 
         // Build the path with path parameters
-        let path = '/2/calls/{id}/leave';
+        let path = '/2/calls/{id}/join';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1667,6 +1665,8 @@ When both are provided, `start_time` must be earlier than `end_time`.
             },
             signal: signal,
             
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
             
             security: [
                 
@@ -1682,7 +1682,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
         };
 
         // Make the request
-        return this.client.request<LeaveCallResponse>(
+        return this.client.request<JoinCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

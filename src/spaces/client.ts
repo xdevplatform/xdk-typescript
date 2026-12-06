@@ -16,13 +16,13 @@ GetByIdsResponse,
 
 GetByCreatorIdsResponse,
 
-GetBuyersResponse,
+GetByIdResponse,
 
 GetPostsResponse,
 
 SearchResponse,
 
-GetByIdResponse,
+GetBuyersResponse,
 } from './models.js';
 
 
@@ -105,22 +105,22 @@ export interface GetByCreatorIdsOptions {
 
 
 /**
- * Options for getBuyers method
+ * Options for getById method
  * 
  * @public
  */
-export interface GetBuyersOptions {
+export interface GetByIdOptions {
     
     
-    /** max_results 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
+    /** A comma separated list of Space fields to display. 
+     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
+    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
     
     
     
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
     
     
     
@@ -130,15 +130,9 @@ export interface GetBuyersOptions {
     
     
     
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    
-    
-    
-    /** A comma separated list of Post fields to display. 
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of Topic fields to display. 
+     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
+    topicFields?: Array<"description" | "id" | "name">;
     
     
     
@@ -264,22 +258,22 @@ export interface SearchOptions {
 
 
 /**
- * Options for getById method
+ * Options for getBuyers method
  * 
  * @public
  */
-export interface GetByIdOptions {
+export interface GetBuyersOptions {
     
     
-    /** A comma separated list of Space fields to display. 
-     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
-    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
+    /** max_results 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
     
     
     
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
     
     
     
@@ -289,9 +283,15 @@ export interface GetByIdOptions {
     
     
     
-    /** A comma separated list of Topic fields to display. 
-     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
-    topicFields?: Array<"description" | "id" | "name">;
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    
+    
+    
+    /** A comma separated list of Post fields to display. 
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     
     
     
@@ -535,7 +535,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'space.read', 'tweet.read'],
+                    'OAuth2UserToken': ['space.read', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -744,7 +744,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['space.read', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'space.read', 'tweet.read'],
                     
                 },
                 
@@ -770,8 +770,8 @@ export class SpacesClient {
 
 
   /**
-   * Get Space Ticket Buyers
-   * Retrieves a list of Users who purchased tickets to a specific Space by its ID.
+   * Get Space by ID
+   * Retrieves details of a specific Space by its ID.
 
 
    * @param id id
@@ -779,10 +779,10 @@ export class SpacesClient {
 
 
 
-   * @returns {Promise<GetBuyersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getBuyers(
+    getById(
         
         
         id: string,
@@ -791,11 +791,11 @@ export class SpacesClient {
         
         
         
-        options: GetBuyersOptions & { requestOptions: { raw: true } }
+        options: GetByIdOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getBuyers(
+    getById(
         
         
         id: string,
@@ -804,11 +804,11 @@ export class SpacesClient {
         
         
         
-        options?: GetBuyersOptions
+        options?: GetByIdOptions
         
-    ): Promise<GetBuyersResponse>;
+    ): Promise<GetByIdResponse>;
     // Implementation
-    async getBuyers(
+    async getById(
         
         
         
@@ -821,20 +821,18 @@ export class SpacesClient {
         
         
         
-        options: GetBuyersOptions = {}
+        options: GetByIdOptions = {}
         
-    ): Promise<GetBuyersResponse | Response> {
+    ): Promise<GetByIdResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'max_results': 'maxResults',
+            'space.fields': 'spaceFields',
             
             
-            
-            'pagination_token': 'paginationToken',
             
             
             
@@ -842,9 +840,7 @@ export class SpacesClient {
             
             
             
-            
-            
-            'post.fields': 'postFields',
+            'topic.fields': 'topicFields',
             
             
         };
@@ -855,15 +851,7 @@ export class SpacesClient {
         const {
             
             
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            userFields = [],
+            spaceFields = [],
             
             
             
@@ -871,7 +859,11 @@ export class SpacesClient {
             
             
             
-            postFields = [],
+            userFields = [],
+            
+            
+            
+            topicFields = [],
             
             
             
@@ -880,7 +872,7 @@ export class SpacesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/spaces/{id}/buyers';
+        let path = '/2/spaces/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -893,32 +885,10 @@ export class SpacesClient {
         
         
         
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
+        if (spaceFields !== undefined && spaceFields.length > 0) {
             
             
-            params.append('user.fields', normalizeFields(userFields).join(','));
+            params.append('space.fields', normalizeFields(spaceFields).join(','));
             
             
         }
@@ -941,10 +911,23 @@ export class SpacesClient {
         
         
         
-        if (postFields !== undefined && postFields.length > 0) {
+        if (userFields !== undefined && userFields.length > 0) {
             
             
-            params.append('post.fields', normalizeFields(postFields).join(','));
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (topicFields !== undefined && topicFields.length > 0) {
+            
+            
+            params.append('topic.fields', normalizeFields(topicFields).join(','));
             
             
         }
@@ -961,7 +944,13 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'space.read', 'users.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'space.read'],
+                    
+                },
+                
+                {
+                    
+                    'BearerToken': [],
                     
                 }
                 
@@ -972,7 +961,7 @@ export class SpacesClient {
             
         };
 
-        return this.client.request<GetBuyersResponse>(
+        return this.client.request<GetByIdResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1235,7 +1224,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['space.read', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['tweet.read', 'space.read', 'users.read'],
                     
                 },
                 
@@ -1504,8 +1493,8 @@ export class SpacesClient {
 
 
   /**
-   * Get Space by ID
-   * Retrieves details of a specific Space by its ID.
+   * Get Space Ticket Buyers
+   * Retrieves a list of Users who purchased tickets to a specific Space by its ID.
 
 
    * @param id id
@@ -1513,10 +1502,10 @@ export class SpacesClient {
 
 
 
-   * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetBuyersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getById(
+    getBuyers(
         
         
         id: string,
@@ -1525,11 +1514,11 @@ export class SpacesClient {
         
         
         
-        options: GetByIdOptions & { requestOptions: { raw: true } }
+        options: GetBuyersOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getById(
+    getBuyers(
         
         
         id: string,
@@ -1538,11 +1527,11 @@ export class SpacesClient {
         
         
         
-        options?: GetByIdOptions
+        options?: GetBuyersOptions
         
-    ): Promise<GetByIdResponse>;
+    ): Promise<GetBuyersResponse>;
     // Implementation
-    async getById(
+    async getBuyers(
         
         
         
@@ -1555,18 +1544,20 @@ export class SpacesClient {
         
         
         
-        options: GetByIdOptions = {}
+        options: GetBuyersOptions = {}
         
-    ): Promise<GetByIdResponse | Response> {
+    ): Promise<GetBuyersResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'space.fields': 'spaceFields',
+            'max_results': 'maxResults',
             
             
+            
+            'pagination_token': 'paginationToken',
             
             
             
@@ -1574,7 +1565,9 @@ export class SpacesClient {
             
             
             
-            'topic.fields': 'topicFields',
+            
+            
+            'post.fields': 'postFields',
             
             
         };
@@ -1585,11 +1578,11 @@ export class SpacesClient {
         const {
             
             
-            spaceFields = [],
+            maxResults = undefined,
             
             
             
-            expansions = [],
+            paginationToken = undefined,
             
             
             
@@ -1597,7 +1590,11 @@ export class SpacesClient {
             
             
             
-            topicFields = [],
+            expansions = [],
+            
+            
+            
+            postFields = [],
             
             
             
@@ -1606,7 +1603,7 @@ export class SpacesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/spaces/{id}';
+        let path = '/2/spaces/{id}/buyers';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1619,10 +1616,32 @@ export class SpacesClient {
         
         
         
-        if (spaceFields !== undefined && spaceFields.length > 0) {
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
             
             
-            params.append('space.fields', normalizeFields(spaceFields).join(','));
+            params.append('user.fields', normalizeFields(userFields).join(','));
             
             
         }
@@ -1645,23 +1664,10 @@ export class SpacesClient {
         
         
         
-        if (userFields !== undefined && userFields.length > 0) {
+        if (postFields !== undefined && postFields.length > 0) {
             
             
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (topicFields !== undefined && topicFields.length > 0) {
-            
-            
-            params.append('topic.fields', normalizeFields(topicFields).join(','));
+            params.append('post.fields', normalizeFields(postFields).join(','));
             
             
         }
@@ -1678,13 +1684,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['space.read', 'users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
+                    'OAuth2UserToken': ['tweet.read', 'space.read', 'users.read'],
                     
                 }
                 
@@ -1695,7 +1695,7 @@ export class SpacesClient {
             
         };
 
-        return this.client.request<GetByIdResponse>(
+        return this.client.request<GetBuyersResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

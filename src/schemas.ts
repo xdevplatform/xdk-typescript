@@ -341,6 +341,21 @@ export interface AddConversationKeysActionSignaturesMessageEventSignatureMessage
 
 
 /**
+ * Schema type for AddConversationKeysConnectedAppConversationKeys
+ *
+ * @public
+ */
+export interface AddConversationKeysConnectedAppConversationKeys {
+  /** Conversation key encrypted with this connected app's public key. */
+  encryptedConversationKey: string;
+  /** Version of the connected app's public key used for encryption. */
+  publicKeyVersion: string;
+  /** Owner user ID of the connected app. */
+  userId: string;
+}
+
+
+/**
  * Schema type for AddConversationKeysConversationParticipantKeys
  *
  * @public
@@ -365,6 +380,8 @@ export interface AddConversationKeysRequest {
   actionSignatures?: Array<AddConversationKeysActionSignatures>;
   /** Base64-encoded key rotation payload for ratchet tree key management. */
   base64EncodedKeyRotation?: string;
+  /** Encrypted conversation keys for connected apps. */
+  connectedAppConversationKeys?: Array<AddConversationKeysConnectedAppConversationKeys>;
   /** Version of the conversation encryption key (typically a timestamp in milliseconds). */
   conversationKeyVersion: string;
   /** Encrypted conversation keys for each participant. */
@@ -9662,6 +9679,12 @@ export interface ProfileUpdateActivityResponsePayload {
  * @public
  */
 export interface PublicKey {
+  /** Connected third-party apps authorized for this user's X Chat key. */
+  connectedApps?: PublicKeyConnectedApps;
+  /** Signature over the connected apps list. */
+  connectedAppsBindingSignature?: string;
+  /** Version of the connected apps list. */
+  connectedAppsVersion?: string;
   identityPublicKeySignature?: string;
   juiceboxConfig?: Record<string, any>;
   publicKey?: string;
@@ -9670,6 +9693,14 @@ export interface PublicKey {
   /** ID of the user the key belongs to. Returned by Get Public Keys for Multiple Users. */
   userId?: string;
 }
+
+
+/**
+ * Connected third-party apps authorized for this user's X Chat key.
+ *
+ * @public
+ */
+export type PublicKeyConnectedApps = Array<{ clientAppId?: string | null; identityPublicKeySignature?: string | null; ownerId?: string | null; publicKey?: string | null; publicKeyVersion?: string | null; signingPublicKey?: string | null; }>;
 
 
 /**

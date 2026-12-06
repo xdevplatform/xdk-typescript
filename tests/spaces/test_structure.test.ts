@@ -112,12 +112,12 @@ describe('SpacesClient Structure', () => {
   
 
   
-  it('should have getBuyers method with correct signature', () => {
+  it('should have getById method with correct signature', () => {
     // Check method exists
-    expect(SpacesClient.prototype).toHaveProperty('getBuyers');
+    expect(SpacesClient.prototype).toHaveProperty('getById');
     
     // Check method is callable
-    const method = spacesClient.getBuyers;
+    const method = spacesClient.getById;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -143,31 +143,13 @@ describe('SpacesClient Structure', () => {
     }
   });
 
-  it('should have getBuyers method with return type annotation', () => {
-    const method = spacesClient.getBuyers;
+  it('should have getById method with return type annotation', () => {
+    const method = spacesClient.getById;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
-  
-  it('should have getBuyers method with pagination parameters', () => {
-    const method = spacesClient.getBuyers;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
   
 
   
@@ -271,12 +253,12 @@ describe('SpacesClient Structure', () => {
   
 
   
-  it('should have getById method with correct signature', () => {
+  it('should have getBuyers method with correct signature', () => {
     // Check method exists
-    expect(SpacesClient.prototype).toHaveProperty('getById');
+    expect(SpacesClient.prototype).toHaveProperty('getBuyers');
     
     // Check method is callable
-    const method = spacesClient.getById;
+    const method = spacesClient.getBuyers;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -302,13 +284,31 @@ describe('SpacesClient Structure', () => {
     }
   });
 
-  it('should have getById method with return type annotation', () => {
-    const method = spacesClient.getById;
+  it('should have getBuyers method with return type annotation', () => {
+    const method = spacesClient.getBuyers;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
+  
+  it('should have getBuyers method with pagination parameters', () => {
+    const method = spacesClient.getBuyers;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
   
 
   
@@ -320,13 +320,13 @@ describe('SpacesClient Structure', () => {
       
       'getByCreatorIds',
       
-      'getBuyers',
+      'getById',
       
       'getPosts',
       
       'search',
       
-      'getById',
+      'getBuyers',
       
     ];
 

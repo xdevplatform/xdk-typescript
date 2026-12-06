@@ -21,7 +21,7 @@ import {
 
 
 
-  GetBuyersResponse,
+  GetByIdResponse,
 
 
 
@@ -33,7 +33,7 @@ import {
 
 
 
-  GetByIdResponse,
+  GetBuyersResponse,
 
 } from './models.js';
 
@@ -140,22 +140,22 @@ export interface GetByCreatorIdsStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getBuyers method
+ * Options for getById method
  * 
  * @public
  */
-export interface GetBuyersStreamingOptions {
+export interface GetByIdStreamingOptions {
     
     
-    /** max_results 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
+    /** A comma separated list of Space fields to display. 
+     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
+    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
     
     
     
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
     
     
     
@@ -165,15 +165,9 @@ export interface GetBuyersStreamingOptions {
     
     
     
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    
-    
-    
-    /** A comma separated list of Post fields to display. 
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of Topic fields to display. 
+     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
+    topicFields?: Array<"description" | "id" | "name">;
     
     
     
@@ -335,22 +329,22 @@ export interface SearchStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getById method
+ * Options for getBuyers method
  * 
  * @public
  */
-export interface GetByIdStreamingOptions {
+export interface GetBuyersStreamingOptions {
     
     
-    /** A comma separated list of Space fields to display. 
-     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
-    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
+    /** max_results 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
     
     
     
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
     
     
     
@@ -360,9 +354,15 @@ export interface GetByIdStreamingOptions {
     
     
     
-    /** A comma separated list of Topic fields to display. 
-     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
-    topicFields?: Array<"description" | "id" | "name">;
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    
+    
+    
+    /** A comma separated list of Post fields to display. 
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     
     
     
@@ -607,7 +607,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'space.read', 'tweet.read'],
+                    'OAuth2UserToken': ['space.read', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -797,7 +797,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['space.read', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'space.read', 'tweet.read'],
                     
                 },
                 
@@ -823,12 +823,12 @@ export class SpacesClient {
 
 
     /**
-     * Get Space Ticket Buyers
-     * Retrieves a list of Users who purchased tickets to a specific Space by its ID.
+     * Get Space by ID
+     * Retrieves details of a specific Space by its ID.
      * 
      * @returns Promise with the API response
      */
-    async getBuyers(
+    async getById(
         
         
         
@@ -840,8 +840,8 @@ export class SpacesClient {
         
         
         
-        options: GetBuyersStreamingOptions = {}
-    ): Promise<GetBuyersResponse> {
+        options: GetByIdStreamingOptions = {}
+    ): Promise<GetByIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -850,7 +850,11 @@ export class SpacesClient {
         requiredAuthTypes.push('OAuth2UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'getBuyers');
+        
+        requiredAuthTypes.push('BearerToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'getById');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -858,11 +862,9 @@ export class SpacesClient {
         const paramMappings: Record<string, string> = {
             
             
-            'max_results': 'maxResults',
+            'space.fields': 'spaceFields',
             
             
-            
-            'pagination_token': 'paginationToken',
             
             
             
@@ -870,9 +872,7 @@ export class SpacesClient {
             
             
             
-            
-            
-            'post.fields': 'postFields',
+            'topic.fields': 'topicFields',
             
             
         };
@@ -884,15 +884,7 @@ export class SpacesClient {
         const {
             
             
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            userFields = [],
+            spaceFields = [],
             
             
             
@@ -900,7 +892,11 @@ export class SpacesClient {
             
             
             
-            postFields = [],
+            userFields = [],
+            
+            
+            
+            topicFields = [],
             
             
             
@@ -911,7 +907,7 @@ export class SpacesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/spaces/{id}/buyers';
+        let path = '/2/spaces/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -925,33 +921,9 @@ export class SpacesClient {
         
         
         
-        if (maxResults !== undefined) {
+        if (spaceFields !== undefined && spaceFields.length > 0) {
             
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            params.append('user.fields', userFields.join(','));
+            params.append('space.fields', spaceFields.join(','));
             
         }
         
@@ -973,9 +945,21 @@ export class SpacesClient {
         
         
         
-        if (postFields !== undefined && postFields.length > 0) {
+        if (userFields !== undefined && userFields.length > 0) {
             
-            params.append('post.fields', postFields.join(','));
+            params.append('user.fields', userFields.join(','));
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        if (topicFields !== undefined && topicFields.length > 0) {
+            
+            params.append('topic.fields', topicFields.join(','));
             
         }
         
@@ -995,7 +979,13 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'space.read', 'users.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'space.read'],
+                    
+                },
+                
+                {
+                    
+                    'BearerToken': [],
                     
                 }
                 
@@ -1005,7 +995,7 @@ export class SpacesClient {
         };
 
         // Make the request
-        return this.client.request<GetBuyersResponse>(
+        return this.client.request<GetByIdResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1251,7 +1241,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['space.read', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['tweet.read', 'space.read', 'users.read'],
                     
                 },
                 
@@ -1505,12 +1495,12 @@ export class SpacesClient {
 
 
     /**
-     * Get Space by ID
-     * Retrieves details of a specific Space by its ID.
+     * Get Space Ticket Buyers
+     * Retrieves a list of Users who purchased tickets to a specific Space by its ID.
      * 
      * @returns Promise with the API response
      */
-    async getById(
+    async getBuyers(
         
         
         
@@ -1522,8 +1512,8 @@ export class SpacesClient {
         
         
         
-        options: GetByIdStreamingOptions = {}
-    ): Promise<GetByIdResponse> {
+        options: GetBuyersStreamingOptions = {}
+    ): Promise<GetBuyersResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1532,11 +1522,7 @@ export class SpacesClient {
         requiredAuthTypes.push('OAuth2UserToken');
         
         
-        
-        requiredAuthTypes.push('BearerToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'getById');
+        this.client.validateAuthentication(requiredAuthTypes, 'getBuyers');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -1544,9 +1530,11 @@ export class SpacesClient {
         const paramMappings: Record<string, string> = {
             
             
-            'space.fields': 'spaceFields',
+            'max_results': 'maxResults',
             
             
+            
+            'pagination_token': 'paginationToken',
             
             
             
@@ -1554,7 +1542,9 @@ export class SpacesClient {
             
             
             
-            'topic.fields': 'topicFields',
+            
+            
+            'post.fields': 'postFields',
             
             
         };
@@ -1566,11 +1556,11 @@ export class SpacesClient {
         const {
             
             
-            spaceFields = [],
+            maxResults = undefined,
             
             
             
-            expansions = [],
+            paginationToken = undefined,
             
             
             
@@ -1578,7 +1568,11 @@ export class SpacesClient {
             
             
             
-            topicFields = [],
+            expansions = [],
+            
+            
+            
+            postFields = [],
             
             
             
@@ -1589,7 +1583,7 @@ export class SpacesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/spaces/{id}';
+        let path = '/2/spaces/{id}/buyers';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1603,9 +1597,9 @@ export class SpacesClient {
         
         
         
-        if (spaceFields !== undefined && spaceFields.length > 0) {
+        if (maxResults !== undefined) {
             
-            params.append('space.fields', spaceFields.join(','));
+            params.append('max_results', String(maxResults));
             
         }
         
@@ -1615,9 +1609,9 @@ export class SpacesClient {
         
         
         
-        if (expansions !== undefined && expansions.length > 0) {
+        if (paginationToken !== undefined) {
             
-            params.append('expansions', expansions.join(','));
+            params.append('pagination_token', String(paginationToken));
             
         }
         
@@ -1639,9 +1633,21 @@ export class SpacesClient {
         
         
         
-        if (topicFields !== undefined && topicFields.length > 0) {
+        if (expansions !== undefined && expansions.length > 0) {
             
-            params.append('topic.fields', topicFields.join(','));
+            params.append('expansions', expansions.join(','));
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        if (postFields !== undefined && postFields.length > 0) {
+            
+            params.append('post.fields', postFields.join(','));
             
         }
         
@@ -1661,13 +1667,7 @@ export class SpacesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['space.read', 'users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
+                    'OAuth2UserToken': ['tweet.read', 'space.read', 'users.read'],
                     
                 }
                 
@@ -1677,7 +1677,7 @@ export class SpacesClient {
         };
 
         // Make the request
-        return this.client.request<GetByIdResponse>(
+        return this.client.request<GetBuyersResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

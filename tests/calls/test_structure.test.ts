@@ -30,12 +30,12 @@ describe('CallsClient Structure', () => {
 
   
   
-  it('should have joinCall method with correct signature', () => {
+  it('should have getCall method with correct signature', () => {
     // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('joinCall');
+    expect(CallsClient.prototype).toHaveProperty('getCall');
     
     // Check method is callable
-    const method = callsClient.joinCall;
+    const method = callsClient.getCall;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -61,8 +61,8 @@ describe('CallsClient Structure', () => {
     }
   });
 
-  it('should have joinCall method with return type annotation', () => {
-    const method = callsClient.joinCall;
+  it('should have getCall method with return type annotation', () => {
+    const method = callsClient.getCall;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -194,12 +194,12 @@ describe('CallsClient Structure', () => {
   
 
   
-  it('should have getCall method with correct signature', () => {
+  it('should have leaveCall method with correct signature', () => {
     // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('getCall');
+    expect(CallsClient.prototype).toHaveProperty('leaveCall');
     
     // Check method is callable
-    const method = callsClient.getCall;
+    const method = callsClient.leaveCall;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -225,8 +225,8 @@ describe('CallsClient Structure', () => {
     }
   });
 
-  it('should have getCall method with return type annotation', () => {
-    const method = callsClient.getCall;
+  it('should have leaveCall method with return type annotation', () => {
+    const method = callsClient.leaveCall;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -352,12 +352,12 @@ describe('CallsClient Structure', () => {
   
 
   
-  it('should have leaveCall method with correct signature', () => {
+  it('should have joinCall method with correct signature', () => {
     // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('leaveCall');
+    expect(CallsClient.prototype).toHaveProperty('joinCall');
     
     // Check method is callable
-    const method = callsClient.leaveCall;
+    const method = callsClient.joinCall;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -383,8 +383,8 @@ describe('CallsClient Structure', () => {
     }
   });
 
-  it('should have leaveCall method with return type annotation', () => {
-    const method = callsClient.leaveCall;
+  it('should have joinCall method with return type annotation', () => {
+    const method = callsClient.joinCall;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -438,7 +438,7 @@ describe('CallsClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'joinCall',
+      'getCall',
       
       'getScheduledCall',
       
@@ -446,7 +446,7 @@ describe('CallsClient Structure', () => {
       
       'cancelScheduledCall',
       
-      'getCall',
+      'leaveCall',
       
       'createCall',
       
@@ -454,7 +454,7 @@ describe('CallsClient Structure', () => {
       
       'scheduleCall',
       
-      'leaveCall',
+      'joinCall',
       
       'respondToScheduledCall',
       

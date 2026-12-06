@@ -30,12 +30,12 @@ describe('TrendsClient Structure', () => {
 
   
   
-  it('should have getPersonalized method with correct signature', () => {
+  it('should have getByWoeid method with correct signature', () => {
     // Check method exists
-    expect(TrendsClient.prototype).toHaveProperty('getPersonalized');
+    expect(TrendsClient.prototype).toHaveProperty('getByWoeid');
     
     // Check method is callable
-    const method = trendsClient.getPersonalized;
+    const method = trendsClient.getByWoeid;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -45,6 +45,8 @@ describe('TrendsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'woeid',
       
     ];
     
@@ -59,8 +61,8 @@ describe('TrendsClient Structure', () => {
     }
   });
 
-  it('should have getPersonalized method with return type annotation', () => {
-    const method = trendsClient.getPersonalized;
+  it('should have getByWoeid method with return type annotation', () => {
+    const method = trendsClient.getByWoeid;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -108,12 +110,12 @@ describe('TrendsClient Structure', () => {
   
 
   
-  it('should have getByWoeid method with correct signature', () => {
+  it('should have getPersonalized method with correct signature', () => {
     // Check method exists
-    expect(TrendsClient.prototype).toHaveProperty('getByWoeid');
+    expect(TrendsClient.prototype).toHaveProperty('getPersonalized');
     
     // Check method is callable
-    const method = trendsClient.getByWoeid;
+    const method = trendsClient.getPersonalized;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -123,8 +125,6 @@ describe('TrendsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'woeid',
       
     ];
     
@@ -139,8 +139,8 @@ describe('TrendsClient Structure', () => {
     }
   });
 
-  it('should have getByWoeid method with return type annotation', () => {
-    const method = trendsClient.getByWoeid;
+  it('should have getPersonalized method with return type annotation', () => {
+    const method = trendsClient.getPersonalized;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -153,11 +153,11 @@ describe('TrendsClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'getPersonalized',
+      'getByWoeid',
       
       'getLocations',
       
-      'getByWoeid',
+      'getPersonalized',
       
     ];
 
