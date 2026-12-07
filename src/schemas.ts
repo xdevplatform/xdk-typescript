@@ -315,13 +315,14 @@ export interface AddConversationKeysActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -337,6 +338,25 @@ export interface AddConversationKeysActionSignaturesMessageEventSignatureMessage
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 

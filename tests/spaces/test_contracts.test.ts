@@ -54,7 +54,7 @@ describe('SpacesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for getPosts', async () => {
+  it('should have correct request structure for search', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -86,7 +86,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      'test_query',
       
       
       ];
@@ -95,7 +95,7 @@ describe('SpacesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (spacesClient as any)['getPosts'];
+      const method = (spacesClient as any)['search'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -107,7 +107,7 @@ describe('SpacesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/spaces/{id}/tweets';
+      const expectedPath = '/2/spaces/search';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -120,7 +120,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for getPosts', async () => {
+  it('should handle required parameters correctly for search', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -139,7 +139,7 @@ describe('SpacesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (spacesClient as any)['getPosts'];
+      const method = (spacesClient as any)['search'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -147,7 +147,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      'test_query',
       
       
       ];
@@ -164,7 +164,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for getPosts', async () => {
+  it('should validate response structure for search', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -195,13 +195,13 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      'test_query',
       
       
       ];
       const options: any = {};
 
-      const method = (spacesClient as any)['getPosts'];
+      const method = (spacesClient as any)['search'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -218,9 +218,9 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for getPosts', async () => {
+  it('should execute real TCP loopback roundtrip for search', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"article\":{},\"article_title\":{},\"attachments\":{},\"author_id\":\"test_value\",\"card_uri\":\"test_value\",\"community_id\":\"test_value\",\"context_annotations\":[{\"domain\":{\"id\":\"test_value\",\"name\":\"test_value\"},\"entity\":{\"id\":\"test_value\",\"name\":\"test_value\"}}],\"conversation_id\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"display_text_range\":[1],\"edit_controls\":{},\"edit_history_post_ids\":[\"test_value\"],\"entities\":{},\"geo\":{},\"id\":\"1234567890\",\"in_reply_to_user_id\":\"test_value\",\"lang\":\"test_value\",\"matched_media_notes\":[{}],\"media_metadata\":[{}],\"non_public_metrics\":{},\"note_post\":{\"text\":\"Hello from XDK!\"},\"note_request_suggestions\":[{}],\"organic_metrics\":{},\"paid_partnership\":true,\"possibly_sensitive\":true,\"promoted_metrics\":{},\"public_metrics\":{\"bookmark_count\":1,\"impression_count\":1,\"like_count\":1,\"quote_count\":1,\"reply_count\":1,\"repost_count\":1},\"referenced_posts\":[{\"id\":\"1234567890\",\"type\":\"retweeted\"}],\"reply_settings\":\"test_value\",\"scopes\":{\"followers\":true},\"source\":\"test_value\",\"suggested_source_links\":[\"test_value\"],\"suggested_source_links_with_counts\":[{}],\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\",\"withheld\":{\"copyright\":true,\"country_codes\":[\"test_value\"]}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -231,9 +231,9 @@ describe('SpacesClient Contracts', () => {
       
       
       
-      'test_id',
       
       
+      'test_query',
       
       
       
@@ -242,7 +242,7 @@ describe('SpacesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackSpaces as any)['getPosts'];
+    const method = (loopbackSpaces as any)['search'];
     const result = await method.apply(loopbackSpaces, callArgs);
     expect(result).toBeDefined();
 
@@ -257,7 +257,7 @@ describe('SpacesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for getBuyers', async () => {
+  it('should have correct request structure for getByCreatorIds', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -289,7 +289,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      ['test_item'],
       
       
       ];
@@ -298,7 +298,7 @@ describe('SpacesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (spacesClient as any)['getBuyers'];
+      const method = (spacesClient as any)['getByCreatorIds'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -310,7 +310,7 @@ describe('SpacesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/spaces/{id}/buyers';
+      const expectedPath = '/2/spaces/by/creator_ids';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -323,7 +323,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for getBuyers', async () => {
+  it('should handle required parameters correctly for getByCreatorIds', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -342,7 +342,7 @@ describe('SpacesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (spacesClient as any)['getBuyers'];
+      const method = (spacesClient as any)['getByCreatorIds'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -350,7 +350,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      ['test_item'],
       
       
       ];
@@ -367,7 +367,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for getBuyers', async () => {
+  it('should validate response structure for getByCreatorIds', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -398,13 +398,13 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_id',
+      ['test_item'],
       
       
       ];
       const options: any = {};
 
-      const method = (spacesClient as any)['getBuyers'];
+      const method = (spacesClient as any)['getByCreatorIds'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -421,9 +421,9 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for getBuyers', async () => {
+  it('should execute real TCP loopback roundtrip for getByCreatorIds', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"active_follower_count\":1,\"affiliation\":{},\"confirmed_email\":\"test_value\",\"connection_status\":[\"blocking\"],\"created_at\":\"2025-01-15T12:00:00.000Z\",\"description\":\"test_value\",\"entities\":{},\"id\":\"1234567890\",\"is_identity_verified\":true,\"location\":\"test_value\",\"most_recent_post_id\":\"test_value\",\"name\":\"test_value\",\"org_only\":true,\"parody\":true,\"pinned_post_id\":\"test_value\",\"profile_banner_url\":\"test_value\",\"profile_image_url\":\"test_value\",\"protected\":true,\"public_metrics\":{\"followers_count\":1,\"following_count\":1,\"listed_count\":1,\"post_count\":1},\"receives_your_chat\":\"test_value\",\"receives_your_dm\":true,\"subscriber_count\":1,\"subscribes_to_you\":true,\"subscription\":{\"subscribes_to_you\":true},\"subscription_type\":\"test_value\",\"url\":\"test_value\",\"username\":\"XDevelopers\",\"verified\":true,\"verified_followers_count\":1,\"verified_type\":\"test_value\",\"withheld\":{}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -434,9 +434,9 @@ describe('SpacesClient Contracts', () => {
       
       
       
-      'test_id',
       
       
+      ['test_item'],
       
       
       
@@ -445,7 +445,7 @@ describe('SpacesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackSpaces as any)['getBuyers'];
+    const method = (loopbackSpaces as any)['getByCreatorIds'];
     const result = await method.apply(loopbackSpaces, callArgs);
     expect(result).toBeDefined();
 
@@ -663,7 +663,7 @@ describe('SpacesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for search', async () => {
+  it('should have correct request structure for getBuyers', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -695,7 +695,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_query',
+      'test_id',
       
       
       ];
@@ -704,7 +704,7 @@ describe('SpacesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (spacesClient as any)['search'];
+      const method = (spacesClient as any)['getBuyers'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -716,7 +716,7 @@ describe('SpacesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/spaces/search';
+      const expectedPath = '/2/spaces/{id}/buyers';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -729,7 +729,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for search', async () => {
+  it('should handle required parameters correctly for getBuyers', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -748,7 +748,7 @@ describe('SpacesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (spacesClient as any)['search'];
+      const method = (spacesClient as any)['getBuyers'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -756,7 +756,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_query',
+      'test_id',
       
       
       ];
@@ -773,7 +773,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for search', async () => {
+  it('should validate response structure for getBuyers', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -804,13 +804,13 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_query',
+      'test_id',
       
       
       ];
       const options: any = {};
 
-      const method = (spacesClient as any)['search'];
+      const method = (spacesClient as any)['getBuyers'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -827,9 +827,9 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for search', async () => {
+  it('should execute real TCP loopback roundtrip for getBuyers', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":[{\"active_follower_count\":1,\"affiliation\":{},\"confirmed_email\":\"test_value\",\"connection_status\":[\"blocking\"],\"created_at\":\"2025-01-15T12:00:00.000Z\",\"description\":\"test_value\",\"entities\":{},\"id\":\"1234567890\",\"is_identity_verified\":true,\"location\":\"test_value\",\"most_recent_post_id\":\"test_value\",\"name\":\"test_value\",\"org_only\":true,\"parody\":true,\"pinned_post_id\":\"test_value\",\"profile_banner_url\":\"test_value\",\"profile_image_url\":\"test_value\",\"protected\":true,\"public_metrics\":{\"followers_count\":1,\"following_count\":1,\"listed_count\":1,\"post_count\":1},\"receives_your_chat\":\"test_value\",\"receives_your_dm\":true,\"subscriber_count\":1,\"subscribes_to_you\":true,\"subscription\":{\"subscribes_to_you\":true},\"subscription_type\":\"test_value\",\"url\":\"test_value\",\"username\":\"XDevelopers\",\"verified\":true,\"verified_followers_count\":1,\"verified_type\":\"test_value\",\"withheld\":{}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -840,9 +840,9 @@ describe('SpacesClient Contracts', () => {
       
       
       
+      'test_id',
       
       
-      'test_query',
       
       
       
@@ -851,7 +851,7 @@ describe('SpacesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackSpaces as any)['search'];
+    const method = (loopbackSpaces as any)['getBuyers'];
     const result = await method.apply(loopbackSpaces, callArgs);
     expect(result).toBeDefined();
 
@@ -1069,7 +1069,7 @@ describe('SpacesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for getByCreatorIds', async () => {
+  it('should have correct request structure for getPosts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1101,7 +1101,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      ['test_item'],
+      'test_id',
       
       
       ];
@@ -1110,7 +1110,7 @@ describe('SpacesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (spacesClient as any)['getByCreatorIds'];
+      const method = (spacesClient as any)['getPosts'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -1122,7 +1122,7 @@ describe('SpacesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/spaces/by/creator_ids';
+      const expectedPath = '/2/spaces/{id}/tweets';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -1135,7 +1135,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for getByCreatorIds', async () => {
+  it('should handle required parameters correctly for getPosts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1154,7 +1154,7 @@ describe('SpacesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (spacesClient as any)['getByCreatorIds'];
+      const method = (spacesClient as any)['getPosts'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -1162,7 +1162,7 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      ['test_item'],
+      'test_id',
       
       
       ];
@@ -1179,7 +1179,7 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for getByCreatorIds', async () => {
+  it('should validate response structure for getPosts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1210,13 +1210,13 @@ describe('SpacesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      ['test_item'],
+      'test_id',
       
       
       ];
       const options: any = {};
 
-      const method = (spacesClient as any)['getByCreatorIds'];
+      const method = (spacesClient as any)['getPosts'];
       const result = await method.apply(spacesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -1233,9 +1233,9 @@ describe('SpacesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for getByCreatorIds', async () => {
+  it('should execute real TCP loopback roundtrip for getPosts', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":[{\"article\":{},\"article_title\":{},\"attachments\":{},\"author_id\":\"test_value\",\"card_uri\":\"test_value\",\"community_id\":\"test_value\",\"context_annotations\":[{\"domain\":{\"id\":\"test_value\",\"name\":\"test_value\"},\"entity\":{\"id\":\"test_value\",\"name\":\"test_value\"}}],\"conversation_id\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"display_text_range\":[1],\"edit_controls\":{},\"edit_history_post_ids\":[\"test_value\"],\"entities\":{},\"geo\":{},\"id\":\"1234567890\",\"in_reply_to_user_id\":\"test_value\",\"lang\":\"test_value\",\"matched_media_notes\":[{}],\"media_metadata\":[{}],\"non_public_metrics\":{},\"note_post\":{\"text\":\"Hello from XDK!\"},\"note_request_suggestions\":[{}],\"organic_metrics\":{},\"paid_partnership\":true,\"possibly_sensitive\":true,\"promoted_metrics\":{},\"public_metrics\":{\"bookmark_count\":1,\"impression_count\":1,\"like_count\":1,\"quote_count\":1,\"reply_count\":1,\"repost_count\":1},\"referenced_posts\":[{\"id\":\"1234567890\",\"type\":\"retweeted\"}],\"reply_settings\":\"test_value\",\"scopes\":{\"followers\":true},\"source\":\"test_value\",\"suggested_source_links\":[\"test_value\"],\"suggested_source_links_with_counts\":[{}],\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\",\"withheld\":{\"copyright\":true,\"country_codes\":[\"test_value\"]}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -1246,9 +1246,9 @@ describe('SpacesClient Contracts', () => {
       
       
       
+      'test_id',
       
       
-      ['test_item'],
       
       
       
@@ -1257,7 +1257,7 @@ describe('SpacesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackSpaces as any)['getByCreatorIds'];
+    const method = (loopbackSpaces as any)['getPosts'];
     const result = await method.apply(loopbackSpaces, callArgs);
     expect(result).toBeDefined();
 
