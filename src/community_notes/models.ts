@@ -9,36 +9,11 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for delete
- *
- * @public
- */
-export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
-
-
-
-/**
  * Response for searchWritten
  *
  * @public
  */
 export type SearchWrittenResponse = Schemas.SearchCommunityNotesWrittenResponse;
-
-
-/**
- * Request for create
- *
- * @public
- */
-export type CreateRequest = Schemas.CreateCommunityNotesRequest;
-
-
-/**
- * Response for create
- *
- * @public
- */
-export type CreateResponse = Schemas.CreateCommunityNotesResponse;
 
 
 /**
@@ -59,9 +34,34 @@ export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
 
 
 /**
+ * Response for delete
+ *
+ * @public
+ */
+export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
+
+
+
+/**
  * Response for searchEligiblePosts
  *
  * @public
  */
 export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
+
+
+/**
+ * Request for create
+ *
+ * @public
+ */
+export type CreateRequest = Schemas.CreateCommunityNotesRequest;
+
+
+/**
+ * Response for create
+ *
+ * @public
+ */
+export type CreateResponse = Schemas.CreateCommunityNotesResponse;
 

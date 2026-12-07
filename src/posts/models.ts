@@ -7,31 +7,6 @@
 import type * as Schemas from '../schemas.js';
 
 
-/**
- * Request for hideReply
- *
- * @public
- */
-export type HideReplyRequest = Schemas.HidePostsReplyRequest;
-
-
-/**
- * Response for hideReply
- *
- * @public
- */
-export type HideReplyResponse = Schemas.HidePostsReplyResponse;
-
-
-
-/**
- * Response for searchAll
- *
- * @public
- */
-export type SearchAllResponse = Schemas.SearchPostsAllResponse;
-
-
 
 /**
  * Response for searchRecent
@@ -43,11 +18,45 @@ export type SearchRecentResponse = Schemas.SearchPostsRecentResponse;
 
 
 /**
- * Response for getLikingUsers
+ * Response for getByIds
  *
  * @public
  */
-export type GetLikingUsersResponse = Schemas.GetPostsLikingUsersResponse;
+export type GetByIdsResponse = Schemas.GetPostsByIdsResponse;
+
+
+/**
+ * Request for create
+ *
+ * @public
+ */
+export type CreateRequest = Schemas.CreatePostsRequest;
+
+
+/**
+ * Response for create
+ *
+ * @public
+ */
+export type CreateResponse = Schemas.CreatePostsResponse;
+
+
+
+/**
+ * Response for getAnalytics
+ *
+ * @public
+ */
+export type GetAnalyticsResponse = Schemas.GetPostsAnalyticsResponse;
+
+
+
+/**
+ * Response for getCountsAll
+ *
+ * @public
+ */
+export type GetCountsAllResponse = Schemas.GetPostsCountsAllResponse;
 
 
 
@@ -79,6 +88,33 @@ export type GetCountsRecentResponse = Schemas.GetPostsCountsRecentResponse;
 
 
 /**
+ * Response for searchAll
+ *
+ * @public
+ */
+export type SearchAllResponse = Schemas.SearchPostsAllResponse;
+
+
+
+/**
+ * Response for getReposts
+ *
+ * @public
+ */
+export type GetRepostsResponse = Schemas.GetPostsRepostsResponse;
+
+
+
+/**
+ * Response for deletePostDraft
+ *
+ * @public
+ */
+export type DeletePostDraftResponse = Schemas.DeletePostDraftResponse;
+
+
+
+/**
  * Response for getPostDrafts
  *
  * @public
@@ -102,31 +138,29 @@ export type CreatePostDraftRequest = Schemas.CreatePostDraftRequest;
 export type CreatePostDraftResponse = Schemas.CreatePostDraftResponse;
 
 
-
 /**
- * Response for getRepostedBy
+ * Request for hideReply
  *
  * @public
  */
-export type GetRepostedByResponse = Schemas.GetPostsRepostedByResponse;
-
+export type HideReplyRequest = Schemas.HidePostsReplyRequest;
 
 
 /**
- * Response for getAnalytics
+ * Response for hideReply
  *
  * @public
  */
-export type GetAnalyticsResponse = Schemas.GetPostsAnalyticsResponse;
+export type HideReplyResponse = Schemas.HidePostsReplyResponse;
 
 
 
 /**
- * Response for getReposts
+ * Response for getLikingUsers
  *
  * @public
  */
-export type GetRepostsResponse = Schemas.GetPostsRepostsResponse;
+export type GetLikingUsersResponse = Schemas.GetPostsLikingUsersResponse;
 
 
 
@@ -140,43 +174,9 @@ export type GetQuotedResponse = Schemas.GetPostsQuotedPostsResponse;
 
 
 /**
- * Response for getCountsAll
+ * Response for getRepostedBy
  *
  * @public
  */
-export type GetCountsAllResponse = Schemas.GetPostsCountsAllResponse;
-
-
-
-/**
- * Response for getByIds
- *
- * @public
- */
-export type GetByIdsResponse = Schemas.GetPostsByIdsResponse;
-
-
-/**
- * Request for create
- *
- * @public
- */
-export type CreateRequest = Schemas.CreatePostsRequest;
-
-
-/**
- * Response for create
- *
- * @public
- */
-export type CreateResponse = Schemas.CreatePostsResponse;
-
-
-
-/**
- * Response for deletePostDraft
- *
- * @public
- */
-export type DeletePostDraftResponse = Schemas.DeletePostDraftResponse;
+export type GetRepostedByResponse = Schemas.GetPostsRepostedByResponse;
 

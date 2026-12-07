@@ -18,6 +18,63 @@ export type GetCallResponse = Schemas.GetCallResponse;
 
 
 /**
+ * Response for leaveCall
+ *
+ * @public
+ */
+export type LeaveCallResponse = Schemas.LeaveCallResponse;
+
+
+/**
+ * Request for joinCall
+ *
+ * @public
+ */
+export type JoinCallRequest = Schemas.JoinCallRequest;
+
+
+/**
+ * Response for joinCall
+ *
+ * @public
+ */
+export type JoinCallResponse = Schemas.JoinCallResponse;
+
+
+/**
+ * Request for createCall
+ *
+ * @public
+ */
+export type CreateCallRequest = Schemas.CreateCallRequest;
+
+
+/**
+ * Response for createCall
+ *
+ * @public
+ */
+export type CreateCallResponse = Schemas.CreateCallResponse;
+
+
+/**
+ * Request for respondToScheduledCall
+ *
+ * @public
+ */
+export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
+
+
+/**
+ * Response for respondToScheduledCall
+ *
+ * @public
+ */
+export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
+
+
+
+/**
  * Response for getScheduledCall
  *
  * @public
@@ -52,31 +109,6 @@ export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
 
 
 /**
- * Response for leaveCall
- *
- * @public
- */
-export type LeaveCallResponse = Schemas.LeaveCallResponse;
-
-
-/**
- * Request for createCall
- *
- * @public
- */
-export type CreateCallRequest = Schemas.CreateCallRequest;
-
-
-/**
- * Response for createCall
- *
- * @public
- */
-export type CreateCallResponse = Schemas.CreateCallResponse;
-
-
-
-/**
  * Response for listScheduled
  *
  * @public
@@ -98,36 +130,4 @@ export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
  * @public
  */
 export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
-
-
-/**
- * Request for joinCall
- *
- * @public
- */
-export type JoinCallRequest = Schemas.JoinCallRequest;
-
-
-/**
- * Response for joinCall
- *
- * @public
- */
-export type JoinCallResponse = Schemas.JoinCallResponse;
-
-
-/**
- * Request for respondToScheduledCall
- *
- * @public
- */
-export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
-
-
-/**
- * Response for respondToScheduledCall
- *
- * @public
- */
-export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
 

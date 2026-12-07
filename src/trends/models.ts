@@ -9,15 +9,6 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for getByWoeid
- *
- * @public
- */
-export type GetByWoeidResponse = Schemas.GetTrendsByWoeidResponse;
-
-
-
-/**
  * Response for getLocations
  *
  * @public
@@ -32,4 +23,13 @@ export type GetLocationsResponse = Schemas.GetTrendsLocationsResponse;
  * @public
  */
 export type GetPersonalizedResponse = Schemas.GetTrendsPersonalizedTrendsResponse;
+
+
+
+/**
+ * Response for getByWoeid
+ *
+ * @public
+ */
+export type GetByWoeidResponse = Schemas.GetTrendsByWoeidResponse;
 

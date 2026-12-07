@@ -1528,7 +1528,7 @@ export interface ChatMessageEvent {
   encodedEvent?: string;
   id?: string;
   isTrusted?: boolean;
-  /** Usually present on encrypted events; unencrypted events have none. Treat an encrypted event without one as unverified. */
+  /** Usually present on encrypted events and signed read receipts; unencrypted events have none. Includes `third_party_app_signature` when signed by a connected app. Treat an encrypted event without one as unverified. */
   messageEventSignature?: Record<string, any>;
   previousId?: string;
   senderId?: string;
@@ -8412,13 +8412,14 @@ export interface MarkChatConversationReadActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<MarkChatConversationReadActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -8434,6 +8435,25 @@ export interface MarkChatConversationReadActionSignaturesMessageEventSignatureMe
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 

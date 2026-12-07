@@ -30,15 +30,15 @@ describe('DirectMessagesClient Pagination', () => {
   });
 
   
-  it('should create paginator for getEventsByParticipantId', () => {
-    const method = (directMessagesClient as any)['getEventsByParticipantId'];
+  it('should create paginator for getEventsByConversationId', () => {
+    const method = (directMessagesClient as any)['getEventsByConversationId'];
     
     // Should be able to create paginator without error
     const params: any = {
       
       
       
-      participant_id: 'test_participant_id',
+      id: 'test_id',
       
       
       
@@ -50,7 +50,7 @@ describe('DirectMessagesClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getEventsByParticipantId', async () => {
+  it('should paginate through pages for getEventsByConversationId', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -102,14 +102,14 @@ describe('DirectMessagesClient Pagination', () => {
     });
 
     try {
-      const method = (directMessagesClient as any)['getEventsByParticipantId'];
+      const method = (directMessagesClient as any)['getEventsByConversationId'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
       
       
       
-      'test_participant_id',
+      'test_id',
       
       
       
@@ -146,7 +146,7 @@ describe('DirectMessagesClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getEventsByParticipantId', async () => {
+  it('should handle pagination parameters correctly for getEventsByConversationId', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -166,14 +166,14 @@ describe('DirectMessagesClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (directMessagesClient as any)['getEventsByParticipantId'];
+      const method = (directMessagesClient as any)['getEventsByConversationId'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
       
       
       
-      'test_participant_id',
+      'test_id',
       
       
       
@@ -350,15 +350,15 @@ describe('DirectMessagesClient Pagination', () => {
   });
 
   
-  it('should create paginator for getEventsByConversationId', () => {
-    const method = (directMessagesClient as any)['getEventsByConversationId'];
+  it('should create paginator for getEventsByParticipantId', () => {
+    const method = (directMessagesClient as any)['getEventsByParticipantId'];
     
     // Should be able to create paginator without error
     const params: any = {
       
       
       
-      id: 'test_id',
+      participant_id: 'test_participant_id',
       
       
       
@@ -370,7 +370,7 @@ describe('DirectMessagesClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getEventsByConversationId', async () => {
+  it('should paginate through pages for getEventsByParticipantId', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -422,14 +422,14 @@ describe('DirectMessagesClient Pagination', () => {
     });
 
     try {
-      const method = (directMessagesClient as any)['getEventsByConversationId'];
+      const method = (directMessagesClient as any)['getEventsByParticipantId'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
       
       
       
-      'test_id',
+      'test_participant_id',
       
       
       
@@ -466,7 +466,7 @@ describe('DirectMessagesClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getEventsByConversationId', async () => {
+  it('should handle pagination parameters correctly for getEventsByParticipantId', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -486,14 +486,14 @@ describe('DirectMessagesClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (directMessagesClient as any)['getEventsByConversationId'];
+      const method = (directMessagesClient as any)['getEventsByParticipantId'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
       
       
       
-      'test_id',
+      'test_participant_id',
       
       
       
