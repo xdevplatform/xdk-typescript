@@ -8,6 +8,8 @@ import type * as Schemas from '../schemas.js';
 
 
 
+
+
 /**
  * Response for getJobsById
  *
@@ -57,6 +59,4 @@ export type CreateJobsResponse = Schemas.CreateComplianceJobsResponse;
  * @public
  */
 export type UploadJobSubmissionResponse = Schemas.UploadComplianceJobSubmissionResponse;
-
-
 

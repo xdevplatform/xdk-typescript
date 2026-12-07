@@ -17,51 +17,7 @@ import {
 
 
 
-import { ListsClient } from "./lists/index.js";
-
-
-
-import { UsersClient } from "./users/index.js";
-
-
-
-import { AccountActivityClient } from "./account_activity/index.js";
-
-
-
 import { ActivityClient } from "./activity/index.js";
-
-
-
-import { StreamClient } from "./stream/client.js";
-
-
-
-import { CallsClient } from "./calls/index.js";
-
-
-
-import { ArticlesClient } from "./articles/index.js";
-
-
-
-import { PostsClient } from "./posts/index.js";
-
-
-
-import { ConnectionsClient } from "./connections/index.js";
-
-
-
-import { SpacesClient } from "./spaces/index.js";
-
-
-
-import { CommunityNotesClient } from "./community_notes/index.js";
-
-
-
-import { AccountClient } from "./account/index.js";
 
 
 
@@ -69,35 +25,7 @@ import { MediaClient } from "./media/index.js";
 
 
 
-import { DirectMessagesClient } from "./direct_messages/index.js";
-
-
-
-import { BroadcastsClient } from "./broadcasts/index.js";
-
-
-
-import { UsageClient } from "./usage/index.js";
-
-
-
-import { ChatClient } from "./chat/index.js";
-
-
-
-import { TrendsClient } from "./trends/index.js";
-
-
-
-import { ComplianceClient } from "./compliance/index.js";
-
-
-
-import { BotsClient } from "./bots/index.js";
-
-
-
-import { GeneralClient } from "./general/index.js";
+import { AccountActivityClient } from "./account_activity/index.js";
 
 
 
@@ -105,11 +33,83 @@ import { NewsClient } from "./news/index.js";
 
 
 
-import { WebhooksClient } from "./webhooks/index.js";
+import { BotsClient } from "./bots/index.js";
 
 
 
 import { CommunitiesClient } from "./communities/index.js";
+
+
+
+import { ConnectionsClient } from "./connections/index.js";
+
+
+
+import { WebhooksClient } from "./webhooks/index.js";
+
+
+
+import { CommunityNotesClient } from "./community_notes/index.js";
+
+
+
+import { UsersClient } from "./users/index.js";
+
+
+
+import { ArticlesClient } from "./articles/index.js";
+
+
+
+import { SpacesClient } from "./spaces/index.js";
+
+
+
+import { ChatClient } from "./chat/index.js";
+
+
+
+import { DirectMessagesClient } from "./direct_messages/index.js";
+
+
+
+import { TrendsClient } from "./trends/index.js";
+
+
+
+import { StreamClient } from "./stream/client.js";
+
+
+
+import { PostsClient } from "./posts/index.js";
+
+
+
+import { AccountClient } from "./account/index.js";
+
+
+
+import { GeneralClient } from "./general/index.js";
+
+
+
+import { UsageClient } from "./usage/index.js";
+
+
+
+import { ComplianceClient } from "./compliance/index.js";
+
+
+
+import { CallsClient } from "./calls/index.js";
+
+
+
+import { ListsClient } from "./lists/index.js";
+
+
+
+import { BroadcastsClient } from "./broadcasts/index.js";
 
 
 
@@ -420,77 +420,77 @@ export class Client {
   readonly httpClient = httpClient;
 
 
-  /** lists client */
-  readonly lists: ListsClient;
-
-  /** users client */
-  readonly users: UsersClient;
-
-  /** account activity client */
-  readonly accountActivity: AccountActivityClient;
-
   /** activity client */
   readonly activity: ActivityClient;
-
-  /** stream client */
-  readonly stream: StreamClient;
-
-  /** calls client */
-  readonly calls: CallsClient;
-
-  /** articles client */
-  readonly articles: ArticlesClient;
-
-  /** posts client */
-  readonly posts: PostsClient;
-
-  /** connections client */
-  readonly connections: ConnectionsClient;
-
-  /** spaces client */
-  readonly spaces: SpacesClient;
-
-  /** community notes client */
-  readonly communityNotes: CommunityNotesClient;
-
-  /** account client */
-  readonly account: AccountClient;
 
   /** media client */
   readonly media: MediaClient;
 
-  /** direct messages client */
-  readonly directMessages: DirectMessagesClient;
-
-  /** broadcasts client */
-  readonly broadcasts: BroadcastsClient;
-
-  /** usage client */
-  readonly usage: UsageClient;
-
-  /** chat client */
-  readonly chat: ChatClient;
-
-  /** trends client */
-  readonly trends: TrendsClient;
-
-  /** compliance client */
-  readonly compliance: ComplianceClient;
-
-  /** bots client */
-  readonly bots: BotsClient;
-
-  /** general client */
-  readonly general: GeneralClient;
+  /** account activity client */
+  readonly accountActivity: AccountActivityClient;
 
   /** news client */
   readonly news: NewsClient;
 
-  /** webhooks client */
-  readonly webhooks: WebhooksClient;
+  /** bots client */
+  readonly bots: BotsClient;
 
   /** communities client */
   readonly communities: CommunitiesClient;
+
+  /** connections client */
+  readonly connections: ConnectionsClient;
+
+  /** webhooks client */
+  readonly webhooks: WebhooksClient;
+
+  /** community notes client */
+  readonly communityNotes: CommunityNotesClient;
+
+  /** users client */
+  readonly users: UsersClient;
+
+  /** articles client */
+  readonly articles: ArticlesClient;
+
+  /** spaces client */
+  readonly spaces: SpacesClient;
+
+  /** chat client */
+  readonly chat: ChatClient;
+
+  /** direct messages client */
+  readonly directMessages: DirectMessagesClient;
+
+  /** trends client */
+  readonly trends: TrendsClient;
+
+  /** stream client */
+  readonly stream: StreamClient;
+
+  /** posts client */
+  readonly posts: PostsClient;
+
+  /** account client */
+  readonly account: AccountClient;
+
+  /** general client */
+  readonly general: GeneralClient;
+
+  /** usage client */
+  readonly usage: UsageClient;
+
+  /** compliance client */
+  readonly compliance: ComplianceClient;
+
+  /** calls client */
+  readonly calls: CallsClient;
+
+  /** lists client */
+  readonly lists: ListsClient;
+
+  /** broadcasts client */
+  readonly broadcasts: BroadcastsClient;
 
 
   /**
@@ -542,7 +542,7 @@ export class Client {
     const customHeaders = (config as ClientConfig)?.headers || {};
     const apiMinorVersion = (config as ClientConfig)?.apiMinorVersion;
     const defaultHeaders: Record<string, string> = {
-      'User-Agent': 'xdk-typescript/0.10.3',
+      'User-Agent': 'xdk-typescript/0.11.0',
       'Content-Type': 'application/json',
       'Accept': 'application/json',
       ...(apiMinorVersion !== undefined && apiMinorVersion !== null && String(apiMinorVersion) !== ''
@@ -554,53 +554,53 @@ export class Client {
     this.headers = httpClient.createHeaders(defaultHeaders);
 
 
-    this.lists = new ListsClient(this);
-
-    this.users = new UsersClient(this);
-
-    this.accountActivity = new AccountActivityClient(this);
-
     this.activity = new ActivityClient(this);
-
-    this.stream = new StreamClient(this);
-
-    this.calls = new CallsClient(this);
-
-    this.articles = new ArticlesClient(this);
-
-    this.posts = new PostsClient(this);
-
-    this.connections = new ConnectionsClient(this);
-
-    this.spaces = new SpacesClient(this);
-
-    this.communityNotes = new CommunityNotesClient(this);
-
-    this.account = new AccountClient(this);
 
     this.media = new MediaClient(this);
 
-    this.directMessages = new DirectMessagesClient(this);
-
-    this.broadcasts = new BroadcastsClient(this);
-
-    this.usage = new UsageClient(this);
-
-    this.chat = new ChatClient(this);
-
-    this.trends = new TrendsClient(this);
-
-    this.compliance = new ComplianceClient(this);
-
-    this.bots = new BotsClient(this);
-
-    this.general = new GeneralClient(this);
+    this.accountActivity = new AccountActivityClient(this);
 
     this.news = new NewsClient(this);
 
-    this.webhooks = new WebhooksClient(this);
+    this.bots = new BotsClient(this);
 
     this.communities = new CommunitiesClient(this);
+
+    this.connections = new ConnectionsClient(this);
+
+    this.webhooks = new WebhooksClient(this);
+
+    this.communityNotes = new CommunityNotesClient(this);
+
+    this.users = new UsersClient(this);
+
+    this.articles = new ArticlesClient(this);
+
+    this.spaces = new SpacesClient(this);
+
+    this.chat = new ChatClient(this);
+
+    this.directMessages = new DirectMessagesClient(this);
+
+    this.trends = new TrendsClient(this);
+
+    this.stream = new StreamClient(this);
+
+    this.posts = new PostsClient(this);
+
+    this.account = new AccountClient(this);
+
+    this.general = new GeneralClient(this);
+
+    this.usage = new UsageClient(this);
+
+    this.compliance = new ComplianceClient(this);
+
+    this.calls = new CallsClient(this);
+
+    this.lists = new ListsClient(this);
+
+    this.broadcasts = new BroadcastsClient(this);
 
   }
 

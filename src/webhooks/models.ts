@@ -34,33 +34,6 @@ export type CreateResponse = Schemas.CreateWebhooksResponse;
 
 
 /**
- * Response for getStreamLinks
- *
- * @public
- */
-export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
-
-
-
-/**
- * Response for createStreamLink
- *
- * @public
- */
-export type CreateStreamLinkResponse = Schemas.CreateWebhooksStreamLinkResponse;
-
-
-
-/**
- * Response for deleteStreamLink
- *
- * @public
- */
-export type DeleteStreamLinkResponse = Schemas.DeleteWebhooksStreamLinkResponse;
-
-
-
-/**
  * Response for validate
  *
  * @public
@@ -91,4 +64,31 @@ export type CreateWebhookReplayJobRequest = Schemas.CreateWebhookReplayJobReques
  * @public
  */
 export type CreateWebhookReplayJobResponse = Schemas.CreateWebhookReplayJobResponse;
+
+
+
+/**
+ * Response for getStreamLinks
+ *
+ * @public
+ */
+export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
+
+
+
+/**
+ * Response for createStreamLink
+ *
+ * @public
+ */
+export type CreateStreamLinkResponse = Schemas.CreateWebhooksStreamLinkResponse;
+
+
+
+/**
+ * Response for deleteStreamLink
+ *
+ * @public
+ */
+export type DeleteStreamLinkResponse = Schemas.DeleteWebhooksStreamLinkResponse;
 

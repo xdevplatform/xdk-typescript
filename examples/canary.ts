@@ -49,7 +49,7 @@ export interface CanarySnapshot {
 
 export class XdkTypeScriptCanaryApp {
   public static readonly SDK_NAME = 'typescript';
-  public static readonly SDK_VERSION = '0.10.3';
+  public static readonly SDK_VERSION = '0.11.0';
 
   private totalCycles = 0;
   private totalProbeFailures = 0;

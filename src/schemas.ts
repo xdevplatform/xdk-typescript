@@ -252,8 +252,21 @@ export interface AddChatGroupMembersRequest {
  * @public
  */
 export interface AddChatGroupMembersResponse {
-  data?: Post;
+  data?: AddChatGroupMembersResponseData;
   errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for AddChatGroupMembersResponseData
+ *
+ * @public
+ */
+export interface AddChatGroupMembersResponseData {
+  /** Sequence ID of the conversation key change. */
+  conversationKeyChangeSequenceId?: string;
+  /** User IDs of the current members of the group conversation. */
+  currentMemberIds: Array<string>;
 }
 
 
