@@ -9,11 +9,11 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for getFollowers
+ * Response for removeMemberByUserId
  *
  * @public
  */
-export type GetFollowersResponse = Schemas.GetListsFollowersResponse;
+export type RemoveMemberByUserIdResponse = Schemas.RemoveListsMemberByUserIdResponse;
 
 
 
@@ -23,6 +23,56 @@ export type GetFollowersResponse = Schemas.GetListsFollowersResponse;
  * @public
  */
 export type GetPostsResponse = Schemas.GetListsPostsResponse;
+
+
+
+/**
+ * Response for getMembers
+ *
+ * @public
+ */
+export type GetMembersResponse = Schemas.GetListsMembersResponse;
+
+
+/**
+ * Request for addMember
+ *
+ * @public
+ */
+export type AddMemberRequest = Schemas.AddListsMemberRequest;
+
+
+/**
+ * Response for addMember
+ *
+ * @public
+ */
+export type AddMemberResponse = Schemas.AddListsMemberResponse;
+
+
+/**
+ * Request for create
+ *
+ * @public
+ */
+export type CreateRequest = Schemas.CreateListsRequest;
+
+
+/**
+ * Response for create
+ *
+ * @public
+ */
+export type CreateResponse = Schemas.CreateListsResponse;
+
+
+
+/**
+ * Response for getFollowers
+ *
+ * @public
+ */
+export type GetFollowersResponse = Schemas.GetListsFollowersResponse;
 
 
 
@@ -57,54 +107,4 @@ export type UpdateResponse = Schemas.UpdateListsResponse;
  * @public
  */
 export type DeleteResponse = Schemas.DeleteListsResponse;
-
-
-/**
- * Request for create
- *
- * @public
- */
-export type CreateRequest = Schemas.CreateListsRequest;
-
-
-/**
- * Response for create
- *
- * @public
- */
-export type CreateResponse = Schemas.CreateListsResponse;
-
-
-
-/**
- * Response for removeMemberByUserId
- *
- * @public
- */
-export type RemoveMemberByUserIdResponse = Schemas.RemoveListsMemberByUserIdResponse;
-
-
-
-/**
- * Response for getMembers
- *
- * @public
- */
-export type GetMembersResponse = Schemas.GetListsMembersResponse;
-
-
-/**
- * Request for addMember
- *
- * @public
- */
-export type AddMemberRequest = Schemas.AddListsMemberRequest;
-
-
-/**
- * Response for addMember
- *
- * @public
- */
-export type AddMemberResponse = Schemas.AddListsMemberResponse;
 

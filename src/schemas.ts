@@ -7333,6 +7333,7 @@ export interface GetUsersBlockingResponse {
 export interface GetUsersBookmarkFoldersResponse {
   data?: Array<GetUsersBookmarkFoldersResponseData>;
   errors?: Array<Problem>;
+  meta?: { nextToken?: string; resultCount?: number; };
 }
 
 
@@ -7358,6 +7359,7 @@ export interface GetUsersBookmarksByFolderIdResponse {
   /** The Posts in this bookmark folder, by ID. */
   data?: Array<{ id: PostId; }>;
   errors?: Array<Problem>;
+  meta?: { nextToken?: string; resultCount?: number; };
 }
 
 
