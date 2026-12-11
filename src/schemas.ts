@@ -100,13 +100,14 @@ export interface AddChatGroupAdminsActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<AddChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: AddChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -122,6 +123,25 @@ export interface AddChatGroupAdminsActionSignaturesMessageEventSignatureMessageS
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for AddChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface AddChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -185,13 +205,14 @@ export interface AddChatGroupMembersActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<AddChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: AddChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -207,6 +228,25 @@ export interface AddChatGroupMembersActionSignaturesMessageEventSignatureMessage
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for AddChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface AddChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -239,6 +279,8 @@ export interface AddChatGroupMembersRequest {
   conversationParticipantKeys?: Array<AddChatGroupMembersConversationParticipantKeys>;
   /** Re-encrypted group avatar URL with new conversation key. */
   encryptedAvatarUrl?: string;
+  /** Re-encrypted group description with new conversation key. */
+  encryptedDescription?: string;
   /** Re-encrypted group title with new conversation key. */
   encryptedTitle?: string;
   /** List of user IDs to add to the group conversation. */
@@ -744,13 +786,14 @@ export interface ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatu
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -766,6 +809,25 @@ export interface ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatu
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -827,13 +889,14 @@ export interface ArchiveChatConversationActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<ArchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: ArchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -849,6 +912,25 @@ export interface ArchiveChatConversationActionSignaturesMessageEventSignatureMes
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for ArchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface ArchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -2114,13 +2196,14 @@ export interface CreateChatConversationActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<CreateChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: CreateChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -2136,6 +2219,25 @@ export interface CreateChatConversationActionSignaturesMessageEventSignatureMess
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for CreateChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface CreateChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -2234,13 +2336,14 @@ export interface CreateChatGroupAdminRequestActionSignaturesMessageEventSignatur
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -2256,6 +2359,25 @@ export interface CreateChatGroupAdminRequestActionSignaturesMessageEventSignatur
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -2317,13 +2439,14 @@ export interface CreateChatGroupJoinRequestActionSignaturesMessageEventSignature
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -2339,6 +2462,25 @@ export interface CreateChatGroupJoinRequestActionSignaturesMessageEventSignature
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -3967,13 +4109,14 @@ export interface DeleteChatConversationActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<DeleteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: DeleteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -3989,6 +4132,25 @@ export interface DeleteChatConversationActionSignaturesMessageEventSignatureMess
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for DeleteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface DeleteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -4017,13 +4179,14 @@ export interface DeleteChatConversationLegacyActionSignaturesMessageEventSignatu
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<DeleteChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: DeleteChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -4039,6 +4202,25 @@ export interface DeleteChatConversationLegacyActionSignaturesMessageEventSignatu
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for DeleteChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface DeleteChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -4100,13 +4282,14 @@ export interface DeleteChatConversationMessageTtlActionSignaturesMessageEventSig
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -4122,6 +4305,25 @@ export interface DeleteChatConversationMessageTtlActionSignaturesMessageEventSig
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -4216,13 +4418,14 @@ export interface DeleteChatMessagesActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<DeleteChatMessagesActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: DeleteChatMessagesActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -4238,6 +4441,25 @@ export interface DeleteChatMessagesActionSignaturesMessageEventSignatureMessageS
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for DeleteChatMessagesActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface DeleteChatMessagesActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -4699,13 +4921,14 @@ export interface DisableChatGroupInviteActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<DisableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: DisableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -4721,6 +4944,25 @@ export interface DisableChatGroupInviteActionSignaturesMessageEventSignatureMess
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for DisableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface DisableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -5426,13 +5668,14 @@ export interface EnableChatGroupInviteActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<EnableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: EnableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -5448,6 +5691,25 @@ export interface EnableChatGroupInviteActionSignaturesMessageEventSignatureMessa
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for EnableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface EnableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -6207,6 +6469,34 @@ export interface GetChatSettingsResponse {
 export interface GetCommunitiesByIdResponse {
   data?: Community;
   errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for GetCommunityNotesQuotaResponse
+ *
+ * @public
+ */
+export interface GetCommunityNotesQuotaResponse {
+  data?: GetCommunityNotesQuotaResponseData;
+  errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for GetCommunityNotesQuotaResponseData
+ *
+ * @public
+ */
+export interface GetCommunityNotesQuotaResponseData {
+  /** Whether the writer is currently allowed to create a non-test Community Note. */
+  canWriteNotes: boolean;
+  /** Maximum number of Community Notes the writer can create in a rolling 24-hour window. */
+  dailyWritingLimit: number;
+  /** Number of Community Notes the writer has created in the past 24 hours. */
+  notesWrittenInPast_24Hours: number;
+  /** Remaining number of Community Notes the writer can create right now. */
+  remainingQuota: number;
 }
 
 
@@ -8876,13 +9166,14 @@ export interface MuteChatConversationActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<MuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: MuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -8898,6 +9189,25 @@ export interface MuteChatConversationActionSignaturesMessageEventSignatureMessag
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for MuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface MuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -9830,13 +10140,14 @@ export interface RejectChatGroupAdminRequestActionSignaturesMessageEventSignatur
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -9852,6 +10163,25 @@ export interface RejectChatGroupAdminRequestActionSignaturesMessageEventSignatur
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -9913,13 +10243,14 @@ export interface RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatur
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -9935,6 +10266,25 @@ export interface RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatur
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -9998,13 +10348,14 @@ export interface RemoveChatGroupAdminsActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<RemoveChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: RemoveChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -10020,6 +10371,25 @@ export interface RemoveChatGroupAdminsActionSignaturesMessageEventSignatureMessa
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for RemoveChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface RemoveChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -10083,13 +10453,14 @@ export interface RemoveChatGroupMembersActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<RemoveChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: RemoveChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -10105,6 +10476,25 @@ export interface RemoveChatGroupMembersActionSignaturesMessageEventSignatureMess
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for RemoveChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface RemoveChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -10856,6 +11246,8 @@ export interface SendChatMessageResponse {
 export interface SendChatMessageResponseData {
   /** Base64-encoded Thrift message event for the sent message. */
   encodedMessageEvent: string;
+  /** Whether the message was delivered as a message request rather than directly to the recipient's inbox. */
+  isMessageRequest: boolean;
 }
 
 
@@ -11209,13 +11601,14 @@ export interface UnarchiveChatConversationActionSignaturesMessageEventSignature 
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UnarchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UnarchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -11231,6 +11624,25 @@ export interface UnarchiveChatConversationActionSignaturesMessageEventSignatureM
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UnarchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UnarchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -11259,13 +11671,14 @@ export interface UnarchiveChatConversationLegacyActionSignaturesMessageEventSign
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -11281,6 +11694,25 @@ export interface UnarchiveChatConversationLegacyActionSignaturesMessageEventSign
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -11510,13 +11942,14 @@ export interface UnmuteChatConversationActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UnmuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UnmuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -11532,6 +11965,25 @@ export interface UnmuteChatConversationActionSignaturesMessageEventSignatureMess
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UnmuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UnmuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -11895,13 +12347,14 @@ export interface UpdateChatConversationMessageTtlActionSignaturesMessageEventSig
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -11917,6 +12370,25 @@ export interface UpdateChatConversationMessageTtlActionSignaturesMessageEventSig
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -11980,13 +12452,14 @@ export interface UpdateChatConversationScreenCaptureBlockingActionSignaturesMess
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -12002,6 +12475,25 @@ export interface UpdateChatConversationScreenCaptureBlockingActionSignaturesMess
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -12030,13 +12522,14 @@ export interface UpdateChatConversationScreenCaptureDetectionActionSignaturesMes
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -12052,6 +12545,25 @@ export interface UpdateChatConversationScreenCaptureDetectionActionSignaturesMes
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -12121,13 +12633,14 @@ export interface UpdateChatGroupActionSignaturesMessageEventSignature {
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UpdateChatGroupActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UpdateChatGroupActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -12143,6 +12656,25 @@ export interface UpdateChatGroupActionSignaturesMessageEventSignatureMessageSign
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UpdateChatGroupActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UpdateChatGroupActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 
@@ -12171,13 +12703,14 @@ export interface UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatu
   /** List of signing key information for message verification. */
   messageSigningKeyInfoList?: Array<UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>;
   /** The version of the public key used for signing. */
-  publicKeyVersion: string;
+  publicKeyVersion?: string;
   /** The signature of the message event. */
-  signature: string;
+  signature?: string;
   /** The version of the signature algorithm. */
-  signatureVersion: string;
+  signatureVersion?: string;
   /** The public key used for signing. */
   signingPublicKey?: string;
+  thirdPartyAppSignature?: UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureThirdPartyAppSignature;
 }
 
 
@@ -12193,6 +12726,25 @@ export interface UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatu
   publicKeyVersion?: string;
   /** The signing public key. */
   signingPublicKey?: string;
+}
+
+
+/**
+ * Schema type for UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureThirdPartyAppSignature
+ *
+ * @public
+ */
+export interface UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureThirdPartyAppSignature {
+  /** Optional client application ID of the connected app; when provided, it must match the calling app. */
+  clientApplicationId?: string;
+  /** Optional user ID of the account that owns the connected app; when provided, it must match the app owner. */
+  ownerUserId?: string;
+  /** The version of the connected app's public key used for signing. */
+  publicKeyVersion: string;
+  /** Base64-encoded signature produced by the connected app. */
+  signature: string;
+  /** The version of the signature algorithm. */
+  signatureVersion: string;
 }
 
 

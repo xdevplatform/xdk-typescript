@@ -460,7 +460,7 @@ describe('ComplianceClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for uploadJobSubmission', async () => {
+  it('should have correct request structure for downloadJobResults', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -474,10 +474,6 @@ describe('ComplianceClient Contracts', () => {
       headers: new Headers({ 'content-type': 'application/json' }),
       
       json: async () => ({
-        
-        
-        data: null,
-        
         
       }),
       text: async () => '{}',
@@ -505,7 +501,7 @@ describe('ComplianceClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (complianceClient as any)['uploadJobSubmission'];
+      const method = (complianceClient as any)['downloadJobResults'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -517,7 +513,7 @@ describe('ComplianceClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/compliance/jobs/{id}/upload';
+      const expectedPath = '/2/compliance/jobs/{id}/download';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -530,7 +526,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for uploadJobSubmission', async () => {
+  it('should handle required parameters correctly for downloadJobResults', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -549,7 +545,7 @@ describe('ComplianceClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (complianceClient as any)['uploadJobSubmission'];
+      const method = (complianceClient as any)['downloadJobResults'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -578,16 +574,12 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for uploadJobSubmission', async () => {
+  it('should validate response structure for downloadJobResults', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
     
     const mockResponseData = {
-      
-      
-      data: null,
-      
       
     };
 
@@ -619,15 +611,13 @@ describe('ComplianceClient Contracts', () => {
       ];
       const options: any = {};
 
-      const method = (complianceClient as any)['uploadJobSubmission'];
+      const method = (complianceClient as any)['downloadJobResults'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
       expect(result).toBeDefined();
       
       // Regular JSON response - check for expected fields
-      
-      expect(result).toHaveProperty('data');
       
       
     } finally {
@@ -636,12 +626,13 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for uploadJobSubmission', async () => {
+  it('should execute real TCP loopback roundtrip for downloadJobResults', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
+    const fullMockJson = "{}";
     
+    const expectedBinary = Buffer.from([0x00, 0x01, 0x58, 0x44, 0x4b, 0xff]);
     loopbackServer.setResponder(() =>
-      MockResponse.json(200, fullMockJson)
+      MockResponse.bytes(200, 'application/octet-stream', expectedBinary)
     );
     
 
@@ -661,22 +652,21 @@ describe('ComplianceClient Contracts', () => {
       
       
       
-      new Uint8Array([0x42, 0x49, 0x4e]),
-      
-      
-      
       {},
     ];
 
-    const method = (loopbackCompliance as any)['uploadJobSubmission'];
+    const method = (loopbackCompliance as any)['downloadJobResults'];
     const result = await method.apply(loopbackCompliance, callArgs);
     expect(result).toBeDefined();
 
     
+    expect(result).toBeInstanceOf(ArrayBuffer);
+    expect(Buffer.from(result)).toEqual(expectedBinary);
+    
 
     const recorded = loopbackServer.lastRequest();
     expect(recorded).toBeDefined();
-    expect(recorded!.method).toBe('PUT');
+    expect(recorded!.method).toBe('GET');
     
     expect(recorded!.firstHeader('authorization')).toBeTruthy();
     
@@ -1077,7 +1067,7 @@ describe('ComplianceClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for downloadJobResults', async () => {
+  it('should have correct request structure for uploadJobSubmission', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1091,6 +1081,10 @@ describe('ComplianceClient Contracts', () => {
       headers: new Headers({ 'content-type': 'application/json' }),
       
       json: async () => ({
+        
+        
+        data: null,
+        
         
       }),
       text: async () => '{}',
@@ -1118,7 +1112,7 @@ describe('ComplianceClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (complianceClient as any)['downloadJobResults'];
+      const method = (complianceClient as any)['uploadJobSubmission'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -1130,7 +1124,7 @@ describe('ComplianceClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/compliance/jobs/{id}/download';
+      const expectedPath = '/2/compliance/jobs/{id}/upload';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -1143,7 +1137,7 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for downloadJobResults', async () => {
+  it('should handle required parameters correctly for uploadJobSubmission', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1162,7 +1156,7 @@ describe('ComplianceClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (complianceClient as any)['downloadJobResults'];
+      const method = (complianceClient as any)['uploadJobSubmission'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -1191,12 +1185,16 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for downloadJobResults', async () => {
+  it('should validate response structure for uploadJobSubmission', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
     
     const mockResponseData = {
+      
+      
+      data: null,
+      
       
     };
 
@@ -1228,13 +1226,15 @@ describe('ComplianceClient Contracts', () => {
       ];
       const options: any = {};
 
-      const method = (complianceClient as any)['downloadJobResults'];
+      const method = (complianceClient as any)['uploadJobSubmission'];
       const result = await method.apply(complianceClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
       expect(result).toBeDefined();
       
       // Regular JSON response - check for expected fields
+      
+      expect(result).toHaveProperty('data');
       
       
     } finally {
@@ -1243,13 +1243,12 @@ describe('ComplianceClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for downloadJobResults', async () => {
+  it('should execute real TCP loopback roundtrip for uploadJobSubmission', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{}";
+    const fullMockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
     
-    const expectedBinary = Buffer.from([0x00, 0x01, 0x58, 0x44, 0x4b, 0xff]);
     loopbackServer.setResponder(() =>
-      MockResponse.bytes(200, 'application/octet-stream', expectedBinary)
+      MockResponse.json(200, fullMockJson)
     );
     
 
@@ -1269,21 +1268,22 @@ describe('ComplianceClient Contracts', () => {
       
       
       
+      new Uint8Array([0x42, 0x49, 0x4e]),
+      
+      
+      
       {},
     ];
 
-    const method = (loopbackCompliance as any)['downloadJobResults'];
+    const method = (loopbackCompliance as any)['uploadJobSubmission'];
     const result = await method.apply(loopbackCompliance, callArgs);
     expect(result).toBeDefined();
 
     
-    expect(result).toBeInstanceOf(ArrayBuffer);
-    expect(Buffer.from(result)).toEqual(expectedBinary);
-    
 
     const recorded = loopbackServer.lastRequest();
     expect(recorded).toBeDefined();
-    expect(recorded!.method).toBe('GET');
+    expect(recorded!.method).toBe('PUT');
     
     expect(recorded!.firstHeader('authorization')).toBeTruthy();
     

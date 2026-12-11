@@ -181,11 +181,17 @@ describe('BroadcastsClient Pagination', () => {
   });
 
   
-  it('should create paginator for list', () => {
-    const method = (broadcastsClient as any)['list'];
+  it('should create paginator for getBroadcastChat', () => {
+    const method = (broadcastsClient as any)['getBroadcastChat'];
     
     // Should be able to create paginator without error
     const params: any = {
+      
+      
+      
+      id: 'test_id',
+      
+      
       
       maxResults: 10
     };
@@ -195,7 +201,7 @@ describe('BroadcastsClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for list', async () => {
+  it('should paginate through pages for getBroadcastChat', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -247,10 +253,16 @@ describe('BroadcastsClient Pagination', () => {
     });
 
     try {
-      const method = (broadcastsClient as any)['list'];
+      const method = (broadcastsClient as any)['getBroadcastChat'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
+      
+      
+      
+      'test_id',
+      
+      
       
       ];
       
@@ -285,7 +297,7 @@ describe('BroadcastsClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for list', async () => {
+  it('should handle pagination parameters correctly for getBroadcastChat', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -305,10 +317,16 @@ describe('BroadcastsClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (broadcastsClient as any)['list'];
+      const method = (broadcastsClient as any)['getBroadcastChat'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
+      
+      
+      
+      'test_id',
+      
+      
       
       ];
       
@@ -483,17 +501,11 @@ describe('BroadcastsClient Pagination', () => {
   });
 
   
-  it('should create paginator for getBroadcastChat', () => {
-    const method = (broadcastsClient as any)['getBroadcastChat'];
+  it('should create paginator for list', () => {
+    const method = (broadcastsClient as any)['list'];
     
     // Should be able to create paginator without error
     const params: any = {
-      
-      
-      
-      id: 'test_id',
-      
-      
       
       maxResults: 10
     };
@@ -503,7 +515,7 @@ describe('BroadcastsClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getBroadcastChat', async () => {
+  it('should paginate through pages for list', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -555,16 +567,10 @@ describe('BroadcastsClient Pagination', () => {
     });
 
     try {
-      const method = (broadcastsClient as any)['getBroadcastChat'];
+      const method = (broadcastsClient as any)['list'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
-      
-      
-      
-      'test_id',
-      
-      
       
       ];
       
@@ -599,7 +605,7 @@ describe('BroadcastsClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getBroadcastChat', async () => {
+  it('should handle pagination parameters correctly for list', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -619,16 +625,10 @@ describe('BroadcastsClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (broadcastsClient as any)['getBroadcastChat'];
+      const method = (broadcastsClient as any)['list'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
-      
-      
-      
-      'test_id',
-      
-      
       
       ];
       

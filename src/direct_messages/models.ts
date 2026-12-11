@@ -9,6 +9,15 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Response for getEventsByParticipantId
+ *
+ * @public
+ */
+export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
+
+
+
+/**
  * Response for getEventsByConversationId
  *
  * @public
@@ -18,11 +27,45 @@ export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsB
 
 
 /**
+ * Response for getEventsById
+ *
+ * @public
+ */
+export type GetEventsByIdResponse = Schemas.GetDirectMessagesEventsByIdResponse;
+
+
+
+/**
+ * Response for deleteEvents
+ *
+ * @public
+ */
+export type DeleteEventsResponse = Schemas.DeleteDirectMessagesEventsResponse;
+
+
+
+/**
  * Response for getEvents
  *
  * @public
  */
 export type GetEventsResponse = Schemas.GetDirectMessagesEventsResponse;
+
+
+/**
+ * Request for createConversation
+ *
+ * @public
+ */
+export type CreateConversationRequest = Schemas.CreateDirectMessagesConversationRequest;
+
+
+/**
+ * Response for createConversation
+ *
+ * @public
+ */
+export type CreateConversationResponse = Schemas.CreateDirectMessagesConversationResponse;
 
 
 /**
@@ -57,47 +100,4 @@ export type CreateByConversationIdRequest = Schemas.CreateDirectMessagesByConver
 export type CreateByConversationIdResponse = Schemas.CreateDirectMessagesByConversationIdResponse;
 
 
-
-
-/**
- * Request for createConversation
- *
- * @public
- */
-export type CreateConversationRequest = Schemas.CreateDirectMessagesConversationRequest;
-
-
-/**
- * Response for createConversation
- *
- * @public
- */
-export type CreateConversationResponse = Schemas.CreateDirectMessagesConversationResponse;
-
-
-
-/**
- * Response for getEventsById
- *
- * @public
- */
-export type GetEventsByIdResponse = Schemas.GetDirectMessagesEventsByIdResponse;
-
-
-
-/**
- * Response for deleteEvents
- *
- * @public
- */
-export type DeleteEventsResponse = Schemas.DeleteDirectMessagesEventsResponse;
-
-
-
-/**
- * Response for getEventsByParticipantId
- *
- * @public
- */
-export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
 

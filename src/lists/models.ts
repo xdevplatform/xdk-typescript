@@ -9,24 +9,6 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for removeMemberByUserId
- *
- * @public
- */
-export type RemoveMemberByUserIdResponse = Schemas.RemoveListsMemberByUserIdResponse;
-
-
-
-/**
- * Response for getPosts
- *
- * @public
- */
-export type GetPostsResponse = Schemas.GetListsPostsResponse;
-
-
-
-/**
  * Response for getMembers
  *
  * @public
@@ -50,20 +32,13 @@ export type AddMemberRequest = Schemas.AddListsMemberRequest;
 export type AddMemberResponse = Schemas.AddListsMemberResponse;
 
 
+
 /**
- * Request for create
+ * Response for removeMemberByUserId
  *
  * @public
  */
-export type CreateRequest = Schemas.CreateListsRequest;
-
-
-/**
- * Response for create
- *
- * @public
- */
-export type CreateResponse = Schemas.CreateListsResponse;
+export type RemoveMemberByUserIdResponse = Schemas.RemoveListsMemberByUserIdResponse;
 
 
 
@@ -107,4 +82,29 @@ export type UpdateResponse = Schemas.UpdateListsResponse;
  * @public
  */
 export type DeleteResponse = Schemas.DeleteListsResponse;
+
+
+
+/**
+ * Response for getPosts
+ *
+ * @public
+ */
+export type GetPostsResponse = Schemas.GetListsPostsResponse;
+
+
+/**
+ * Request for create
+ *
+ * @public
+ */
+export type CreateRequest = Schemas.CreateListsRequest;
+
+
+/**
+ * Response for create
+ *
+ * @public
+ */
+export type CreateResponse = Schemas.CreateListsResponse;
 

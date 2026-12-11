@@ -13,11 +13,11 @@ import { EventDrivenStream, StreamEvent } from './event_driven_stream.js';
 import {
 
 
-  RotateBotTokenResponse,
+  UpdateBotResponse,
 
 
 
-  RevokeBotTokenResponse,
+  DeleteBotResponse,
 
 
 
@@ -29,20 +29,20 @@ import {
 
 
 
-  UpdateBotResponse,
+  RotateBotTokenResponse,
 
 
 
-  DeleteBotResponse,
+  RevokeBotTokenResponse,
 
 } from './models.js';
 
 /**
- * Options for rotateBotToken method
+ * Options for updateBot method
  * 
  * @public
  */
-export interface RotateBotTokenStreamingOptions {
+export interface UpdateBotStreamingOptions {
     
     
     /** Additional request options */
@@ -65,11 +65,11 @@ export interface RotateBotTokenStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for revokeBotToken method
+ * Options for deleteBot method
  * 
  * @public
  */
-export interface RevokeBotTokenStreamingOptions {
+export interface DeleteBotStreamingOptions {
     
     
     /** Additional request options */
@@ -164,11 +164,11 @@ export interface CreateBotStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for updateBot method
+ * Options for rotateBotToken method
  * 
  * @public
  */
-export interface UpdateBotStreamingOptions {
+export interface RotateBotTokenStreamingOptions {
     
     
     /** Additional request options */
@@ -191,11 +191,11 @@ export interface UpdateBotStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for deleteBot method
+ * Options for revokeBotToken method
  * 
  * @public
  */
-export interface DeleteBotStreamingOptions {
+export interface RevokeBotTokenStreamingOptions {
     
     
     /** Additional request options */
@@ -275,12 +275,12 @@ export class BotsClient {
 
 
     /**
-     * Rotate Bot Token
-     * Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
+     * Update Bot
+     * Updates a bot's handle, display name, or who may send it Direct Messages.
      * 
      * @returns Promise with the API response
      */
-    async rotateBotToken(
+    async updateBot(
         
         
         
@@ -294,21 +294,17 @@ export class BotsClient {
         body: any,
         
         
-        options: RotateBotTokenStreamingOptions = {}
-    ): Promise<RotateBotTokenResponse> {
+        options: UpdateBotStreamingOptions = {}
+    ): Promise<UpdateBotResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
         
         
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'rotateBotToken');
+        this.client.validateAuthentication(requiredAuthTypes, 'updateBot');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -322,7 +318,7 @@ export class BotsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/bots/{id}/token';
+        let path = '/2/bots/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -348,12 +344,6 @@ export class BotsClient {
                 
                 {
                     
-                    'OAuth2UserToken': [],
-                    
-                },
-                
-                {
-                    
                     'BearerToken': [],
                     
                 }
@@ -364,8 +354,8 @@ export class BotsClient {
         };
 
         // Make the request
-        return this.client.request<RotateBotTokenResponse>(
-            'POST',
+        return this.client.request<UpdateBotResponse>(
+            'PUT',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -374,12 +364,12 @@ export class BotsClient {
 
 
     /**
-     * Revoke Bot Token
-     * Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
+     * Delete Bot
+     * Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.
      * 
      * @returns Promise with the API response
      */
-    async revokeBotToken(
+    async deleteBot(
         
         
         
@@ -391,17 +381,21 @@ export class BotsClient {
         
         
         
-        options: RevokeBotTokenStreamingOptions = {}
-    ): Promise<RevokeBotTokenResponse> {
+        options: DeleteBotStreamingOptions = {}
+    ): Promise<DeleteBotResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
         
         
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'revokeBotToken');
+        this.client.validateAuthentication(requiredAuthTypes, 'deleteBot');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -415,7 +409,7 @@ export class BotsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/bots/{id}/token';
+        let path = '/2/bots/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -439,6 +433,12 @@ export class BotsClient {
                 
                 {
                     
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
                     'BearerToken': [],
                     
                 }
@@ -449,7 +449,7 @@ export class BotsClient {
         };
 
         // Make the request
-        return this.client.request<RevokeBotTokenResponse>(
+        return this.client.request<DeleteBotResponse>(
             'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -694,12 +694,12 @@ export class BotsClient {
 
 
     /**
-     * Update Bot
-     * Updates a bot's handle, display name, or who may send it Direct Messages.
+     * Rotate Bot Token
+     * Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
      * 
      * @returns Promise with the API response
      */
-    async updateBot(
+    async rotateBotToken(
         
         
         
@@ -713,17 +713,21 @@ export class BotsClient {
         body: any,
         
         
-        options: UpdateBotStreamingOptions = {}
-    ): Promise<UpdateBotResponse> {
+        options: RotateBotTokenStreamingOptions = {}
+    ): Promise<RotateBotTokenResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
         
         
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'updateBot');
+        this.client.validateAuthentication(requiredAuthTypes, 'rotateBotToken');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -737,7 +741,7 @@ export class BotsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/bots/{id}';
+        let path = '/2/bots/{id}/token';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -763,6 +767,12 @@ export class BotsClient {
                 
                 {
                     
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
                     'BearerToken': [],
                     
                 }
@@ -773,8 +783,8 @@ export class BotsClient {
         };
 
         // Make the request
-        return this.client.request<UpdateBotResponse>(
-            'PUT',
+        return this.client.request<RotateBotTokenResponse>(
+            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -783,12 +793,12 @@ export class BotsClient {
 
 
     /**
-     * Delete Bot
-     * Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.
+     * Revoke Bot Token
+     * Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
      * 
      * @returns Promise with the API response
      */
-    async deleteBot(
+    async revokeBotToken(
         
         
         
@@ -800,21 +810,17 @@ export class BotsClient {
         
         
         
-        options: DeleteBotStreamingOptions = {}
-    ): Promise<DeleteBotResponse> {
+        options: RevokeBotTokenStreamingOptions = {}
+    ): Promise<RevokeBotTokenResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
         
         
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'deleteBot');
+        this.client.validateAuthentication(requiredAuthTypes, 'revokeBotToken');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -828,7 +834,7 @@ export class BotsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/bots/{id}';
+        let path = '/2/bots/{id}/token';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -852,12 +858,6 @@ export class BotsClient {
                 
                 {
                     
-                    'OAuth2UserToken': [],
-                    
-                },
-                
-                {
-                    
                     'BearerToken': [],
                     
                 }
@@ -868,7 +868,7 @@ export class BotsClient {
         };
 
         // Make the request
-        return this.client.request<DeleteBotResponse>(
+        return this.client.request<RevokeBotTokenResponse>(
             'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

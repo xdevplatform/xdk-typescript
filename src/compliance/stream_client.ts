@@ -21,8 +21,6 @@ import {
 
 
 
-  UploadJobSubmissionResponse,
-
 
 
   GetJobsResponse,
@@ -32,6 +30,8 @@ import {
   CreateJobsResponse,
 
 
+
+  UploadJobSubmissionResponse,
 
 } from './models.js';
 
@@ -102,11 +102,11 @@ export interface DeleteJobsByIdStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for uploadJobSubmission method
+ * Options for downloadJobResults method
  * 
  * @public
  */
-export interface UploadJobSubmissionStreamingOptions {
+export interface DownloadJobResultsStreamingOptions {
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -207,11 +207,11 @@ export interface CreateJobsStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for downloadJobResults method
+ * Options for uploadJobSubmission method
  * 
  * @public
  */
-export interface DownloadJobResultsStreamingOptions {
+export interface UploadJobSubmissionStreamingOptions {
     
     
     /** A comma separated list of ComplianceJob fields to display. 
@@ -525,12 +525,12 @@ export class ComplianceClient {
 
 
     /**
-     * Upload Compliance Job Submission
-     * Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
+     * Download Compliance Job Results
+     * Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
      * 
      * @returns Promise with the API response
      */
-    async uploadJobSubmission(
+    async downloadJobResults(
         
         
         
@@ -545,11 +545,9 @@ export class ComplianceClient {
         
         
         
-        body: any,
         
-        
-        options: UploadJobSubmissionStreamingOptions = {}
-    ): Promise<UploadJobSubmissionResponse> {
+        options: DownloadJobResultsStreamingOptions = {}
+    ): Promise<any> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -558,7 +556,7 @@ export class ComplianceClient {
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'uploadJobSubmission');
+        this.client.validateAuthentication(requiredAuthTypes, 'downloadJobResults');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -589,7 +587,7 @@ export class ComplianceClient {
         
 
         // Build the path with path parameters
-        let path = '/2/compliance/jobs/{id}/upload';
+        let path = '/2/compliance/jobs/{id}/download';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -632,8 +630,6 @@ export class ComplianceClient {
             },
             signal: signal,
             
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
             
             security: [
                 
@@ -649,8 +645,8 @@ export class ComplianceClient {
         };
 
         // Make the request
-        return this.client.request<UploadJobSubmissionResponse>(
-            'PUT',
+        return this.client.request<any>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -909,12 +905,12 @@ export class ComplianceClient {
 
 
     /**
-     * Download Compliance Job Results
-     * Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
+     * Upload Compliance Job Submission
+     * Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
      * 
      * @returns Promise with the API response
      */
-    async downloadJobResults(
+    async uploadJobSubmission(
         
         
         
@@ -929,9 +925,11 @@ export class ComplianceClient {
         
         
         
+        body: any,
         
-        options: DownloadJobResultsStreamingOptions = {}
-    ): Promise<any> {
+        
+        options: UploadJobSubmissionStreamingOptions = {}
+    ): Promise<UploadJobSubmissionResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -940,7 +938,7 @@ export class ComplianceClient {
         requiredAuthTypes.push('BearerToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'downloadJobResults');
+        this.client.validateAuthentication(requiredAuthTypes, 'uploadJobSubmission');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -971,7 +969,7 @@ export class ComplianceClient {
         
 
         // Build the path with path parameters
-        let path = '/2/compliance/jobs/{id}/download';
+        let path = '/2/compliance/jobs/{id}/upload';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1014,6 +1012,8 @@ export class ComplianceClient {
             },
             signal: signal,
             
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
             
             security: [
                 
@@ -1029,8 +1029,8 @@ export class ComplianceClient {
         };
 
         // Make the request
-        return this.client.request<any>(
-            'GET',
+        return this.client.request<UploadJobSubmissionResponse>(
+            'PUT',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

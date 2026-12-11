@@ -112,12 +112,12 @@ describe('ComplianceClient Structure', () => {
   
 
   
-  it('should have uploadJobSubmission method with correct signature', () => {
+  it('should have downloadJobResults method with correct signature', () => {
     // Check method exists
-    expect(ComplianceClient.prototype).toHaveProperty('uploadJobSubmission');
+    expect(ComplianceClient.prototype).toHaveProperty('downloadJobResults');
     
     // Check method is callable
-    const method = complianceClient.uploadJobSubmission;
+    const method = complianceClient.downloadJobResults;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -145,8 +145,8 @@ describe('ComplianceClient Structure', () => {
     }
   });
 
-  it('should have uploadJobSubmission method with return type annotation', () => {
-    const method = complianceClient.uploadJobSubmission;
+  it('should have downloadJobResults method with return type annotation', () => {
+    const method = complianceClient.downloadJobResults;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -235,12 +235,12 @@ describe('ComplianceClient Structure', () => {
   
 
   
-  it('should have downloadJobResults method with correct signature', () => {
+  it('should have uploadJobSubmission method with correct signature', () => {
     // Check method exists
-    expect(ComplianceClient.prototype).toHaveProperty('downloadJobResults');
+    expect(ComplianceClient.prototype).toHaveProperty('uploadJobSubmission');
     
     // Check method is callable
-    const method = complianceClient.downloadJobResults;
+    const method = complianceClient.uploadJobSubmission;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -268,8 +268,8 @@ describe('ComplianceClient Structure', () => {
     }
   });
 
-  it('should have downloadJobResults method with return type annotation', () => {
-    const method = complianceClient.downloadJobResults;
+  it('should have uploadJobSubmission method with return type annotation', () => {
+    const method = complianceClient.uploadJobSubmission;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -286,13 +286,13 @@ describe('ComplianceClient Structure', () => {
       
       'deleteJobsById',
       
-      'uploadJobSubmission',
+      'downloadJobResults',
       
       'getJobs',
       
       'createJobs',
       
-      'downloadJobResults',
+      'uploadJobSubmission',
       
     ];
 

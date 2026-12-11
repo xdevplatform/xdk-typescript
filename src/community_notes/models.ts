@@ -7,15 +7,6 @@
 import type * as Schemas from '../schemas.js';
 
 
-
-/**
- * Response for searchEligiblePosts
- *
- * @public
- */
-export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
-
-
 /**
  * Request for evaluate
  *
@@ -30,6 +21,15 @@ export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
  * @public
  */
 export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
+
+
+
+/**
+ * Response for searchEligiblePosts
+ *
+ * @public
+ */
+export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
 
 
 
@@ -64,4 +64,13 @@ export type CreateRequest = Schemas.CreateCommunityNotesRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateCommunityNotesResponse;
+
+
+
+/**
+ * Response for getQuota
+ *
+ * @public
+ */
+export type GetQuotaResponse = Schemas.GetCommunityNotesQuotaResponse;
 

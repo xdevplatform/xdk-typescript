@@ -8,28 +8,28 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Request for rotateBotToken
+ * Request for updateBot
  *
  * @public
  */
-export type RotateBotTokenRequest = Schemas.RotateBotTokenRequest;
+export type UpdateBotRequest = Schemas.UpdateBotRequest;
 
 
 /**
- * Response for rotateBotToken
+ * Response for updateBot
  *
  * @public
  */
-export type RotateBotTokenResponse = Schemas.RotateBotTokenResponse;
+export type UpdateBotResponse = Schemas.UpdateBotResponse;
 
 
 
 /**
- * Response for revokeBotToken
+ * Response for deleteBot
  *
  * @public
  */
-export type RevokeBotTokenResponse = Schemas.RevokeBotTokenResponse;
+export type DeleteBotResponse = Schemas.DeleteBotResponse;
 
 
 
@@ -58,26 +58,26 @@ export type CreateBotResponse = Schemas.CreateBotResponse;
 
 
 /**
- * Request for updateBot
+ * Request for rotateBotToken
  *
  * @public
  */
-export type UpdateBotRequest = Schemas.UpdateBotRequest;
+export type RotateBotTokenRequest = Schemas.RotateBotTokenRequest;
 
 
 /**
- * Response for updateBot
+ * Response for rotateBotToken
  *
  * @public
  */
-export type UpdateBotResponse = Schemas.UpdateBotResponse;
+export type RotateBotTokenResponse = Schemas.RotateBotTokenResponse;
 
 
 
 /**
- * Response for deleteBot
+ * Response for revokeBotToken
  *
  * @public
  */
-export type DeleteBotResponse = Schemas.DeleteBotResponse;
+export type RevokeBotTokenResponse = Schemas.RevokeBotTokenResponse;
 
