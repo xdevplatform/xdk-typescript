@@ -18,15 +18,6 @@ export type GetQuotaResponse = Schemas.GetCommunityNotesQuotaResponse;
 
 
 /**
- * Response for searchEligiblePosts
- *
- * @public
- */
-export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
-
-
-
-/**
  * Response for searchWritten
  *
  * @public
@@ -41,6 +32,15 @@ export type SearchWrittenResponse = Schemas.SearchCommunityNotesWrittenResponse;
  * @public
  */
 export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
+
+
+
+/**
+ * Response for searchEligiblePosts
+ *
+ * @public
+ */
+export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
 
 
 /**

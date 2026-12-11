@@ -32,20 +32,13 @@ export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
 export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
 
 
+
 /**
- * Request for joinCall
+ * Response for leaveCall
  *
  * @public
  */
-export type JoinCallRequest = Schemas.JoinCallRequest;
-
-
-/**
- * Response for joinCall
- *
- * @public
- */
-export type JoinCallResponse = Schemas.JoinCallResponse;
+export type LeaveCallResponse = Schemas.LeaveCallResponse;
 
 
 
@@ -82,6 +75,22 @@ export type UpdateScheduledCallResponse = Schemas.UpdateScheduledCallResponse;
 export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
 
 
+/**
+ * Request for joinCall
+ *
+ * @public
+ */
+export type JoinCallRequest = Schemas.JoinCallRequest;
+
+
+/**
+ * Response for joinCall
+ *
+ * @public
+ */
+export type JoinCallResponse = Schemas.JoinCallResponse;
+
+
 
 /**
  * Response for getCall
@@ -89,15 +98,6 @@ export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
  * @public
  */
 export type GetCallResponse = Schemas.GetCallResponse;
-
-
-
-/**
- * Response for leaveCall
- *
- * @public
- */
-export type LeaveCallResponse = Schemas.LeaveCallResponse;
 
 
 /**

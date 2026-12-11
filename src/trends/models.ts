@@ -18,18 +18,18 @@ export type GetPersonalizedResponse = Schemas.GetTrendsPersonalizedTrendsRespons
 
 
 /**
- * Response for getLocations
- *
- * @public
- */
-export type GetLocationsResponse = Schemas.GetTrendsLocationsResponse;
-
-
-
-/**
  * Response for getByWoeid
  *
  * @public
  */
 export type GetByWoeidResponse = Schemas.GetTrendsByWoeidResponse;
+
+
+
+/**
+ * Response for getLocations
+ *
+ * @public
+ */
+export type GetLocationsResponse = Schemas.GetTrendsLocationsResponse;
 

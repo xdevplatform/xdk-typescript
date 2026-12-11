@@ -108,12 +108,12 @@ describe('CallsClient Structure', () => {
   
 
   
-  it('should have joinCall method with correct signature', () => {
+  it('should have leaveCall method with correct signature', () => {
     // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('joinCall');
+    expect(CallsClient.prototype).toHaveProperty('leaveCall');
     
     // Check method is callable
-    const method = callsClient.joinCall;
+    const method = callsClient.leaveCall;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -139,8 +139,8 @@ describe('CallsClient Structure', () => {
     }
   });
 
-  it('should have joinCall method with return type annotation', () => {
-    const method = callsClient.joinCall;
+  it('should have leaveCall method with return type annotation', () => {
+    const method = callsClient.leaveCall;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -272,6 +272,47 @@ describe('CallsClient Structure', () => {
   
 
   
+  it('should have joinCall method with correct signature', () => {
+    // Check method exists
+    expect(CallsClient.prototype).toHaveProperty('joinCall');
+    
+    // Check method is callable
+    const method = callsClient.joinCall;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have joinCall method with return type annotation', () => {
+    const method = callsClient.joinCall;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
   it('should have getCall method with correct signature', () => {
     // Check method exists
     expect(CallsClient.prototype).toHaveProperty('getCall');
@@ -305,47 +346,6 @@ describe('CallsClient Structure', () => {
 
   it('should have getCall method with return type annotation', () => {
     const method = callsClient.getCall;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have leaveCall method with correct signature', () => {
-    // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('leaveCall');
-    
-    // Check method is callable
-    const method = callsClient.leaveCall;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have leaveCall method with return type annotation', () => {
-    const method = callsClient.leaveCall;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -442,7 +442,7 @@ describe('CallsClient Structure', () => {
       
       'scheduleCall',
       
-      'joinCall',
+      'leaveCall',
       
       'getScheduledCall',
       
@@ -450,9 +450,9 @@ describe('CallsClient Structure', () => {
       
       'cancelScheduledCall',
       
-      'getCall',
+      'joinCall',
       
-      'leaveCall',
+      'getCall',
       
       'respondToScheduledCall',
       

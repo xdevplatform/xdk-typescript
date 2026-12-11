@@ -13,20 +13,6 @@ import { EventDrivenStream, StreamEvent } from './event_driven_stream.js';
 import {
 
 
-  GetEventsByConversationIdResponse,
-
-
-
-  CreateByConversationIdResponse,
-
-
-
-
-
-  GetEventsByParticipantIdResponse,
-
-
-
   GetEventsByIdResponse,
 
 
@@ -35,7 +21,21 @@ import {
 
 
 
+  CreateConversationResponse,
+
+
+
+  GetEventsByParticipantIdResponse,
+
+
+
+  GetEventsByConversationIdResponse,
+
+
+
   CreateByParticipantIdResponse,
+
+
 
 
 
@@ -43,34 +43,16 @@ import {
 
 
 
-  CreateConversationResponse,
+  CreateByConversationIdResponse,
 
 } from './models.js';
 
 /**
- * Options for getEventsByConversationId method
+ * Options for getEventsById method
  * 
  * @public
  */
-export interface GetEventsByConversationIdStreamingOptions {
-    
-    
-    /** max_results 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    
-    
-    
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    
-    
-    
-    /** event_types 
-     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
-    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
-    
+export interface GetEventsByIdStreamingOptions {
     
     
     /** A comma separated list of DmEvent fields to display. 
@@ -123,11 +105,11 @@ export interface GetEventsByConversationIdStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for createByConversationId method
+ * Options for deleteEvents method
  * 
  * @public
  */
-export interface CreateByConversationIdStreamingOptions {
+export interface DeleteEventsStreamingOptions {
     
     
     /** Additional request options */
@@ -150,11 +132,11 @@ export interface CreateByConversationIdStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for dmConversationsMediaDownload method
+ * Options for createConversation method
  * 
  * @public
  */
-export interface DmConversationsMediaDownloadStreamingOptions {
+export interface CreateConversationStreamingOptions {
     
     
     /** Additional request options */
@@ -252,11 +234,29 @@ export interface GetEventsByParticipantIdStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getEventsById method
+ * Options for getEventsByConversationId method
  * 
  * @public
  */
-export interface GetEventsByIdStreamingOptions {
+export interface GetEventsByConversationIdStreamingOptions {
+    
+    
+    /** max_results 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    
+    
+    
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    
+    
+    
+    /** event_types 
+     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
+    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
+    
     
     
     /** A comma separated list of DmEvent fields to display. 
@@ -309,11 +309,11 @@ export interface GetEventsByIdStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for deleteEvents method
+ * Options for createByParticipantId method
  * 
  * @public
  */
-export interface DeleteEventsStreamingOptions {
+export interface CreateByParticipantIdStreamingOptions {
     
     
     /** Additional request options */
@@ -336,11 +336,11 @@ export interface DeleteEventsStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for createByParticipantId method
+ * Options for dmConversationsMediaDownload method
  * 
  * @public
  */
-export interface CreateByParticipantIdStreamingOptions {
+export interface DmConversationsMediaDownloadStreamingOptions {
     
     
     /** Additional request options */
@@ -438,11 +438,11 @@ export interface GetEventsStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for createConversation method
+ * Options for createByConversationId method
  * 
  * @public
  */
-export interface CreateConversationStreamingOptions {
+export interface CreateByConversationIdStreamingOptions {
     
     
     /** Additional request options */
@@ -531,16 +531,16 @@ export class DirectMessagesClient {
 
 
     /**
-     * Get DM Events by Conversation ID
-     * Retrieves direct message events for a specific conversation by its ID.
+     * Get DM Event by ID
+     * Retrieves details of a specific direct message event by its ID.
      * 
      * @returns Promise with the API response
      */
-    async getEventsByConversationId(
+    async getEventsById(
         
         
         
-        id: string,
+        eventId: string,
         
         
         
@@ -548,8 +548,8 @@ export class DirectMessagesClient {
         
         
         
-        options: GetEventsByConversationIdStreamingOptions = {}
-    ): Promise<GetEventsByConversationIdResponse> {
+        options: GetEventsByIdStreamingOptions = {}
+    ): Promise<GetEventsByIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -562,24 +562,12 @@ export class DirectMessagesClient {
         requiredAuthTypes.push('UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'getEventsByConversationId');
+        this.client.validateAuthentication(requiredAuthTypes, 'getEventsById');
         
 
         // Normalize options to handle both camelCase and original API parameter names
         
         const paramMappings: Record<string, string> = {
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'event_types': 'eventTypes',
-            
             
             
             'dm_event.fields': 'dmEventFields',
@@ -606,18 +594,6 @@ export class DirectMessagesClient {
         // Destructure options (exclude path parameters, they're already function params)
         
         const {
-            
-            
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            eventTypes = [],
-            
             
             
             dmEventFields = [],
@@ -647,51 +623,15 @@ export class DirectMessagesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations/{id}/dm_events';
+        let path = '/2/dm_events/{event_id}';
         
         
-        path = path.replace('{id}', encodeURIComponent(String(id)));
+        path = path.replace('{event_id}', encodeURIComponent(String(eventId)));
         
         
 
         // Build query parameters
         const params = new URLSearchParams();
-        
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        
-        if (eventTypes !== undefined && eventTypes.length > 0) {
-            
-            params.append('event_types', eventTypes.join(','));
-            
-        }
-        
-        
         
         
         
@@ -767,7 +707,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
+                    'OAuth2UserToken': ['tweet.read', 'dm.read', 'users.read'],
                     
                 },
                 
@@ -783,7 +723,7 @@ export class DirectMessagesClient {
         };
 
         // Make the request
-        return this.client.request<GetEventsByConversationIdResponse>(
+        return this.client.request<GetEventsByIdResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -793,27 +733,25 @@ export class DirectMessagesClient {
 
 
     /**
-     * Create DM Message by Conversation ID
-     * Sends a new direct message to a specific conversation by its ID.
+     * Delete DM Event
+     * Deletes a specific direct message event by its ID, if owned by the authenticated user.
      * 
      * @returns Promise with the API response
      */
-    async createByConversationId(
+    async deleteEvents(
         
         
         
-        dmConversationId: string,
+        eventId: string,
         
         
         
         
         
         
-        body: any,
         
-        
-        options: CreateByConversationIdStreamingOptions = {}
-    ): Promise<CreateByConversationIdResponse> {
+        options: DeleteEventsStreamingOptions = {}
+    ): Promise<DeleteEventsResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -826,7 +764,7 @@ export class DirectMessagesClient {
         requiredAuthTypes.push('UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'createByConversationId');
+        this.client.validateAuthentication(requiredAuthTypes, 'deleteEvents');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -840,11 +778,100 @@ export class DirectMessagesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations/{dm_conversation_id}/messages';
+        let path = '/2/dm_events/{event_id}';
         
         
-        path = path.replace('{dm_conversation_id}', encodeURIComponent(String(dmConversationId)));
+        path = path.replace('{event_id}', encodeURIComponent(String(eventId)));
         
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.read', 'dm.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<DeleteEventsResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
+     * Create DM Conversation
+     * Initiates a new direct message conversation with specified participants.
+     * 
+     * @returns Promise with the API response
+     */
+    async createConversation(
+        
+        
+        
+        
+        
+        
+        body: any,
+        
+        
+        options: CreateConversationStreamingOptions = {}
+    ): Promise<CreateConversationResponse> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'createConversation');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const normalizedOptions = options || {};
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/dm_conversations';
         
 
         // Build query parameters
@@ -866,7 +893,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
                     
                 },
                 
@@ -882,109 +909,8 @@ export class DirectMessagesClient {
         };
 
         // Make the request
-        return this.client.request<CreateByConversationIdResponse>(
+        return this.client.request<CreateConversationResponse>(
             'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-
-    /**
-     * Download DM Media
-     * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
-     * 
-     * @returns Promise with the API response
-     */
-    async dmConversationsMediaDownload(
-        
-        
-        
-        dmId: string,
-        
-        
-        
-        mediaId: string,
-        
-        
-        
-        resourceId: string,
-        
-        
-        
-        
-        
-        
-        
-        options: DmConversationsMediaDownloadStreamingOptions = {}
-    ): Promise<any> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'dmConversationsMediaDownload');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const normalizedOptions = options || {};
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}';
-        
-        
-        path = path.replace('{dm_id}', encodeURIComponent(String(dmId)));
-        
-        
-        
-        path = path.replace('{media_id}', encodeURIComponent(String(mediaId)));
-        
-        
-        
-        path = path.replace('{resource_id}', encodeURIComponent(String(resourceId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.read'],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<any>(
-            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1229,7 +1155,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.read'],
                     
                 },
                 
@@ -1255,16 +1181,16 @@ export class DirectMessagesClient {
 
 
     /**
-     * Get DM Event by ID
-     * Retrieves details of a specific direct message event by its ID.
+     * Get DM Events by Conversation ID
+     * Retrieves direct message events for a specific conversation by its ID.
      * 
      * @returns Promise with the API response
      */
-    async getEventsById(
+    async getEventsByConversationId(
         
         
         
-        eventId: string,
+        id: string,
         
         
         
@@ -1272,8 +1198,8 @@ export class DirectMessagesClient {
         
         
         
-        options: GetEventsByIdStreamingOptions = {}
-    ): Promise<GetEventsByIdResponse> {
+        options: GetEventsByConversationIdStreamingOptions = {}
+    ): Promise<GetEventsByConversationIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1286,12 +1212,24 @@ export class DirectMessagesClient {
         requiredAuthTypes.push('UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'getEventsById');
+        this.client.validateAuthentication(requiredAuthTypes, 'getEventsByConversationId');
         
 
         // Normalize options to handle both camelCase and original API parameter names
         
         const paramMappings: Record<string, string> = {
+            
+            
+            'max_results': 'maxResults',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            'event_types': 'eventTypes',
+            
             
             
             'dm_event.fields': 'dmEventFields',
@@ -1318,6 +1256,18 @@ export class DirectMessagesClient {
         // Destructure options (exclude path parameters, they're already function params)
         
         const {
+            
+            
+            maxResults = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            eventTypes = [],
+            
             
             
             dmEventFields = [],
@@ -1347,15 +1297,51 @@ export class DirectMessagesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/dm_events/{event_id}';
+        let path = '/2/dm_conversations/{id}/dm_events';
         
         
-        path = path.replace('{event_id}', encodeURIComponent(String(eventId)));
+        path = path.replace('{id}', encodeURIComponent(String(id)));
         
         
 
         // Build query parameters
         const params = new URLSearchParams();
+        
+        
+        
+        
+        
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        if (eventTypes !== undefined && eventTypes.length > 0) {
+            
+            params.append('event_types', eventTypes.join(','));
+            
+        }
+        
+        
         
         
         
@@ -1431,7 +1417,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.read'],
+                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -1447,103 +1433,8 @@ export class DirectMessagesClient {
         };
 
         // Make the request
-        return this.client.request<GetEventsByIdResponse>(
+        return this.client.request<GetEventsByConversationIdResponse>(
             'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-
-    /**
-     * Delete DM Event
-     * Deletes a specific direct message event by its ID, if owned by the authenticated user.
-     * 
-     * @returns Promise with the API response
-     */
-    async deleteEvents(
-        
-        
-        
-        eventId: string,
-        
-        
-        
-        
-        
-        
-        
-        options: DeleteEventsStreamingOptions = {}
-    ): Promise<DeleteEventsResponse> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'deleteEvents');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const normalizedOptions = options || {};
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/dm_events/{event_id}';
-        
-        
-        path = path.replace('{event_id}', encodeURIComponent(String(eventId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'dm.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<DeleteEventsResponse>(
-            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1625,7 +1516,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
                     
                 },
                 
@@ -1643,6 +1534,107 @@ export class DirectMessagesClient {
         // Make the request
         return this.client.request<CreateByParticipantIdResponse>(
             'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
+     * Download DM Media
+     * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
+     * 
+     * @returns Promise with the API response
+     */
+    async dmConversationsMediaDownload(
+        
+        
+        
+        dmId: string,
+        
+        
+        
+        mediaId: string,
+        
+        
+        
+        resourceId: string,
+        
+        
+        
+        
+        
+        
+        
+        options: DmConversationsMediaDownloadStreamingOptions = {}
+    ): Promise<any> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'dmConversationsMediaDownload');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const normalizedOptions = options || {};
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}';
+        
+        
+        path = path.replace('{dm_id}', encodeURIComponent(String(dmId)));
+        
+        
+        
+        path = path.replace('{media_id}', encodeURIComponent(String(mediaId)));
+        
+        
+        
+        path = path.replace('{resource_id}', encodeURIComponent(String(resourceId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.read'],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<any>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1879,7 +1871,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'dm.read', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'dm.read', 'tweet.read'],
                     
                 },
                 
@@ -1905,12 +1897,16 @@ export class DirectMessagesClient {
 
 
     /**
-     * Create DM Conversation
-     * Initiates a new direct message conversation with specified participants.
+     * Create DM Message by Conversation ID
+     * Sends a new direct message to a specific conversation by its ID.
      * 
      * @returns Promise with the API response
      */
-    async createConversation(
+    async createByConversationId(
+        
+        
+        
+        dmConversationId: string,
         
         
         
@@ -1920,8 +1916,8 @@ export class DirectMessagesClient {
         body: any,
         
         
-        options: CreateConversationStreamingOptions = {}
-    ): Promise<CreateConversationResponse> {
+        options: CreateByConversationIdStreamingOptions = {}
+    ): Promise<CreateByConversationIdResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -1934,7 +1930,7 @@ export class DirectMessagesClient {
         requiredAuthTypes.push('UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'createConversation');
+        this.client.validateAuthentication(requiredAuthTypes, 'createByConversationId');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -1948,7 +1944,11 @@ export class DirectMessagesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/dm_conversations';
+        let path = '/2/dm_conversations/{dm_conversation_id}/messages';
+        
+        
+        path = path.replace('{dm_conversation_id}', encodeURIComponent(String(dmConversationId)));
+        
         
 
         // Build query parameters
@@ -1970,7 +1970,7 @@ export class DirectMessagesClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
+                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -1986,7 +1986,7 @@ export class DirectMessagesClient {
         };
 
         // Make the request
-        return this.client.request<CreateConversationResponse>(
+        return this.client.request<CreateByConversationIdResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

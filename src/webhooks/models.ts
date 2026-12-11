@@ -9,20 +9,11 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for validate
+ * Response for getStreamLinks
  *
  * @public
  */
-export type ValidateResponse = Schemas.ValidateWebhooksResponse;
-
-
-
-/**
- * Response for delete
- *
- * @public
- */
-export type DeleteResponse = Schemas.DeleteWebhooksResponse;
+export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
 
 
 /**
@@ -61,15 +52,6 @@ export type DeleteStreamLinkResponse = Schemas.DeleteWebhooksStreamLinkResponse;
 
 
 /**
- * Response for getStreamLinks
- *
- * @public
- */
-export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
-
-
-
-/**
  * Response for get
  *
  * @public
@@ -91,4 +73,22 @@ export type CreateRequest = Schemas.CreateWebhooksRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateWebhooksResponse;
+
+
+
+/**
+ * Response for validate
+ *
+ * @public
+ */
+export type ValidateResponse = Schemas.ValidateWebhooksResponse;
+
+
+
+/**
+ * Response for delete
+ *
+ * @public
+ */
+export type DeleteResponse = Schemas.DeleteWebhooksResponse;
 

@@ -16,9 +16,8 @@ ListScheduledResponse,
 ScheduleCallRequest,
 
 ScheduleCallResponse,
-JoinCallRequest,
 
-JoinCallResponse,
+LeaveCallResponse,
 
 GetScheduledCallResponse,
 UpdateScheduledCallRequest,
@@ -26,10 +25,11 @@ UpdateScheduledCallRequest,
 UpdateScheduledCallResponse,
 
 CancelScheduledCallResponse,
+JoinCallRequest,
+
+JoinCallResponse,
 
 GetCallResponse,
-
-LeaveCallResponse,
 RespondToScheduledCallRequest,
 
 RespondToScheduledCallResponse,
@@ -171,6 +171,7 @@ export interface CancelScheduledCallOptions {
 }
 
 
+
 /**
  * Options for getCall method
  * 
@@ -202,7 +203,6 @@ export interface GetCallOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
-
 
 
 
@@ -588,8 +588,8 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
-   * Join a Call
-   * Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
+   * Leave a Call
+   * Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.
 
 
    * @param id id
@@ -597,27 +597,23 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
 
-   * @param body Request body
-
-   * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<LeaveCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    joinCall(
+    leaveCall(
         
         
         id: string,
         
         
         
-        
-        body: JoinCallRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    joinCall(
+    leaveCall(
         
         
         id: string,
@@ -625,12 +621,10 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: JoinCallRequest,
         
-        
-    ): Promise<JoinCallResponse>;
+    ): Promise<LeaveCallResponse>;
     // Implementation
-    async joinCall(
+    async leaveCall(
         
         
         
@@ -641,18 +635,16 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: JoinCallRequest,
         
         
-        
-    ): Promise<JoinCallResponse | Response> {
+    ): Promise<LeaveCallResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/calls/{id}/join';
+        let path = '/2/calls/{id}/leave';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -665,8 +657,6 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
             
             
             // Pass security requirements for smart auth selection
@@ -685,7 +675,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
             
         };
 
-        return this.client.request<JoinCallResponse>(
+        return this.client.request<LeaveCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1179,6 +1169,112 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
+   * Join a Call
+   * Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    joinCall(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: JoinCallRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    joinCall(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: JoinCallRequest,
+        
+        
+    ): Promise<JoinCallResponse>;
+    // Implementation
+    async joinCall(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: JoinCallRequest,
+        
+        
+        
+    ): Promise<JoinCallResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/calls/{id}/join';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['calls.join'],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<JoinCallResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
    * Get a Call
    * Returns a call's title, join policy, host and participant count, and whether the authenticated user may join it without asking the host.
 
@@ -1351,102 +1447,6 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
         return this.client.request<GetCallResponse>(
             'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Leave a Call
-   * Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<LeaveCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    leaveCall(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    leaveCall(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<LeaveCallResponse>;
-    // Implementation
-    async leaveCall(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<LeaveCallResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/calls/{id}/leave';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['calls.join'],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<LeaveCallResponse>(
-            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
