@@ -8,6 +8,31 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Request for rotateBotToken
+ *
+ * @public
+ */
+export type RotateBotTokenRequest = Schemas.RotateBotTokenRequest;
+
+
+/**
+ * Response for rotateBotToken
+ *
+ * @public
+ */
+export type RotateBotTokenResponse = Schemas.RotateBotTokenResponse;
+
+
+
+/**
+ * Response for revokeBotToken
+ *
+ * @public
+ */
+export type RevokeBotTokenResponse = Schemas.RevokeBotTokenResponse;
+
+
+/**
  * Request for updateBot
  *
  * @public
@@ -55,29 +80,4 @@ export type CreateBotRequest = Schemas.CreateBotRequest;
  * @public
  */
 export type CreateBotResponse = Schemas.CreateBotResponse;
-
-
-/**
- * Request for rotateBotToken
- *
- * @public
- */
-export type RotateBotTokenRequest = Schemas.RotateBotTokenRequest;
-
-
-/**
- * Response for rotateBotToken
- *
- * @public
- */
-export type RotateBotTokenResponse = Schemas.RotateBotTokenResponse;
-
-
-
-/**
- * Response for revokeBotToken
- *
- * @public
- */
-export type RevokeBotTokenResponse = Schemas.RevokeBotTokenResponse;
 

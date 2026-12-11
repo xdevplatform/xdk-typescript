@@ -3446,6 +3446,8 @@ export interface CreateScheduledBroadcastRequest {
   description?: string;
   /** Lock the broadcast. */
   isLocked?: boolean;
+  /** The live category the host picked, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400. */
+  liveCategoryId?: string;
   /** Locale. */
   locale?: string;
   /** If true, do not auto-publish at start; call POST .../live when ready. */
@@ -3491,6 +3493,8 @@ export interface CreateScheduledBroadcastResponseData {
   chatOption?: string;
   /** Optional description. */
   description?: string;
+  /** Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one. */
+  liveCategoryId?: string;
   /** Optional locale. */
   locale?: string;
   /** When true, coordinator will not auto-publish; call POST .../live when ready. */
@@ -7183,6 +7187,8 @@ export interface GetScheduledBroadcastResponseData {
   chatOption?: string;
   /** Optional description. */
   description?: string;
+  /** Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one. */
+  liveCategoryId?: string;
   /** Optional locale. */
   locale?: string;
   /** When true, coordinator will not auto-publish; call POST .../live when ready. */
@@ -7999,6 +8005,8 @@ export interface GoLiveScheduledBroadcastResponseData {
   chatOption?: string;
   /** Optional description. */
   description?: string;
+  /** Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one. */
+  liveCategoryId?: string;
   /** Optional locale. */
   locale?: string;
   /** When true, coordinator will not auto-publish; call POST .../live when ready. */
@@ -8465,6 +8473,8 @@ export interface ListScheduledBroadcastsResponseData {
   chatOption?: string;
   /** Optional description. */
   description?: string;
+  /** Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one. */
+  liveCategoryId?: string;
   /** Optional locale. */
   locale?: string;
   /** When true, coordinator will not auto-publish; call POST .../live when ready. */
@@ -13164,6 +13174,8 @@ export interface UpdateScheduledBroadcastRequest {
   description?: string;
   /** Lock the broadcast. */
   isLocked?: boolean;
+  /** New live category, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400. An empty string removes the broadcast's category. */
+  liveCategoryId?: string;
   /** Locale. */
   locale?: string;
   /** If true, do not auto-publish at start; call POST .../live when ready. */
@@ -13210,6 +13222,8 @@ export interface UpdateScheduledBroadcastResponseData {
   chatOption?: string;
   /** Optional description. */
   description?: string;
+  /** Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one. */
+  liveCategoryId?: string;
   /** Optional locale. */
   locale?: string;
   /** When true, coordinator will not auto-publish; call POST .../live when ready. */

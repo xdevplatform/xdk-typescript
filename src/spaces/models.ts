@@ -18,11 +18,11 @@ export type GetByCreatorIdsResponse = Schemas.GetSpacesByCreatorIdsResponse;
 
 
 /**
- * Response for search
+ * Response for getByIds
  *
  * @public
  */
-export type SearchResponse = Schemas.SearchSpacesResponse;
+export type GetByIdsResponse = Schemas.GetSpacesByIdsResponse;
 
 
 
@@ -45,18 +45,18 @@ export type GetByIdResponse = Schemas.GetSpacesByIdResponse;
 
 
 /**
- * Response for getByIds
- *
- * @public
- */
-export type GetByIdsResponse = Schemas.GetSpacesByIdsResponse;
-
-
-
-/**
  * Response for getBuyers
  *
  * @public
  */
 export type GetBuyersResponse = Schemas.GetSpacesBuyersResponse;
+
+
+
+/**
+ * Response for search
+ *
+ * @public
+ */
+export type SearchResponse = Schemas.SearchSpacesResponse;
 

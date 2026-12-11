@@ -13,7 +13,7 @@ import { EventDrivenStream, StreamEvent } from './event_driven_stream.js';
 import {
 
 
-  EvaluateResponse,
+  GetQuotaResponse,
 
 
 
@@ -29,20 +29,20 @@ import {
 
 
 
+  EvaluateResponse,
+
+
+
   CreateResponse,
-
-
-
-  GetQuotaResponse,
 
 } from './models.js';
 
 /**
- * Options for evaluate method
+ * Options for getQuota method
  * 
  * @public
  */
-export interface EvaluateStreamingOptions {
+export interface GetQuotaStreamingOptions {
     
     
     /** Additional request options */
@@ -218,11 +218,11 @@ export interface DeleteStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for create method
+ * Options for evaluate method
  * 
  * @public
  */
-export interface CreateStreamingOptions {
+export interface EvaluateStreamingOptions {
     
     
     /** Additional request options */
@@ -245,11 +245,11 @@ export interface CreateStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getQuota method
+ * Options for create method
  * 
  * @public
  */
-export interface GetQuotaStreamingOptions {
+export interface CreateStreamingOptions {
     
     
     /** Additional request options */
@@ -329,23 +329,21 @@ export class CommunityNotesClient {
 
 
     /**
-     * Evaluate a Community Note
-     * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
+     * Get Community Notes Quota
+     * Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.
      * 
      * @returns Promise with the API response
      */
-    async evaluate(
+    async getQuota(
         
         
         
         
         
         
-        body: any,
         
-        
-        options: EvaluateStreamingOptions = {}
-    ): Promise<EvaluateResponse> {
+        options: GetQuotaStreamingOptions = {}
+    ): Promise<GetQuotaResponse> {
         // Validate authentication requirements
         
         const requiredAuthTypes = [];
@@ -358,7 +356,7 @@ export class CommunityNotesClient {
         requiredAuthTypes.push('UserToken');
         
         
-        this.client.validateAuthentication(requiredAuthTypes, 'evaluate');
+        this.client.validateAuthentication(requiredAuthTypes, 'getQuota');
         
 
         // Normalize options to handle both camelCase and original API parameter names
@@ -372,7 +370,7 @@ export class CommunityNotesClient {
         
 
         // Build the path with path parameters
-        let path = '/2/notes/evaluate';
+        let path = '/2/notes/quota';
         
 
         // Build query parameters
@@ -387,14 +385,12 @@ export class CommunityNotesClient {
             },
             signal: signal,
             
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
             
             security: [
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.write'],
+                    'OAuth2UserToken': ['tweet.read'],
                     
                 },
                 
@@ -410,8 +406,8 @@ export class CommunityNotesClient {
         };
 
         // Make the request
-        return this.client.request<EvaluateResponse>(
-            'POST',
+        return this.client.request<GetQuotaResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -977,6 +973,97 @@ export class CommunityNotesClient {
 
 
     /**
+     * Evaluate a Community Note
+     * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
+     * 
+     * @returns Promise with the API response
+     */
+    async evaluate(
+        
+        
+        
+        
+        
+        
+        body: any,
+        
+        
+        options: EvaluateStreamingOptions = {}
+    ): Promise<EvaluateResponse> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'evaluate');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const normalizedOptions = options || {};
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/notes/evaluate';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<EvaluateResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
      * Create a Community Note
      * Creates a Community Note on a Post. With test_mode set to true, the note is only for testing and is not publicly visible.
      * 
@@ -1060,93 +1147,6 @@ export class CommunityNotesClient {
         // Make the request
         return this.client.request<CreateResponse>(
             'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-
-    /**
-     * Get Community Notes Quota
-     * Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.
-     * 
-     * @returns Promise with the API response
-     */
-    async getQuota(
-        
-        
-        
-        
-        
-        
-        
-        options: GetQuotaStreamingOptions = {}
-    ): Promise<GetQuotaResponse> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'getQuota');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const normalizedOptions = options || {};
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const { headers = {}, signal, requestOptions = {} } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/notes/quota';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<GetQuotaResponse>(
-            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

@@ -7,20 +7,13 @@
 import type * as Schemas from '../schemas.js';
 
 
+
 /**
- * Request for evaluate
+ * Response for getQuota
  *
  * @public
  */
-export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
-
-
-/**
- * Response for evaluate
- *
- * @public
- */
-export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
+export type GetQuotaResponse = Schemas.GetCommunityNotesQuotaResponse;
 
 
 
@@ -51,6 +44,22 @@ export type DeleteResponse = Schemas.DeleteCommunityNotesResponse;
 
 
 /**
+ * Request for evaluate
+ *
+ * @public
+ */
+export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
+
+
+/**
+ * Response for evaluate
+ *
+ * @public
+ */
+export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
+
+
+/**
  * Request for create
  *
  * @public
@@ -64,13 +73,4 @@ export type CreateRequest = Schemas.CreateCommunityNotesRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateCommunityNotesResponse;
-
-
-
-/**
- * Response for getQuota
- *
- * @public
- */
-export type GetQuotaResponse = Schemas.GetCommunityNotesQuotaResponse;
 

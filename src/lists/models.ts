@@ -9,6 +9,15 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Response for getFollowers
+ *
+ * @public
+ */
+export type GetFollowersResponse = Schemas.GetListsFollowersResponse;
+
+
+
+/**
  * Response for getMembers
  *
  * @public
@@ -34,20 +43,11 @@ export type AddMemberResponse = Schemas.AddListsMemberResponse;
 
 
 /**
- * Response for removeMemberByUserId
+ * Response for getPosts
  *
  * @public
  */
-export type RemoveMemberByUserIdResponse = Schemas.RemoveListsMemberByUserIdResponse;
-
-
-
-/**
- * Response for getFollowers
- *
- * @public
- */
-export type GetFollowersResponse = Schemas.GetListsFollowersResponse;
+export type GetPostsResponse = Schemas.GetListsPostsResponse;
 
 
 
@@ -84,15 +84,6 @@ export type UpdateResponse = Schemas.UpdateListsResponse;
 export type DeleteResponse = Schemas.DeleteListsResponse;
 
 
-
-/**
- * Response for getPosts
- *
- * @public
- */
-export type GetPostsResponse = Schemas.GetListsPostsResponse;
-
-
 /**
  * Request for create
  *
@@ -107,4 +98,13 @@ export type CreateRequest = Schemas.CreateListsRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateListsResponse;
+
+
+
+/**
+ * Response for removeMemberByUserId
+ *
+ * @public
+ */
+export type RemoveMemberByUserIdResponse = Schemas.RemoveListsMemberByUserIdResponse;
 

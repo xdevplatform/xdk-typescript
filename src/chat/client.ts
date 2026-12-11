@@ -11,117 +11,17 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
-ApproveGroupAdminRequestRequest,
 
-ApproveGroupAdminRequestResponse,
+
+GetMessageRequestResponse,
+UpdateGroupAdminSettingsRequest,
+
+UpdateGroupAdminSettingsResponse,
 AddGroupAdminsRequest,
 
 AddGroupAdminsResponse,
 
-
-GetConversationEventsResponse,
-RemoveGroupMembersRequest,
-
-RemoveGroupMembersResponse,
-
 MarkConversationUnreadResponse,
-AddGroupMembersRequest,
-
-AddGroupMembersResponse,
-
-AcceptMessageRequestResponse,
-
-GetMessageRequestsResponse,
-DeleteMessagesRequest,
-
-DeleteMessagesResponse,
-
-GetGroupAdminRequestsResponse,
-CreateGroupAdminRequestRequest,
-
-CreateGroupAdminRequestResponse,
-
-GetConversationKeysResponse,
-AddConversationKeysRequest,
-
-AddConversationKeysResponse,
-CreateConversationRequest,
-
-CreateConversationResponse,
-DeleteConversationMessageTtlRequest,
-
-DeleteConversationMessageTtlResponse,
-CreateGroupJoinRequestRequest,
-
-CreateGroupJoinRequestResponse,
-AddUserPublicKeyRequest,
-
-AddUserPublicKeyResponse,
-UpdateConversationScreenCaptureRequest,
-
-UpdateConversationScreenCaptureResponse,
-MediaUploadFinalizeRequest,
-
-MediaUploadFinalizeResponse,
-
-GetMessageRequestResponse,
-RejectGroupJoinRequestsRequest,
-
-RejectGroupJoinRequestsResponse,
-
-GetGroupInviteResponse,
-UnmuteConversationRequest,
-
-UnmuteConversationResponse,
-
-InitializeGroupResponse,
-RemoveGroupAdminsRequest,
-
-RemoveGroupAdminsResponse,
-
-GetSettingsResponse,
-UpdateSettingsRequest,
-
-UpdateSettingsResponse,
-SendMessageRequest,
-
-SendMessageResponse,
-EnableGroupInviteRequest,
-
-EnableGroupInviteResponse,
-MarkConversationReadRequest,
-
-MarkConversationReadResponse,
-
-GetConversationPinnedMessagesResponse,
-MediaUploadInitializeRequest,
-
-MediaUploadInitializeResponse,
-DeleteConversationRequest,
-
-DeleteConversationResponse,
-UpdateGroupAdminSettingsRequest,
-
-UpdateGroupAdminSettingsResponse,
-UnarchiveConversationRequest,
-
-UnarchiveConversationResponse,
-UpdateConversationMessageTtlRequest,
-
-UpdateConversationMessageTtlResponse,
-
-SendTypingIndicatorResponse,
-DisableGroupInviteRequest,
-
-DisableGroupInviteResponse,
-MediaUploadAppendRequest,
-
-MediaUploadAppendResponse,
-
-GetConversationsResponse,
-RejectGroupAdminRequestRequest,
-
-RejectGroupAdminRequestResponse,
 
 GetConversationResponse,
 UpdateGroupRequest,
@@ -130,44 +30,130 @@ UpdateGroupResponse,
 DeleteConversationLegacyRequest,
 
 DeleteConversationLegacyResponse,
+SendMessageRequest,
+
+SendMessageResponse,
+
+SendTypingIndicatorResponse,
+RejectGroupAdminRequestRequest,
+
+RejectGroupAdminRequestResponse,
+UnarchiveConversationRequest,
+
+UnarchiveConversationResponse,
+MediaUploadFinalizeRequest,
+
+MediaUploadFinalizeResponse,
+
+InitializeGroupResponse,
+AddGroupMembersRequest,
+
+AddGroupMembersResponse,
+DeleteConversationRequest,
+
+DeleteConversationResponse,
+
+GetSettingsResponse,
+UpdateSettingsRequest,
+
+UpdateSettingsResponse,
+EnableGroupInviteRequest,
+
+EnableGroupInviteResponse,
+RejectGroupJoinRequestsRequest,
+
+RejectGroupJoinRequestsResponse,
+CreateGroupJoinRequestRequest,
+
+CreateGroupJoinRequestResponse,
+
+GetConversationKeysResponse,
+AddConversationKeysRequest,
+
+AddConversationKeysResponse,
+RemoveGroupMembersRequest,
+
+RemoveGroupMembersResponse,
+
+AcceptMessageRequestResponse,
+
+GetMessageRequestsResponse,
+MediaUploadInitializeRequest,
+
+MediaUploadInitializeResponse,
+DeleteMessagesRequest,
+
+DeleteMessagesResponse,
+CreateConversationRequest,
+
+CreateConversationResponse,
+MuteConversationRequest,
+
+MuteConversationResponse,
+
+GetConversationEventsResponse,
+
+GetConversationPinnedMessagesResponse,
+ApproveGroupAdminRequestRequest,
+
+ApproveGroupAdminRequestResponse,
+DisableGroupInviteRequest,
+
+DisableGroupInviteResponse,
+UpdateConversationScreenCaptureRequest,
+
+UpdateConversationScreenCaptureResponse,
+
+GetConversationsResponse,
+DeleteConversationMessageTtlRequest,
+
+DeleteConversationMessageTtlResponse,
+MarkConversationReadRequest,
+
+MarkConversationReadResponse,
+MediaUploadAppendRequest,
+
+MediaUploadAppendResponse,
+UpdateConversationMessageTtlRequest,
+
+UpdateConversationMessageTtlResponse,
 ArchiveConversationRequest,
 
 ArchiveConversationResponse,
 UnarchiveConversationLegacyRequest,
 
 UnarchiveConversationLegacyResponse,
-MuteConversationRequest,
+UnmuteConversationRequest,
 
-MuteConversationResponse,
+UnmuteConversationResponse,
+RemoveGroupAdminsRequest,
+
+RemoveGroupAdminsResponse,
+AddUserPublicKeyRequest,
+
+AddUserPublicKeyResponse,
+
+GetGroupInviteResponse,
+
+GetGroupAdminRequestsResponse,
+CreateGroupAdminRequestRequest,
+
+CreateGroupAdminRequestResponse,
 } from './models.js';
 
 
 
-
-
 /**
- * Options for getConversationEvents method
+ * Options for getMessageRequest method
  * 
  * @public
  */
-export interface GetConversationEventsOptions {
+export interface GetMessageRequestOptions {
     
     
-    /** The maximum number of events to return. 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    
-    
-    
-    /** The next_token from a previous response, to fetch the next page. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    
-    
-    
-    /** A comma separated list of ChatMessageEvent fields to display. 
-     * Also accepts: chat_message_event.fields or proper camelCase (e.g., chatMessageEventFields) */
-    chatMessageEventFields?: Array<"conversation_id" | "conversation_key_version" | "conversation_token" | "created_at" | "encoded_event" | "id" | "is_trusted" | "message_event_signature" | "previous_id" | "sender_id">;
+    /** A comma separated list of ChatMessageRequestDetail fields to display. 
+     * Also accepts: chat_message_request_detail.fields or proper camelCase (e.g., chatMessageRequestDetailFields) */
+    chatMessageRequestDetailFields?: Array<"conversation_id" | "conversation_key_events" | "has_more_events" | "message_events" | "message_request_state" | "participant_id">;
     
     
     
@@ -177,6 +163,103 @@ export interface GetConversationEventsOptions {
     [key: string]: any;
 }
 
+
+
+
+
+/**
+ * Options for getConversation method
+ * 
+ * @public
+ */
+export interface GetConversationOptions {
+    
+    
+    /** A comma separated list of ChatConversation fields to display. 
+     * Also accepts: chat_conversation.fields or proper camelCase (e.g., chatConversationFields) */
+    chatConversationFields?: Array<"admin_settings" | "created_at" | "group_avatar_url" | "group_description" | "group_description_key_version" | "group_name" | "id" | "invite" | "is_archived" | "is_muted" | "last_read_event_id" | "message_ttl_ms" | "newest_event_id" | "pending_member_ids" | "screen_capture_blocking_enabled" | "screen_capture_detection_enabled" | "type" | "unread" | "updated_at">;
+    
+    
+    
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"admin_ids" | "member_ids" | "participant_ids">;
+    
+    
+    
+    /** A comma separated list of User fields to display. 
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/**
+ * Options for getSettings method
+ * 
+ * @public
+ */
+export interface GetSettingsOptions {
+    
+    
+    /** A comma separated list of ChatSettings fields to display. 
+     * Also accepts: chat_settings.fields or proper camelCase (e.g., chatSettingsFields) */
+    chatSettingsFields?: Array<"allow_dms_from" | "always_allow_dms_from_subscribers" | "av_settings" | "dm_quality_filter" | "dm_receipt_settings">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+
+
+
+
+
+
+/**
+ * Options for getConversationKeys method
+ * 
+ * @public
+ */
+export interface GetConversationKeysOptions {
+    
+    
+    /** Comma-separated positive integer conversation key versions to fetch (1-20). Omit to fetch the latest conversation key. 
+     * Also accepts: key_versions or proper camelCase (e.g., keyVersions) */
+    keyVersions?: Array<string>;
+    
+    
+    
+    /** A comma separated list of ChatConversationKey fields to display. 
+     * Also accepts: chat_conversation_key.fields or proper camelCase (e.g., chatConversationKeyFields) */
+    chatConversationKeyFields?: Array<"conversation_id" | "encoded_event" | "key_version">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 
@@ -222,12 +305,21 @@ export interface GetMessageRequestsOptions {
 
 
 
+
+
+
 /**
- * Options for getGroupAdminRequests method
+ * Options for getConversationEvents method
  * 
  * @public
  */
-export interface GetGroupAdminRequestsOptions {
+export interface GetConversationEventsOptions {
+    
+    
+    /** The maximum number of events to return. 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    
     
     
     /** The next_token from a previous response, to fetch the next page. 
@@ -236,21 +328,9 @@ export interface GetGroupAdminRequestsOptions {
     
     
     
-    /** A comma separated list of User fields to display. 
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    
-    
-    
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    
-    
-    
-    /** A comma separated list of Post fields to display. 
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of ChatMessageEvent fields to display. 
+     * Also accepts: chat_message_event.fields or proper camelCase (e.g., chatMessageEventFields) */
+    chatMessageEventFields?: Array<"conversation_id" | "conversation_key_version" | "conversation_token" | "created_at" | "encoded_event" | "id" | "is_trusted" | "message_event_signature" | "previous_id" | "sender_id">;
     
     
     
@@ -259,112 +339,6 @@ export interface GetGroupAdminRequestsOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
-
-
-
-/**
- * Options for getConversationKeys method
- * 
- * @public
- */
-export interface GetConversationKeysOptions {
-    
-    
-    /** Comma-separated positive integer conversation key versions to fetch (1-20). Omit to fetch the latest conversation key. 
-     * Also accepts: key_versions or proper camelCase (e.g., keyVersions) */
-    keyVersions?: Array<string>;
-    
-    
-    
-    /** A comma separated list of ChatConversationKey fields to display. 
-     * Also accepts: chat_conversation_key.fields or proper camelCase (e.g., chatConversationKeyFields) */
-    chatConversationKeyFields?: Array<"conversation_id" | "encoded_event" | "key_version">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-
-
-
-
-
-
-/**
- * Options for getMessageRequest method
- * 
- * @public
- */
-export interface GetMessageRequestOptions {
-    
-    
-    /** A comma separated list of ChatMessageRequestDetail fields to display. 
-     * Also accepts: chat_message_request_detail.fields or proper camelCase (e.g., chatMessageRequestDetailFields) */
-    chatMessageRequestDetailFields?: Array<"conversation_id" | "conversation_key_events" | "has_more_events" | "message_events" | "message_request_state" | "participant_id">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-/**
- * Options for getGroupInvite method
- * 
- * @public
- */
-export interface GetGroupInviteOptions {
-    
-    
-    /** A comma separated list of ChatGroupInvite fields to display. 
-     * Also accepts: chat_group_invite.fields or proper camelCase (e.g., chatGroupInviteFields) */
-    chatGroupInviteFields?: Array<"conversation_id" | "expires_at" | "group_avatar_url" | "group_name" | "invite_url" | "join_state" | "member_count" | "token" | "welcome_message">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-
-
-/**
- * Options for getSettings method
- * 
- * @public
- */
-export interface GetSettingsOptions {
-    
-    
-    /** A comma separated list of ChatSettings fields to display. 
-     * Also accepts: chat_settings.fields or proper camelCase (e.g., chatSettingsFields) */
-    chatSettingsFields?: Array<"allow_dms_from" | "always_allow_dms_from_subscribers" | "av_settings" | "dm_quality_filter" | "dm_receipt_settings">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-
 
 
 /**
@@ -392,11 +366,6 @@ export interface GetConversationPinnedMessagesOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
-
-
-
-
-
 
 
 
@@ -496,29 +465,25 @@ export interface GetConversationsOptions {
 
 
 
+
+
+
+
+
+
+
+
 /**
- * Options for getConversation method
+ * Options for getGroupInvite method
  * 
  * @public
  */
-export interface GetConversationOptions {
+export interface GetGroupInviteOptions {
     
     
-    /** A comma separated list of ChatConversation fields to display. 
-     * Also accepts: chat_conversation.fields or proper camelCase (e.g., chatConversationFields) */
-    chatConversationFields?: Array<"admin_settings" | "created_at" | "group_avatar_url" | "group_description" | "group_description_key_version" | "group_name" | "id" | "invite" | "is_archived" | "is_muted" | "last_read_event_id" | "message_ttl_ms" | "newest_event_id" | "pending_member_ids" | "screen_capture_blocking_enabled" | "screen_capture_detection_enabled" | "type" | "unread" | "updated_at">;
-    
-    
-    
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"admin_ids" | "member_ids" | "participant_ids">;
-    
-    
-    
-    /** A comma separated list of User fields to display. 
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of ChatGroupInvite fields to display. 
+     * Also accepts: chat_group_invite.fields or proper camelCase (e.g., chatGroupInviteFields) */
+    chatGroupInviteFields?: Array<"conversation_id" | "expires_at" | "group_avatar_url" | "group_name" | "invite_url" | "join_state" | "member_count" | "token" | "welcome_message">;
     
     
     
@@ -529,8 +494,43 @@ export interface GetConversationOptions {
 }
 
 
-
-
+/**
+ * Options for getGroupAdminRequests method
+ * 
+ * @public
+ */
+export interface GetGroupAdminRequestsOptions {
+    
+    
+    /** The next_token from a previous response, to fetch the next page. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    
+    
+    
+    /** A comma separated list of User fields to display. 
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    
+    
+    
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    
+    
+    
+    /** A comma separated list of Post fields to display. 
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 
@@ -580,250 +580,6 @@ export class ChatClient {
         }
         
         return normalized as T;
-    }
-
-
-  /**
-   * Approve an Admin Request in a Chat Group Conversation
-   * Makes the user who requested admin permissions an admin of an encrypted Chat group conversation. Only a group admin can approve.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-   * @param userId The ID of the user who requested admin permissions.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<ApproveGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    approveGroupAdminRequest(
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        body: ApproveGroupAdminRequestRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    approveGroupAdminRequest(
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        body: ApproveGroupAdminRequestRequest,
-        
-        
-    ): Promise<ApproveGroupAdminRequestResponse>;
-    // Implementation
-    async approveGroupAdminRequest(
-        
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        
-        body: ApproveGroupAdminRequestRequest,
-        
-        
-        
-    ): Promise<ApproveGroupAdminRequestResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admin_requests/{user_id}/approve';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<ApproveGroupAdminRequestResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Add Admins to a Chat Group Conversation
-   * Grants admin rights to one or more members of an existing encrypted Chat group conversation.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<AddGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    addGroupAdmins(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: AddGroupAdminsRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    addGroupAdmins(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: AddGroupAdminsRequest,
-        
-        
-    ): Promise<AddGroupAdminsResponse>;
-    // Implementation
-    async addGroupAdmins(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: AddGroupAdminsRequest,
-        
-        
-        
-    ): Promise<AddGroupAdminsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admins';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<AddGroupAdminsResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
     }
 
 
@@ -950,19 +706,19 @@ export class ChatClient {
 
 
   /**
-   * Get Chat Conversation Events
-   * Retrieves the events of a specific Chat conversation, newest first, with pagination support: messages, key changes, group changes, and read receipts. Events with an id above the conversation's last_read_event_id are unread: they come after the point you read up to. To collect them, page until an event's id is at or below it. Only `id` and `encoded_event` are always present. Events are either end-to-end encrypted or unencrypted, such as messages sent before the conversation was encrypted. Encrypted events carry `conversation_key_version`, and usually `conversation_token` and `message_event_signature`; treat an encrypted event without `message_event_signature` as unverified. An event without `conversation_key_version` is unencrypted. Decode each `encoded_event` client-side, and decrypt it with the conversation key named by `conversation_key_version` when that is present. A page holds up to `max_results` events and can hold fewer while `has_more` is true. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+   * Get Chat Message Request
+   * Retrieves the message request state of a 1:1 Chat conversation and its newest message events. Like opening the request in an X app, reading it marks the returned messages as delivered and updates the unread badge.
 
 
-   * @param id id
+   * @param id The other user's ID, or both user IDs joined by a hyphen.
 
 
 
 
-   * @returns {Promise<GetConversationEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getConversationEvents(
+    getMessageRequest(
         
         
         id: string,
@@ -971,11 +727,11 @@ export class ChatClient {
         
         
         
-        options: GetConversationEventsOptions & { requestOptions: { raw: true } }
+        options: GetMessageRequestOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getConversationEvents(
+    getMessageRequest(
         
         
         id: string,
@@ -984,11 +740,11 @@ export class ChatClient {
         
         
         
-        options?: GetConversationEventsOptions
+        options?: GetMessageRequestOptions
         
-    ): Promise<GetConversationEventsResponse>;
+    ): Promise<GetMessageRequestResponse>;
     // Implementation
-    async getConversationEvents(
+    async getMessageRequest(
         
         
         
@@ -1001,24 +757,16 @@ export class ChatClient {
         
         
         
-        options: GetConversationEventsOptions = {}
+        options: GetMessageRequestOptions = {}
         
-    ): Promise<GetConversationEventsResponse | Response> {
+    ): Promise<GetMessageRequestResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'chat_message_event.fields': 'chatMessageEventFields',
+            'chat_message_request_detail.fields': 'chatMessageRequestDetailFields',
             
             
         };
@@ -1029,15 +777,7 @@ export class ChatClient {
         const {
             
             
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            chatMessageEventFields = [],
+            chatMessageRequestDetailFields = [],
             
             
             
@@ -1046,7 +786,7 @@ export class ChatClient {
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/events';
+        let path = '/2/chat/message_requests/{id}';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1059,32 +799,10 @@ export class ChatClient {
         
         
         
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (chatMessageEventFields !== undefined && chatMessageEventFields.length > 0) {
+        if (chatMessageRequestDetailFields !== undefined && chatMessageRequestDetailFields.length > 0) {
             
             
-            params.append('chat_message_event.fields', normalizeFields(chatMessageEventFields).join(','));
+            params.append('chat_message_request_detail.fields', normalizeFields(chatMessageRequestDetailFields).join(','));
             
             
         }
@@ -1118,7 +836,7 @@ export class ChatClient {
             
         };
 
-        return this.client.request<GetConversationEventsResponse>(
+        return this.client.request<GetMessageRequestResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1127,21 +845,21 @@ export class ChatClient {
 
 
   /**
-   * Remove Members from a Chat Group Conversation
-   * Removes one or more members from an existing encrypted Chat group conversation. To leave a group, pass your own user ID. Leaving does not delete the conversation for the caller. When the removal rotates the conversation key, send group_key_rotation_data and the action signatures for the removal and the key change, in that order.
+   * Update the Admin-Only Settings of a Chat Group Conversation
+   * Sets which actions only admins can perform in an existing encrypted Chat group conversation. A setting set to true restricts that action to admins, and false opens it to all members. Setting `send_message` to true makes the group announcement-only. Omitted settings keep their stored value. When sending `action_signatures`, sign over the full merged settings: the stored values with this request's changes applied, not only the settings in the request.
 
 
-   * @param id id
+   * @param id The ID of the group conversation, starting with `g`.
 
 
 
 
-   * @param body Request body
+   * @param body At least one of `add_member`, `edit_group_info`, `send_message`, `start_call`, `edit_message_ttl`, `block_screen_capture` is required.
 
-   * @returns {Promise<RemoveGroupMembersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<UpdateGroupAdminSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    removeGroupMembers(
+    updateGroupAdminSettings(
         
         
         id: string,
@@ -1149,14 +867,14 @@ export class ChatClient {
         
         
         
-        body: RemoveGroupMembersRequest,
+        body: UpdateGroupAdminSettingsRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    removeGroupMembers(
+    updateGroupAdminSettings(
         
         
         id: string,
@@ -1164,12 +882,12 @@ export class ChatClient {
         
         
         
-        body: RemoveGroupMembersRequest,
+        body: UpdateGroupAdminSettingsRequest,
         
         
-    ): Promise<RemoveGroupMembersResponse>;
+    ): Promise<UpdateGroupAdminSettingsResponse>;
     // Implementation
-    async removeGroupMembers(
+    async updateGroupAdminSettings(
         
         
         
@@ -1180,18 +898,18 @@ export class ChatClient {
         
         
         
-        body: RemoveGroupMembersRequest,
+        body: UpdateGroupAdminSettingsRequest,
         
         
         
-    ): Promise<RemoveGroupMembersResponse | Response> {
+    ): Promise<UpdateGroupAdminSettingsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/members/remove';
+        let path = '/2/chat/conversations/{id}/admin_settings';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1213,7 +931,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
                     
                 },
                 
@@ -1230,7 +948,119 @@ export class ChatClient {
             
         };
 
-        return this.client.request<RemoveGroupMembersResponse>(
+        return this.client.request<UpdateGroupAdminSettingsResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Add Admins to a Chat Group Conversation
+   * Grants admin rights to one or more members of an existing encrypted Chat group conversation.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<AddGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    addGroupAdmins(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: AddGroupAdminsRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    addGroupAdmins(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: AddGroupAdminsRequest,
+        
+        
+    ): Promise<AddGroupAdminsResponse>;
+    // Implementation
+    async addGroupAdmins(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: AddGroupAdminsRequest,
+        
+        
+        
+    ): Promise<AddGroupAdminsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/admins';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<AddGroupAdminsResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1315,7 +1145,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
                     
                 },
                 
@@ -1333,6 +1163,1061 @@ export class ChatClient {
         };
 
         return this.client.request<MarkConversationUnreadResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Chat Conversation
+   * Returns metadata for a Chat conversation including type, muted status, group details, and your unread state. For the unread state, request chat_conversation.fields=unread,last_read_event_id,newest_event_id: those fields give your read state, computed from your latest read receipt and the conversation's latest notifying message. Use chat_conversation.fields to select which fields are returned. Use expansions to hydrate member, admin, or participant user objects. Use user.fields to control which profile fields are returned for expanded users; in a 1:1 chat, user.fields=receives_your_chat on the participant says how you can message them: encrypted, unencrypted, or none.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<GetConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getConversation(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: GetConversationOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getConversation(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options?: GetConversationOptions
+        
+    ): Promise<GetConversationResponse>;
+    // Implementation
+    async getConversation(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetConversationOptions = {}
+        
+    ): Promise<GetConversationResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'chat_conversation.fields': 'chatConversationFields',
+            
+            
+            
+            
+            
+            'user.fields': 'userFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            chatConversationFields = [],
+            
+            
+            
+            expansions = [],
+            
+            
+            
+            userFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (chatConversationFields !== undefined && chatConversationFields.length > 0) {
+            
+            
+            params.append('chat_conversation.fields', normalizeFields(chatConversationFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (expansions !== undefined && expansions.length > 0) {
+            
+            
+            params.append('expansions', expansions.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'dm.read', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetConversationResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Update a Chat Group Conversation
+   * Renames an encrypted Chat group conversation, changes its avatar, or sets its description. The client encrypts each value with the conversation key and lists the values it changed in modified_fields.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UpdateGroupResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    updateGroup(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UpdateGroupRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    updateGroup(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UpdateGroupRequest,
+        
+        
+    ): Promise<UpdateGroupResponse>;
+    // Implementation
+    async updateGroup(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: UpdateGroupRequest,
+        
+        
+        
+    ): Promise<UpdateGroupResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UpdateGroupResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete a Chat Conversation Using the Legacy Route
+   * Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.
+
+
+   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<DeleteConversationLegacyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteConversationLegacy(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: DeleteConversationLegacyRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteConversationLegacy(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: DeleteConversationLegacyRequest,
+        
+        
+    ): Promise<DeleteConversationLegacyResponse>;
+    // Implementation
+    async deleteConversationLegacy(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: DeleteConversationLegacyRequest,
+        
+        
+        
+    ): Promise<DeleteConversationLegacyResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeleteConversationLegacyResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Send Chat Message
+   * Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. Enterprise apps can use `content.message` to send a message request to a user who doesn't follow or trust them yet when the recipient's inbox is open; the response sets `is_message_request` to `true` when delivered as a message request. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable. On an encrypted send, HTTP 400 https://api.x.com/2/problems/conversation-key-out-of-date means the conversation key was rotated (re-fetch via Get Chat Conversation Keys and re-encrypt) and HTTP 400 https://api.x.com/2/problems/recipient-key-changed means a participant registered a newer public key (re-fetch public keys and re-initialize or rotate conversation keys).
+
+
+   * @param id A conversation's id from Get Chat Conversations, or the recipient's user ID for a 1:1 chat.
+
+
+
+
+   * @param body At least one of `encoded_message_create_event`, `content` is required.
+
+   * @returns {Promise<SendMessageResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    sendMessage(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: SendMessageRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    sendMessage(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: SendMessageRequest,
+        
+        
+    ): Promise<SendMessageResponse>;
+    // Implementation
+    async sendMessage(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: SendMessageRequest,
+        
+        
+        
+    ): Promise<SendMessageResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/messages';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<SendMessageResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Send Typing Indicator
+   * Sends a typing indicator to a specific Chat conversation on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+
+
+   * @param id id
+
+
+
+
+   * @returns {Promise<SendTypingIndicatorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    sendTypingIndicator(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    sendTypingIndicator(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<SendTypingIndicatorResponse>;
+    // Implementation
+    async sendTypingIndicator(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<SendTypingIndicatorResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/typing';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<SendTypingIndicatorResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Reject an Admin Request in a Chat Group Conversation
+   * Declines a user's pending request for admin permissions in an encrypted Chat group conversation. Only a group admin can reject.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+   * @param userId The ID of the user who requested admin permissions.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<RejectGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    rejectGroupAdminRequest(
+        
+        
+        id: string,
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        body: RejectGroupAdminRequestRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    rejectGroupAdminRequest(
+        
+        
+        id: string,
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        body: RejectGroupAdminRequestRequest,
+        
+        
+    ): Promise<RejectGroupAdminRequestResponse>;
+    // Implementation
+    async rejectGroupAdminRequest(
+        
+        
+        
+        id: string,
+        
+        
+        
+        userId: string,
+        
+        
+        
+        
+        
+        
+        body: RejectGroupAdminRequestRequest,
+        
+        
+        
+    ): Promise<RejectGroupAdminRequestResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/admin_requests/{user_id}/reject';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RejectGroupAdminRequestResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Unarchive a Chat Conversation
+   * Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+
+
+   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UnarchiveConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    unarchiveConversation(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UnarchiveConversationRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    unarchiveConversation(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UnarchiveConversationRequest,
+        
+        
+    ): Promise<UnarchiveConversationResponse>;
+    // Implementation
+    async unarchiveConversation(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: UnarchiveConversationRequest,
+        
+        
+        
+    ): Promise<UnarchiveConversationResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/unarchive';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UnarchiveConversationResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Finalize Chat Media Upload
+   * Finalizes an XChat media upload session.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<MediaUploadFinalizeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    mediaUploadFinalize(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: MediaUploadFinalizeRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    mediaUploadFinalize(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: MediaUploadFinalizeRequest,
+        
+        
+    ): Promise<MediaUploadFinalizeResponse>;
+    // Implementation
+    async mediaUploadFinalize(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: MediaUploadFinalizeRequest,
+        
+        
+        
+    ): Promise<MediaUploadFinalizeResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/media/upload/{id}/finalize';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<MediaUploadFinalizeResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Initialize Chat Group
+   * Initializes a new Chat group conversation and returns a unique conversation ID. Use the returned conversation_id in a subsequent POST /chat/conversations/group call to fully create and configure the group.
+
+
+
+   * @returns {Promise<InitializeGroupResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    initializeGroup(
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    initializeGroup(
+        
+        
+        
+        
+    ): Promise<InitializeGroupResponse>;
+    // Implementation
+    async initializeGroup(
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<InitializeGroupResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/group/initialize';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<InitializeGroupResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1427,7 +2312,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
                     
                 },
                 
@@ -1453,299 +2338,21 @@ export class ChatClient {
 
 
   /**
-   * Accept a Chat Message Request
-   * Accepts the other user's pending message request in a 1:1 Chat conversation, which moves to the authenticated user's inbox. Without a pending request, including after a successful accept, the response is 404. Replying to a request does not accept it.
+   * Delete a Chat Conversation
+   * Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
 
 
-   * @param id The other user's ID, or both user IDs joined by a hyphen.
-
-
-
-
-   * @returns {Promise<AcceptMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    acceptMessageRequest(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    acceptMessageRequest(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<AcceptMessageRequestResponse>;
-    // Implementation
-    async acceptMessageRequest(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<AcceptMessageRequestResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/message_requests/{id}/accept';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<AcceptMessageRequestResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Chat Message Requests
-   * Retrieves the authenticated user's pending Chat message requests from one inbox. Message contents are end-to-end encrypted unless the conversation is unencrypted. Accepting or deleting requests between pages can skip or repeat requests, and a page can be empty while `next_token` is set.
-
-
-
-   * @returns {Promise<GetMessageRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getMessageRequests(
-        
-        
-        
-        
-        options: GetMessageRequestsOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getMessageRequests(
-        
-        
-        
-        
-        options?: GetMessageRequestsOptions
-        
-    ): Promise<GetMessageRequestsResponse>;
-    // Implementation
-    async getMessageRequests(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetMessageRequestsOptions = {}
-        
-    ): Promise<GetMessageRequestsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'inbox_type': 'inboxType',
-            
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'chat_message_request.fields': 'chatMessageRequestFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            inboxType = undefined,
-            
-            
-            
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            chatMessageRequestFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/message_requests';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (inboxType !== undefined) {
-            
-            params.append('inbox_type', String(inboxType));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (chatMessageRequestFields !== undefined && chatMessageRequestFields.length > 0) {
-            
-            
-            params.append('chat_message_request.fields', normalizeFields(chatMessageRequestFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetMessageRequestsResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete Chat Messages
-   * Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-
-
-   * @param id id
+   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
 
 
 
 
    * @param body Request body
 
-   * @returns {Promise<DeleteMessagesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<DeleteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    deleteMessages(
+    deleteConversation(
         
         
         id: string,
@@ -1753,14 +2360,14 @@ export class ChatClient {
         
         
         
-        body: DeleteMessagesRequest,
+        body: DeleteConversationRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    deleteMessages(
+    deleteConversation(
         
         
         id: string,
@@ -1768,12 +2375,12 @@ export class ChatClient {
         
         
         
-        body: DeleteMessagesRequest,
+        body: DeleteConversationRequest,
         
         
-    ): Promise<DeleteMessagesResponse>;
+    ): Promise<DeleteConversationResponse>;
     // Implementation
-    async deleteMessages(
+    async deleteConversation(
         
         
         
@@ -1784,18 +2391,18 @@ export class ChatClient {
         
         
         
-        body: DeleteMessagesRequest,
+        body: DeleteConversationRequest,
         
         
         
-    ): Promise<DeleteMessagesResponse | Response> {
+    ): Promise<DeleteConversationResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/messages/delete';
+        let path = '/2/chat/conversations/{id}/delete';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1834,7 +2441,7 @@ export class ChatClient {
             
         };
 
-        return this.client.request<DeleteMessagesResponse>(
+        return this.client.request<DeleteConversationResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1843,49 +2450,33 @@ export class ChatClient {
 
 
   /**
-   * Get Pending Admin Requests for a Chat Group Conversation
-   * Returns the users who have asked to become admins of an encrypted Chat group conversation. Only a group admin can list admin requests. Use user.fields to select which profile fields are returned.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
+   * Get Chat Settings
+   * Returns the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions.
 
 
 
-
-   * @returns {Promise<GetGroupAdminRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getGroupAdminRequests(
-        
-        
-        id: string,
+    getSettings(
         
         
         
         
-        
-        options: GetGroupAdminRequestsOptions & { requestOptions: { raw: true } }
+        options: GetSettingsOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getGroupAdminRequests(
-        
-        
-        id: string,
+    getSettings(
         
         
         
         
+        options?: GetSettingsOptions
         
-        options?: GetGroupAdminRequestsOptions
-        
-    ): Promise<GetGroupAdminRequestsResponse>;
+    ): Promise<GetSettingsResponse>;
     // Implementation
-    async getGroupAdminRequests(
-        
-        
-        
-        id: string,
+    async getSettings(
         
         
         
@@ -1894,26 +2485,16 @@ export class ChatClient {
         
         
         
-        options: GetGroupAdminRequestsOptions = {}
+        options: GetSettingsOptions = {}
         
-    ): Promise<GetGroupAdminRequestsResponse | Response> {
+    ): Promise<GetSettingsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'user.fields': 'userFields',
-            
-            
-            
-            
-            
-            'post.fields': 'postFields',
+            'chat_settings.fields': 'chatSettingsFields',
             
             
         };
@@ -1924,19 +2505,7 @@ export class ChatClient {
         const {
             
             
-            paginationToken = undefined,
-            
-            
-            
-            userFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            postFields = [],
+            chatSettingsFields = [],
             
             
             
@@ -1945,11 +2514,7 @@ export class ChatClient {
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admin_requests';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/chat/settings';
         
 
         // Build query parameters
@@ -1958,47 +2523,10 @@ export class ChatClient {
         
         
         
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
+        if (chatSettingsFields !== undefined && chatSettingsFields.length > 0) {
             
             
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            
-            params.append('expansions', expansions.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (postFields !== undefined && postFields.length > 0) {
-            
-            
-            params.append('post.fields', normalizeFields(postFields).join(','));
+            params.append('chat_settings.fields', normalizeFields(chatSettingsFields).join(','));
             
             
         }
@@ -2015,7 +2543,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'dm.read', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'dm.read', 'tweet.read'],
                     
                 },
                 
@@ -2032,7 +2560,7 @@ export class ChatClient {
             
         };
 
-        return this.client.request<GetGroupAdminRequestsResponse>(
+        return this.client.request<GetSettingsResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -2041,75 +2569,55 @@ export class ChatClient {
 
 
   /**
-   * Request Admin Permissions in a Chat Group Conversation
-   * Asks the admins of an encrypted Chat group conversation to make the authenticated user an admin. An admin approves or rejects the request.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
+   * Update Chat Settings
+   * Updates the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions. allow_dms_from, dm_receipt_settings, and dm_quality_filter accept only their listed values, matched exactly and case-sensitively; anything else is a 400. av_settings must set at least one of its settings. Whether settings omitted from a partial av_settings keep their values or are reset is not yet confirmed; send every av_settings field you want to keep.
 
 
 
+   * @param body At least one of `allow_dms_from`, `always_allow_dms_from_subscribers`, `dm_quality_filter`, `dm_receipt_settings`, `av_settings` is required.
 
-   * @param body Request body
-
-   * @returns {Promise<CreateGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<UpdateSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    createGroupAdminRequest(
-        
-        
-        id: string,
+    updateSettings(
         
         
         
-        
-        body: CreateGroupAdminRequestRequest,
+        body: UpdateSettingsRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    createGroupAdminRequest(
-        
-        
-        id: string,
+    updateSettings(
         
         
         
+        body: UpdateSettingsRequest,
         
-        body: CreateGroupAdminRequestRequest,
         
-        
-    ): Promise<CreateGroupAdminRequestResponse>;
+    ): Promise<UpdateSettingsResponse>;
     // Implementation
-    async createGroupAdminRequest(
-        
-        
-        
-        id: string,
+    async updateSettings(
         
         
         
         
         
         
-        body: CreateGroupAdminRequestRequest,
+        body: UpdateSettingsRequest,
         
         
         
-    ): Promise<CreateGroupAdminRequestResponse | Response> {
+    ): Promise<UpdateSettingsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admin_requests';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/chat/settings';
         
 
         // Build query parameters
@@ -2144,7 +2652,343 @@ export class ChatClient {
             
         };
 
-        return this.client.request<CreateGroupAdminRequestResponse>(
+        return this.client.request<UpdateSettingsResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Enable a Chat Group Invite Link
+   * Turns on the invite link for an encrypted Chat group conversation and returns the link details. The client builds the link and sends it as invite_url, in the form https://x.com/i/chat/group_join/<conversation_id>/<token>, where the token is exactly 10 letters, digits, '-' or '_'. invite_url is required when action_signatures is sent. To make the link expire, send validity_duration_msec or validity_expiry_timestamp_msec. With action_signatures, send validity_expiry_timestamp_msec, because the signed payload carries the expiry. The group name and avatar sent here are stored unencrypted and shown to anyone who opens the link.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<EnableGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    enableGroupInvite(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: EnableGroupInviteRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    enableGroupInvite(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: EnableGroupInviteRequest,
+        
+        
+    ): Promise<EnableGroupInviteResponse>;
+    // Implementation
+    async enableGroupInvite(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: EnableGroupInviteRequest,
+        
+        
+        
+    ): Promise<EnableGroupInviteResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/invite';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<EnableGroupInviteResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Reject Join Requests for a Chat Group Conversation
+   * Rejects pending requests to join an encrypted Chat group conversation. Only group admins can reject requests. To approve a request instead, add the requesting users with addChatGroupMembers; adding a user clears their pending request.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<RejectGroupJoinRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    rejectGroupJoinRequests(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RejectGroupJoinRequestsRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    rejectGroupJoinRequests(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RejectGroupJoinRequestsRequest,
+        
+        
+    ): Promise<RejectGroupJoinRequestsResponse>;
+    // Implementation
+    async rejectGroupJoinRequests(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: RejectGroupJoinRequestsRequest,
+        
+        
+        
+    ): Promise<RejectGroupJoinRequestsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/join_requests/reject';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RejectGroupJoinRequestsResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Request to Join a Chat Group
+   * Asks to join an encrypted Chat group conversation through its invite link. The request stays pending until a group admin adds the user to the group.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateGroupJoinRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createGroupJoinRequest(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: CreateGroupJoinRequestRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createGroupJoinRequest(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: CreateGroupJoinRequestRequest,
+        
+        
+    ): Promise<CreateGroupJoinRequestResponse>;
+    // Implementation
+    async createGroupJoinRequest(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: CreateGroupJoinRequestRequest,
+        
+        
+        
+    ): Promise<CreateGroupJoinRequestResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/join_requests';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateGroupJoinRequestResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -2399,7 +3243,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
                     
                 },
                 
@@ -2417,6 +3261,600 @@ export class ChatClient {
         };
 
         return this.client.request<AddConversationKeysResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Remove Members from a Chat Group Conversation
+   * Removes one or more members from an existing encrypted Chat group conversation. To leave a group, pass your own user ID. Leaving does not delete the conversation for the caller. When the removal rotates the conversation key, send group_key_rotation_data and the action signatures for the removal and the key change, in that order.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<RemoveGroupMembersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    removeGroupMembers(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RemoveGroupMembersRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    removeGroupMembers(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RemoveGroupMembersRequest,
+        
+        
+    ): Promise<RemoveGroupMembersResponse>;
+    // Implementation
+    async removeGroupMembers(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: RemoveGroupMembersRequest,
+        
+        
+        
+    ): Promise<RemoveGroupMembersResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/members/remove';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RemoveGroupMembersResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Accept a Chat Message Request
+   * Accepts the other user's pending message request in a 1:1 Chat conversation, which moves to the authenticated user's inbox. Without a pending request, including after a successful accept, the response is 404. Replying to a request does not accept it.
+
+
+   * @param id The other user's ID, or both user IDs joined by a hyphen.
+
+
+
+
+   * @returns {Promise<AcceptMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    acceptMessageRequest(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    acceptMessageRequest(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<AcceptMessageRequestResponse>;
+    // Implementation
+    async acceptMessageRequest(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<AcceptMessageRequestResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/message_requests/{id}/accept';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<AcceptMessageRequestResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Chat Message Requests
+   * Retrieves the authenticated user's pending Chat message requests from one inbox. Message contents are end-to-end encrypted unless the conversation is unencrypted. Accepting or deleting requests between pages can skip or repeat requests, and a page can be empty while `next_token` is set.
+
+
+
+   * @returns {Promise<GetMessageRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getMessageRequests(
+        
+        
+        
+        
+        options: GetMessageRequestsOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getMessageRequests(
+        
+        
+        
+        
+        options?: GetMessageRequestsOptions
+        
+    ): Promise<GetMessageRequestsResponse>;
+    // Implementation
+    async getMessageRequests(
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetMessageRequestsOptions = {}
+        
+    ): Promise<GetMessageRequestsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'inbox_type': 'inboxType',
+            
+            
+            
+            'max_results': 'maxResults',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            'chat_message_request.fields': 'chatMessageRequestFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            inboxType = undefined,
+            
+            
+            
+            maxResults = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            chatMessageRequestFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/message_requests';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (inboxType !== undefined) {
+            
+            params.append('inbox_type', String(inboxType));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (chatMessageRequestFields !== undefined && chatMessageRequestFields.length > 0) {
+            
+            
+            params.append('chat_message_request.fields', normalizeFields(chatMessageRequestFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'dm.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetMessageRequestsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Initialize Chat Media Upload
+   * Initializes an XChat media upload session.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<MediaUploadInitializeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    mediaUploadInitialize(
+        
+        
+        
+        body: MediaUploadInitializeRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    mediaUploadInitialize(
+        
+        
+        
+        body: MediaUploadInitializeRequest,
+        
+        
+    ): Promise<MediaUploadInitializeResponse>;
+    // Implementation
+    async mediaUploadInitialize(
+        
+        
+        
+        
+        
+        
+        body: MediaUploadInitializeRequest,
+        
+        
+        
+    ): Promise<MediaUploadInitializeResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/media/upload/initialize';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<MediaUploadInitializeResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete Chat Messages
+   * Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<DeleteMessagesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteMessages(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: DeleteMessagesRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteMessages(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: DeleteMessagesRequest,
+        
+        
+    ): Promise<DeleteMessagesResponse>;
+    // Implementation
+    async deleteMessages(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: DeleteMessagesRequest,
+        
+        
+        
+    ): Promise<DeleteMessagesResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/messages/delete';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeleteMessagesResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -2491,7 +3929,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
                     
                 },
                 
@@ -2517,8 +3955,8 @@ export class ChatClient {
 
 
   /**
-   * Turn Off Disappearing Messages in a Chat Conversation
-   * Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+   * Mute a Chat Conversation
+   * Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
 
 
    * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
@@ -2528,10 +3966,10 @@ export class ChatClient {
 
    * @param body Request body
 
-   * @returns {Promise<DeleteConversationMessageTtlResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<MuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    deleteConversationMessageTtl(
+    muteConversation(
         
         
         id: string,
@@ -2539,14 +3977,14 @@ export class ChatClient {
         
         
         
-        body: DeleteConversationMessageTtlRequest,
+        body: MuteConversationRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    deleteConversationMessageTtl(
+    muteConversation(
         
         
         id: string,
@@ -2554,12 +3992,12 @@ export class ChatClient {
         
         
         
-        body: DeleteConversationMessageTtlRequest,
+        body: MuteConversationRequest,
         
         
-    ): Promise<DeleteConversationMessageTtlResponse>;
+    ): Promise<MuteConversationResponse>;
     // Implementation
-    async deleteConversationMessageTtl(
+    async muteConversation(
         
         
         
@@ -2570,242 +4008,18 @@ export class ChatClient {
         
         
         
-        body: DeleteConversationMessageTtlRequest,
+        body: MuteConversationRequest,
         
         
         
-    ): Promise<DeleteConversationMessageTtlResponse | Response> {
+    ): Promise<MuteConversationResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/message_ttl/remove';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteConversationMessageTtlResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Request to Join a Chat Group
-   * Asks to join an encrypted Chat group conversation through its invite link. The request stays pending until a group admin adds the user to the group.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateGroupJoinRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createGroupJoinRequest(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: CreateGroupJoinRequestRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createGroupJoinRequest(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: CreateGroupJoinRequestRequest,
-        
-        
-    ): Promise<CreateGroupJoinRequestResponse>;
-    // Implementation
-    async createGroupJoinRequest(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: CreateGroupJoinRequestRequest,
-        
-        
-        
-    ): Promise<CreateGroupJoinRequestResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/join_requests';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateGroupJoinRequestResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Add Public Key
-   * Registers a user's public key for X Chat encryption.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<AddUserPublicKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    addUserPublicKey(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        
-        body: AddUserPublicKeyRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    addUserPublicKey(
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        
-        body: AddUserPublicKeyRequest,
-        
-        
-    ): Promise<AddUserPublicKeyResponse>;
-    // Implementation
-    async addUserPublicKey(
-        
-        
-        
-        id: Schemas.UserId,
-        
-        
-        
-        
-        
-        
-        body: AddUserPublicKeyRequest,
-        
-        
-        
-    ): Promise<AddUserPublicKeyResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/{id}/public_keys';
+        let path = '/2/chat/conversations/{id}/mute';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -2844,7 +4058,7 @@ export class ChatClient {
             
         };
 
-        return this.client.request<AddUserPublicKeyResponse>(
+        return this.client.request<MuteConversationResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -2853,120 +4067,8 @@ export class ChatClient {
 
 
   /**
-   * Update Screen Capture Settings for a Chat Conversation
-   * Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.
-
-
-   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-
-
-
-
-   * @param body At least one of `blocking`, `detection` is required.
-
-   * @returns {Promise<UpdateConversationScreenCaptureResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateConversationScreenCapture(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateConversationScreenCaptureRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateConversationScreenCapture(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateConversationScreenCaptureRequest,
-        
-        
-    ): Promise<UpdateConversationScreenCaptureResponse>;
-    // Implementation
-    async updateConversationScreenCapture(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateConversationScreenCaptureRequest,
-        
-        
-        
-    ): Promise<UpdateConversationScreenCaptureResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/screen_capture';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateConversationScreenCaptureResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Finalize Chat Media Upload
-   * Finalizes an XChat media upload session.
+   * Get Chat Conversation Events
+   * Retrieves the events of a specific Chat conversation, newest first, with pagination support: messages, key changes, group changes, and read receipts. Events with an id above the conversation's last_read_event_id are unread: they come after the point you read up to. To collect them, page until an event's id is at or below it. Only `id` and `encoded_event` are always present. Events are either end-to-end encrypted or unencrypted, such as messages sent before the conversation was encrypted. Encrypted events carry `conversation_key_version`, and usually `conversation_token` and `message_event_signature`; treat an encrypted event without `message_event_signature` as unverified. An event without `conversation_key_version` is unencrypted. Decode each `encoded_event` client-side, and decrypt it with the conversation key named by `conversation_key_version` when that is present. A page holds up to `max_results` events and can hold fewer while `has_more` is true. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
 
 
    * @param id id
@@ -2974,12 +4076,10 @@ export class ChatClient {
 
 
 
-   * @param body Request body
-
-   * @returns {Promise<MediaUploadFinalizeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetConversationEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    mediaUploadFinalize(
+    getConversationEvents(
         
         
         id: string,
@@ -2987,14 +4087,12 @@ export class ChatClient {
         
         
         
-        body: MediaUploadFinalizeRequest,
         
-        
-        options: { requestOptions: { raw: true } }
+        options: GetConversationEventsOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    mediaUploadFinalize(
+    getConversationEvents(
         
         
         id: string,
@@ -3002,120 +4100,12 @@ export class ChatClient {
         
         
         
-        body: MediaUploadFinalizeRequest,
         
+        options?: GetConversationEventsOptions
         
-    ): Promise<MediaUploadFinalizeResponse>;
+    ): Promise<GetConversationEventsResponse>;
     // Implementation
-    async mediaUploadFinalize(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: MediaUploadFinalizeRequest,
-        
-        
-        
-    ): Promise<MediaUploadFinalizeResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/media/upload/{id}/finalize';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<MediaUploadFinalizeResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Chat Message Request
-   * Retrieves the message request state of a 1:1 Chat conversation and its newest message events. Like opening the request in an X app, reading it marks the returned messages as delivered and updates the unread badge.
-
-
-   * @param id The other user's ID, or both user IDs joined by a hyphen.
-
-
-
-
-   * @returns {Promise<GetMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getMessageRequest(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: GetMessageRequestOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getMessageRequest(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options?: GetMessageRequestOptions
-        
-    ): Promise<GetMessageRequestResponse>;
-    // Implementation
-    async getMessageRequest(
+    async getConversationEvents(
         
         
         
@@ -3128,16 +4118,24 @@ export class ChatClient {
         
         
         
-        options: GetMessageRequestOptions = {}
+        options: GetConversationEventsOptions = {}
         
-    ): Promise<GetMessageRequestResponse | Response> {
+    ): Promise<GetConversationEventsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'chat_message_request_detail.fields': 'chatMessageRequestDetailFields',
+            'max_results': 'maxResults',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            'chat_message_event.fields': 'chatMessageEventFields',
             
             
         };
@@ -3148,7 +4146,15 @@ export class ChatClient {
         const {
             
             
-            chatMessageRequestDetailFields = [],
+            maxResults = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            chatMessageEventFields = [],
             
             
             
@@ -3157,7 +4163,7 @@ export class ChatClient {
         
 
         // Build the path with path parameters
-        let path = '/2/chat/message_requests/{id}';
+        let path = '/2/chat/conversations/{id}/events';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -3170,706 +4176,32 @@ export class ChatClient {
         
         
         
-        if (chatMessageRequestDetailFields !== undefined && chatMessageRequestDetailFields.length > 0) {
+        if (maxResults !== undefined) {
             
-            
-            params.append('chat_message_request_detail.fields', normalizeFields(chatMessageRequestDetailFields).join(','));
-            
+            params.append('max_results', String(maxResults));
             
         }
         
         
         
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
+        
+        
+        
+        if (paginationToken !== undefined) {
             
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'dm.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetMessageRequestResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Reject Join Requests for a Chat Group Conversation
-   * Rejects pending requests to join an encrypted Chat group conversation. Only group admins can reject requests. To approve a request instead, add the requesting users with addChatGroupMembers; adding a user clears their pending request.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<RejectGroupJoinRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    rejectGroupJoinRequests(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RejectGroupJoinRequestsRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    rejectGroupJoinRequests(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RejectGroupJoinRequestsRequest,
-        
-        
-    ): Promise<RejectGroupJoinRequestsResponse>;
-    // Implementation
-    async rejectGroupJoinRequests(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: RejectGroupJoinRequestsRequest,
-        
-        
-        
-    ): Promise<RejectGroupJoinRequestsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/join_requests/reject';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<RejectGroupJoinRequestsResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get a Chat Group Invite Link
-   * Returns the preview of an encrypted Chat group conversation from its invite link: group name, avatar, member count, and the authenticated user's join state. The conversation ID and the token both come from the invite link.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-   * @param token The 10-character invite token from the group's invite link.
-
-
-
-
-   * @returns {Promise<GetGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getGroupInvite(
-        
-        
-        id: string,
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        
-        options: GetGroupInviteOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getGroupInvite(
-        
-        
-        id: string,
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        
-        options?: GetGroupInviteOptions
-        
-    ): Promise<GetGroupInviteResponse>;
-    // Implementation
-    async getGroupInvite(
-        
-        
-        
-        id: string,
-        
-        
-        
-        token: string,
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetGroupInviteOptions = {}
-        
-    ): Promise<GetGroupInviteResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'chat_group_invite.fields': 'chatGroupInviteFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            chatGroupInviteFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/invites/{token}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{token}', encodeURIComponent(String(token)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (chatGroupInviteFields !== undefined && chatGroupInviteFields.length > 0) {
-            
-            
-            params.append('chat_group_invite.fields', normalizeFields(chatGroupInviteFields).join(','));
-            
+            params.append('pagination_token', String(paginationToken));
             
         }
         
         
         
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
+        
+        
+        
+        if (chatMessageEventFields !== undefined && chatMessageEventFields.length > 0) {
             
             
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetGroupInviteResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Unmute a Chat Conversation
-   * Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-
-
-   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UnmuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    unmuteConversation(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UnmuteConversationRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    unmuteConversation(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UnmuteConversationRequest,
-        
-        
-    ): Promise<UnmuteConversationResponse>;
-    // Implementation
-    async unmuteConversation(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UnmuteConversationRequest,
-        
-        
-        
-    ): Promise<UnmuteConversationResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/unmute';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UnmuteConversationResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Initialize Chat Group
-   * Initializes a new Chat group conversation and returns a unique conversation ID. Use the returned conversation_id in a subsequent POST /chat/conversations/group call to fully create and configure the group.
-
-
-
-   * @returns {Promise<InitializeGroupResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    initializeGroup(
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    initializeGroup(
-        
-        
-        
-        
-    ): Promise<InitializeGroupResponse>;
-    // Implementation
-    async initializeGroup(
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<InitializeGroupResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/group/initialize';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<InitializeGroupResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Remove Admins from a Chat Group Conversation
-   * Revokes admin rights from one or more admins of an existing encrypted Chat group conversation. They stay members of the group.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<RemoveGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    removeGroupAdmins(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RemoveGroupAdminsRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    removeGroupAdmins(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: RemoveGroupAdminsRequest,
-        
-        
-    ): Promise<RemoveGroupAdminsResponse>;
-    // Implementation
-    async removeGroupAdmins(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: RemoveGroupAdminsRequest,
-        
-        
-        
-    ): Promise<RemoveGroupAdminsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admins/remove';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<RemoveGroupAdminsResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Chat Settings
-   * Returns the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions.
-
-
-
-   * @returns {Promise<GetSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getSettings(
-        
-        
-        
-        
-        options: GetSettingsOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getSettings(
-        
-        
-        
-        
-        options?: GetSettingsOptions
-        
-    ): Promise<GetSettingsResponse>;
-    // Implementation
-    async getSettings(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetSettingsOptions = {}
-        
-    ): Promise<GetSettingsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'chat_settings.fields': 'chatSettingsFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            chatSettingsFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/settings';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (chatSettingsFields !== undefined && chatSettingsFields.length > 0) {
-            
-            
-            params.append('chat_settings.fields', normalizeFields(chatSettingsFields).join(','));
+            params.append('chat_message_event.fields', normalizeFields(chatMessageEventFields).join(','));
             
             
         }
@@ -3903,436 +4235,8 @@ export class ChatClient {
             
         };
 
-        return this.client.request<GetSettingsResponse>(
+        return this.client.request<GetConversationEventsResponse>(
             'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Update Chat Settings
-   * Updates the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions. allow_dms_from, dm_receipt_settings, and dm_quality_filter accept only their listed values, matched exactly and case-sensitively; anything else is a 400. av_settings must set at least one of its settings. Whether settings omitted from a partial av_settings keep their values or are reset is not yet confirmed; send every av_settings field you want to keep.
-
-
-
-   * @param body At least one of `allow_dms_from`, `always_allow_dms_from_subscribers`, `dm_quality_filter`, `dm_receipt_settings`, `av_settings` is required.
-
-   * @returns {Promise<UpdateSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateSettings(
-        
-        
-        
-        body: UpdateSettingsRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateSettings(
-        
-        
-        
-        body: UpdateSettingsRequest,
-        
-        
-    ): Promise<UpdateSettingsResponse>;
-    // Implementation
-    async updateSettings(
-        
-        
-        
-        
-        
-        
-        body: UpdateSettingsRequest,
-        
-        
-        
-    ): Promise<UpdateSettingsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/settings';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateSettingsResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Send Chat Message
-   * Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. Enterprise apps can use `content.message` to send a message request to a user who doesn't follow or trust them yet when the recipient's inbox is open; the response sets `is_message_request` to `true` when delivered as a message request. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable. On an encrypted send, HTTP 400 https://api.x.com/2/problems/conversation-key-out-of-date means the conversation key was rotated (re-fetch via Get Chat Conversation Keys and re-encrypt) and HTTP 400 https://api.x.com/2/problems/recipient-key-changed means a participant registered a newer public key (re-fetch public keys and re-initialize or rotate conversation keys).
-
-
-   * @param id A conversation's id from Get Chat Conversations, or the recipient's user ID for a 1:1 chat.
-
-
-
-
-   * @param body At least one of `encoded_message_create_event`, `content` is required.
-
-   * @returns {Promise<SendMessageResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    sendMessage(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: SendMessageRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    sendMessage(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: SendMessageRequest,
-        
-        
-    ): Promise<SendMessageResponse>;
-    // Implementation
-    async sendMessage(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: SendMessageRequest,
-        
-        
-        
-    ): Promise<SendMessageResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/messages';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<SendMessageResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Enable a Chat Group Invite Link
-   * Turns on the invite link for an encrypted Chat group conversation and returns the link details. The client builds the link and sends it as invite_url, in the form https://x.com/i/chat/group_join/<conversation_id>/<token>, where the token is exactly 10 letters, digits, '-' or '_'. invite_url is required when action_signatures is sent. To make the link expire, send validity_duration_msec or validity_expiry_timestamp_msec. With action_signatures, send validity_expiry_timestamp_msec, because the signed payload carries the expiry. The group name and avatar sent here are stored unencrypted and shown to anyone who opens the link.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<EnableGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    enableGroupInvite(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: EnableGroupInviteRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    enableGroupInvite(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: EnableGroupInviteRequest,
-        
-        
-    ): Promise<EnableGroupInviteResponse>;
-    // Implementation
-    async enableGroupInvite(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: EnableGroupInviteRequest,
-        
-        
-        
-    ): Promise<EnableGroupInviteResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/invite';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<EnableGroupInviteResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Mark Conversation as Read
-   * Marks a specific Chat conversation as read on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Without action_signatures the conversation is marked read up to its newest event and the read receipt is unsigned. With one action signature over a MarkConversationReadEvent, the server sends that signed read receipt, marking the conversation read up to the event it names. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-
-
-   * @param id id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<MarkConversationReadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    markConversationRead(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: MarkConversationReadRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    markConversationRead(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: MarkConversationReadRequest,
-        
-        
-    ): Promise<MarkConversationReadResponse>;
-    // Implementation
-    async markConversationRead(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: MarkConversationReadRequest,
-        
-        
-        
-    ): Promise<MarkConversationReadResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/read';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<MarkConversationReadResponse>(
-            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -4472,7 +4376,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
+                    'OAuth2UserToken': ['users.read', 'dm.read', 'tweet.read'],
                     
                 },
                 
@@ -4498,365 +4402,61 @@ export class ChatClient {
 
 
   /**
-   * Initialize Chat Media Upload
-   * Initializes an XChat media upload session.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<MediaUploadInitializeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    mediaUploadInitialize(
-        
-        
-        
-        body: MediaUploadInitializeRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    mediaUploadInitialize(
-        
-        
-        
-        body: MediaUploadInitializeRequest,
-        
-        
-    ): Promise<MediaUploadInitializeResponse>;
-    // Implementation
-    async mediaUploadInitialize(
-        
-        
-        
-        
-        
-        
-        body: MediaUploadInitializeRequest,
-        
-        
-        
-    ): Promise<MediaUploadInitializeResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/media/upload/initialize';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<MediaUploadInitializeResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete a Chat Conversation
-   * Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-
-
-   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<DeleteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    deleteConversation(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: DeleteConversationRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    deleteConversation(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: DeleteConversationRequest,
-        
-        
-    ): Promise<DeleteConversationResponse>;
-    // Implementation
-    async deleteConversation(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: DeleteConversationRequest,
-        
-        
-        
-    ): Promise<DeleteConversationResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/delete';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteConversationResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Update the Admin-Only Settings of a Chat Group Conversation
-   * Sets which actions only admins can perform in an existing encrypted Chat group conversation. A setting set to true restricts that action to admins, and false opens it to all members. Setting `send_message` to true makes the group announcement-only. Omitted settings keep their stored value. When sending `action_signatures`, sign over the full merged settings: the stored values with this request's changes applied, not only the settings in the request.
+   * Approve an Admin Request in a Chat Group Conversation
+   * Makes the user who requested admin permissions an admin of an encrypted Chat group conversation. Only a group admin can approve.
 
 
    * @param id The ID of the group conversation, starting with `g`.
 
 
 
-
-   * @param body At least one of `add_member`, `edit_group_info`, `send_message`, `start_call`, `edit_message_ttl`, `block_screen_capture` is required.
-
-   * @returns {Promise<UpdateGroupAdminSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateGroupAdminSettings(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateGroupAdminSettingsRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateGroupAdminSettings(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateGroupAdminSettingsRequest,
-        
-        
-    ): Promise<UpdateGroupAdminSettingsResponse>;
-    // Implementation
-    async updateGroupAdminSettings(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateGroupAdminSettingsRequest,
-        
-        
-        
-    ): Promise<UpdateGroupAdminSettingsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admin_settings';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateGroupAdminSettingsResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Unarchive a Chat Conversation
-   * Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-
-
-   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+   * @param userId The ID of the user who requested admin permissions.
 
 
 
 
    * @param body Request body
 
-   * @returns {Promise<UnarchiveConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<ApproveGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    unarchiveConversation(
+    approveGroupAdminRequest(
         
         
         id: string,
         
         
         
+        userId: string,
         
-        body: UnarchiveConversationRequest,
+        
+        
+        
+        body: ApproveGroupAdminRequestRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    unarchiveConversation(
+    approveGroupAdminRequest(
         
         
         id: string,
         
         
         
+        userId: string,
         
-        body: UnarchiveConversationRequest,
         
         
-    ): Promise<UnarchiveConversationResponse>;
+        
+        body: ApproveGroupAdminRequestRequest,
+        
+        
+    ): Promise<ApproveGroupAdminRequestResponse>;
     // Implementation
-    async unarchiveConversation(
+    async approveGroupAdminRequest(
         
         
         
@@ -4864,24 +4464,32 @@ export class ChatClient {
         
         
         
+        userId: string,
         
         
         
-        body: UnarchiveConversationRequest,
         
         
         
-    ): Promise<UnarchiveConversationResponse | Response> {
+        body: ApproveGroupAdminRequestRequest,
+        
+        
+        
+    ): Promise<ApproveGroupAdminRequestResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/unarchive';
+        let path = '/2/chat/conversations/{id}/admin_requests/{user_id}/approve';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
         
         
 
@@ -4900,7 +4508,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
                     
                 },
                 
@@ -4917,221 +4525,7 @@ export class ChatClient {
             
         };
 
-        return this.client.request<UnarchiveConversationResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Turn On Disappearing Messages in a Chat Conversation
-   * Sets how long new messages in a 1:1 or group Chat conversation last before they disappear, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-
-
-   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UpdateConversationMessageTtlResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateConversationMessageTtl(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateConversationMessageTtlRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateConversationMessageTtl(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateConversationMessageTtlRequest,
-        
-        
-    ): Promise<UpdateConversationMessageTtlResponse>;
-    // Implementation
-    async updateConversationMessageTtl(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateConversationMessageTtlRequest,
-        
-        
-        
-    ): Promise<UpdateConversationMessageTtlResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/message_ttl';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateConversationMessageTtlResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Send Typing Indicator
-   * Sends a typing indicator to a specific Chat conversation on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<SendTypingIndicatorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    sendTypingIndicator(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    sendTypingIndicator(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-    ): Promise<SendTypingIndicatorResponse>;
-    // Implementation
-    async sendTypingIndicator(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<SendTypingIndicatorResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/typing';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<SendTypingIndicatorResponse>(
+        return this.client.request<ApproveGroupAdminRequestResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -5226,7 +4620,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
                     
                 },
                 
@@ -5252,21 +4646,21 @@ export class ChatClient {
 
 
   /**
-   * Append Chat Media Upload
-   * Appends media data to an XChat upload session.
+   * Update Screen Capture Settings for a Chat Conversation
+   * Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.
 
 
-   * @param id id
+   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
 
 
 
 
-   * @param body Request body
+   * @param body At least one of `blocking`, `detection` is required.
 
-   * @returns {Promise<MediaUploadAppendResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<UpdateConversationScreenCaptureResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    mediaUploadAppend(
+    updateConversationScreenCapture(
         
         
         id: string,
@@ -5274,14 +4668,14 @@ export class ChatClient {
         
         
         
-        body: MediaUploadAppendRequest,
+        body: UpdateConversationScreenCaptureRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    mediaUploadAppend(
+    updateConversationScreenCapture(
         
         
         id: string,
@@ -5289,12 +4683,12 @@ export class ChatClient {
         
         
         
-        body: MediaUploadAppendRequest,
+        body: UpdateConversationScreenCaptureRequest,
         
         
-    ): Promise<MediaUploadAppendResponse>;
+    ): Promise<UpdateConversationScreenCaptureResponse>;
     // Implementation
-    async mediaUploadAppend(
+    async updateConversationScreenCapture(
         
         
         
@@ -5305,18 +4699,18 @@ export class ChatClient {
         
         
         
-        body: MediaUploadAppendRequest,
+        body: UpdateConversationScreenCaptureRequest,
         
         
         
-    ): Promise<MediaUploadAppendResponse | Response> {
+    ): Promise<UpdateConversationScreenCaptureResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/media/upload/{id}/append';
+        let path = '/2/chat/conversations/{id}/screen_capture';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -5338,7 +4732,7 @@ export class ChatClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['media'],
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
                     
                 },
                 
@@ -5355,8 +4749,8 @@ export class ChatClient {
             
         };
 
-        return this.client.request<MediaUploadAppendResponse>(
-            'POST',
+        return this.client.request<UpdateConversationScreenCaptureResponse>(
+            'PUT',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -5693,7 +5087,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'dm.read'],
+                    'OAuth2UserToken': ['dm.read', 'users.read'],
                     
                 },
                 
@@ -5719,431 +5113,8 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
-   * Reject an Admin Request in a Chat Group Conversation
-   * Declines a user's pending request for admin permissions in an encrypted Chat group conversation. Only a group admin can reject.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-   * @param userId The ID of the user who requested admin permissions.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<RejectGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    rejectGroupAdminRequest(
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        body: RejectGroupAdminRequestRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    rejectGroupAdminRequest(
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        body: RejectGroupAdminRequestRequest,
-        
-        
-    ): Promise<RejectGroupAdminRequestResponse>;
-    // Implementation
-    async rejectGroupAdminRequest(
-        
-        
-        
-        id: string,
-        
-        
-        
-        userId: string,
-        
-        
-        
-        
-        
-        
-        body: RejectGroupAdminRequestRequest,
-        
-        
-        
-    ): Promise<RejectGroupAdminRequestResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/admin_requests/{user_id}/reject';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-        
-        path = path.replace('{user_id}', encodeURIComponent(String(userId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<RejectGroupAdminRequestResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Chat Conversation
-   * Returns metadata for a Chat conversation including type, muted status, group details, and your unread state. For the unread state, request chat_conversation.fields=unread,last_read_event_id,newest_event_id: those fields give your read state, computed from your latest read receipt and the conversation's latest notifying message. Use chat_conversation.fields to select which fields are returned. Use expansions to hydrate member, admin, or participant user objects. Use user.fields to control which profile fields are returned for expanded users; in a 1:1 chat, user.fields=receives_your_chat on the participant says how you can message them: encrypted, unencrypted, or none.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<GetConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getConversation(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options: GetConversationOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getConversation(
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        options?: GetConversationOptions
-        
-    ): Promise<GetConversationResponse>;
-    // Implementation
-    async getConversation(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetConversationOptions = {}
-        
-    ): Promise<GetConversationResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'chat_conversation.fields': 'chatConversationFields',
-            
-            
-            
-            
-            
-            'user.fields': 'userFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            chatConversationFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            userFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (chatConversationFields !== undefined && chatConversationFields.length > 0) {
-            
-            
-            params.append('chat_conversation.fields', normalizeFields(chatConversationFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            
-            params.append('expansions', expansions.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'dm.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetConversationResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Update a Chat Group Conversation
-   * Renames an encrypted Chat group conversation, changes its avatar, or sets its description. The client encrypts each value with the conversation key and lists the values it changed in modified_fields.
-
-
-   * @param id The ID of the group conversation, starting with `g`.
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<UpdateGroupResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    updateGroup(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateGroupRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    updateGroup(
-        
-        
-        id: string,
-        
-        
-        
-        
-        body: UpdateGroupRequest,
-        
-        
-    ): Promise<UpdateGroupResponse>;
-    // Implementation
-    async updateGroup(
-        
-        
-        
-        id: string,
-        
-        
-        
-        
-        
-        
-        body: UpdateGroupRequest,
-        
-        
-        
-    ): Promise<UpdateGroupResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<UpdateGroupResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete a Chat Conversation Using the Legacy Route
-   * Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.
+   * Turn Off Disappearing Messages in a Chat Conversation
+   * Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
 
 
    * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
@@ -6153,10 +5124,10 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
    * @param body Request body
 
-   * @returns {Promise<DeleteConversationLegacyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<DeleteConversationMessageTtlResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    deleteConversationLegacy(
+    deleteConversationMessageTtl(
         
         
         id: string,
@@ -6164,14 +5135,14 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: DeleteConversationLegacyRequest,
+        body: DeleteConversationMessageTtlRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    deleteConversationLegacy(
+    deleteConversationMessageTtl(
         
         
         id: string,
@@ -6179,12 +5150,12 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: DeleteConversationLegacyRequest,
+        body: DeleteConversationMessageTtlRequest,
         
         
-    ): Promise<DeleteConversationLegacyResponse>;
+    ): Promise<DeleteConversationMessageTtlResponse>;
     // Implementation
-    async deleteConversationLegacy(
+    async deleteConversationMessageTtl(
         
         
         
@@ -6195,18 +5166,18 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: DeleteConversationLegacyRequest,
+        body: DeleteConversationMessageTtlRequest,
         
         
         
-    ): Promise<DeleteConversationLegacyResponse | Response> {
+    ): Promise<DeleteConversationMessageTtlResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}';
+        let path = '/2/chat/conversations/{id}/message_ttl/remove';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -6228,7 +5199,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
                     
                 },
                 
@@ -6245,8 +5216,344 @@ When both are provided, `start_time` must be earlier than `end_time`.
             
         };
 
-        return this.client.request<DeleteConversationLegacyResponse>(
-            'DELETE',
+        return this.client.request<DeleteConversationMessageTtlResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Mark Conversation as Read
+   * Marks a specific Chat conversation as read on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Without action_signatures the conversation is marked read up to its newest event and the read receipt is unsigned. With one action signature over a MarkConversationReadEvent, the server sends that signed read receipt, marking the conversation read up to the event it names. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<MarkConversationReadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    markConversationRead(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: MarkConversationReadRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    markConversationRead(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: MarkConversationReadRequest,
+        
+        
+    ): Promise<MarkConversationReadResponse>;
+    // Implementation
+    async markConversationRead(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: MarkConversationReadRequest,
+        
+        
+        
+    ): Promise<MarkConversationReadResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/read';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<MarkConversationReadResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Append Chat Media Upload
+   * Appends media data to an XChat upload session.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<MediaUploadAppendResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    mediaUploadAppend(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: MediaUploadAppendRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    mediaUploadAppend(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: MediaUploadAppendRequest,
+        
+        
+    ): Promise<MediaUploadAppendResponse>;
+    // Implementation
+    async mediaUploadAppend(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: MediaUploadAppendRequest,
+        
+        
+        
+    ): Promise<MediaUploadAppendResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/media/upload/{id}/append';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<MediaUploadAppendResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Turn On Disappearing Messages in a Chat Conversation
+   * Sets how long new messages in a 1:1 or group Chat conversation last before they disappear, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+
+
+   * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<UpdateConversationMessageTtlResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    updateConversationMessageTtl(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UpdateConversationMessageTtlRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    updateConversationMessageTtl(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: UpdateConversationMessageTtlRequest,
+        
+        
+    ): Promise<UpdateConversationMessageTtlResponse>;
+    // Implementation
+    async updateConversationMessageTtl(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: UpdateConversationMessageTtlRequest,
+        
+        
+        
+    ): Promise<UpdateConversationMessageTtlResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/message_ttl';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<UpdateConversationMessageTtlResponse>(
+            'PUT',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -6452,7 +5759,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'dm.write'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
                     
                 },
                 
@@ -6478,8 +5785,8 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
-   * Mute a Chat Conversation
-   * Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+   * Unmute a Chat Conversation
+   * Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
 
 
    * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
@@ -6489,10 +5796,10 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
    * @param body Request body
 
-   * @returns {Promise<MuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<UnmuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    muteConversation(
+    unmuteConversation(
         
         
         id: string,
@@ -6500,14 +5807,14 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: MuteConversationRequest,
+        body: UnmuteConversationRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    muteConversation(
+    unmuteConversation(
         
         
         id: string,
@@ -6515,12 +5822,12 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: MuteConversationRequest,
+        body: UnmuteConversationRequest,
         
         
-    ): Promise<MuteConversationResponse>;
+    ): Promise<UnmuteConversationResponse>;
     // Implementation
-    async muteConversation(
+    async unmuteConversation(
         
         
         
@@ -6531,18 +5838,18 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: MuteConversationRequest,
+        body: UnmuteConversationRequest,
         
         
         
-    ): Promise<MuteConversationResponse | Response> {
+    ): Promise<UnmuteConversationResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/chat/conversations/{id}/mute';
+        let path = '/2/chat/conversations/{id}/unmute';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -6564,7 +5871,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.write'],
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
                     
                 },
                 
@@ -6581,7 +5888,700 @@ When both are provided, `start_time` must be earlier than `end_time`.
             
         };
 
-        return this.client.request<MuteConversationResponse>(
+        return this.client.request<UnmuteConversationResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Remove Admins from a Chat Group Conversation
+   * Revokes admin rights from one or more admins of an existing encrypted Chat group conversation. They stay members of the group.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<RemoveGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    removeGroupAdmins(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RemoveGroupAdminsRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    removeGroupAdmins(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: RemoveGroupAdminsRequest,
+        
+        
+    ): Promise<RemoveGroupAdminsResponse>;
+    // Implementation
+    async removeGroupAdmins(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: RemoveGroupAdminsRequest,
+        
+        
+        
+    ): Promise<RemoveGroupAdminsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/admins/remove';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'dm.write', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<RemoveGroupAdminsResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Add Public Key
+   * Registers a user's public key for X Chat encryption.
+
+
+   * @param id id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<AddUserPublicKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    addUserPublicKey(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        body: AddUserPublicKeyRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    addUserPublicKey(
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        body: AddUserPublicKeyRequest,
+        
+        
+    ): Promise<AddUserPublicKeyResponse>;
+    // Implementation
+    async addUserPublicKey(
+        
+        
+        
+        id: Schemas.UserId,
+        
+        
+        
+        
+        
+        
+        body: AddUserPublicKeyRequest,
+        
+        
+        
+    ): Promise<AddUserPublicKeyResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/{id}/public_keys';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.write', 'tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<AddUserPublicKeyResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get a Chat Group Invite Link
+   * Returns the preview of an encrypted Chat group conversation from its invite link: group name, avatar, member count, and the authenticated user's join state. The conversation ID and the token both come from the invite link.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+   * @param token The 10-character invite token from the group's invite link.
+
+
+
+
+   * @returns {Promise<GetGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getGroupInvite(
+        
+        
+        id: string,
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        
+        options: GetGroupInviteOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getGroupInvite(
+        
+        
+        id: string,
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        
+        options?: GetGroupInviteOptions
+        
+    ): Promise<GetGroupInviteResponse>;
+    // Implementation
+    async getGroupInvite(
+        
+        
+        
+        id: string,
+        
+        
+        
+        token: string,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetGroupInviteOptions = {}
+        
+    ): Promise<GetGroupInviteResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'chat_group_invite.fields': 'chatGroupInviteFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            chatGroupInviteFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/invites/{token}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+        
+        path = path.replace('{token}', encodeURIComponent(String(token)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (chatGroupInviteFields !== undefined && chatGroupInviteFields.length > 0) {
+            
+            
+            params.append('chat_group_invite.fields', normalizeFields(chatGroupInviteFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['dm.read', 'users.read', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetGroupInviteResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Pending Admin Requests for a Chat Group Conversation
+   * Returns the users who have asked to become admins of an encrypted Chat group conversation. Only a group admin can list admin requests. Use user.fields to select which profile fields are returned.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @returns {Promise<GetGroupAdminRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getGroupAdminRequests(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: GetGroupAdminRequestsOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getGroupAdminRequests(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options?: GetGroupAdminRequestsOptions
+        
+    ): Promise<GetGroupAdminRequestsResponse>;
+    // Implementation
+    async getGroupAdminRequests(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetGroupAdminRequestsOptions = {}
+        
+    ): Promise<GetGroupAdminRequestsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            'user.fields': 'userFields',
+            
+            
+            
+            
+            
+            'post.fields': 'postFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            userFields = [],
+            
+            
+            
+            expansions = [],
+            
+            
+            
+            postFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/admin_requests';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (expansions !== undefined && expansions.length > 0) {
+            
+            
+            params.append('expansions', expansions.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (postFields !== undefined && postFields.length > 0) {
+            
+            
+            params.append('post.fields', normalizeFields(postFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'dm.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetGroupAdminRequestsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Request Admin Permissions in a Chat Group Conversation
+   * Asks the admins of an encrypted Chat group conversation to make the authenticated user an admin. An admin approves or rejects the request.
+
+
+   * @param id The ID of the group conversation, starting with `g`.
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createGroupAdminRequest(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: CreateGroupAdminRequestRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createGroupAdminRequest(
+        
+        
+        id: string,
+        
+        
+        
+        
+        body: CreateGroupAdminRequestRequest,
+        
+        
+    ): Promise<CreateGroupAdminRequestResponse>;
+    // Implementation
+    async createGroupAdminRequest(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        body: CreateGroupAdminRequestRequest,
+        
+        
+        
+    ): Promise<CreateGroupAdminRequestResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/chat/conversations/{id}/admin_requests';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'dm.write', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateGroupAdminRequestResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

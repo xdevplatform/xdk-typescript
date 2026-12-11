@@ -11,20 +11,20 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
-EvaluateRequest,
 
-EvaluateResponse,
+GetQuotaResponse,
 
 SearchEligiblePostsResponse,
 
 SearchWrittenResponse,
 
 DeleteResponse,
+EvaluateRequest,
+
+EvaluateResponse,
 CreateRequest,
 
 CreateResponse,
-
-GetQuotaResponse,
 } from './models.js';
 
 
@@ -184,55 +184,47 @@ export class CommunityNotesClient {
 
 
   /**
-   * Evaluate a Community Note
-   * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
+   * Get Community Notes Quota
+   * Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.
 
 
 
-   * @param body Request body
-
-   * @returns {Promise<EvaluateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetQuotaResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    evaluate(
+    getQuota(
         
         
-        
-        body: EvaluateRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    evaluate(
+    getQuota(
         
         
         
-        body: EvaluateRequest,
         
-        
-    ): Promise<EvaluateResponse>;
+    ): Promise<GetQuotaResponse>;
     // Implementation
-    async evaluate(
+    async getQuota(
         
         
         
         
         
         
-        body: EvaluateRequest,
         
         
-        
-    ): Promise<EvaluateResponse | Response> {
+    ): Promise<GetQuotaResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/notes/evaluate';
+        let path = '/2/notes/quota';
         
 
         // Build query parameters
@@ -242,15 +234,13 @@ export class CommunityNotesClient {
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
             
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
             
             // Pass security requirements for smart auth selection
             security: [
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.write'],
+                    'OAuth2UserToken': ['tweet.read'],
                     
                 },
                 
@@ -267,8 +257,8 @@ export class CommunityNotesClient {
             
         };
 
-        return this.client.request<EvaluateResponse>(
-            'POST',
+        return this.client.request<GetQuotaResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -868,6 +858,98 @@ export class CommunityNotesClient {
 
 
   /**
+   * Evaluate a Community Note
+   * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<EvaluateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    evaluate(
+        
+        
+        
+        body: EvaluateRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    evaluate(
+        
+        
+        
+        body: EvaluateRequest,
+        
+        
+    ): Promise<EvaluateResponse>;
+    // Implementation
+    async evaluate(
+        
+        
+        
+        
+        
+        
+        body: EvaluateRequest,
+        
+        
+        
+    ): Promise<EvaluateResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/notes/evaluate';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<EvaluateResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
    * Create a Community Note
    * Creates a Community Note on a Post. With test_mode set to true, the note is only for testing and is not publicly visible.
 
@@ -953,88 +1035,6 @@ export class CommunityNotesClient {
 
         return this.client.request<CreateResponse>(
             'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Community Notes Quota
-   * Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.
-
-
-
-   * @returns {Promise<GetQuotaResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getQuota(
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getQuota(
-        
-        
-        
-        
-    ): Promise<GetQuotaResponse>;
-    // Implementation
-    async getQuota(
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetQuotaResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/notes/quota';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetQuotaResponse>(
-            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
