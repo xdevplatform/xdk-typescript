@@ -2008,7 +2008,7 @@ export interface CreateActivitySubscriptionResponseDataSubscriptionFilter {
 export interface CreateBotRequest {
   /** The bot's display name; defaults to the handle. */
   displayName?: string;
-  /** The bot's handle (X screen name): 5-15 characters, letters, numbers, or underscores. */
+  /** The bot's handle (X screen name): 5-20 characters, letters, numbers, or underscores. */
   handle: string;
   /** Whether only members of the bot's developer account can add it to group chats. An org-only bot has no public profile and doesn't appear in public search. Everyone in its developer account should be able to message it, so leave its Direct Messages open to everyone rather than premium senders only. Defaults to false. Applies only when the request creates the bot: a handle that already names one of the project's bots keeps that bot's setting, which the response's org_only reports. */
   orgOnly?: boolean;
@@ -12205,7 +12205,7 @@ export interface UpdateBotRequest {
   displayName?: string;
   /** Who may send the bot Direct Messages: everyone, or premium for verified senders only. Premium isn't meant for org-only bots, since everyone in an org-only bot's developer account should be able to message it, verified or not; requesting premium for one may be refused with a 400. The no_one value is deprecated and kept only so bots that already use it can keep it; choosing it for any other bot may be refused with a 400. */
   dmPermission?: "everyone" | "premium" | "no_one";
-  /** New handle (X screen name): 5-15 characters, letters, numbers, or underscores. */
+  /** New handle (X screen name): 5-20 characters, letters, numbers, or underscores. */
   handle?: string;
 }
 

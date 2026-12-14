@@ -9,47 +9,11 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for likesCompliance
+ * Response for postsSample10
  *
  * @public
  */
-export type LikesComplianceResponse = Schemas.StreamLikesComplianceResponse;
-
-
-
-/**
- * Response for postsFirehoseJa
- *
- * @public
- */
-export type PostsFirehoseJaResponse = Schemas.StreamPostsFirehoseJaResponse;
-
-
-
-/**
- * Response for labelsCompliance
- *
- * @public
- */
-export type LabelsComplianceResponse = Schemas.StreamLabelsComplianceResponse;
-
-
-
-/**
- * Response for usersCompliance
- *
- * @public
- */
-export type UsersComplianceResponse = Schemas.StreamUsersComplianceResponse;
-
-
-
-/**
- * Response for postsFirehosePt
- *
- * @public
- */
-export type PostsFirehosePtResponse = Schemas.StreamPostsFirehosePtResponse;
+export type PostsSample10Response = Schemas.StreamPostsSample10Response;
 
 
 
@@ -63,38 +27,11 @@ export type PostsResponse = Schemas.StreamPostsResponse;
 
 
 /**
- * Response for activity
+ * Response for labelsCompliance
  *
  * @public
  */
-export type ActivityResponse = Schemas.ActivityStreamResponse;
-
-
-
-/**
- * Response for postsFirehoseKo
- *
- * @public
- */
-export type PostsFirehoseKoResponse = Schemas.StreamPostsFirehoseKoResponse;
-
-
-
-/**
- * Response for postsFirehose
- *
- * @public
- */
-export type PostsFirehoseResponse = Schemas.StreamPostsFirehoseResponse;
-
-
-
-/**
- * Response for postsFirehoseEn
- *
- * @public
- */
-export type PostsFirehoseEnResponse = Schemas.StreamPostsFirehoseEnResponse;
+export type LabelsComplianceResponse = Schemas.StreamLabelsComplianceResponse;
 
 
 
@@ -108,47 +45,29 @@ export type PostsComplianceResponse = Schemas.StreamPostsComplianceResponse;
 
 
 /**
- * Response for postsSample
+ * Response for postsFirehoseJa
  *
  * @public
  */
-export type PostsSampleResponse = Schemas.StreamPostsSampleResponse;
+export type PostsFirehoseJaResponse = Schemas.StreamPostsFirehoseJaResponse;
 
 
 
 /**
- * Response for postsSample10
+ * Response for likesCompliance
  *
  * @public
  */
-export type PostsSample10Response = Schemas.StreamPostsSample10Response;
+export type LikesComplianceResponse = Schemas.StreamLikesComplianceResponse;
 
 
 
 /**
- * Response for getRuleCounts
+ * Response for activity
  *
  * @public
  */
-export type GetRuleCountsResponse = Schemas.GetRuleCountsResponse;
-
-
-
-/**
- * Response for likesSample10
- *
- * @public
- */
-export type LikesSample10Response = Schemas.StreamLikesSample10Response;
-
-
-
-/**
- * Response for likesFirehose
- *
- * @public
- */
-export type LikesFirehoseResponse = Schemas.StreamLikesFirehoseResponse;
+export type ActivityResponse = Schemas.ActivityStreamResponse;
 
 
 
@@ -174,4 +93,85 @@ export type UpdateRulesRequest = Schemas.UpdateRulesRequest;
  * @public
  */
 export type UpdateRulesResponse = Schemas.UpdateRulesResponse;
+
+
+
+/**
+ * Response for postsFirehose
+ *
+ * @public
+ */
+export type PostsFirehoseResponse = Schemas.StreamPostsFirehoseResponse;
+
+
+
+/**
+ * Response for likesSample10
+ *
+ * @public
+ */
+export type LikesSample10Response = Schemas.StreamLikesSample10Response;
+
+
+
+/**
+ * Response for likesFirehose
+ *
+ * @public
+ */
+export type LikesFirehoseResponse = Schemas.StreamLikesFirehoseResponse;
+
+
+
+/**
+ * Response for postsFirehoseEn
+ *
+ * @public
+ */
+export type PostsFirehoseEnResponse = Schemas.StreamPostsFirehoseEnResponse;
+
+
+
+/**
+ * Response for postsFirehosePt
+ *
+ * @public
+ */
+export type PostsFirehosePtResponse = Schemas.StreamPostsFirehosePtResponse;
+
+
+
+/**
+ * Response for getRuleCounts
+ *
+ * @public
+ */
+export type GetRuleCountsResponse = Schemas.GetRuleCountsResponse;
+
+
+
+/**
+ * Response for postsSample
+ *
+ * @public
+ */
+export type PostsSampleResponse = Schemas.StreamPostsSampleResponse;
+
+
+
+/**
+ * Response for postsFirehoseKo
+ *
+ * @public
+ */
+export type PostsFirehoseKoResponse = Schemas.StreamPostsFirehoseKoResponse;
+
+
+
+/**
+ * Response for usersCompliance
+ *
+ * @public
+ */
+export type UsersComplianceResponse = Schemas.StreamUsersComplianceResponse;
 

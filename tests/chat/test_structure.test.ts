@@ -30,12 +30,12 @@ describe('ChatClient Structure', () => {
 
   
   
-  it('should have updateConversationMessageTtl method with correct signature', () => {
+  it('should have mediaUploadAppend method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('updateConversationMessageTtl');
+    expect(ChatClient.prototype).toHaveProperty('mediaUploadAppend');
     
     // Check method is callable
-    const method = chatClient.updateConversationMessageTtl;
+    const method = chatClient.mediaUploadAppend;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -61,8 +61,254 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have updateConversationMessageTtl method with return type annotation', () => {
-    const method = chatClient.updateConversationMessageTtl;
+  it('should have mediaUploadAppend method with return type annotation', () => {
+    const method = chatClient.mediaUploadAppend;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have disableGroupInvite method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('disableGroupInvite');
+    
+    // Check method is callable
+    const method = chatClient.disableGroupInvite;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have disableGroupInvite method with return type annotation', () => {
+    const method = chatClient.disableGroupInvite;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deleteMessages method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('deleteMessages');
+    
+    // Check method is callable
+    const method = chatClient.deleteMessages;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deleteMessages method with return type annotation', () => {
+    const method = chatClient.deleteMessages;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deleteConversation method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('deleteConversation');
+    
+    // Check method is callable
+    const method = chatClient.deleteConversation;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deleteConversation method with return type annotation', () => {
+    const method = chatClient.deleteConversation;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have removeGroupMembers method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('removeGroupMembers');
+    
+    // Check method is callable
+    const method = chatClient.removeGroupMembers;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have removeGroupMembers method with return type annotation', () => {
+    const method = chatClient.removeGroupMembers;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getConversationKeys method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('getConversationKeys');
+    
+    // Check method is callable
+    const method = chatClient.getConversationKeys;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getConversationKeys method with return type annotation', () => {
+    const method = chatClient.getConversationKeys;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have addConversationKeys method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('addConversationKeys');
+    
+    // Check method is callable
+    const method = chatClient.addConversationKeys;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have addConversationKeys method with return type annotation', () => {
+    const method = chatClient.addConversationKeys;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -112,12 +358,51 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have sendTypingIndicator method with correct signature', () => {
+  it('should have mediaUploadInitialize method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('sendTypingIndicator');
+    expect(ChatClient.prototype).toHaveProperty('mediaUploadInitialize');
     
     // Check method is callable
-    const method = chatClient.sendTypingIndicator;
+    const method = chatClient.mediaUploadInitialize;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have mediaUploadInitialize method with return type annotation', () => {
+    const method = chatClient.mediaUploadInitialize;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have rejectGroupJoinRequests method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('rejectGroupJoinRequests');
+    
+    // Check method is callable
+    const method = chatClient.rejectGroupJoinRequests;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -143,8 +428,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have sendTypingIndicator method with return type annotation', () => {
-    const method = chatClient.sendTypingIndicator;
+  it('should have rejectGroupJoinRequests method with return type annotation', () => {
+    const method = chatClient.rejectGroupJoinRequests;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -194,12 +479,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have addGroupMembers method with correct signature', () => {
+  it('should have addGroupAdmins method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('addGroupMembers');
+    expect(ChatClient.prototype).toHaveProperty('addGroupAdmins');
     
     // Check method is callable
-    const method = chatClient.addGroupMembers;
+    const method = chatClient.addGroupAdmins;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -225,8 +510,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have addGroupMembers method with return type annotation', () => {
-    const method = chatClient.addGroupMembers;
+  it('should have addGroupAdmins method with return type annotation', () => {
+    const method = chatClient.addGroupAdmins;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -235,12 +520,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have mediaUploadAppend method with correct signature', () => {
+  it('should have mediaDownload method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('mediaUploadAppend');
+    expect(ChatClient.prototype).toHaveProperty('mediaDownload');
     
     // Check method is callable
-    const method = chatClient.mediaUploadAppend;
+    const method = chatClient.mediaDownload;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -252,6 +537,8 @@ describe('ChatClient Structure', () => {
     const requiredParams = [
       
       'id',
+      
+      'mediaHashKey',
       
     ];
     
@@ -266,49 +553,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have mediaUploadAppend method with return type annotation', () => {
-    const method = chatClient.mediaUploadAppend;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have mediaUploadFinalize method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('mediaUploadFinalize');
-    
-    // Check method is callable
-    const method = chatClient.mediaUploadFinalize;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have mediaUploadFinalize method with return type annotation', () => {
-    const method = chatClient.mediaUploadFinalize;
+  it('should have mediaDownload method with return type annotation', () => {
+    const method = chatClient.mediaDownload;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -438,6 +684,131 @@ describe('ChatClient Structure', () => {
   
 
   
+  it('should have rejectGroupAdminRequest method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('rejectGroupAdminRequest');
+    
+    // Check method is callable
+    const method = chatClient.rejectGroupAdminRequest;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+      'userId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have rejectGroupAdminRequest method with return type annotation', () => {
+    const method = chatClient.rejectGroupAdminRequest;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have sendTypingIndicator method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('sendTypingIndicator');
+    
+    // Check method is callable
+    const method = chatClient.sendTypingIndicator;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have sendTypingIndicator method with return type annotation', () => {
+    const method = chatClient.sendTypingIndicator;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have mediaUploadFinalize method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('mediaUploadFinalize');
+    
+    // Check method is callable
+    const method = chatClient.mediaUploadFinalize;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have mediaUploadFinalize method with return type annotation', () => {
+    const method = chatClient.mediaUploadFinalize;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
   it('should have getMessageRequests method with correct signature', () => {
     // Check method exists
     expect(ChatClient.prototype).toHaveProperty('getMessageRequests');
@@ -495,12 +866,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have enableGroupInvite method with correct signature', () => {
+  it('should have addGroupMembers method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('enableGroupInvite');
+    expect(ChatClient.prototype).toHaveProperty('addGroupMembers');
     
     // Check method is callable
-    const method = chatClient.enableGroupInvite;
+    const method = chatClient.addGroupMembers;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -526,8 +897,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have enableGroupInvite method with return type annotation', () => {
-    const method = chatClient.enableGroupInvite;
+  it('should have addGroupMembers method with return type annotation', () => {
+    const method = chatClient.addGroupMembers;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -536,12 +907,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have getGroupAdminRequests method with correct signature', () => {
+  it('should have getMessageRequest method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('getGroupAdminRequests');
+    expect(ChatClient.prototype).toHaveProperty('getMessageRequest');
     
     // Check method is callable
-    const method = chatClient.getGroupAdminRequests;
+    const method = chatClient.getMessageRequest;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -567,8 +938,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have getGroupAdminRequests method with return type annotation', () => {
-    const method = chatClient.getGroupAdminRequests;
+  it('should have getMessageRequest method with return type annotation', () => {
+    const method = chatClient.getMessageRequest;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -577,12 +948,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have createGroupAdminRequest method with correct signature', () => {
+  it('should have initializeGroup method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('createGroupAdminRequest');
+    expect(ChatClient.prototype).toHaveProperty('initializeGroup');
     
     // Check method is callable
-    const method = chatClient.createGroupAdminRequest;
+    const method = chatClient.initializeGroup;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -592,8 +963,6 @@ describe('ChatClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'id',
       
     ];
     
@@ -608,49 +977,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have createGroupAdminRequest method with return type annotation', () => {
-    const method = chatClient.createGroupAdminRequest;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have updateConversationScreenCapture method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('updateConversationScreenCapture');
-    
-    // Check method is callable
-    const method = chatClient.updateConversationScreenCapture;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have updateConversationScreenCapture method with return type annotation', () => {
-    const method = chatClient.updateConversationScreenCapture;
+  it('should have initializeGroup method with return type annotation', () => {
+    const method = chatClient.initializeGroup;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -718,12 +1046,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have getGroupInvite method with correct signature', () => {
+  it('should have deleteConversationMessageTtl method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('getGroupInvite');
+    expect(ChatClient.prototype).toHaveProperty('deleteConversationMessageTtl');
     
     // Check method is callable
-    const method = chatClient.getGroupInvite;
+    const method = chatClient.deleteConversationMessageTtl;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -735,8 +1063,6 @@ describe('ChatClient Structure', () => {
     const requiredParams = [
       
       'id',
-      
-      'token',
       
     ];
     
@@ -751,8 +1077,170 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have getGroupInvite method with return type annotation', () => {
-    const method = chatClient.getGroupInvite;
+  it('should have deleteConversationMessageTtl method with return type annotation', () => {
+    const method = chatClient.deleteConversationMessageTtl;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have sendMessage method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('sendMessage');
+    
+    // Check method is callable
+    const method = chatClient.sendMessage;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have sendMessage method with return type annotation', () => {
+    const method = chatClient.sendMessage;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have updateConversationScreenCapture method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('updateConversationScreenCapture');
+    
+    // Check method is callable
+    const method = chatClient.updateConversationScreenCapture;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have updateConversationScreenCapture method with return type annotation', () => {
+    const method = chatClient.updateConversationScreenCapture;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have createConversation method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('createConversation');
+    
+    // Check method is callable
+    const method = chatClient.createConversation;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createConversation method with return type annotation', () => {
+    const method = chatClient.createConversation;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have unarchiveConversation method with correct signature', () => {
+    // Check method exists
+    expect(ChatClient.prototype).toHaveProperty('unarchiveConversation');
+    
+    // Check method is callable
+    const method = chatClient.unarchiveConversation;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have unarchiveConversation method with return type annotation', () => {
+    const method = chatClient.unarchiveConversation;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -843,12 +1331,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have getConversationKeys method with correct signature', () => {
+  it('should have getGroupAdminRequests method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('getConversationKeys');
+    expect(ChatClient.prototype).toHaveProperty('getGroupAdminRequests');
     
     // Check method is callable
-    const method = chatClient.getConversationKeys;
+    const method = chatClient.getGroupAdminRequests;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -874,8 +1362,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have getConversationKeys method with return type annotation', () => {
-    const method = chatClient.getConversationKeys;
+  it('should have getGroupAdminRequests method with return type annotation', () => {
+    const method = chatClient.getGroupAdminRequests;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -884,12 +1372,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have addConversationKeys method with correct signature', () => {
+  it('should have createGroupAdminRequest method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('addConversationKeys');
+    expect(ChatClient.prototype).toHaveProperty('createGroupAdminRequest');
     
     // Check method is callable
-    const method = chatClient.addConversationKeys;
+    const method = chatClient.createGroupAdminRequest;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -915,8 +1403,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have addConversationKeys method with return type annotation', () => {
-    const method = chatClient.addConversationKeys;
+  it('should have createGroupAdminRequest method with return type annotation', () => {
+    const method = chatClient.createGroupAdminRequest;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -925,12 +1413,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have markConversationUnread method with correct signature', () => {
+  it('should have markConversationRead method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('markConversationUnread');
+    expect(ChatClient.prototype).toHaveProperty('markConversationRead');
     
     // Check method is callable
-    const method = chatClient.markConversationUnread;
+    const method = chatClient.markConversationRead;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -956,8 +1444,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have markConversationUnread method with return type annotation', () => {
-    const method = chatClient.markConversationUnread;
+  it('should have markConversationRead method with return type annotation', () => {
+    const method = chatClient.markConversationRead;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1007,12 +1495,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have muteConversation method with correct signature', () => {
+  it('should have addUserPublicKey method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('muteConversation');
+    expect(ChatClient.prototype).toHaveProperty('addUserPublicKey');
     
     // Check method is callable
-    const method = chatClient.muteConversation;
+    const method = chatClient.addUserPublicKey;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1038,8 +1526,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have muteConversation method with return type annotation', () => {
-    const method = chatClient.muteConversation;
+  it('should have addUserPublicKey method with return type annotation', () => {
+    const method = chatClient.addUserPublicKey;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1048,12 +1536,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have disableGroupInvite method with correct signature', () => {
+  it('should have getGroupInvite method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('disableGroupInvite');
+    expect(ChatClient.prototype).toHaveProperty('getGroupInvite');
     
     // Check method is callable
-    const method = chatClient.disableGroupInvite;
+    const method = chatClient.getGroupInvite;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1065,6 +1553,8 @@ describe('ChatClient Structure', () => {
     const requiredParams = [
       
       'id',
+      
+      'token',
       
     ];
     
@@ -1079,8 +1569,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have disableGroupInvite method with return type annotation', () => {
-    const method = chatClient.disableGroupInvite;
+  it('should have getGroupInvite method with return type annotation', () => {
+    const method = chatClient.getGroupInvite;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1089,12 +1579,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have mediaDownload method with correct signature', () => {
+  it('should have removeGroupAdmins method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('mediaDownload');
+    expect(ChatClient.prototype).toHaveProperty('removeGroupAdmins');
     
     // Check method is callable
-    const method = chatClient.mediaDownload;
+    const method = chatClient.removeGroupAdmins;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1106,8 +1596,6 @@ describe('ChatClient Structure', () => {
     const requiredParams = [
       
       'id',
-      
-      'mediaHashKey',
       
     ];
     
@@ -1122,8 +1610,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have mediaDownload method with return type annotation', () => {
-    const method = chatClient.mediaDownload;
+  it('should have removeGroupAdmins method with return type annotation', () => {
+    const method = chatClient.removeGroupAdmins;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1132,12 +1620,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have markConversationRead method with correct signature', () => {
+  it('should have markConversationUnread method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('markConversationRead');
+    expect(ChatClient.prototype).toHaveProperty('markConversationUnread');
     
     // Check method is callable
-    const method = chatClient.markConversationRead;
+    const method = chatClient.markConversationUnread;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1163,8 +1651,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have markConversationRead method with return type annotation', () => {
-    const method = chatClient.markConversationRead;
+  it('should have markConversationUnread method with return type annotation', () => {
+    const method = chatClient.markConversationUnread;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1296,12 +1784,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have removeGroupAdmins method with correct signature', () => {
+  it('should have unmuteConversation method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('removeGroupAdmins');
+    expect(ChatClient.prototype).toHaveProperty('unmuteConversation');
     
     // Check method is callable
-    const method = chatClient.removeGroupAdmins;
+    const method = chatClient.unmuteConversation;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1327,8 +1815,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have removeGroupAdmins method with return type annotation', () => {
-    const method = chatClient.removeGroupAdmins;
+  it('should have unmuteConversation method with return type annotation', () => {
+    const method = chatClient.unmuteConversation;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1337,12 +1825,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have unarchiveConversation method with correct signature', () => {
+  it('should have muteConversation method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('unarchiveConversation');
+    expect(ChatClient.prototype).toHaveProperty('muteConversation');
     
     // Check method is callable
-    const method = chatClient.unarchiveConversation;
+    const method = chatClient.muteConversation;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1368,8 +1856,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have unarchiveConversation method with return type annotation', () => {
-    const method = chatClient.unarchiveConversation;
+  it('should have muteConversation method with return type annotation', () => {
+    const method = chatClient.muteConversation;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1378,12 +1866,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have addGroupAdmins method with correct signature', () => {
+  it('should have updateConversationMessageTtl method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('addGroupAdmins');
+    expect(ChatClient.prototype).toHaveProperty('updateConversationMessageTtl');
     
     // Check method is callable
-    const method = chatClient.addGroupAdmins;
+    const method = chatClient.updateConversationMessageTtl;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1409,49 +1897,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have addGroupAdmins method with return type annotation', () => {
-    const method = chatClient.addGroupAdmins;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have removeGroupMembers method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('removeGroupMembers');
-    
-    // Check method is callable
-    const method = chatClient.removeGroupMembers;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have removeGroupMembers method with return type annotation', () => {
-    const method = chatClient.removeGroupMembers;
+  it('should have updateConversationMessageTtl method with return type annotation', () => {
+    const method = chatClient.updateConversationMessageTtl;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1493,168 +1940,6 @@ describe('ChatClient Structure', () => {
 
   it('should have createGroupJoinRequest method with return type annotation', () => {
     const method = chatClient.createGroupJoinRequest;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have deleteConversationMessageTtl method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('deleteConversationMessageTtl');
-    
-    // Check method is callable
-    const method = chatClient.deleteConversationMessageTtl;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have deleteConversationMessageTtl method with return type annotation', () => {
-    const method = chatClient.deleteConversationMessageTtl;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have mediaUploadInitialize method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('mediaUploadInitialize');
-    
-    // Check method is callable
-    const method = chatClient.mediaUploadInitialize;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have mediaUploadInitialize method with return type annotation', () => {
-    const method = chatClient.mediaUploadInitialize;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have deleteMessages method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('deleteMessages');
-    
-    // Check method is callable
-    const method = chatClient.deleteMessages;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have deleteMessages method with return type annotation', () => {
-    const method = chatClient.deleteMessages;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have sendMessage method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('sendMessage');
-    
-    // Check method is callable
-    const method = chatClient.sendMessage;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have sendMessage method with return type annotation', () => {
-    const method = chatClient.sendMessage;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1720,12 +2005,12 @@ describe('ChatClient Structure', () => {
   
 
   
-  it('should have deleteConversation method with correct signature', () => {
+  it('should have enableGroupInvite method with correct signature', () => {
     // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('deleteConversation');
+    expect(ChatClient.prototype).toHaveProperty('enableGroupInvite');
     
     // Check method is callable
-    const method = chatClient.deleteConversation;
+    const method = chatClient.enableGroupInvite;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1751,293 +2036,8 @@ describe('ChatClient Structure', () => {
     }
   });
 
-  it('should have deleteConversation method with return type annotation', () => {
-    const method = chatClient.deleteConversation;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have rejectGroupJoinRequests method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('rejectGroupJoinRequests');
-    
-    // Check method is callable
-    const method = chatClient.rejectGroupJoinRequests;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have rejectGroupJoinRequests method with return type annotation', () => {
-    const method = chatClient.rejectGroupJoinRequests;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have unmuteConversation method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('unmuteConversation');
-    
-    // Check method is callable
-    const method = chatClient.unmuteConversation;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have unmuteConversation method with return type annotation', () => {
-    const method = chatClient.unmuteConversation;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getMessageRequest method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('getMessageRequest');
-    
-    // Check method is callable
-    const method = chatClient.getMessageRequest;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getMessageRequest method with return type annotation', () => {
-    const method = chatClient.getMessageRequest;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have rejectGroupAdminRequest method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('rejectGroupAdminRequest');
-    
-    // Check method is callable
-    const method = chatClient.rejectGroupAdminRequest;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-      'userId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have rejectGroupAdminRequest method with return type annotation', () => {
-    const method = chatClient.rejectGroupAdminRequest;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have createConversation method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('createConversation');
-    
-    // Check method is callable
-    const method = chatClient.createConversation;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createConversation method with return type annotation', () => {
-    const method = chatClient.createConversation;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have initializeGroup method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('initializeGroup');
-    
-    // Check method is callable
-    const method = chatClient.initializeGroup;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have initializeGroup method with return type annotation', () => {
-    const method = chatClient.initializeGroup;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have addUserPublicKey method with correct signature', () => {
-    // Check method exists
-    expect(ChatClient.prototype).toHaveProperty('addUserPublicKey');
-    
-    // Check method is callable
-    const method = chatClient.addUserPublicKey;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have addUserPublicKey method with return type annotation', () => {
-    const method = chatClient.addUserPublicKey;
+  it('should have enableGroupInvite method with return type annotation', () => {
+    const method = chatClient.enableGroupInvite;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -2050,19 +2050,31 @@ describe('ChatClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'updateConversationMessageTtl',
+      'mediaUploadAppend',
+      
+      'disableGroupInvite',
+      
+      'deleteMessages',
+      
+      'deleteConversation',
+      
+      'removeGroupMembers',
+      
+      'getConversationKeys',
+      
+      'addConversationKeys',
       
       'updateGroupAdminSettings',
       
-      'sendTypingIndicator',
+      'mediaUploadInitialize',
+      
+      'rejectGroupJoinRequests',
       
       'acceptMessageRequest',
       
-      'addGroupMembers',
+      'addGroupAdmins',
       
-      'mediaUploadAppend',
-      
-      'mediaUploadFinalize',
+      'mediaDownload',
       
       'getSettings',
       
@@ -2070,39 +2082,51 @@ describe('ChatClient Structure', () => {
       
       'approveGroupAdminRequest',
       
+      'rejectGroupAdminRequest',
+      
+      'sendTypingIndicator',
+      
+      'mediaUploadFinalize',
+      
       'getMessageRequests',
       
-      'enableGroupInvite',
+      'addGroupMembers',
       
-      'getGroupAdminRequests',
+      'getMessageRequest',
       
-      'createGroupAdminRequest',
-      
-      'updateConversationScreenCapture',
+      'initializeGroup',
       
       'getConversationEvents',
       
-      'getGroupInvite',
+      'deleteConversationMessageTtl',
+      
+      'sendMessage',
+      
+      'updateConversationScreenCapture',
+      
+      'createConversation',
+      
+      'unarchiveConversation',
       
       'archiveConversation',
       
       'unarchiveConversationLegacy',
       
-      'getConversationKeys',
+      'getGroupAdminRequests',
       
-      'addConversationKeys',
+      'createGroupAdminRequest',
       
-      'markConversationUnread',
+      'markConversationRead',
       
       'getConversationPinnedMessages',
       
-      'muteConversation',
+      'addUserPublicKey',
       
-      'disableGroupInvite',
+      'getGroupInvite',
       
-      'mediaDownload',
+      'removeGroupAdmins',
       
-      'markConversationRead',
+      'markConversationUnread',
       
       'getConversation',
       
@@ -2110,41 +2134,17 @@ describe('ChatClient Structure', () => {
       
       'deleteConversationLegacy',
       
-      'removeGroupAdmins',
+      'unmuteConversation',
       
-      'unarchiveConversation',
+      'muteConversation',
       
-      'addGroupAdmins',
-      
-      'removeGroupMembers',
+      'updateConversationMessageTtl',
       
       'createGroupJoinRequest',
       
-      'deleteConversationMessageTtl',
-      
-      'mediaUploadInitialize',
-      
-      'deleteMessages',
-      
-      'sendMessage',
-      
       'getConversations',
       
-      'deleteConversation',
-      
-      'rejectGroupJoinRequests',
-      
-      'unmuteConversation',
-      
-      'getMessageRequest',
-      
-      'rejectGroupAdminRequest',
-      
-      'createConversation',
-      
-      'initializeGroup',
-      
-      'addUserPublicKey',
+      'enableGroupInvite',
       
     ];
 
