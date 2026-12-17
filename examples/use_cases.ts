@@ -320,7 +320,7 @@ export async function runCommunitiesSpacesListsExamples(client: Client): Promise
   } as any);
   await client.calls.getCall('call_1');
   await client.calls.listScheduled();
-  await client.calls.leaveCall('call_1');
+  await client.calls.leaveCall('call_1', {});
 }
 
 /**

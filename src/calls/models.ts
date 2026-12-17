@@ -8,6 +8,22 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Request for leaveCall
+ *
+ * @public
+ */
+export type LeaveCallRequest = Schemas.LeaveCallRequest;
+
+
+/**
+ * Response for leaveCall
+ *
+ * @public
+ */
+export type LeaveCallResponse = Schemas.LeaveCallResponse;
+
+
+/**
  * Request for respondToScheduledCall
  *
  * @public
@@ -41,11 +57,27 @@ export type CreateCallResponse = Schemas.CreateCallResponse;
 
 
 /**
- * Response for leaveCall
+ * Response for listScheduled
  *
  * @public
  */
-export type LeaveCallResponse = Schemas.LeaveCallResponse;
+export type ListScheduledResponse = Schemas.ListScheduledCallsResponse;
+
+
+/**
+ * Request for scheduleCall
+ *
+ * @public
+ */
+export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
+
+
+/**
+ * Response for scheduleCall
+ *
+ * @public
+ */
+export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
 
 
 
@@ -80,31 +112,6 @@ export type UpdateScheduledCallResponse = Schemas.UpdateScheduledCallResponse;
  * @public
  */
 export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
-
-
-
-/**
- * Response for listScheduled
- *
- * @public
- */
-export type ListScheduledResponse = Schemas.ListScheduledCallsResponse;
-
-
-/**
- * Request for scheduleCall
- *
- * @public
- */
-export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
-
-
-/**
- * Response for scheduleCall
- *
- * @public
- */
-export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
 
 
 

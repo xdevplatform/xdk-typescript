@@ -1795,6 +1795,24 @@ export interface ChatSettingsAvSettings {
 
 
 /**
+ * Schema type for ClientForbiddenProblem
+ *
+ * @public
+ */
+export interface ClientForbiddenProblem {
+  clientId?: string;
+  detail: string;
+  reason: "client-not-enrolled" | "user-not-enrolled" | "billing-scope-missing" | (string & {});
+  registrationUrl?: string;
+  requiredEnrollment?: string;
+  requiredScope?: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/client-forbidden";
+}
+
+
+/**
  * Schema type for Community
  *
  * @public
@@ -3925,6 +3943,21 @@ export interface CreateWebhooksStreamLinkResponse {
 export interface CreateWebhooksStreamLinkResponseData {
   /** Indicates whether the stream link was provisioned. */
   provisioned: boolean;
+}
+
+
+/**
+ * Schema type for CreditsDepletedProblem
+ *
+ * @public
+ */
+export interface CreditsDepletedProblem {
+  /** Developer Console URL where the account owner can add credits. */
+  billingUrl: string;
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/credits-depleted";
 }
 
 
@@ -6068,6 +6101,31 @@ export interface FollowUserResponseData {
 
 
 /**
+ * Schema type for GenericProblem
+ *
+ * @public
+ */
+export interface GenericProblem {
+  detail: string;
+  /** Maximum requests allowed in the tripped rate-limit window. */
+  limit?: number;
+  /** Scope of the tripped rate-limit bucket on 429 Too Many Requests responses. */
+  limitScope?: "app" | "user" | (string & {});
+  /** Duration window of the tripped rate limit (for example, 1s, 15m, or 24h). */
+  limitWindow?: string;
+  /** Remaining requests in the tripped rate-limit window. */
+  remaining?: number;
+  /** Unix epoch timestamp in seconds when the tripped rate-limit window resets. */
+  reset?: number;
+  /** Whole seconds to wait before retrying, matching the Retry-After header. */
+  retryAfter?: number;
+  status?: number;
+  title: string;
+  type: "about:blank";
+}
+
+
+/**
  * Schema type for GetAccountActivitySubscriptionCountResponse
  *
  * @public
@@ -8066,6 +8124,45 @@ export interface HidePostsReplyResponseData {
 
 
 /**
+ * Schema type for IdempotencyConflictProblem
+ *
+ * @public
+ */
+export interface IdempotencyConflictProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/idempotency-conflict";
+}
+
+
+/**
+ * Schema type for IdempotencyKeyMismatchProblem
+ *
+ * @public
+ */
+export interface IdempotencyKeyMismatchProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/idempotency-key-mismatch";
+}
+
+
+/**
+ * Schema type for IdempotencyResponseUnavailableProblem
+ *
+ * @public
+ */
+export interface IdempotencyResponseUnavailableProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/idempotency-response-unavailable";
+}
+
+
+/**
  * Schema type for InitializeChatGroupResponse
  *
  * @public
@@ -8152,6 +8249,7 @@ export interface InternalErrorProblem {
  */
 export interface InvalidRequestProblem {
   detail: string;
+  errors?: Array<{ message: string; parameters?: Record<string, Array<string>>; }>;
   parameter?: string;
   status?: number;
   title: string;
@@ -8175,14 +8273,30 @@ export interface InvalidRuleProblem {
 
 
 /**
+ * Schema type for JoinCallGuest
+ *
+ * @public
+ */
+export interface JoinCallGuest {
+  /** Picture shown on the guest's tile: an https://pbs.twimg.com/ URL. Only for apps enabled for guest avatars; others get 403. */
+  avatarUrl?: string;
+  /** Display name shown for the guest in the call (1 to 50 characters). */
+  displayName: string;
+}
+
+
+/**
  * Schema type for JoinCallMedia
  *
  * @public
  */
 export interface JoinCallMedia {
   audio?: JoinCallMediaAudio;
+  cameraDownlink?: JoinCallMediaCameraDownlink;
+  screenShare?: JoinCallMediaScreenShare;
   /** websocket (default): your agent over the media WebSocket. */
   type?: "websocket";
+  video?: JoinCallMediaVideo;
 }
 
 
@@ -8196,6 +8310,41 @@ export interface JoinCallMediaAudio {
   encoding?: "pcm16";
   /** 8000, 16000, 24000 (default) or 48000. */
   sampleRate?: number;
+  /** Downlink audio streams on the media WebSocket: mixed (default: one bare binary PCM16 mix of everyone else), per_speaker (each active speaker as an audio.frame event followed by a binary PCM16 frame), or both. */
+  streams?: "mixed" | "per_speaker" | "both";
+}
+
+
+/**
+ * Schema type for JoinCallMediaCameraDownlink
+ *
+ * @public
+ */
+export interface JoinCallMediaCameraDownlink {
+  /** Remote participant camera video encoding: H.264 Annex B access units (downlink). */
+  encoding?: "h264";
+}
+
+
+/**
+ * Schema type for JoinCallMediaScreenShare
+ *
+ * @public
+ */
+export interface JoinCallMediaScreenShare {
+  /** Screen share video encoding: H.264 Annex B access units (both directions). */
+  encoding?: "h264";
+}
+
+
+/**
+ * Schema type for JoinCallMediaVideo
+ *
+ * @public
+ */
+export interface JoinCallMediaVideo {
+  /** Video encoding your agent sends: H.264 Annex B access units. */
+  encoding?: "h264";
 }
 
 
@@ -8205,6 +8354,7 @@ export interface JoinCallMediaAudio {
  * @public
  */
 export interface JoinCallRequest {
+  guest?: JoinCallGuest;
   media?: JoinCallMedia;
 }
 
@@ -8278,6 +8428,17 @@ export type Keyword = string;
 
 
 /**
+ * Schema type for LeaveCallRequest
+ *
+ * @public
+ */
+export interface LeaveCallRequest {
+  /** Media session id returned by join. Required for OAuth 2.0 Application-Only tokens; optional for user-context tokens. */
+  sessionId?: string;
+}
+
+
+/**
  * Schema type for LeaveCallResponse
  *
  * @public
@@ -8294,7 +8455,7 @@ export interface LeaveCallResponse {
  * @public
  */
 export interface LeaveCallResponseData {
-  /** Whether the user left the call. */
+  /** Whether the participant left the call. */
   left?: boolean;
 }
 
@@ -9111,6 +9272,21 @@ export interface MessageRequestNotSupportedProblem {
   status?: number;
   title: string;
   type: "https://api.x.com/2/problems/message-request-not-supported";
+}
+
+
+/**
+ * Schema type for MissingScopesProblem
+ *
+ * @public
+ */
+export interface MissingScopesProblem {
+  detail: string;
+  /** OAuth 2.0 scopes required by this endpoint that are absent from the caller's token. */
+  missingScopes: Array<string>;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/missing-scopes";
 }
 
 
@@ -10034,7 +10210,7 @@ export interface PostWithheldComplianceSchema {
  *
  * @public
  */
-export type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
+export type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | MissingScopesProblem | UnsupportedAuthenticationProblem | ClientForbiddenProblem | CreditsDepletedProblem | SpendCapReachedProblem | UsageCappedProblem | UserSuspendedProblem | UserDeactivatedProblem | ResponseTooLargeProblem | IdempotencyKeyMismatchProblem | IdempotencyConflictProblem | IdempotencyResponseUnavailableProblem | GenericProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
 
 
 /**
@@ -10779,6 +10955,19 @@ export interface RespondToScheduledCallResponseData {
 
 
 /**
+ * Schema type for ResponseTooLargeProblem
+ *
+ * @public
+ */
+export interface ResponseTooLargeProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/response-too-large";
+}
+
+
+/**
  * Schema type for RevokeBotTokenResponse
  *
  * @public
@@ -11256,6 +11445,8 @@ export interface SendChatMessageResponse {
 export interface SendChatMessageResponseData {
   /** Base64-encoded Thrift message event for the sent message. */
   encodedMessageEvent: string;
+  /** Unique identifier (sequence ID) of the created message event. */
+  id?: string;
   /** Whether the message was delivered as a message request rather than directly to the recipient's inbox. */
   isMessageRequest: boolean;
 }
@@ -11343,6 +11534,19 @@ export type SpaceSpeakerIds = Array<string>;
  * @public
  */
 export type SpaceTopicIds = Array<string>;
+
+
+/**
+ * Schema type for SpendCapReachedProblem
+ *
+ * @public
+ */
+export interface SpendCapReachedProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/spend-cap-reached";
+}
 
 
 /**
@@ -12115,6 +12319,23 @@ export interface UnrepostPostResponse {
 export interface UnrepostPostResponseData {
   /** Whether the Post is reposted. */
   retweeted: boolean;
+}
+
+
+/**
+ * Schema type for UnsupportedAuthenticationProblem
+ *
+ * @public
+ */
+export interface UnsupportedAuthenticationProblem {
+  detail: string;
+  /** Authentication type presented by the caller. */
+  providedAuthType?: string;
+  status?: number;
+  /** Authentication types accepted by this endpoint. */
+  supportedAuthTypes?: Array<string>;
+  title: string;
+  type: "https://api.x.com/2/problems/unsupported-authentication";
 }
 
 
@@ -13581,6 +13802,23 @@ export interface Usage {
 
 
 /**
+ * Schema type for UsageCappedProblem
+ *
+ * @public
+ */
+export interface UsageCappedProblem {
+  /** Monthly usage cap for the current plan. */
+  cap: number;
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/usage-capped";
+  /** Billable units consumed in the current billing period. */
+  used: number;
+}
+
+
+/**
  * Per-client-app daily Post usage for the caller's project.
  *
  * @public
@@ -13717,6 +13955,19 @@ export type UserConnectionStatus = Array<"blocking" | "follow_request_received" 
 
 
 /**
+ * Schema type for UserDeactivatedProblem
+ *
+ * @public
+ */
+export interface UserDeactivatedProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/user-deactivated";
+}
+
+
+/**
  * Schema type for UserDeleteComplianceSchema
  *
  * @public
@@ -13844,6 +14095,19 @@ export interface UserSubscription {
  */
 export interface UserSuspendComplianceSchema {
   userSuspend: UserComplianceSchema;
+}
+
+
+/**
+ * Schema type for UserSuspendedProblem
+ *
+ * @public
+ */
+export interface UserSuspendedProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/user-suspended";
 }
 
 

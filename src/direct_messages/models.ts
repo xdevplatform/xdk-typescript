@@ -8,6 +8,49 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Request for createByConversationId
+ *
+ * @public
+ */
+export type CreateByConversationIdRequest = Schemas.CreateDirectMessagesByConversationIdRequest;
+
+
+/**
+ * Response for createByConversationId
+ *
+ * @public
+ */
+export type CreateByConversationIdResponse = Schemas.CreateDirectMessagesByConversationIdResponse;
+
+
+
+/**
+ * Response for getEvents
+ *
+ * @public
+ */
+export type GetEventsResponse = Schemas.GetDirectMessagesEventsResponse;
+
+
+
+/**
+ * Response for getEventsByParticipantId
+ *
+ * @public
+ */
+export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
+
+
+
+/**
+ * Response for getEventsByConversationId
+ *
+ * @public
+ */
+export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsByConversationIdResponse;
+
+
+/**
  * Request for createByParticipantId
  *
  * @public
@@ -26,19 +69,19 @@ export type CreateByParticipantIdResponse = Schemas.CreateDirectMessagesByPartic
 
 
 /**
- * Request for createByConversationId
+ * Request for createConversation
  *
  * @public
  */
-export type CreateByConversationIdRequest = Schemas.CreateDirectMessagesByConversationIdRequest;
+export type CreateConversationRequest = Schemas.CreateDirectMessagesConversationRequest;
 
 
 /**
- * Response for createByConversationId
+ * Response for createConversation
  *
  * @public
  */
-export type CreateByConversationIdResponse = Schemas.CreateDirectMessagesByConversationIdResponse;
+export type CreateConversationResponse = Schemas.CreateDirectMessagesConversationResponse;
 
 
 
@@ -57,47 +100,4 @@ export type GetEventsByIdResponse = Schemas.GetDirectMessagesEventsByIdResponse;
  * @public
  */
 export type DeleteEventsResponse = Schemas.DeleteDirectMessagesEventsResponse;
-
-
-
-/**
- * Response for getEventsByParticipantId
- *
- * @public
- */
-export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
-
-
-
-/**
- * Response for getEvents
- *
- * @public
- */
-export type GetEventsResponse = Schemas.GetDirectMessagesEventsResponse;
-
-
-
-/**
- * Response for getEventsByConversationId
- *
- * @public
- */
-export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsByConversationIdResponse;
-
-
-/**
- * Request for createConversation
- *
- * @public
- */
-export type CreateConversationRequest = Schemas.CreateDirectMessagesConversationRequest;
-
-
-/**
- * Response for createConversation
- *
- * @public
- */
-export type CreateConversationResponse = Schemas.CreateDirectMessagesConversationResponse;
 

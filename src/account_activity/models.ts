@@ -18,6 +18,15 @@ export type GetSubscriptionsResponse = Schemas.GetAccountActivitySubscriptionsRe
 
 
 /**
+ * Response for getSubscriptionCount
+ *
+ * @public
+ */
+export type GetSubscriptionCountResponse = Schemas.GetAccountActivitySubscriptionCountResponse;
+
+
+
+/**
  * Response for deleteSubscription
  *
  * @public
@@ -48,13 +57,4 @@ export type CreateSubscriptionRequest = Schemas.CreateAccountActivitySubscriptio
  * @public
  */
 export type CreateSubscriptionResponse = Schemas.CreateAccountActivitySubscriptionResponse;
-
-
-
-/**
- * Response for getSubscriptionCount
- *
- * @public
- */
-export type GetSubscriptionCountResponse = Schemas.GetAccountActivitySubscriptionCountResponse;
 
