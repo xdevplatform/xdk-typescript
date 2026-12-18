@@ -12,13 +12,37 @@ import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSn
 import type * as Schemas from '../schemas.js';
 import {
 
-GetByKeyResponse,
+GetByKeysResponse,
+
+FinalizeUploadResponse,
+InitializeUploadRequest,
+
+InitializeUploadResponse,
+
+GetAmplifyProgramsResponse,
+
+GetLibraryCategoriesResponse,
+UpdateInLibraryRequest,
+
+UpdateInLibraryResponse,
+RemoveFromLibraryRequest,
+
+RemoveFromLibraryResponse,
+
+GetAnalyticsResponse,
+
+GetAmplifyProgramPostsResponse,
+AppendUploadRequest,
+
+AppendUploadResponse,
+
+GetUploadStatusResponse,
+UploadRequest,
+
+UploadResponse,
 AddToLibraryRequest,
 
 AddToLibraryResponse,
-CreateMetadataRequest,
-
-CreateMetadataResponse,
 CreateSubtitlesRequest,
 
 CreateSubtitlesResponse,
@@ -26,48 +50,24 @@ DeleteSubtitlesRequest,
 
 DeleteSubtitlesResponse,
 
-FinalizeUploadResponse,
-UpdateInLibraryRequest,
+GetAmplifyProgramResponse,
+CreateMetadataRequest,
 
-UpdateInLibraryResponse,
-RemoveFromLibraryRequest,
-
-RemoveFromLibraryResponse,
+CreateMetadataResponse,
 AddPostToAmplifyProgramsRequest,
 
 AddPostToAmplifyProgramsResponse,
 
-GetAmplifyProgramPostsResponse,
-
-GetAnalyticsResponse,
-
-GetAmplifyProgramsResponse,
-AppendUploadRequest,
-
-AppendUploadResponse,
-
-GetByKeysResponse,
-InitializeUploadRequest,
-
-InitializeUploadResponse,
-
-GetAmplifyProgramResponse,
-
-GetLibraryCategoriesResponse,
-
-GetUploadStatusResponse,
-UploadRequest,
-
-UploadResponse,
+GetByKeyResponse,
 } from './models.js';
 
 
 /**
- * Options for getByKey method
+ * Options for getByKeys method
  * 
  * @public
  */
-export interface GetByKeyOptions {
+export interface GetByKeysOptions {
     
     
     /** A comma separated list of Media fields to display. 
@@ -86,8 +86,25 @@ export interface GetByKeyOptions {
 
 
 
-
-
+/**
+ * Options for getLibraryCategories method
+ * 
+ * @public
+ */
+export interface GetLibraryCategoriesOptions {
+    
+    
+    /** Language tag for category descriptions, e.g. `en` or `pt-BR`. 
+     * Also accepts: lang or proper camelCase (e.g., lang) */
+    lang?: string;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 
@@ -122,50 +139,6 @@ export interface GetAnalyticsOptions {
 
 
 /**
- * Options for getByKeys method
- * 
- * @public
- */
-export interface GetByKeysOptions {
-    
-    
-    /** A comma separated list of Media fields to display. 
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-
-/**
- * Options for getLibraryCategories method
- * 
- * @public
- */
-export interface GetLibraryCategoriesOptions {
-    
-    
-    /** Language tag for category descriptions, e.g. `en` or `pt-BR`. 
-     * Also accepts: lang or proper camelCase (e.g., lang) */
-    lang?: string;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-/**
  * Options for getUploadStatus method
  * 
  * @public
@@ -185,6 +158,33 @@ export interface GetUploadStatusOptions {
     [key: string]: any;
 }
 
+
+
+
+
+
+
+
+
+/**
+ * Options for getByKey method
+ * 
+ * @public
+ */
+export interface GetByKeyOptions {
+    
+    
+    /** A comma separated list of Media fields to display. 
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 
@@ -237,60 +237,60 @@ export class MediaClient {
 
 
   /**
-   * Get Media by Media Key
-   * Retrieves details of a specific Media file by its media key.
-
-
-   * @param mediaKey media_key
+   * Get Media by Media Keys
+   * Retrieves details of Media files by their media keys.
 
 
 
+   * @param mediaKeys media_keys
 
-   * @returns {Promise<GetByKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+
+
+   * @returns {Promise<GetByKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getByKey(
-        
-        
-        mediaKey: string,
+    getByKeys(
         
         
         
+        mediaKeys: Array<string>,
         
         
-        options: GetByKeyOptions & { requestOptions: { raw: true } }
+        
+        
+        options: GetByKeysOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getByKey(
-        
-        
-        mediaKey: string,
+    getByKeys(
         
         
         
+        mediaKeys: Array<string>,
         
         
-        options?: GetByKeyOptions
         
-    ): Promise<GetByKeyResponse>;
+        
+        options?: GetByKeysOptions
+        
+    ): Promise<GetByKeysResponse>;
     // Implementation
-    async getByKey(
-        
-        
-        
-        mediaKey: string,
+    async getByKeys(
         
         
         
         
         
+        mediaKeys: Array<string>,
         
         
         
-        options: GetByKeyOptions = {}
         
-    ): Promise<GetByKeyResponse | Response> {
+        
+        
+        options: GetByKeysOptions = {}
+        
+    ): Promise<GetByKeysResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
@@ -317,15 +317,24 @@ export class MediaClient {
         
 
         // Build the path with path parameters
-        let path = '/2/media/{media_key}';
-        
-        
-        path = path.replace('{media_key}', encodeURIComponent(String(mediaKey)));
-        
+        let path = '/2/media';
         
 
         // Build query parameters
         const params = new URLSearchParams();
+        
+        
+        
+        
+        if (mediaKeys !== undefined && mediaKeys.length > 0) {
+            
+            
+            params.append('media_keys', mediaKeys.join(','));
+            
+            
+        }
+        
+        
         
         
         
@@ -373,376 +382,8 @@ export class MediaClient {
             
         };
 
-        return this.client.request<GetByKeyResponse>(
+        return this.client.request<GetByKeysResponse>(
             'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Add Media to Library
-   * Adds previously uploaded media to the authenticated user's Media Library with its library metadata. The user must own the media. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<AddToLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    addToLibrary(
-        
-        
-        
-        body: AddToLibraryRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    addToLibrary(
-        
-        
-        
-        body: AddToLibraryRequest,
-        
-        
-    ): Promise<AddToLibraryResponse>;
-    // Implementation
-    async addToLibrary(
-        
-        
-        
-        
-        
-        
-        body: AddToLibraryRequest,
-        
-        
-        
-    ): Promise<AddToLibraryResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/library';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media.library.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<AddToLibraryResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create Media Metadata
-   * Creates metadata for a Media file.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateMetadataResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createMetadata(
-        
-        
-        
-        body: CreateMetadataRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createMetadata(
-        
-        
-        
-        body: CreateMetadataRequest,
-        
-        
-    ): Promise<CreateMetadataResponse>;
-    // Implementation
-    async createMetadata(
-        
-        
-        
-        
-        
-        
-        body: CreateMetadataRequest,
-        
-        
-        
-    ): Promise<CreateMetadataResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/metadata';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateMetadataResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create Media Subtitles
-   * Creates subtitles for a specific Media file.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createSubtitles(
-        
-        
-        
-        body: CreateSubtitlesRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createSubtitles(
-        
-        
-        
-        body: CreateSubtitlesRequest,
-        
-        
-    ): Promise<CreateSubtitlesResponse>;
-    // Implementation
-    async createSubtitles(
-        
-        
-        
-        
-        
-        
-        body: CreateSubtitlesRequest,
-        
-        
-        
-    ): Promise<CreateSubtitlesResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/subtitles';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateSubtitlesResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete Media Subtitles
-   * Deletes subtitles for a specific Media file.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<DeleteSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    deleteSubtitles(
-        
-        
-        
-        body: DeleteSubtitlesRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    deleteSubtitles(
-        
-        
-        
-        body: DeleteSubtitlesRequest,
-        
-        
-    ): Promise<DeleteSubtitlesResponse>;
-    // Implementation
-    async deleteSubtitles(
-        
-        
-        
-        
-        
-        
-        body: DeleteSubtitlesRequest,
-        
-        
-        
-    ): Promise<DeleteSubtitlesResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/subtitles';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteSubtitlesResponse>(
-            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -845,6 +486,295 @@ export class MediaClient {
 
         return this.client.request<FinalizeUploadResponse>(
             'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Initialize Media Upload
+   * Starts a chunked media upload and returns its id. Use it for video and for other files too large for one request. For a video on a Post, set media_category to tweet_video, media_type to the file's type (for example video/mp4) and total_bytes to the file's size. Send the file with Append Media Upload, call Finalize Media Upload, then pass the id in media.media_ids on Create or Edit Post.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<InitializeUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    initializeUpload(
+        
+        
+        
+        body: InitializeUploadRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    initializeUpload(
+        
+        
+        
+        body: InitializeUploadRequest,
+        
+        
+    ): Promise<InitializeUploadResponse>;
+    // Implementation
+    async initializeUpload(
+        
+        
+        
+        
+        
+        
+        body: InitializeUploadRequest,
+        
+        
+        
+    ): Promise<InitializeUploadResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/upload/initialize';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<InitializeUploadResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Amplify Programs
+   * Returns the Amplify pre-roll programs the authenticated user is enrolled in as a publisher.
+
+
+
+   * @returns {Promise<GetAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getAmplifyPrograms(
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getAmplifyPrograms(
+        
+        
+        
+        
+    ): Promise<GetAmplifyProgramsResponse>;
+    // Implementation
+    async getAmplifyPrograms(
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GetAmplifyProgramsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/amplify/programs';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media.library.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GetAmplifyProgramsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Media Library Categories
+   * Returns the video categories a publisher can assign to a media library item and the advertiser categories whose ads can be blocked from running against it.
+
+
+
+   * @returns {Promise<GetLibraryCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getLibraryCategories(
+        
+        
+        
+        
+        options: GetLibraryCategoriesOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getLibraryCategories(
+        
+        
+        
+        
+        options?: GetLibraryCategoriesOptions
+        
+    ): Promise<GetLibraryCategoriesResponse>;
+    // Implementation
+    async getLibraryCategories(
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetLibraryCategoriesOptions = {}
+        
+    ): Promise<GetLibraryCategoriesResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            lang = undefined,
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/library/categories';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (lang !== undefined) {
+            
+            params.append('lang', String(lang));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media.library.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetLibraryCategoriesResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -1076,200 +1006,6 @@ export class MediaClient {
 
 
   /**
-   * Add Post to Amplify Programs
-   * Publishes one of the authenticated user's video posts into one or more active Amplify pre-roll programs the user is enrolled in as a publisher.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<AddPostToAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    addPostToAmplifyPrograms(
-        
-        
-        
-        body: AddPostToAmplifyProgramsRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    addPostToAmplifyPrograms(
-        
-        
-        
-        body: AddPostToAmplifyProgramsRequest,
-        
-        
-    ): Promise<AddPostToAmplifyProgramsResponse>;
-    // Implementation
-    async addPostToAmplifyPrograms(
-        
-        
-        
-        
-        
-        
-        body: AddPostToAmplifyProgramsRequest,
-        
-        
-        
-    ): Promise<AddPostToAmplifyProgramsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/amplify/posts';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media.library.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<AddPostToAmplifyProgramsResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Amplify Program Posts
-   * Returns the posts published into an Amplify pre-roll program the authenticated user is enrolled in as a publisher.
-
-
-   * @param programId Identifier of the program.
-
-
-
-
-   * @returns {Promise<GetAmplifyProgramPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getAmplifyProgramPosts(
-        
-        
-        programId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getAmplifyProgramPosts(
-        
-        
-        programId: string,
-        
-        
-        
-        
-        
-    ): Promise<GetAmplifyProgramPostsResponse>;
-    // Implementation
-    async getAmplifyProgramPosts(
-        
-        
-        
-        programId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetAmplifyProgramPostsResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/amplify/programs/{program_id}/posts';
-        
-        
-        path = path.replace('{program_id}', encodeURIComponent(String(programId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media.library.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetAmplifyProgramPostsResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
    * Get Media Analytics
    * Retrieves analytics data for media.
 
@@ -1489,15 +1225,23 @@ export class MediaClient {
 
 
   /**
-   * Get Amplify Programs
-   * Returns the Amplify pre-roll programs the authenticated user is enrolled in as a publisher.
+   * Get Amplify Program Posts
+   * Returns the posts published into an Amplify pre-roll program the authenticated user is enrolled in as a publisher.
+
+
+   * @param programId Identifier of the program.
 
 
 
-   * @returns {Promise<GetAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+
+   * @returns {Promise<GetAmplifyProgramPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getAmplifyPrograms(
+    getAmplifyProgramPosts(
+        
+        
+        programId: string,
+        
         
         
         
@@ -1506,14 +1250,22 @@ export class MediaClient {
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getAmplifyPrograms(
+    getAmplifyProgramPosts(
+        
+        
+        programId: string,
         
         
         
         
-    ): Promise<GetAmplifyProgramsResponse>;
+        
+    ): Promise<GetAmplifyProgramPostsResponse>;
     // Implementation
-    async getAmplifyPrograms(
+    async getAmplifyProgramPosts(
+        
+        
+        
+        programId: string,
         
         
         
@@ -1522,14 +1274,18 @@ export class MediaClient {
         
         
         
-    ): Promise<GetAmplifyProgramsResponse | Response> {
+    ): Promise<GetAmplifyProgramPostsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/media/amplify/programs';
+        let path = '/2/media/amplify/programs/{program_id}/posts';
+        
+        
+        path = path.replace('{program_id}', encodeURIComponent(String(programId)));
+        
         
 
         // Build query parameters
@@ -1562,7 +1318,7 @@ export class MediaClient {
             
         };
 
-        return this.client.request<GetAmplifyProgramsResponse>(
+        return this.client.request<GetAmplifyProgramPostsResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1676,469 +1432,6 @@ export class MediaClient {
 
         return this.client.request<AppendUploadResponse>(
             'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Media by Media Keys
-   * Retrieves details of Media files by their media keys.
-
-
-
-   * @param mediaKeys media_keys
-
-
-
-   * @returns {Promise<GetByKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getByKeys(
-        
-        
-        
-        mediaKeys: Array<string>,
-        
-        
-        
-        
-        options: GetByKeysOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getByKeys(
-        
-        
-        
-        mediaKeys: Array<string>,
-        
-        
-        
-        
-        options?: GetByKeysOptions
-        
-    ): Promise<GetByKeysResponse>;
-    // Implementation
-    async getByKeys(
-        
-        
-        
-        
-        
-        mediaKeys: Array<string>,
-        
-        
-        
-        
-        
-        
-        options: GetByKeysOptions = {}
-        
-    ): Promise<GetByKeysResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'media.fields': 'mediaFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            mediaFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/media';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (mediaKeys !== undefined && mediaKeys.length > 0) {
-            
-            
-            params.append('media_keys', mediaKeys.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (mediaFields !== undefined && mediaFields.length > 0) {
-            
-            
-            params.append('media.fields', normalizeFields(mediaFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetByKeysResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Initialize Media Upload
-   * Starts a chunked media upload and returns its id. Use it for video and for other files too large for one request. For a video on a Post, set media_category to tweet_video, media_type to the file's type (for example video/mp4) and total_bytes to the file's size. Send the file with Append Media Upload, call Finalize Media Upload, then pass the id in media.media_ids on Create or Edit Post.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<InitializeUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    initializeUpload(
-        
-        
-        
-        body: InitializeUploadRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    initializeUpload(
-        
-        
-        
-        body: InitializeUploadRequest,
-        
-        
-    ): Promise<InitializeUploadResponse>;
-    // Implementation
-    async initializeUpload(
-        
-        
-        
-        
-        
-        
-        body: InitializeUploadRequest,
-        
-        
-        
-    ): Promise<InitializeUploadResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/upload/initialize';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<InitializeUploadResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Amplify Program
-   * Returns one Amplify pre-roll program the authenticated user is enrolled in as a publisher. A program the user is not enrolled in is reported as not found.
-
-
-   * @param programId Identifier of the program.
-
-
-
-
-   * @returns {Promise<GetAmplifyProgramResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getAmplifyProgram(
-        
-        
-        programId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getAmplifyProgram(
-        
-        
-        programId: string,
-        
-        
-        
-        
-        
-    ): Promise<GetAmplifyProgramResponse>;
-    // Implementation
-    async getAmplifyProgram(
-        
-        
-        
-        programId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<GetAmplifyProgramResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/amplify/programs/{program_id}';
-        
-        
-        path = path.replace('{program_id}', encodeURIComponent(String(programId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media.library.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<GetAmplifyProgramResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Media Library Categories
-   * Returns the video categories a publisher can assign to a media library item and the advertiser categories whose ads can be blocked from running against it.
-
-
-
-   * @returns {Promise<GetLibraryCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getLibraryCategories(
-        
-        
-        
-        
-        options: GetLibraryCategoriesOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getLibraryCategories(
-        
-        
-        
-        
-        options?: GetLibraryCategoriesOptions
-        
-    ): Promise<GetLibraryCategoriesResponse>;
-    // Implementation
-    async getLibraryCategories(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetLibraryCategoriesOptions = {}
-        
-    ): Promise<GetLibraryCategoriesResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            lang = undefined,
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/media/library/categories';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (lang !== undefined) {
-            
-            params.append('lang', String(lang));
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['media.library.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetLibraryCategoriesResponse>(
-            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -2373,6 +1666,713 @@ export class MediaClient {
 
         return this.client.request<UploadResponse>(
             'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Add Media to Library
+   * Adds previously uploaded media to the authenticated user's Media Library with its library metadata. The user must own the media. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<AddToLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    addToLibrary(
+        
+        
+        
+        body: AddToLibraryRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    addToLibrary(
+        
+        
+        
+        body: AddToLibraryRequest,
+        
+        
+    ): Promise<AddToLibraryResponse>;
+    // Implementation
+    async addToLibrary(
+        
+        
+        
+        
+        
+        
+        body: AddToLibraryRequest,
+        
+        
+        
+    ): Promise<AddToLibraryResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/library';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media.library.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<AddToLibraryResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create Media Subtitles
+   * Creates subtitles for a specific Media file.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createSubtitles(
+        
+        
+        
+        body: CreateSubtitlesRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createSubtitles(
+        
+        
+        
+        body: CreateSubtitlesRequest,
+        
+        
+    ): Promise<CreateSubtitlesResponse>;
+    // Implementation
+    async createSubtitles(
+        
+        
+        
+        
+        
+        
+        body: CreateSubtitlesRequest,
+        
+        
+        
+    ): Promise<CreateSubtitlesResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/subtitles';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateSubtitlesResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete Media Subtitles
+   * Deletes subtitles for a specific Media file.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<DeleteSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteSubtitles(
+        
+        
+        
+        body: DeleteSubtitlesRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteSubtitles(
+        
+        
+        
+        body: DeleteSubtitlesRequest,
+        
+        
+    ): Promise<DeleteSubtitlesResponse>;
+    // Implementation
+    async deleteSubtitles(
+        
+        
+        
+        
+        
+        
+        body: DeleteSubtitlesRequest,
+        
+        
+        
+    ): Promise<DeleteSubtitlesResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/subtitles';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeleteSubtitlesResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Amplify Program
+   * Returns one Amplify pre-roll program the authenticated user is enrolled in as a publisher. A program the user is not enrolled in is reported as not found.
+
+
+   * @param programId Identifier of the program.
+
+
+
+
+   * @returns {Promise<GetAmplifyProgramResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getAmplifyProgram(
+        
+        
+        programId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getAmplifyProgram(
+        
+        
+        programId: string,
+        
+        
+        
+        
+        
+    ): Promise<GetAmplifyProgramResponse>;
+    // Implementation
+    async getAmplifyProgram(
+        
+        
+        
+        programId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<GetAmplifyProgramResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/amplify/programs/{program_id}';
+        
+        
+        path = path.replace('{program_id}', encodeURIComponent(String(programId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media.library.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<GetAmplifyProgramResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create Media Metadata
+   * Creates metadata for a Media file.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreateMetadataResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createMetadata(
+        
+        
+        
+        body: CreateMetadataRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createMetadata(
+        
+        
+        
+        body: CreateMetadataRequest,
+        
+        
+    ): Promise<CreateMetadataResponse>;
+    // Implementation
+    async createMetadata(
+        
+        
+        
+        
+        
+        
+        body: CreateMetadataRequest,
+        
+        
+        
+    ): Promise<CreateMetadataResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/metadata';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateMetadataResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Add Post to Amplify Programs
+   * Publishes one of the authenticated user's video posts into one or more active Amplify pre-roll programs the user is enrolled in as a publisher.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<AddPostToAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    addPostToAmplifyPrograms(
+        
+        
+        
+        body: AddPostToAmplifyProgramsRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    addPostToAmplifyPrograms(
+        
+        
+        
+        body: AddPostToAmplifyProgramsRequest,
+        
+        
+    ): Promise<AddPostToAmplifyProgramsResponse>;
+    // Implementation
+    async addPostToAmplifyPrograms(
+        
+        
+        
+        
+        
+        
+        body: AddPostToAmplifyProgramsRequest,
+        
+        
+        
+    ): Promise<AddPostToAmplifyProgramsResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/amplify/posts';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['media.library.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<AddPostToAmplifyProgramsResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Media by Media Key
+   * Retrieves details of a specific Media file by its media key.
+
+
+   * @param mediaKey media_key
+
+
+
+
+   * @returns {Promise<GetByKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getByKey(
+        
+        
+        mediaKey: string,
+        
+        
+        
+        
+        
+        options: GetByKeyOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getByKey(
+        
+        
+        mediaKey: string,
+        
+        
+        
+        
+        
+        options?: GetByKeyOptions
+        
+    ): Promise<GetByKeyResponse>;
+    // Implementation
+    async getByKey(
+        
+        
+        
+        mediaKey: string,
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetByKeyOptions = {}
+        
+    ): Promise<GetByKeyResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'media.fields': 'mediaFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            mediaFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/media/{media_key}';
+        
+        
+        path = path.replace('{media_key}', encodeURIComponent(String(mediaKey)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (mediaFields !== undefined && mediaFields.length > 0) {
+            
+            
+            params.append('media.fields', normalizeFields(mediaFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetByKeyResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

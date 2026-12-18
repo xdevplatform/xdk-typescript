@@ -9,63 +9,136 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for goLiveScheduledBroadcast
+ * Response for deleteBroadcastChatMessage
  *
  * @public
  */
-export type GoLiveScheduledBroadcastResponse = Schemas.GoLiveScheduledBroadcastResponse;
+export type DeleteBroadcastChatMessageResponse = Schemas.DeleteBroadcastChatMessageResponse;
 
 
 
 /**
- * Response for unmuteBroadcastChatUser
+ * Response for getBroadcast
  *
  * @public
  */
-export type UnmuteBroadcastChatUserResponse = Schemas.UnmuteBroadcastChatUserResponse;
+export type GetBroadcastResponse = Schemas.GetBroadcastResponse;
+
+
+/**
+ * Request for updateBroadcast
+ *
+ * @public
+ */
+export type UpdateBroadcastRequest = Schemas.UpdateBroadcastRequest;
+
+
+/**
+ * Response for updateBroadcast
+ *
+ * @public
+ */
+export type UpdateBroadcastResponse = Schemas.UpdateBroadcastResponse;
 
 
 
 /**
- * Response for getUserSource
+ * Response for deleteBroadcast
  *
  * @public
  */
-export type GetUserSourceResponse = Schemas.GetUserSourceResponse;
-
-
-/**
- * Request for updateUserSource
- *
- * @public
- */
-export type UpdateUserSourceRequest = Schemas.UpdateUserSourceRequest;
-
-
-/**
- * Response for updateUserSource
- *
- * @public
- */
-export type UpdateUserSourceResponse = Schemas.UpdateUserSourceResponse;
+export type DeleteBroadcastResponse = Schemas.DeleteBroadcastResponse;
 
 
 
 /**
- * Response for deleteUserSource
+ * Response for listUser
  *
  * @public
  */
-export type DeleteUserSourceResponse = Schemas.DeleteUserSourceResponse;
+export type ListUserResponse = Schemas.ListUserBroadcastsResponse;
+
+
+/**
+ * Request for createUserBroadcast
+ *
+ * @public
+ */
+export type CreateUserBroadcastRequest = Schemas.CreateUserBroadcastRequest;
+
+
+/**
+ * Response for createUserBroadcast
+ *
+ * @public
+ */
+export type CreateUserBroadcastResponse = Schemas.CreateUserBroadcastResponse;
 
 
 
 /**
- * Response for getSourceStreamKey
+ * Response for getChatMutedUsers
  *
  * @public
  */
-export type GetSourceStreamKeyResponse = Schemas.GetSourceStreamKeyResponse;
+export type GetChatMutedUsersResponse = Schemas.GetChatMutedUsersResponse;
+
+
+/**
+ * Request for muteChatUser
+ *
+ * @public
+ */
+export type MuteChatUserRequest = Schemas.MuteChatUserRequest;
+
+
+/**
+ * Response for muteChatUser
+ *
+ * @public
+ */
+export type MuteChatUserResponse = Schemas.MuteChatUserResponse;
+
+
+/**
+ * Request for updateBroadcastState
+ *
+ * @public
+ */
+export type UpdateBroadcastStateRequest = Schemas.UpdateBroadcastStateRequest;
+
+
+/**
+ * Response for updateBroadcastState
+ *
+ * @public
+ */
+export type UpdateBroadcastStateResponse = Schemas.UpdateBroadcastStateResponse;
+
+
+
+/**
+ * Response for getBroadcastCohosts
+ *
+ * @public
+ */
+export type GetBroadcastCohostsResponse = Schemas.GetBroadcastCohostsResponse;
+
+
+/**
+ * Request for inviteBroadcastCohost
+ *
+ * @public
+ */
+export type InviteBroadcastCohostRequest = Schemas.InviteBroadcastCohostRequest;
+
+
+/**
+ * Response for inviteBroadcastCohost
+ *
+ * @public
+ */
+export type InviteBroadcastCohostResponse = Schemas.InviteBroadcastCohostResponse;
 
 
 /**
@@ -82,6 +155,133 @@ export type UpdateUserBroadcastStateRequest = Schemas.UpdateUserBroadcastStateRe
  * @public
  */
 export type UpdateUserBroadcastStateResponse = Schemas.UpdateUserBroadcastStateResponse;
+
+
+
+/**
+ * Response for getSource
+ *
+ * @public
+ */
+export type GetSourceResponse = Schemas.GetSourceResponse;
+
+
+/**
+ * Request for updateSource
+ *
+ * @public
+ */
+export type UpdateSourceRequest = Schemas.UpdateSourceRequest;
+
+
+/**
+ * Response for updateSource
+ *
+ * @public
+ */
+export type UpdateSourceResponse = Schemas.UpdateSourceResponse;
+
+
+
+/**
+ * Response for deleteSource
+ *
+ * @public
+ */
+export type DeleteSourceResponse = Schemas.DeleteSourceResponse;
+
+
+
+/**
+ * Response for getUserBroadcast
+ *
+ * @public
+ */
+export type GetUserBroadcastResponse = Schemas.GetUserBroadcastResponse;
+
+
+
+/**
+ * Response for deleteUserBroadcast
+ *
+ * @public
+ */
+export type DeleteUserBroadcastResponse = Schemas.DeleteUserBroadcastResponse;
+
+
+
+/**
+ * Response for listSources
+ *
+ * @public
+ */
+export type ListSourcesResponse = Schemas.ListSourcesResponse;
+
+
+/**
+ * Request for createSource
+ *
+ * @public
+ */
+export type CreateSourceRequest = Schemas.CreateSourceRequest;
+
+
+/**
+ * Response for createSource
+ *
+ * @public
+ */
+export type CreateSourceResponse = Schemas.CreateSourceResponse;
+
+
+
+/**
+ * Response for listScheduled
+ *
+ * @public
+ */
+export type ListScheduledResponse = Schemas.ListScheduledBroadcastsResponse;
+
+
+/**
+ * Request for createScheduledBroadcast
+ *
+ * @public
+ */
+export type CreateScheduledBroadcastRequest = Schemas.CreateScheduledBroadcastRequest;
+
+
+/**
+ * Response for createScheduledBroadcast
+ *
+ * @public
+ */
+export type CreateScheduledBroadcastResponse = Schemas.CreateScheduledBroadcastResponse;
+
+
+
+/**
+ * Response for list
+ *
+ * @public
+ */
+export type ListResponse = Schemas.ListBroadcastsResponse;
+
+
+/**
+ * Request for createBroadcast
+ *
+ * @public
+ */
+export type CreateBroadcastRequest = Schemas.CreateBroadcastRequest;
+
+
+/**
+ * Response for createBroadcast
+ *
+ * @public
+ */
+export type CreateBroadcastResponse = Schemas.CreateBroadcastResponse;
 
 
 
@@ -107,6 +307,24 @@ export type AddChatModeratorRequest = Schemas.AddChatModeratorRequest;
  * @public
  */
 export type AddChatModeratorResponse = Schemas.AddChatModeratorResponse;
+
+
+
+/**
+ * Response for unmuteChatUser
+ *
+ * @public
+ */
+export type UnmuteChatUserResponse = Schemas.UnmuteChatUserResponse;
+
+
+
+/**
+ * Response for unmuteBroadcastChatUser
+ *
+ * @public
+ */
+export type UnmuteBroadcastChatUserResponse = Schemas.UnmuteBroadcastChatUserResponse;
 
 
 
@@ -154,140 +372,6 @@ export type DeleteScheduledBroadcastResponse = Schemas.DeleteScheduledBroadcastR
 
 
 /**
- * Response for getUserBroadcast
- *
- * @public
- */
-export type GetUserBroadcastResponse = Schemas.GetUserBroadcastResponse;
-
-
-
-/**
- * Response for deleteUserBroadcast
- *
- * @public
- */
-export type DeleteUserBroadcastResponse = Schemas.DeleteUserBroadcastResponse;
-
-
-
-/**
- * Response for listScheduled
- *
- * @public
- */
-export type ListScheduledResponse = Schemas.ListScheduledBroadcastsResponse;
-
-
-/**
- * Request for createScheduledBroadcast
- *
- * @public
- */
-export type CreateScheduledBroadcastRequest = Schemas.CreateScheduledBroadcastRequest;
-
-
-/**
- * Response for createScheduledBroadcast
- *
- * @public
- */
-export type CreateScheduledBroadcastResponse = Schemas.CreateScheduledBroadcastResponse;
-
-
-
-/**
- * Response for getBroadcast
- *
- * @public
- */
-export type GetBroadcastResponse = Schemas.GetBroadcastResponse;
-
-
-/**
- * Request for updateBroadcast
- *
- * @public
- */
-export type UpdateBroadcastRequest = Schemas.UpdateBroadcastRequest;
-
-
-/**
- * Response for updateBroadcast
- *
- * @public
- */
-export type UpdateBroadcastResponse = Schemas.UpdateBroadcastResponse;
-
-
-
-/**
- * Response for deleteBroadcast
- *
- * @public
- */
-export type DeleteBroadcastResponse = Schemas.DeleteBroadcastResponse;
-
-
-/**
- * Request for muteBroadcastChatUser
- *
- * @public
- */
-export type MuteBroadcastChatUserRequest = Schemas.MuteBroadcastChatUserRequest;
-
-
-/**
- * Response for muteBroadcastChatUser
- *
- * @public
- */
-export type MuteBroadcastChatUserResponse = Schemas.MuteBroadcastChatUserResponse;
-
-
-/**
- * Request for updateBroadcastState
- *
- * @public
- */
-export type UpdateBroadcastStateRequest = Schemas.UpdateBroadcastStateRequest;
-
-
-/**
- * Response for updateBroadcastState
- *
- * @public
- */
-export type UpdateBroadcastStateResponse = Schemas.UpdateBroadcastStateResponse;
-
-
-
-/**
- * Response for list
- *
- * @public
- */
-export type ListResponse = Schemas.ListBroadcastsResponse;
-
-
-/**
- * Request for createBroadcast
- *
- * @public
- */
-export type CreateBroadcastRequest = Schemas.CreateBroadcastRequest;
-
-
-/**
- * Response for createBroadcast
- *
- * @public
- */
-export type CreateBroadcastResponse = Schemas.CreateBroadcastResponse;
-
-
-
-/**
  * Response for listUserSources
  *
  * @public
@@ -313,11 +397,36 @@ export type CreateUserSourceResponse = Schemas.CreateUserSourceResponse;
 
 
 /**
- * Response for listLiveCategories
+ * Response for getUserSource
  *
  * @public
  */
-export type ListLiveCategoriesResponse = Schemas.ListLiveCategoriesResponse;
+export type GetUserSourceResponse = Schemas.GetUserSourceResponse;
+
+
+/**
+ * Request for updateUserSource
+ *
+ * @public
+ */
+export type UpdateUserSourceRequest = Schemas.UpdateUserSourceRequest;
+
+
+/**
+ * Response for updateUserSource
+ *
+ * @public
+ */
+export type UpdateUserSourceResponse = Schemas.UpdateUserSourceResponse;
+
+
+
+/**
+ * Response for deleteUserSource
+ *
+ * @public
+ */
+export type DeleteUserSourceResponse = Schemas.DeleteUserSourceResponse;
 
 
 
@@ -327,83 +436,6 @@ export type ListLiveCategoriesResponse = Schemas.ListLiveCategoriesResponse;
  * @public
  */
 export type RemoveChatModeratorResponse = Schemas.RemoveChatModeratorResponse;
-
-
-
-/**
- * Response for deleteBroadcastChatMessage
- *
- * @public
- */
-export type DeleteBroadcastChatMessageResponse = Schemas.DeleteBroadcastChatMessageResponse;
-
-
-
-/**
- * Response for getChatMutedUsers
- *
- * @public
- */
-export type GetChatMutedUsersResponse = Schemas.GetChatMutedUsersResponse;
-
-
-/**
- * Request for muteChatUser
- *
- * @public
- */
-export type MuteChatUserRequest = Schemas.MuteChatUserRequest;
-
-
-/**
- * Response for muteChatUser
- *
- * @public
- */
-export type MuteChatUserResponse = Schemas.MuteChatUserResponse;
-
-
-
-/**
- * Response for getSource
- *
- * @public
- */
-export type GetSourceResponse = Schemas.GetSourceResponse;
-
-
-/**
- * Request for updateSource
- *
- * @public
- */
-export type UpdateSourceRequest = Schemas.UpdateSourceRequest;
-
-
-/**
- * Response for updateSource
- *
- * @public
- */
-export type UpdateSourceResponse = Schemas.UpdateSourceResponse;
-
-
-
-/**
- * Response for deleteSource
- *
- * @public
- */
-export type DeleteSourceResponse = Schemas.DeleteSourceResponse;
-
-
-
-/**
- * Response for unmuteChatUser
- *
- * @public
- */
-export type UnmuteChatUserResponse = Schemas.UnmuteChatUserResponse;
 
 
 
@@ -431,52 +463,70 @@ export type SendBroadcastChatRequest = Schemas.SendBroadcastChatRequest;
 export type SendBroadcastChatResponse = Schemas.SendBroadcastChatResponse;
 
 
-
 /**
- * Response for listSources
+ * Request for updateBroadcastCohost
  *
  * @public
  */
-export type ListSourcesResponse = Schemas.ListSourcesResponse;
+export type UpdateBroadcastCohostRequest = Schemas.UpdateBroadcastCohostRequest;
 
 
 /**
- * Request for createSource
+ * Response for updateBroadcastCohost
  *
  * @public
  */
-export type CreateSourceRequest = Schemas.CreateSourceRequest;
-
-
-/**
- * Response for createSource
- *
- * @public
- */
-export type CreateSourceResponse = Schemas.CreateSourceResponse;
+export type UpdateBroadcastCohostResponse = Schemas.UpdateBroadcastCohostResponse;
 
 
 
 /**
- * Response for listUser
+ * Response for removeBroadcastCohost
  *
  * @public
  */
-export type ListUserResponse = Schemas.ListUserBroadcastsResponse;
+export type RemoveBroadcastCohostResponse = Schemas.RemoveBroadcastCohostResponse;
+
 
 
 /**
- * Request for createUserBroadcast
+ * Response for goLiveScheduledBroadcast
  *
  * @public
  */
-export type CreateUserBroadcastRequest = Schemas.CreateUserBroadcastRequest;
+export type GoLiveScheduledBroadcastResponse = Schemas.GoLiveScheduledBroadcastResponse;
+
 
 
 /**
- * Response for createUserBroadcast
+ * Response for listLiveCategories
  *
  * @public
  */
-export type CreateUserBroadcastResponse = Schemas.CreateUserBroadcastResponse;
+export type ListLiveCategoriesResponse = Schemas.ListLiveCategoriesResponse;
+
+
+
+/**
+ * Response for getSourceStreamKey
+ *
+ * @public
+ */
+export type GetSourceStreamKeyResponse = Schemas.GetSourceStreamKeyResponse;
+
+
+/**
+ * Request for muteBroadcastChatUser
+ *
+ * @public
+ */
+export type MuteBroadcastChatUserRequest = Schemas.MuteBroadcastChatUserRequest;
+
+
+/**
+ * Response for muteBroadcastChatUser
+ *
+ * @public
+ */
+export type MuteBroadcastChatUserResponse = Schemas.MuteBroadcastChatUserResponse;
 

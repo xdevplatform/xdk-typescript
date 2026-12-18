@@ -30,12 +30,12 @@ describe('DirectMessagesClient Structure', () => {
 
   
   
-  it('should have createByConversationId method with correct signature', () => {
+  it('should have getEventsById method with correct signature', () => {
     // Check method exists
-    expect(DirectMessagesClient.prototype).toHaveProperty('createByConversationId');
+    expect(DirectMessagesClient.prototype).toHaveProperty('getEventsById');
     
     // Check method is callable
-    const method = directMessagesClient.createByConversationId;
+    const method = directMessagesClient.getEventsById;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -46,7 +46,7 @@ describe('DirectMessagesClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'dmConversationId',
+      'eventId',
       
     ];
     
@@ -61,8 +61,90 @@ describe('DirectMessagesClient Structure', () => {
     }
   });
 
-  it('should have createByConversationId method with return type annotation', () => {
-    const method = directMessagesClient.createByConversationId;
+  it('should have getEventsById method with return type annotation', () => {
+    const method = directMessagesClient.getEventsById;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deleteEvents method with correct signature', () => {
+    // Check method exists
+    expect(DirectMessagesClient.prototype).toHaveProperty('deleteEvents');
+    
+    // Check method is callable
+    const method = directMessagesClient.deleteEvents;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'eventId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deleteEvents method with return type annotation', () => {
+    const method = directMessagesClient.deleteEvents;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have createByParticipantId method with correct signature', () => {
+    // Check method exists
+    expect(DirectMessagesClient.prototype).toHaveProperty('createByParticipantId');
+    
+    // Check method is callable
+    const method = directMessagesClient.createByParticipantId;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'participantId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createByParticipantId method with return type annotation', () => {
+    const method = directMessagesClient.createByParticipantId;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -125,165 +207,6 @@ describe('DirectMessagesClient Structure', () => {
       expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
     }
   });
-  
-
-  
-  it('should have getEventsByParticipantId method with correct signature', () => {
-    // Check method exists
-    expect(DirectMessagesClient.prototype).toHaveProperty('getEventsByParticipantId');
-    
-    // Check method is callable
-    const method = directMessagesClient.getEventsByParticipantId;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'participantId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getEventsByParticipantId method with return type annotation', () => {
-    const method = directMessagesClient.getEventsByParticipantId;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-  it('should have getEventsByParticipantId method with pagination parameters', () => {
-    const method = directMessagesClient.getEventsByParticipantId;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
-  
-
-  
-  it('should have getEventsByConversationId method with correct signature', () => {
-    // Check method exists
-    expect(DirectMessagesClient.prototype).toHaveProperty('getEventsByConversationId');
-    
-    // Check method is callable
-    const method = directMessagesClient.getEventsByConversationId;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getEventsByConversationId method with return type annotation', () => {
-    const method = directMessagesClient.getEventsByConversationId;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-  it('should have getEventsByConversationId method with pagination parameters', () => {
-    const method = directMessagesClient.getEventsByConversationId;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
-  
-
-  
-  it('should have createByParticipantId method with correct signature', () => {
-    // Check method exists
-    expect(DirectMessagesClient.prototype).toHaveProperty('createByParticipantId');
-    
-    // Check method is callable
-    const method = directMessagesClient.createByParticipantId;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'participantId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createByParticipantId method with return type annotation', () => {
-    const method = directMessagesClient.createByParticipantId;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
   
 
   
@@ -371,12 +294,12 @@ describe('DirectMessagesClient Structure', () => {
   
 
   
-  it('should have getEventsById method with correct signature', () => {
+  it('should have getEventsByConversationId method with correct signature', () => {
     // Check method exists
-    expect(DirectMessagesClient.prototype).toHaveProperty('getEventsById');
+    expect(DirectMessagesClient.prototype).toHaveProperty('getEventsByConversationId');
     
     // Check method is callable
-    const method = directMessagesClient.getEventsById;
+    const method = directMessagesClient.getEventsByConversationId;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -387,7 +310,7 @@ describe('DirectMessagesClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'eventId',
+      'id',
       
     ];
     
@@ -402,22 +325,40 @@ describe('DirectMessagesClient Structure', () => {
     }
   });
 
-  it('should have getEventsById method with return type annotation', () => {
-    const method = directMessagesClient.getEventsById;
+  it('should have getEventsByConversationId method with return type annotation', () => {
+    const method = directMessagesClient.getEventsByConversationId;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
   
+  it('should have getEventsByConversationId method with pagination parameters', () => {
+    const method = directMessagesClient.getEventsByConversationId;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
+  
 
   
-  it('should have deleteEvents method with correct signature', () => {
+  it('should have createByConversationId method with correct signature', () => {
     // Check method exists
-    expect(DirectMessagesClient.prototype).toHaveProperty('deleteEvents');
+    expect(DirectMessagesClient.prototype).toHaveProperty('createByConversationId');
     
     // Check method is callable
-    const method = directMessagesClient.deleteEvents;
+    const method = directMessagesClient.createByConversationId;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -428,7 +369,7 @@ describe('DirectMessagesClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'eventId',
+      'dmConversationId',
       
     ];
     
@@ -443,13 +384,72 @@ describe('DirectMessagesClient Structure', () => {
     }
   });
 
-  it('should have deleteEvents method with return type annotation', () => {
-    const method = directMessagesClient.deleteEvents;
+  it('should have createByConversationId method with return type annotation', () => {
+    const method = directMessagesClient.createByConversationId;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
+  
+
+  
+  it('should have getEventsByParticipantId method with correct signature', () => {
+    // Check method exists
+    expect(DirectMessagesClient.prototype).toHaveProperty('getEventsByParticipantId');
+    
+    // Check method is callable
+    const method = directMessagesClient.getEventsByParticipantId;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'participantId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getEventsByParticipantId method with return type annotation', () => {
+    const method = directMessagesClient.getEventsByParticipantId;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+  it('should have getEventsByParticipantId method with pagination parameters', () => {
+    const method = directMessagesClient.getEventsByParticipantId;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
   
 
   
@@ -457,23 +457,23 @@ describe('DirectMessagesClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'createByConversationId',
+      'getEventsById',
       
-      'getEvents',
-      
-      'getEventsByParticipantId',
-      
-      'getEventsByConversationId',
+      'deleteEvents',
       
       'createByParticipantId',
+      
+      'getEvents',
       
       'dmConversationsMediaDownload',
       
       'createConversation',
       
-      'getEventsById',
+      'getEventsByConversationId',
       
-      'deleteEvents',
+      'createByConversationId',
+      
+      'getEventsByParticipantId',
       
     ];
 

@@ -1331,6 +1331,21 @@ export interface BroadcastChatMute {
 
 
 /**
+ * Schema type for BroadcastCohost
+ *
+ * @public
+ */
+export interface BroadcastCohost {
+  /** Whether the co-host is on air. Before the broadcast starts, whether they go on air when it starts. */
+  onAir?: boolean;
+  /** `invited` until the user accepts the invite, then `accepted`. Only an accepted co-host can go on air. */
+  state?: string;
+  /** The co-host's user ID. */
+  userId?: string;
+}
+
+
+/**
  * Schema type for Call
  *
  * @public
@@ -6356,6 +6371,18 @@ export interface GetBroadcastChatResponse {
 
 
 /**
+ * Schema type for GetBroadcastCohostsResponse
+ *
+ * @public
+ */
+export interface GetBroadcastCohostsResponse {
+  data?: Array<BroadcastCohost>;
+  errors?: Array<Problem>;
+  meta?: { resultCount?: number; };
+}
+
+
+/**
  * Schema type for GetBroadcastResponse
  *
  * @public
@@ -8273,6 +8300,39 @@ export interface InvalidRuleProblem {
 
 
 /**
+ * Schema type for InviteBroadcastCohostRequest
+ *
+ * @public
+ */
+export interface InviteBroadcastCohostRequest {
+  /** The user to invite. */
+  userId: string;
+}
+
+
+/**
+ * Schema type for InviteBroadcastCohostResponse
+ *
+ * @public
+ */
+export interface InviteBroadcastCohostResponse {
+  data?: InviteBroadcastCohostResponseData;
+  errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for InviteBroadcastCohostResponseData
+ *
+ * @public
+ */
+export interface InviteBroadcastCohostResponseData {
+  /** Whether the user is invited. */
+  invited: boolean;
+}
+
+
+/**
  * Schema type for JoinCallGuest
  *
  * @public
@@ -8526,6 +8586,51 @@ export interface LikeWithPostAuthor {
   timestampMs?: number;
   /** Unique identifier of a User */
   tweetAuthorId?: UserId;
+}
+
+
+/**
+ * Schema type for LinkCallCalendarRequest
+ *
+ * @public
+ */
+export interface LinkCallCalendarRequest {
+  /** Calendar provider already connected in Grok: google or outlook. */
+  provider: "google" | "outlook";
+}
+
+
+/**
+ * Schema type for LinkCallCalendarResponse
+ *
+ * @public
+ */
+export interface LinkCallCalendarResponse {
+  data?: LinkCallCalendarResponseData;
+  errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for LinkCallCalendarResponseData
+ *
+ * @public
+ */
+export interface LinkCallCalendarResponseData {
+  /** Email address of the linked calendar account, when reported. */
+  accountEmail?: string;
+  /** Opaque identifier for this linked calendar row, when reported. */
+  linkId?: string;
+  /** When the calendar was linked (RFC 3339). */
+  linkedAt?: string;
+  /** Calendar provider that was linked: google or outlook. */
+  provider: string;
+  /** Whether the linked calendar is read-only, when reported. */
+  readOnly?: boolean;
+  /** How the calendar was linked: grok or direct. */
+  source: string;
+  /** State of the link: linked or revoked. */
+  status: string;
 }
 
 
@@ -10510,6 +10615,28 @@ export interface RejectChatGroupJoinRequestsResponseData {
 
 
 /**
+ * Schema type for RemoveBroadcastCohostResponse
+ *
+ * @public
+ */
+export interface RemoveBroadcastCohostResponse {
+  data?: RemoveBroadcastCohostResponseData;
+  errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for RemoveBroadcastCohostResponseData
+ *
+ * @public
+ */
+export interface RemoveBroadcastCohostResponseData {
+  /** Whether the user is no longer a co-host. */
+  deleted: boolean;
+}
+
+
+/**
  * Schema type for RemoveChatGroupAdminsActionSignatures
  *
  * @public
@@ -12450,6 +12577,39 @@ export interface UpdateBotResponse {
 export interface UpdateBotResponseData {
   /** Whether the bot was updated. */
   updated: boolean;
+}
+
+
+/**
+ * Schema type for UpdateBroadcastCohostRequest
+ *
+ * @public
+ */
+export interface UpdateBroadcastCohostRequest {
+  /** `true` to put the co-host on air, `false` to take them off. */
+  onAir: boolean;
+}
+
+
+/**
+ * Schema type for UpdateBroadcastCohostResponse
+ *
+ * @public
+ */
+export interface UpdateBroadcastCohostResponse {
+  data?: UpdateBroadcastCohostResponseData;
+  errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for UpdateBroadcastCohostResponseData
+ *
+ * @public
+ */
+export interface UpdateBroadcastCohostResponseData {
+  /** Whether the co-host is on air after the change. */
+  onAir: boolean;
 }
 
 

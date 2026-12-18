@@ -9,15 +9,6 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for search
- *
- * @public
- */
-export type SearchResponse = Schemas.SearchSpacesResponse;
-
-
-
-/**
  * Response for getByIds
  *
  * @public
@@ -27,11 +18,11 @@ export type GetByIdsResponse = Schemas.GetSpacesByIdsResponse;
 
 
 /**
- * Response for getPosts
+ * Response for search
  *
  * @public
  */
-export type GetPostsResponse = Schemas.GetSpacesPostsResponse;
+export type SearchResponse = Schemas.SearchSpacesResponse;
 
 
 
@@ -50,6 +41,15 @@ export type GetBuyersResponse = Schemas.GetSpacesBuyersResponse;
  * @public
  */
 export type GetByIdResponse = Schemas.GetSpacesByIdResponse;
+
+
+
+/**
+ * Response for getPosts
+ *
+ * @public
+ */
+export type GetPostsResponse = Schemas.GetSpacesPostsResponse;
 
 
 
