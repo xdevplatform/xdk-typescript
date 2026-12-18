@@ -9,6 +9,40 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Response for getEventsByConversationId
+ *
+ * @public
+ */
+export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsByConversationIdResponse;
+
+
+/**
+ * Request for createConversation
+ *
+ * @public
+ */
+export type CreateConversationRequest = Schemas.CreateDirectMessagesConversationRequest;
+
+
+/**
+ * Response for createConversation
+ *
+ * @public
+ */
+export type CreateConversationResponse = Schemas.CreateDirectMessagesConversationResponse;
+
+
+
+/**
+ * Response for getEventsByParticipantId
+ *
+ * @public
+ */
+export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
+
+
+
+/**
  * Response for getEventsById
  *
  * @public
@@ -53,31 +87,6 @@ export type GetEventsResponse = Schemas.GetDirectMessagesEventsResponse;
 
 
 /**
- * Request for createConversation
- *
- * @public
- */
-export type CreateConversationRequest = Schemas.CreateDirectMessagesConversationRequest;
-
-
-/**
- * Response for createConversation
- *
- * @public
- */
-export type CreateConversationResponse = Schemas.CreateDirectMessagesConversationResponse;
-
-
-
-/**
- * Response for getEventsByConversationId
- *
- * @public
- */
-export type GetEventsByConversationIdResponse = Schemas.GetDirectMessagesEventsByConversationIdResponse;
-
-
-/**
  * Request for createByConversationId
  *
  * @public
@@ -91,13 +100,4 @@ export type CreateByConversationIdRequest = Schemas.CreateDirectMessagesByConver
  * @public
  */
 export type CreateByConversationIdResponse = Schemas.CreateDirectMessagesByConversationIdResponse;
-
-
-
-/**
- * Response for getEventsByParticipantId
- *
- * @public
- */
-export type GetEventsByParticipantIdResponse = Schemas.GetDirectMessagesEventsByParticipantIdResponse;
 

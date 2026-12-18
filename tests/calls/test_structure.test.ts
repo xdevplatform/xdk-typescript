@@ -30,162 +30,6 @@ describe('CallsClient Structure', () => {
 
   
   
-  it('should have createCall method with correct signature', () => {
-    // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('createCall');
-    
-    // Check method is callable
-    const method = callsClient.createCall;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createCall method with return type annotation', () => {
-    const method = callsClient.createCall;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have listScheduled method with correct signature', () => {
-    // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('listScheduled');
-    
-    // Check method is callable
-    const method = callsClient.listScheduled;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have listScheduled method with return type annotation', () => {
-    const method = callsClient.listScheduled;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have scheduleCall method with correct signature', () => {
-    // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('scheduleCall');
-    
-    // Check method is callable
-    const method = callsClient.scheduleCall;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have scheduleCall method with return type annotation', () => {
-    const method = callsClient.scheduleCall;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have linkCallCalendar method with correct signature', () => {
-    // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('linkCallCalendar');
-    
-    // Check method is callable
-    const method = callsClient.linkCallCalendar;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have linkCallCalendar method with return type annotation', () => {
-    const method = callsClient.linkCallCalendar;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
   it('should have getCall method with correct signature', () => {
     // Check method exists
     expect(CallsClient.prototype).toHaveProperty('getCall');
@@ -219,6 +63,86 @@ describe('CallsClient Structure', () => {
 
   it('should have getCall method with return type annotation', () => {
     const method = callsClient.getCall;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have leaveCall method with correct signature', () => {
+    // Check method exists
+    expect(CallsClient.prototype).toHaveProperty('leaveCall');
+    
+    // Check method is callable
+    const method = callsClient.leaveCall;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have leaveCall method with return type annotation', () => {
+    const method = callsClient.leaveCall;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have createCall method with correct signature', () => {
+    // Check method exists
+    expect(CallsClient.prototype).toHaveProperty('createCall');
+    
+    // Check method is callable
+    const method = callsClient.createCall;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createCall method with return type annotation', () => {
+    const method = callsClient.createCall;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -268,12 +192,12 @@ describe('CallsClient Structure', () => {
   
 
   
-  it('should have respondToScheduledCall method with correct signature', () => {
+  it('should have linkCallCalendar method with correct signature', () => {
     // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('respondToScheduledCall');
+    expect(CallsClient.prototype).toHaveProperty('linkCallCalendar');
     
     // Check method is callable
-    const method = callsClient.respondToScheduledCall;
+    const method = callsClient.linkCallCalendar;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -283,8 +207,6 @@ describe('CallsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'id',
       
     ];
     
@@ -299,49 +221,8 @@ describe('CallsClient Structure', () => {
     }
   });
 
-  it('should have respondToScheduledCall method with return type annotation', () => {
-    const method = callsClient.respondToScheduledCall;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have leaveCall method with correct signature', () => {
-    // Check method exists
-    expect(CallsClient.prototype).toHaveProperty('leaveCall');
-    
-    // Check method is callable
-    const method = callsClient.leaveCall;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have leaveCall method with return type annotation', () => {
-    const method = callsClient.leaveCall;
+  it('should have linkCallCalendar method with return type annotation', () => {
+    const method = callsClient.linkCallCalendar;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -473,31 +354,150 @@ describe('CallsClient Structure', () => {
   
 
   
+  it('should have respondToScheduledCall method with correct signature', () => {
+    // Check method exists
+    expect(CallsClient.prototype).toHaveProperty('respondToScheduledCall');
+    
+    // Check method is callable
+    const method = callsClient.respondToScheduledCall;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have respondToScheduledCall method with return type annotation', () => {
+    const method = callsClient.respondToScheduledCall;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have listScheduled method with correct signature', () => {
+    // Check method exists
+    expect(CallsClient.prototype).toHaveProperty('listScheduled');
+    
+    // Check method is callable
+    const method = callsClient.listScheduled;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have listScheduled method with return type annotation', () => {
+    const method = callsClient.listScheduled;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have scheduleCall method with correct signature', () => {
+    // Check method exists
+    expect(CallsClient.prototype).toHaveProperty('scheduleCall');
+    
+    // Check method is callable
+    const method = callsClient.scheduleCall;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have scheduleCall method with return type annotation', () => {
+    const method = callsClient.scheduleCall;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
 
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'createCall',
-      
-      'listScheduled',
-      
-      'scheduleCall',
-      
-      'linkCallCalendar',
-      
       'getCall',
+      
+      'leaveCall',
+      
+      'createCall',
       
       'joinCall',
       
-      'respondToScheduledCall',
-      
-      'leaveCall',
+      'linkCallCalendar',
       
       'getScheduledCall',
       
       'updateScheduledCall',
       
       'cancelScheduledCall',
+      
+      'respondToScheduledCall',
+      
+      'listScheduled',
+      
+      'scheduleCall',
       
     ];
 

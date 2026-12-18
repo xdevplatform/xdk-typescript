@@ -7,6 +7,31 @@
 import type * as Schemas from '../schemas.js';
 
 
+
+/**
+ * Response for getCall
+ *
+ * @public
+ */
+export type GetCallResponse = Schemas.GetCallResponse;
+
+
+/**
+ * Request for leaveCall
+ *
+ * @public
+ */
+export type LeaveCallRequest = Schemas.LeaveCallRequest;
+
+
+/**
+ * Response for leaveCall
+ *
+ * @public
+ */
+export type LeaveCallResponse = Schemas.LeaveCallResponse;
+
+
 /**
  * Request for createCall
  *
@@ -21,56 +46,6 @@ export type CreateCallRequest = Schemas.CreateCallRequest;
  * @public
  */
 export type CreateCallResponse = Schemas.CreateCallResponse;
-
-
-
-/**
- * Response for listScheduled
- *
- * @public
- */
-export type ListScheduledResponse = Schemas.ListScheduledCallsResponse;
-
-
-/**
- * Request for scheduleCall
- *
- * @public
- */
-export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
-
-
-/**
- * Response for scheduleCall
- *
- * @public
- */
-export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
-
-
-/**
- * Request for linkCallCalendar
- *
- * @public
- */
-export type LinkCallCalendarRequest = Schemas.LinkCallCalendarRequest;
-
-
-/**
- * Response for linkCallCalendar
- *
- * @public
- */
-export type LinkCallCalendarResponse = Schemas.LinkCallCalendarResponse;
-
-
-
-/**
- * Response for getCall
- *
- * @public
- */
-export type GetCallResponse = Schemas.GetCallResponse;
 
 
 /**
@@ -90,35 +65,19 @@ export type JoinCallResponse = Schemas.JoinCallResponse;
 
 
 /**
- * Request for respondToScheduledCall
+ * Request for linkCallCalendar
  *
  * @public
  */
-export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
+export type LinkCallCalendarRequest = Schemas.LinkCallCalendarRequest;
 
 
 /**
- * Response for respondToScheduledCall
+ * Response for linkCallCalendar
  *
  * @public
  */
-export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
-
-
-/**
- * Request for leaveCall
- *
- * @public
- */
-export type LeaveCallRequest = Schemas.LeaveCallRequest;
-
-
-/**
- * Response for leaveCall
- *
- * @public
- */
-export type LeaveCallResponse = Schemas.LeaveCallResponse;
+export type LinkCallCalendarResponse = Schemas.LinkCallCalendarResponse;
 
 
 
@@ -153,4 +112,45 @@ export type UpdateScheduledCallResponse = Schemas.UpdateScheduledCallResponse;
  * @public
  */
 export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
+
+
+/**
+ * Request for respondToScheduledCall
+ *
+ * @public
+ */
+export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
+
+
+/**
+ * Response for respondToScheduledCall
+ *
+ * @public
+ */
+export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
+
+
+
+/**
+ * Response for listScheduled
+ *
+ * @public
+ */
+export type ListScheduledResponse = Schemas.ListScheduledCallsResponse;
+
+
+/**
+ * Request for scheduleCall
+ *
+ * @public
+ */
+export type ScheduleCallRequest = Schemas.ScheduleCallRequest;
+
+
+/**
+ * Response for scheduleCall
+ *
+ * @public
+ */
+export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
 

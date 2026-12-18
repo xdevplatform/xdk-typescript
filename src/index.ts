@@ -69,17 +69,13 @@ export * as Schemas from './schemas.js';
 
 // Client modules (export client classes and types)
 
-export { WebhooksClient } from './webhooks/client.js';
+export { ListsClient } from './lists/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Webhooks from './webhooks/models.js';
+export * as Lists from './lists/models.js';
 
-export { MediaClient } from './media/client.js';
+export { UsageClient } from './usage/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Media from './media/models.js';
-
-export { AccountActivityClient } from './account_activity/client.js';
-// Export all types (Request, Response, Options) from this module as a namespace
-export * as AccountActivity from './account_activity/models.js';
+export * as Usage from './usage/models.js';
 
 export { DirectMessagesClient } from './direct_messages/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
@@ -89,57 +85,53 @@ export { CommunityNotesClient } from './community_notes/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as CommunityNotes from './community_notes/models.js';
 
-export { GeneralClient } from './general/client.js';
+export { ArticlesClient } from './articles/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as General from './general/models.js';
-
-export { BroadcastsClient } from './broadcasts/client.js';
-// Export all types (Request, Response, Options) from this module as a namespace
-export * as Broadcasts from './broadcasts/models.js';
+export * as Articles from './articles/models.js';
 
 export { UsersClient } from './users/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as Users from './users/models.js';
 
-export { ArticlesClient } from './articles/client.js';
+export { AccountClient } from './account/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Articles from './articles/models.js';
-
-export { ListsClient } from './lists/client.js';
-// Export all types (Request, Response, Options) from this module as a namespace
-export * as Lists from './lists/models.js';
+export * as Account from './account/models.js';
 
 export { CallsClient } from './calls/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as Calls from './calls/models.js';
 
-export { PostsClient } from './posts/client.js';
-// Export all types (Request, Response, Options) from this module as a namespace
-export * as Posts from './posts/models.js';
-
-export { BotsClient } from './bots/client.js';
-// Export all types (Request, Response, Options) from this module as a namespace
-export * as Bots from './bots/models.js';
-
-export { UsageClient } from './usage/client.js';
-// Export all types (Request, Response, Options) from this module as a namespace
-export * as Usage from './usage/models.js';
-
 export { StreamClient } from './stream/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as Stream from './stream/models.js';
+
+export { ComplianceClient } from './compliance/client.js';
+// Export all types (Request, Response, Options) from this module as a namespace
+export * as Compliance from './compliance/models.js';
+
+export { AccountActivityClient } from './account_activity/client.js';
+// Export all types (Request, Response, Options) from this module as a namespace
+export * as AccountActivity from './account_activity/models.js';
+
+export { MediaClient } from './media/client.js';
+// Export all types (Request, Response, Options) from this module as a namespace
+export * as Media from './media/models.js';
 
 export { ChatClient } from './chat/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as Chat from './chat/models.js';
 
+export { PostsClient } from './posts/client.js';
+// Export all types (Request, Response, Options) from this module as a namespace
+export * as Posts from './posts/models.js';
+
 export { ConnectionsClient } from './connections/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as Connections from './connections/models.js';
 
-export { SpacesClient } from './spaces/client.js';
+export { TrendsClient } from './trends/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Spaces from './spaces/models.js';
+export * as Trends from './trends/models.js';
 
 export { CommunitiesClient } from './communities/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
@@ -149,21 +141,29 @@ export { ActivityClient } from './activity/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as Activity from './activity/models.js';
 
-export { TrendsClient } from './trends/client.js';
+export { SpacesClient } from './spaces/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Trends from './trends/models.js';
+export * as Spaces from './spaces/models.js';
 
 export { NewsClient } from './news/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
 export * as News from './news/models.js';
 
-export { AccountClient } from './account/client.js';
+export { GeneralClient } from './general/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Account from './account/models.js';
+export * as General from './general/models.js';
 
-export { ComplianceClient } from './compliance/client.js';
+export { WebhooksClient } from './webhooks/client.js';
 // Export all types (Request, Response, Options) from this module as a namespace
-export * as Compliance from './compliance/models.js';
+export * as Webhooks from './webhooks/models.js';
+
+export { BotsClient } from './bots/client.js';
+// Export all types (Request, Response, Options) from this module as a namespace
+export * as Bots from './bots/models.js';
+
+export { BroadcastsClient } from './broadcasts/client.js';
+// Export all types (Request, Response, Options) from this module as a namespace
+export * as Broadcasts from './broadcasts/models.js';
 
 
 // Utilities

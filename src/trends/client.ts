@@ -14,9 +14,9 @@ import {
 
 GetByWoeidResponse,
 
-GetPersonalizedResponse,
-
 GetLocationsResponse,
+
+GetPersonalizedResponse,
 } from './models.js';
 
 
@@ -48,16 +48,16 @@ export interface GetByWoeidOptions {
 
 
 /**
- * Options for getPersonalized method
+ * Options for getLocations method
  * 
  * @public
  */
-export interface GetPersonalizedOptions {
+export interface GetLocationsOptions {
     
     
-    /** A comma separated list of PersonalizedTrend fields to display. 
-     * Also accepts: personalized_trend.fields or proper camelCase (e.g., personalizedTrendFields) */
-    personalizedTrendFields?: Array<"category" | "post_count" | "trend_name" | "trending_since">;
+    /** A comma separated list of TrendLocation fields to display. 
+     * Also accepts: trend_location.fields or proper camelCase (e.g., trendLocationFields) */
+    trendLocationFields?: Array<"country" | "country_code" | "name" | "parent_id" | "place_type" | "woeid">;
     
     
     
@@ -69,16 +69,16 @@ export interface GetPersonalizedOptions {
 
 
 /**
- * Options for getLocations method
+ * Options for getPersonalized method
  * 
  * @public
  */
-export interface GetLocationsOptions {
+export interface GetPersonalizedOptions {
     
     
-    /** A comma separated list of TrendLocation fields to display. 
-     * Also accepts: trend_location.fields or proper camelCase (e.g., trendLocationFields) */
-    trendLocationFields?: Array<"country" | "country_code" | "name" | "parent_id" | "place_type" | "woeid">;
+    /** A comma separated list of PersonalizedTrend fields to display. 
+     * Also accepts: personalized_trend.fields or proper camelCase (e.g., personalizedTrendFields) */
+    personalizedTrendFields?: Array<"category" | "post_count" | "trend_name" | "trending_since">;
     
     
     
@@ -297,125 +297,6 @@ export class TrendsClient {
 
 
   /**
-   * Get Personalized Trends
-   * Retrieves personalized trending topics for the authenticated user.
-
-
-
-   * @returns {Promise<GetPersonalizedResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getPersonalized(
-        
-        
-        
-        
-        options: GetPersonalizedOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getPersonalized(
-        
-        
-        
-        
-        options?: GetPersonalizedOptions
-        
-    ): Promise<GetPersonalizedResponse>;
-    // Implementation
-    async getPersonalized(
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetPersonalizedOptions = {}
-        
-    ): Promise<GetPersonalizedResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'personalized_trend.fields': 'personalizedTrendFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            personalizedTrendFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/personalized_trends';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (personalizedTrendFields !== undefined && personalizedTrendFields.length > 0) {
-            
-            
-            params.append('personalized_trend.fields', normalizeFields(personalizedTrendFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetPersonalizedResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
    * Get Trend Locations
    * Retrieves every location that has trends. Each location has a WOEID to pass to `GET /2/trends/by/woeid/{woeid}`. The list is short and is returned whole, so the route takes no paging parameters.
 
@@ -527,6 +408,125 @@ export class TrendsClient {
         };
 
         return this.client.request<GetLocationsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Personalized Trends
+   * Retrieves personalized trending topics for the authenticated user.
+
+
+
+   * @returns {Promise<GetPersonalizedResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getPersonalized(
+        
+        
+        
+        
+        options: GetPersonalizedOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getPersonalized(
+        
+        
+        
+        
+        options?: GetPersonalizedOptions
+        
+    ): Promise<GetPersonalizedResponse>;
+    // Implementation
+    async getPersonalized(
+        
+        
+        
+        
+        
+        
+        
+        
+        options: GetPersonalizedOptions = {}
+        
+    ): Promise<GetPersonalizedResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'personalized_trend.fields': 'personalizedTrendFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            personalizedTrendFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/personalized_trends';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (personalizedTrendFields !== undefined && personalizedTrendFields.length > 0) {
+            
+            
+            params.append('personalized_trend.fields', normalizeFields(personalizedTrendFields).join(','));
+            
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetPersonalizedResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

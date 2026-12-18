@@ -17,11 +17,11 @@ import {
 
 
 
-  GetPersonalizedResponse,
-
-
-
   GetLocationsResponse,
+
+
+
+  GetPersonalizedResponse,
 
 } from './models.js';
 
@@ -65,16 +65,16 @@ export interface GetByWoeidStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getPersonalized method
+ * Options for getLocations method
  * 
  * @public
  */
-export interface GetPersonalizedStreamingOptions {
+export interface GetLocationsStreamingOptions {
     
     
-    /** A comma separated list of PersonalizedTrend fields to display. 
-     * Also accepts: personalized_trend.fields or proper camelCase (e.g., personalizedTrendFields) */
-    personalizedTrendFields?: Array<"category" | "post_count" | "trend_name" | "trending_since">;
+    /** A comma separated list of TrendLocation fields to display. 
+     * Also accepts: trend_location.fields or proper camelCase (e.g., trendLocationFields) */
+    trendLocationFields?: Array<"country" | "country_code" | "name" | "parent_id" | "place_type" | "woeid">;
     
     
     
@@ -98,16 +98,16 @@ export interface GetPersonalizedStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getLocations method
+ * Options for getPersonalized method
  * 
  * @public
  */
-export interface GetLocationsStreamingOptions {
+export interface GetPersonalizedStreamingOptions {
     
     
-    /** A comma separated list of TrendLocation fields to display. 
-     * Also accepts: trend_location.fields or proper camelCase (e.g., trendLocationFields) */
-    trendLocationFields?: Array<"country" | "country_code" | "name" | "parent_id" | "place_type" | "woeid">;
+    /** A comma separated list of PersonalizedTrend fields to display. 
+     * Also accepts: personalized_trend.fields or proper camelCase (e.g., personalizedTrendFields) */
+    personalizedTrendFields?: Array<"category" | "post_count" | "trend_name" | "trending_since">;
     
     
     
@@ -323,122 +323,6 @@ export class TrendsClient {
 
 
     /**
-     * Get Personalized Trends
-     * Retrieves personalized trending topics for the authenticated user.
-     * 
-     * @returns Promise with the API response
-     */
-    async getPersonalized(
-        
-        
-        
-        
-        
-        
-        
-        options: GetPersonalizedStreamingOptions = {}
-    ): Promise<GetPersonalizedResponse> {
-        // Validate authentication requirements
-        
-        const requiredAuthTypes = [];
-        
-        
-        requiredAuthTypes.push('OAuth2UserToken');
-        
-        
-        
-        requiredAuthTypes.push('UserToken');
-        
-        
-        this.client.validateAuthentication(requiredAuthTypes, 'getPersonalized');
-        
-
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'personalized_trend.fields': 'personalizedTrendFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-
-        // Destructure options (exclude path parameters, they're already function params)
-        
-        const {
-            
-            
-            personalizedTrendFields = [],
-            
-            
-            
-            headers = {},
-            signal,
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/users/personalized_trends';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        
-        if (personalizedTrendFields !== undefined && personalizedTrendFields.length > 0) {
-            
-            params.append('personalized_trend.fields', personalizedTrendFields.join(','));
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            headers: {
-                'Content-Type': 'application/json',
-                ...headers,
-            },
-            signal: signal,
-            
-            
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            ...requestOptions,
-        };
-
-        // Make the request
-        return this.client.request<GetPersonalizedResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-
-    /**
      * Get Trend Locations
      * Retrieves every location that has trends. Each location has a WOEID to pass to `GET /2/trends/by/woeid/{woeid}`. The list is short and is returned whole, so the route takes no paging parameters.
      * 
@@ -546,6 +430,122 @@ export class TrendsClient {
 
         // Make the request
         return this.client.request<GetLocationsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+
+    /**
+     * Get Personalized Trends
+     * Retrieves personalized trending topics for the authenticated user.
+     * 
+     * @returns Promise with the API response
+     */
+    async getPersonalized(
+        
+        
+        
+        
+        
+        
+        
+        options: GetPersonalizedStreamingOptions = {}
+    ): Promise<GetPersonalizedResponse> {
+        // Validate authentication requirements
+        
+        const requiredAuthTypes = [];
+        
+        
+        requiredAuthTypes.push('OAuth2UserToken');
+        
+        
+        
+        requiredAuthTypes.push('UserToken');
+        
+        
+        this.client.validateAuthentication(requiredAuthTypes, 'getPersonalized');
+        
+
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'personalized_trend.fields': 'personalizedTrendFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+
+        // Destructure options (exclude path parameters, they're already function params)
+        
+        const {
+            
+            
+            personalizedTrendFields = [],
+            
+            
+            
+            headers = {},
+            signal,
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/users/personalized_trends';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        
+        if (personalizedTrendFields !== undefined && personalizedTrendFields.length > 0) {
+            
+            params.append('personalized_trend.fields', personalizedTrendFields.join(','));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers,
+            },
+            signal: signal,
+            
+            
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            ...requestOptions,
+        };
+
+        // Make the request
+        return this.client.request<GetPersonalizedResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

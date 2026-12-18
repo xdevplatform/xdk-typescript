@@ -9,27 +9,13 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Response for getJobs
+ * Response for uploadJobSubmission
  *
  * @public
  */
-export type GetJobsResponse = Schemas.GetComplianceJobsResponse;
+export type UploadJobSubmissionResponse = Schemas.UploadComplianceJobSubmissionResponse;
 
 
-/**
- * Request for createJobs
- *
- * @public
- */
-export type CreateJobsRequest = Schemas.CreateComplianceJobsRequest;
-
-
-/**
- * Response for createJobs
- *
- * @public
- */
-export type CreateJobsResponse = Schemas.CreateComplianceJobsResponse;
 
 
 
@@ -51,12 +37,26 @@ export type DeleteJobsByIdResponse = Schemas.DeleteComplianceJobsByIdResponse;
 
 
 
-
-
 /**
- * Response for uploadJobSubmission
+ * Response for getJobs
  *
  * @public
  */
-export type UploadJobSubmissionResponse = Schemas.UploadComplianceJobSubmissionResponse;
+export type GetJobsResponse = Schemas.GetComplianceJobsResponse;
+
+
+/**
+ * Request for createJobs
+ *
+ * @public
+ */
+export type CreateJobsRequest = Schemas.CreateComplianceJobsRequest;
+
+
+/**
+ * Response for createJobs
+ *
+ * @public
+ */
+export type CreateJobsResponse = Schemas.CreateComplianceJobsResponse;
 
