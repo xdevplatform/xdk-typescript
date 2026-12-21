@@ -7,117 +7,6 @@
 import type * as Schemas from '../schemas.js';
 
 
-
-/**
- * Response for getAmplifyPrograms
- *
- * @public
- */
-export type GetAmplifyProgramsResponse = Schemas.GetAmplifyProgramsResponse;
-
-
-
-/**
- * Response for getByKey
- *
- * @public
- */
-export type GetByKeyResponse = Schemas.GetMediaByMediaKeyResponse;
-
-
-
-/**
- * Response for getAnalytics
- *
- * @public
- */
-export type GetAnalyticsResponse = Schemas.GetMediaAnalyticsResponse;
-
-
-
-/**
- * Response for getLibraryCategories
- *
- * @public
- */
-export type GetLibraryCategoriesResponse = Schemas.GetMediaLibraryCategoriesResponse;
-
-
-
-/**
- * Response for getByKeys
- *
- * @public
- */
-export type GetByKeysResponse = Schemas.GetMediaByMediaKeysResponse;
-
-
-/**
- * Request for createMetadata
- *
- * @public
- */
-export type CreateMetadataRequest = Schemas.CreateMediaMetadataRequest;
-
-
-/**
- * Response for createMetadata
- *
- * @public
- */
-export type CreateMetadataResponse = Schemas.CreateMediaMetadataResponse;
-
-
-/**
- * Request for initializeUpload
- *
- * @public
- */
-export type InitializeUploadRequest = Schemas.InitializeMediaUploadRequest;
-
-
-/**
- * Response for initializeUpload
- *
- * @public
- */
-export type InitializeUploadResponse = Schemas.InitializeMediaUploadResponse;
-
-
-
-/**
- * Response for getUploadStatus
- *
- * @public
- */
-export type GetUploadStatusResponse = Schemas.GetMediaUploadStatusResponse;
-
-
-/**
- * Request for upload
- *
- * @public
- */
-export type UploadRequest = Schemas.MediaUploadRequest;
-
-
-/**
- * Response for upload
- *
- * @public
- */
-export type UploadResponse = Schemas.MediaUploadResponse;
-
-
-
-/**
- * Response for getAmplifyProgram
- *
- * @public
- */
-export type GetAmplifyProgramResponse = Schemas.GetAmplifyProgramResponse;
-
-
 /**
  * Request for addToLibrary
  *
@@ -132,47 +21,6 @@ export type AddToLibraryRequest = Schemas.AddMediaToLibraryRequest;
  * @public
  */
 export type AddToLibraryResponse = Schemas.AddMediaToLibraryResponse;
-
-
-/**
- * Request for addPostToAmplifyPrograms
- *
- * @public
- */
-export type AddPostToAmplifyProgramsRequest = Schemas.AddPostToAmplifyProgramsRequest;
-
-
-/**
- * Response for addPostToAmplifyPrograms
- *
- * @public
- */
-export type AddPostToAmplifyProgramsResponse = Schemas.AddPostToAmplifyProgramsResponse;
-
-
-/**
- * Request for appendUpload
- *
- * @public
- */
-export type AppendUploadRequest = Schemas.AppendMediaUploadRequest;
-
-
-/**
- * Response for appendUpload
- *
- * @public
- */
-export type AppendUploadResponse = Schemas.AppendMediaUploadResponse;
-
-
-
-/**
- * Response for finalizeUpload
- *
- * @public
- */
-export type FinalizeUploadResponse = Schemas.FinalizeMediaUploadResponse;
 
 
 /**
@@ -209,11 +57,154 @@ export type DeleteSubtitlesResponse = Schemas.DeleteMediaSubtitlesResponse;
 
 
 /**
+ * Response for getByKeys
+ *
+ * @public
+ */
+export type GetByKeysResponse = Schemas.GetMediaByMediaKeysResponse;
+
+
+
+/**
+ * Response for getUploadStatus
+ *
+ * @public
+ */
+export type GetUploadStatusResponse = Schemas.GetMediaUploadStatusResponse;
+
+
+/**
+ * Request for upload
+ *
+ * @public
+ */
+export type UploadRequest = Schemas.MediaUploadRequest;
+
+
+/**
+ * Response for upload
+ *
+ * @public
+ */
+export type UploadResponse = Schemas.MediaUploadResponse;
+
+
+/**
+ * Request for createMetadata
+ *
+ * @public
+ */
+export type CreateMetadataRequest = Schemas.CreateMediaMetadataRequest;
+
+
+/**
+ * Response for createMetadata
+ *
+ * @public
+ */
+export type CreateMetadataResponse = Schemas.CreateMediaMetadataResponse;
+
+
+/**
+ * Request for appendUpload
+ *
+ * @public
+ */
+export type AppendUploadRequest = Schemas.AppendMediaUploadRequest;
+
+
+/**
+ * Response for appendUpload
+ *
+ * @public
+ */
+export type AppendUploadResponse = Schemas.AppendMediaUploadResponse;
+
+
+
+/**
+ * Response for finalizeUpload
+ *
+ * @public
+ */
+export type FinalizeUploadResponse = Schemas.FinalizeMediaUploadResponse;
+
+
+/**
+ * Request for initializeUpload
+ *
+ * @public
+ */
+export type InitializeUploadRequest = Schemas.InitializeMediaUploadRequest;
+
+
+/**
+ * Response for initializeUpload
+ *
+ * @public
+ */
+export type InitializeUploadResponse = Schemas.InitializeMediaUploadResponse;
+
+
+
+/**
+ * Response for getByKey
+ *
+ * @public
+ */
+export type GetByKeyResponse = Schemas.GetMediaByMediaKeyResponse;
+
+
+
+/**
+ * Response for getAmplifyProgram
+ *
+ * @public
+ */
+export type GetAmplifyProgramResponse = Schemas.GetAmplifyProgramResponse;
+
+
+
+/**
+ * Response for getLibraryCategories
+ *
+ * @public
+ */
+export type GetLibraryCategoriesResponse = Schemas.GetMediaLibraryCategoriesResponse;
+
+
+
+/**
  * Response for getAmplifyProgramPosts
  *
  * @public
  */
 export type GetAmplifyProgramPostsResponse = Schemas.GetAmplifyProgramPostsResponse;
+
+
+/**
+ * Request for addPostToAmplifyPrograms
+ *
+ * @public
+ */
+export type AddPostToAmplifyProgramsRequest = Schemas.AddPostToAmplifyProgramsRequest;
+
+
+/**
+ * Response for addPostToAmplifyPrograms
+ *
+ * @public
+ */
+export type AddPostToAmplifyProgramsResponse = Schemas.AddPostToAmplifyProgramsResponse;
+
+
+
+/**
+ * Response for getAnalytics
+ *
+ * @public
+ */
+export type GetAnalyticsResponse = Schemas.GetMediaAnalyticsResponse;
 
 
 /**
@@ -246,4 +237,13 @@ export type RemoveFromLibraryRequest = Schemas.RemoveMediaFromLibraryRequest;
  * @public
  */
 export type RemoveFromLibraryResponse = Schemas.RemoveMediaFromLibraryResponse;
+
+
+
+/**
+ * Response for getAmplifyPrograms
+ *
+ * @public
+ */
+export type GetAmplifyProgramsResponse = Schemas.GetAmplifyProgramsResponse;
 

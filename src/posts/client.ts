@@ -12,62 +12,62 @@ import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSn
 import type * as Schemas from '../schemas.js';
 import {
 
-GetAnalyticsResponse,
+GetPostDraftsResponse,
+CreatePostDraftRequest,
 
-DeletePostDraftResponse,
+CreatePostDraftResponse,
+
+GetCountsAllResponse,
+
+GetByIdResponse,
+
+DeleteResponse,
+
+SearchAllResponse,
+
+GetLikingUsersResponse,
 
 GetByIdsResponse,
 CreateRequest,
 
 CreateResponse,
 
-SearchAllResponse,
-
-GetLikingUsersResponse,
-
-SearchRecentResponse,
-
-GetPostDraftsResponse,
-CreatePostDraftRequest,
-
-CreatePostDraftResponse,
-
-GetRepostedByResponse,
-
 GetQuotedResponse,
 
 GetRepostsResponse,
-
-GetCountsAllResponse,
-
-GetCountsRecentResponse,
 HideReplyRequest,
 
 HideReplyResponse,
 
-GetByIdResponse,
+DeletePostDraftResponse,
 
-DeleteResponse,
+SearchRecentResponse,
+
+GetCountsRecentResponse,
+
+GetRepostedByResponse,
+
+GetAnalyticsResponse,
 } from './models.js';
 
 
 /**
- * Options for getAnalytics method
+ * Options for getPostDrafts method
  * 
  * @public
  */
-export interface GetAnalyticsOptions {
+export interface GetPostDraftsOptions {
     
     
-    /** granularity 
-     * Also accepts: granularity or proper camelCase (e.g., granularity) */
-    granularity?: "hourly" | "weekly" | "daily" | "total";
+    /** The maximum number of drafts to return. 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
     
     
     
-    /** A comma separated list of Analytics fields to display. 
-     * Also accepts: analytics.fields or proper camelCase (e.g., analyticsFields) */
-    analyticsFields?: Array<"app_install_attempts" | "app_opens" | "bookmarks" | "detail_expands" | "email_tweet" | "engagements" | "follows" | "hashtag_clicks" | "id" | "impressions" | "likes" | "media_views" | "permalink_clicks" | "quote_tweets" | "replies" | "retweets" | "shares" | "timestamp" | "timestamped_metrics" | "unfollows" | "unlikes" | "url_clicks" | "user_profile_clicks">;
+    /** The meta.next_token of the previous page. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
     
     
     
@@ -80,11 +80,74 @@ export interface GetAnalyticsOptions {
 
 
 /**
- * Options for getByIds method
+ * Options for getCountsAll method
  * 
  * @public
  */
-export interface GetByIdsOptions {
+export interface GetCountsAllOptions {
+    
+    
+    /** start_time 
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    
+    
+    
+    /** end_time 
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    
+    
+    
+    /** since_id 
+     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
+    sinceId?: string;
+    
+    
+    
+    /** until_id 
+     * Also accepts: until_id or proper camelCase (e.g., untilId) */
+    untilId?: string;
+    
+    
+    
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
+    nextToken?: string;
+    
+    
+    
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    
+    
+    
+    /** granularity 
+     * Also accepts: granularity or proper camelCase (e.g., granularity) */
+    granularity?: "minute" | "hour" | "day";
+    
+    
+    
+    /** search_count.fields 
+     * Also accepts: search_count.fields or proper camelCase (e.g., searchCountFields) */
+    searchCountFields?: string;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+
+
+/**
+ * Options for getById method
+ * 
+ * @public
+ */
+export interface GetByIdOptions {
     
     
     /** A comma separated list of Post fields to display. 
@@ -129,26 +192,6 @@ export interface GetByIdsOptions {
     [key: string]: any;
 }
 
-
-/**
- * Options for create method
- * 
- * @public
- */
-export interface CreateOptions {
-    
-    
-    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. 
-     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
-    idempotencyKey?: string;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
 
 
 /**
@@ -296,59 +339,11 @@ export interface GetLikingUsersOptions {
 
 
 /**
- * Options for searchRecent method
+ * Options for getByIds method
  * 
  * @public
  */
-export interface SearchRecentOptions {
-    
-    
-    /** max_results 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    
-    
-    
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
-    nextToken?: string;
-    
-    
-    
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    
-    
-    
-    /** Must be within the last 7 days. 
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    
-    
-    
-    /** end_time 
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    
-    
-    
-    /** since_id 
-     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
-    sinceId?: string;
-    
-    
-    
-    /** until_id 
-     * Also accepts: until_id or proper camelCase (e.g., untilId) */
-    untilId?: string;
-    
-    
-    
-    /** sort_order 
-     * Also accepts: sort_order or proper camelCase (e.g., sortOrder) */
-    sortOrder?: "recency" | "relevancy";
-    
+export interface GetByIdsOptions {
     
     
     /** A comma separated list of Post fields to display. 
@@ -395,68 +390,16 @@ export interface SearchRecentOptions {
 
 
 /**
- * Options for getPostDrafts method
+ * Options for create method
  * 
  * @public
  */
-export interface GetPostDraftsOptions {
+export interface CreateOptions {
     
     
-    /** The maximum number of drafts to return. 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    
-    
-    
-    /** The meta.next_token of the previous page. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    
-    
-    
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-
-
-
-/**
- * Options for getRepostedBy method
- * 
- * @public
- */
-export interface GetRepostedByOptions {
-    
-    
-    /** max_results 
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    
-    
-    
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    
-    
-    
-    /** A comma separated list of User fields to display. 
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    
-    
-    
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    
-    
-    
-    /** A comma separated list of Post fields to display. 
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. 
+     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
+    idempotencyKey?: string;
     
     
     
@@ -599,15 +542,35 @@ export interface GetRepostsOptions {
 }
 
 
+
+
 /**
- * Options for getCountsAll method
+ * Options for searchRecent method
  * 
  * @public
  */
-export interface GetCountsAllOptions {
+export interface SearchRecentOptions {
     
     
-    /** start_time 
+    /** max_results 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    
+    
+    
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
+    nextToken?: string;
+    
+    
+    
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    
+    
+    
+    /** Must be within the last 7 days. 
      * Also accepts: start_time or proper camelCase (e.g., startTime) */
     startTime?: string;
     
@@ -631,27 +594,45 @@ export interface GetCountsAllOptions {
     
     
     
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
-    nextToken?: string;
+    /** sort_order 
+     * Also accepts: sort_order or proper camelCase (e.g., sortOrder) */
+    sortOrder?: "recency" | "relevancy";
     
     
     
-    /** A base32hex-encoded pagination token. 
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
+    /** A comma separated list of Post fields to display. 
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     
     
     
-    /** granularity 
-     * Also accepts: granularity or proper camelCase (e.g., granularity) */
-    granularity?: "minute" | "hour" | "day";
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
     
     
     
-    /** search_count.fields 
-     * Also accepts: search_count.fields or proper camelCase (e.g., searchCountFields) */
-    searchCountFields?: string;
+    /** A comma separated list of User fields to display. 
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    
+    
+    
+    /** A comma separated list of Media fields to display. 
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    
+    
+    
+    /** A comma separated list of Poll fields to display. 
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    
+    
+    
+    /** A comma separated list of Place fields to display. 
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
     
     
     
@@ -725,24 +706,23 @@ export interface GetCountsRecentOptions {
 }
 
 
-
 /**
- * Options for getById method
+ * Options for getRepostedBy method
  * 
  * @public
  */
-export interface GetByIdOptions {
+export interface GetRepostedByOptions {
     
     
-    /** A comma separated list of Post fields to display. 
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** max_results 
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
     
     
     
-    /** A comma separated list of fields to expand. 
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A base32hex-encoded pagination token. 
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
     
     
     
@@ -752,21 +732,15 @@ export interface GetByIdOptions {
     
     
     
-    /** A comma separated list of Media fields to display. 
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of fields to expand. 
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
     
     
     
-    /** A comma separated list of Poll fields to display. 
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    
-    
-    
-    /** A comma separated list of Place fields to display. 
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** A comma separated list of Post fields to display. 
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     
     
     
@@ -776,6 +750,32 @@ export interface GetByIdOptions {
     [key: string]: any;
 }
 
+
+/**
+ * Options for getAnalytics method
+ * 
+ * @public
+ */
+export interface GetAnalyticsOptions {
+    
+    
+    /** granularity 
+     * Also accepts: granularity or proper camelCase (e.g., granularity) */
+    granularity?: "hourly" | "weekly" | "daily" | "total";
+    
+    
+    
+    /** A comma separated list of Analytics fields to display. 
+     * Also accepts: analytics.fields or proper camelCase (e.g., analyticsFields) */
+    analyticsFields?: Array<"app_install_attempts" | "app_opens" | "bookmarks" | "detail_expands" | "email_tweet" | "engagements" | "follows" | "hashtag_clicks" | "id" | "impressions" | "likes" | "media_views" | "permalink_clicks" | "quote_tweets" | "replies" | "retweets" | "shares" | "timestamp" | "timestamped_metrics" | "unfollows" | "unlikes" | "url_clicks" | "user_profile_clicks">;
+    
+    
+    
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 
 
 
@@ -828,101 +828,55 @@ export class PostsClient {
 
 
   /**
-   * Get Post Analytics
-   * Retrieves analytics data for specified Posts within a defined time range.
+   * Get Post Drafts
+   * Returns the authenticated user's Post drafts, newest first, in the fields of the Create or Edit Post body. thread holds the Posts after the first. A draft with unsupported_content is not listed in full: do not publish it from this list or delete it unless the user asks. Needs the tweet.write scope.
 
 
 
-   * @param ids ids
-
-
-
-   * @param startTime start_time
-
-
-
-   * @param endTime end_time
-
-
-
-   * @returns {Promise<GetAnalyticsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetPostDraftsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getAnalytics(
-        
-        
-        
-        ids: Array<Schemas.AnalyticsId>,
-        
-        
-        
-        startTime: string,
-        
-        
-        
-        endTime: string,
+    getPostDrafts(
         
         
         
         
-        options: GetAnalyticsOptions & { requestOptions: { raw: true } }
+        options: GetPostDraftsOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getAnalytics(
-        
-        
-        
-        ids: Array<Schemas.AnalyticsId>,
-        
-        
-        
-        startTime: string,
-        
-        
-        
-        endTime: string,
+    getPostDrafts(
         
         
         
         
-        options?: GetAnalyticsOptions
+        options?: GetPostDraftsOptions
         
-    ): Promise<GetAnalyticsResponse>;
+    ): Promise<GetPostDraftsResponse>;
     // Implementation
-    async getAnalytics(
-        
-        
-        
-        
-        
-        ids: Array<Schemas.AnalyticsId>,
-        
-        
-        
-        startTime: string,
-        
-        
-        
-        endTime: string,
+    async getPostDrafts(
         
         
         
         
         
         
-        options: GetAnalyticsOptions = {}
         
-    ): Promise<GetAnalyticsResponse | Response> {
+        
+        options: GetPostDraftsOptions = {}
+        
+    ): Promise<GetPostDraftsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
+            'max_results': 'maxResults',
             
             
-            'analytics.fields': 'analyticsFields',
+            
+            'pagination_token': 'paginationToken',
             
             
         };
@@ -933,11 +887,11 @@ export class PostsClient {
         const {
             
             
-            granularity = undefined,
+            maxResults = undefined,
             
             
             
-            analyticsFields = [],
+            paginationToken = undefined,
             
             
             
@@ -946,7 +900,7 @@ export class PostsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/tweets/analytics';
+        let path = '/2/posts/drafts';
         
 
         // Build query parameters
@@ -955,11 +909,301 @@ export class PostsClient {
         
         
         
-        if (ids !== undefined && ids.length > 0) {
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
             
             
-            params.append('ids', ids.join(','));
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'tweet.write', 'tweet.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
             
+            
+            ...requestOptions
+            
+        };
+
+        return this.client.request<GetPostDraftsResponse>(
+            'GET',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Create Post Draft
+   * Saves a Post draft to the authenticated user's X account without publishing it. Takes the body of Create or Edit Post, of which a draft stores text, media with tagged users, a reply and the AI and paid partnership disclosures. Any other field that is set is a 400 that names it.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<CreatePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    createPostDraft(
+        
+        
+        
+        body: CreatePostDraftRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    createPostDraft(
+        
+        
+        
+        body: CreatePostDraftRequest,
+        
+        
+    ): Promise<CreatePostDraftResponse>;
+    // Implementation
+    async createPostDraft(
+        
+        
+        
+        
+        
+        
+        body: CreatePostDraftRequest,
+        
+        
+        
+    ): Promise<CreatePostDraftResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/posts/drafts';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'tweet.write', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreatePostDraftResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Get Count of All Posts
+   * Retrieves the count of Posts matching a search query from the full archive.
+
+At most one of `pagination_token`, `next_token` may be provided.
+
+
+
+   * @param query query
+
+
+
+   * @returns {Promise<GetCountsAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    getCountsAll(
+        
+        
+        
+        query: string,
+        
+        
+        
+        
+        options: GetCountsAllOptions & { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    getCountsAll(
+        
+        
+        
+        query: string,
+        
+        
+        
+        
+        options?: GetCountsAllOptions
+        
+    ): Promise<GetCountsAllResponse>;
+    // Implementation
+    async getCountsAll(
+        
+        
+        
+        
+        
+        query: string,
+        
+        
+        
+        
+        
+        
+        options: GetCountsAllOptions = {}
+        
+    ): Promise<GetCountsAllResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            'start_time': 'startTime',
+            
+            
+            
+            'end_time': 'endTime',
+            
+            
+            
+            'since_id': 'sinceId',
+            
+            
+            
+            'until_id': 'untilId',
+            
+            
+            
+            'next_token': 'nextToken',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
+            
+            
+            
+            
+            'search_count.fields': 'searchCountFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            startTime = undefined,
+            
+            
+            
+            endTime = undefined,
+            
+            
+            
+            sinceId = undefined,
+            
+            
+            
+            untilId = undefined,
+            
+            
+            
+            nextToken = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
+            
+            
+            granularity = undefined,
+            
+            
+            
+            searchCountFields = undefined,
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
+        
+
+        // Build the path with path parameters
+        let path = '/2/tweets/counts/all';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        
+        
+        
+        if (query !== undefined) {
+            
+            params.append('query', String(query));
             
         }
         
@@ -990,6 +1234,50 @@ export class PostsClient {
         
         
         
+        if (sinceId !== undefined) {
+            
+            params.append('since_id', String(sinceId));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (untilId !== undefined) {
+            
+            params.append('until_id', String(untilId));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (nextToken !== undefined) {
+            
+            params.append('next_token', String(nextToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
         if (granularity !== undefined) {
             
             params.append('granularity', String(granularity));
@@ -1001,11 +1289,9 @@ export class PostsClient {
         
         
         
-        if (analyticsFields !== undefined && analyticsFields.length > 0) {
+        if (searchCountFields !== undefined) {
             
-            
-            params.append('analytics.fields', normalizeFields(analyticsFields).join(','));
-            
+            params.append('search_count.fields', String(searchCountFields));
             
         }
         
@@ -1021,13 +1307,7 @@ export class PostsClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
+                    'BearerToken': [],
                     
                 }
                 
@@ -1038,7 +1318,7 @@ export class PostsClient {
             
         };
 
-        return this.client.request<GetAnalyticsResponse>(
+        return this.client.request<GetCountsAllResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1047,162 +1327,60 @@ export class PostsClient {
 
 
   /**
-   * Delete Post Draft
-   * Deletes one of the authenticated user's Post drafts by its ID. The whole draft is deleted, including any part Get Post Drafts does not list, and cannot be restored. An ID that is not one of the user's drafts also returns deleted: true.
+   * Get Post by ID
+   * Retrieves details of a specific Post by its ID.
 
 
-   * @param id The ID of the draft to delete.
+   * @param id id
 
 
 
 
-   * @returns {Promise<DeletePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    deletePostDraft(
+    getById(
         
         
-        id: string,
+        id: Schemas.PostId,
         
         
         
         
         
-        options: { requestOptions: { raw: true } }
+        options: GetByIdOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    deletePostDraft(
+    getById(
         
         
-        id: string,
+        id: Schemas.PostId,
         
         
         
         
         
-    ): Promise<DeletePostDraftResponse>;
+        options?: GetByIdOptions
+        
+    ): Promise<GetByIdResponse>;
     // Implementation
-    async deletePostDraft(
+    async getById(
         
         
         
-        id: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<DeletePostDraftResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/posts/drafts/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.write', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeletePostDraftResponse>(
-            'DELETE',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Posts by IDs
-   * Retrieves details of multiple Posts by their IDs.
-
-
-
-   * @param ids ids
-
-
-
-   * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getByIds(
-        
-        
-        
-        ids: Array<Schemas.PostId>,
-        
-        
-        
-        
-        options: GetByIdsOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getByIds(
-        
-        
-        
-        ids: Array<Schemas.PostId>,
-        
-        
-        
-        
-        options?: GetByIdsOptions
-        
-    ): Promise<GetByIdsResponse>;
-    // Implementation
-    async getByIds(
-        
-        
-        
-        
-        
-        ids: Array<Schemas.PostId>,
+        id: Schemas.PostId,
         
         
         
         
         
         
-        options: GetByIdsOptions = {}
         
-    ): Promise<GetByIdsResponse | Response> {
+        
+        options: GetByIdOptions = {}
+        
+    ): Promise<GetByIdResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
@@ -1267,24 +1445,15 @@ export class PostsClient {
         
 
         // Build the path with path parameters
-        let path = '/2/tweets';
+        let path = '/2/tweets/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
         const params = new URLSearchParams();
-        
-        
-        
-        
-        if (ids !== undefined && ids.length > 0) {
-            
-            
-            params.append('ids', ids.join(','));
-            
-            
-        }
-        
-        
         
         
         
@@ -1374,7 +1543,7 @@ export class PostsClient {
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read'],
                     
                 },
                 
@@ -1397,7 +1566,7 @@ export class PostsClient {
             
         };
 
-        return this.client.request<GetByIdsResponse>(
+        return this.client.request<GetByIdResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1406,77 +1575,67 @@ export class PostsClient {
 
 
   /**
-   * Create or Edit Post
-   * Creates a new Post for the authenticated user, or edits an existing Post when edit_options are provided. Media in media.media_ids is attached in the order given; get the ids by uploading each image with Upload Media, or a video with Initialize Media Upload. Supports paid partnership disclosure via the paid_partnership field. To share a clip of another Post's video, set clip to that Post's id and a range of 5 to 60 seconds.
+   * Delete Post
+   * Deletes a specific Post by its ID, if owned by the authenticated user.
+
+
+   * @param id id
 
 
 
-   * @param body Request body
 
-   * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    create(
+    delete(
+        
+        
+        id: Schemas.PostId,
         
         
         
-        body: CreateRequest,
         
         
-        options: CreateOptions & { requestOptions: { raw: true } }
+        options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    create(
+    delete(
+        
+        
+        id: Schemas.PostId,
         
         
         
-        body: CreateRequest,
         
         
-        options?: CreateOptions
-        
-    ): Promise<CreateResponse>;
+    ): Promise<DeleteResponse>;
     // Implementation
-    async create(
+    async delete(
+        
+        
+        
+        id: Schemas.PostId,
         
         
         
         
         
         
-        body: CreateRequest,
         
         
-        
-        options: CreateOptions = {}
-        
-    ): Promise<CreateResponse | Response> {
+    ): Promise<DeleteResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            idempotencyKey = undefined,
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
+        const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/tweets';
+        let path = '/2/tweets/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
@@ -1485,8 +1644,6 @@ export class PostsClient {
 
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
             
             
             // Pass security requirements for smart auth selection
@@ -1507,12 +1664,12 @@ export class PostsClient {
             ],
             
             
-            ...requestOptions
+            // No optional parameters, using empty request options
             
         };
 
-        return this.client.request<CreateResponse>(
-            'POST',
+        return this.client.request<DeleteResponse>(
+            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -2120,7 +2277,7 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'like.read'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read', 'like.read'],
                     
                 },
                 
@@ -2146,98 +2303,64 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
 
 
   /**
-   * Search Recent Posts
-   * Retrieves Posts from the last 7 days matching a search query.
-
-At most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.
+   * Get Posts by IDs
+   * Retrieves details of multiple Posts by their IDs.
 
 
 
-   * @param query query
+   * @param ids ids
 
 
 
-   * @returns {Promise<SearchRecentResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    searchRecent(
+    getByIds(
         
         
         
-        query: string,
+        ids: Array<Schemas.PostId>,
         
         
         
         
-        options: SearchRecentOptions & { requestOptions: { raw: true } }
+        options: GetByIdsOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    searchRecent(
+    getByIds(
         
         
         
-        query: string,
+        ids: Array<Schemas.PostId>,
         
         
         
         
-        options?: SearchRecentOptions
+        options?: GetByIdsOptions
         
-    ): Promise<SearchRecentResponse>;
+    ): Promise<GetByIdsResponse>;
     // Implementation
-    async searchRecent(
+    async getByIds(
         
         
         
         
         
-        query: string,
+        ids: Array<Schemas.PostId>,
         
         
         
         
         
         
-        options: SearchRecentOptions = {}
+        options: GetByIdsOptions = {}
         
-    ): Promise<SearchRecentResponse | Response> {
+    ): Promise<GetByIdsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'next_token': 'nextToken',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'start_time': 'startTime',
-            
-            
-            
-            'end_time': 'endTime',
-            
-            
-            
-            'since_id': 'sinceId',
-            
-            
-            
-            'until_id': 'untilId',
-            
-            
-            
-            'sort_order': 'sortOrder',
-            
             
             
             'post.fields': 'postFields',
@@ -2269,38 +2392,6 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
         const {
             
             
-            maxResults = undefined,
-            
-            
-            
-            nextToken = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            startTime = undefined,
-            
-            
-            
-            endTime = undefined,
-            
-            
-            
-            sinceId = undefined,
-            
-            
-            
-            untilId = undefined,
-            
-            
-            
-            sortOrder = undefined,
-            
-            
-            
             postFields = [],
             
             
@@ -2330,7 +2421,7 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
         
 
         // Build the path with path parameters
-        let path = '/2/tweets/search/recent';
+        let path = '/2/tweets';
         
 
         // Build query parameters
@@ -2339,97 +2430,11 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
         
         
         
-        if (query !== undefined) {
+        if (ids !== undefined && ids.length > 0) {
             
-            params.append('query', String(query));
             
-        }
-        
-        
-        
-        
-        
-        
-        if (maxResults !== undefined) {
+            params.append('ids', ids.join(','));
             
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (nextToken !== undefined) {
-            
-            params.append('next_token', String(nextToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (startTime !== undefined) {
-            
-            params.append('start_time', String(startTime));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (endTime !== undefined) {
-            
-            params.append('end_time', String(endTime));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (sinceId !== undefined) {
-            
-            params.append('since_id', String(sinceId));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (untilId !== undefined) {
-            
-            params.append('until_id', String(untilId));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (sortOrder !== undefined) {
-            
-            params.append('sort_order', String(sortOrder));
             
         }
         
@@ -2546,7 +2551,7 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
             
         };
 
-        return this.client.request<SearchRecentResponse>(
+        return this.client.request<GetByIdsResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -2555,55 +2560,57 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
 
 
   /**
-   * Get Post Drafts
-   * Returns the authenticated user's Post drafts, newest first, in the fields of the Create or Edit Post body. thread holds the Posts after the first. A draft with unsupported_content is not listed in full: do not publish it from this list or delete it unless the user asks. Needs the tweet.write scope.
+   * Create or Edit Post
+   * Creates a new Post for the authenticated user, or edits an existing Post when edit_options are provided. Media in media.media_ids is attached in the order given; get the ids by uploading each image with Upload Media, or a video with Initialize Media Upload. Supports paid partnership disclosure via the paid_partnership field. To share a clip of another Post's video, set clip to that Post's id and a range of 5 to 60 seconds.
 
 
 
-   * @returns {Promise<GetPostDraftsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @param body Request body
+
+   * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getPostDrafts(
+    create(
         
         
         
+        body: CreateRequest,
         
-        options: GetPostDraftsOptions & { requestOptions: { raw: true } }
+        
+        options: CreateOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getPostDrafts(
+    create(
         
         
         
+        body: CreateRequest,
         
-        options?: GetPostDraftsOptions
         
-    ): Promise<GetPostDraftsResponse>;
+        options?: CreateOptions
+        
+    ): Promise<CreateResponse>;
     // Implementation
-    async getPostDrafts(
+    async create(
         
         
         
         
         
         
+        body: CreateRequest,
         
         
-        options: GetPostDraftsOptions = {}
         
-    ): Promise<GetPostDraftsResponse | Response> {
+        options: CreateOptions = {}
+        
+    ): Promise<CreateResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
             
             
         };
@@ -2614,11 +2621,7 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
         const {
             
             
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
+            idempotencyKey = undefined,
             
             
             
@@ -2627,119 +2630,7 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
         
 
         // Build the path with path parameters
-        let path = '/2/posts/drafts';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['tweet.write', 'users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            ...requestOptions
-            
-        };
-
-        return this.client.request<GetPostDraftsResponse>(
-            'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create Post Draft
-   * Saves a Post draft to the authenticated user's X account without publishing it. Takes the body of Create or Edit Post, of which a draft stores text, media with tagged users, a reply and the AI and paid partnership disclosures. Any other field that is set is a 400 that names it.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreatePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createPostDraft(
-        
-        
-        
-        body: CreatePostDraftRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createPostDraft(
-        
-        
-        
-        body: CreatePostDraftRequest,
-        
-        
-    ): Promise<CreatePostDraftResponse>;
-    // Implementation
-    async createPostDraft(
-        
-        
-        
-        
-        
-        
-        body: CreatePostDraftRequest,
-        
-        
-        
-    ): Promise<CreatePostDraftResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/posts/drafts';
+        let path = '/2/tweets';
         
 
         // Build query parameters
@@ -2757,236 +2648,13 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
                 
                 {
                     
-                    'OAuth2UserToken': ['tweet.read', 'tweet.write', 'users.read'],
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'tweet.write'],
                     
                 },
                 
                 {
                     
                     'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreatePostDraftResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Reposted By
-   * Retrieves a list of Users who reposted a specific Post by its ID.
-
-
-   * @param id id
-
-
-
-
-   * @returns {Promise<GetRepostedByResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    getRepostedBy(
-        
-        
-        id: Schemas.PostId,
-        
-        
-        
-        
-        
-        options: GetRepostedByOptions & { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    getRepostedBy(
-        
-        
-        id: Schemas.PostId,
-        
-        
-        
-        
-        
-        options?: GetRepostedByOptions
-        
-    ): Promise<GetRepostedByResponse>;
-    // Implementation
-    async getRepostedBy(
-        
-        
-        
-        id: Schemas.PostId,
-        
-        
-        
-        
-        
-        
-        
-        
-        options: GetRepostedByOptions = {}
-        
-    ): Promise<GetRepostedByResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        
-        const paramMappings: Record<string, string> = {
-            
-            
-            'max_results': 'maxResults',
-            
-            
-            
-            'pagination_token': 'paginationToken',
-            
-            
-            
-            'user.fields': 'userFields',
-            
-            
-            
-            
-            
-            'post.fields': 'postFields',
-            
-            
-        };
-        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
-        
-        
-        // Destructure options (exclude path parameters, they're already function params)
-        const {
-            
-            
-            maxResults = undefined,
-            
-            
-            
-            paginationToken = undefined,
-            
-            
-            
-            userFields = [],
-            
-            
-            
-            expansions = [],
-            
-            
-            
-            postFields = [],
-            
-            
-            
-            requestOptions: requestOptions = {}
-        } = normalizedOptions;
-        
-
-        // Build the path with path parameters
-        let path = '/2/tweets/{id}/retweeted_by';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-        
-        
-        
-        if (maxResults !== undefined) {
-            
-            params.append('max_results', String(maxResults));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (userFields !== undefined && userFields.length > 0) {
-            
-            
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (expansions !== undefined && expansions.length > 0) {
-            
-            
-            params.append('expansions', expansions.join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (postFields !== undefined && postFields.length > 0) {
-            
-            
-            params.append('post.fields', normalizeFields(postFields).join(','));
-            
-            
-        }
-        
-        
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'BearerToken': [],
                     
                 }
                 
@@ -2997,8 +2665,8 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
             
         };
 
-        return this.client.request<GetRepostedByResponse>(
-            'GET',
+        return this.client.request<CreateResponse>(
+            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -3597,10 +3265,224 @@ At most one of `start_time`, `since_id` may be provided. At most one of `end_tim
 
 
   /**
-   * Get Count of All Posts
-   * Retrieves the count of Posts matching a search query from the full archive.
+   * Hide Reply
+   * Hides or unhides a reply to a conversation owned by the authenticated user.
 
-At most one of `pagination_token`, `next_token` may be provided.
+
+   * @param tweetId tweet_id
+
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<HideReplyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    hideReply(
+        
+        
+        tweetId: Schemas.PostId,
+        
+        
+        
+        
+        body: HideReplyRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    hideReply(
+        
+        
+        tweetId: Schemas.PostId,
+        
+        
+        
+        
+        body: HideReplyRequest,
+        
+        
+    ): Promise<HideReplyResponse>;
+    // Implementation
+    async hideReply(
+        
+        
+        
+        tweetId: Schemas.PostId,
+        
+        
+        
+        
+        
+        
+        body: HideReplyRequest,
+        
+        
+        
+    ): Promise<HideReplyResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/tweets/{tweet_id}/hidden';
+        
+        
+        path = path.replace('{tweet_id}', encodeURIComponent(String(tweetId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['tweet.read', 'tweet.moderate.write', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<HideReplyResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete Post Draft
+   * Deletes one of the authenticated user's Post drafts by its ID. The whole draft is deleted, including any part Get Post Drafts does not list, and cannot be restored. An ID that is not one of the user's drafts also returns deleted: true.
+
+
+   * @param id The ID of the draft to delete.
+
+
+
+
+   * @returns {Promise<DeletePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deletePostDraft(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deletePostDraft(
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+    ): Promise<DeletePostDraftResponse>;
+    // Implementation
+    async deletePostDraft(
+        
+        
+        
+        id: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<DeletePostDraftResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/posts/drafts/{id}';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['users.read', 'tweet.read', 'tweet.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeletePostDraftResponse>(
+            'DELETE',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Search Recent Posts
+   * Retrieves Posts from the last 7 days matching a search query.
+
+At most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.
 
 
 
@@ -3608,10 +3490,10 @@ At most one of `pagination_token`, `next_token` may be provided.
 
 
 
-   * @returns {Promise<GetCountsAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<SearchRecentResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getCountsAll(
+    searchRecent(
         
         
         
@@ -3620,11 +3502,11 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        options: GetCountsAllOptions & { requestOptions: { raw: true } }
+        options: SearchRecentOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getCountsAll(
+    searchRecent(
         
         
         
@@ -3633,11 +3515,11 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        options?: GetCountsAllOptions
+        options?: SearchRecentOptions
         
-    ): Promise<GetCountsAllResponse>;
+    ): Promise<SearchRecentResponse>;
     // Implementation
-    async getCountsAll(
+    async searchRecent(
         
         
         
@@ -3650,13 +3532,25 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        options: GetCountsAllOptions = {}
+        options: SearchRecentOptions = {}
         
-    ): Promise<GetCountsAllResponse | Response> {
+    ): Promise<SearchRecentResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
+            
+            
+            'max_results': 'maxResults',
+            
+            
+            
+            'next_token': 'nextToken',
+            
+            
+            
+            'pagination_token': 'paginationToken',
+            
             
             
             'start_time': 'startTime',
@@ -3675,17 +3569,29 @@ At most one of `pagination_token`, `next_token` may be provided.
             
             
             
-            'next_token': 'nextToken',
+            'sort_order': 'sortOrder',
             
             
             
-            'pagination_token': 'paginationToken',
+            'post.fields': 'postFields',
             
             
             
             
             
-            'search_count.fields': 'searchCountFields',
+            'user.fields': 'userFields',
+            
+            
+            
+            'media.fields': 'mediaFields',
+            
+            
+            
+            'poll.fields': 'pollFields',
+            
+            
+            
+            'place.fields': 'placeFields',
             
             
         };
@@ -3694,6 +3600,18 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         // Destructure options (exclude path parameters, they're already function params)
         const {
+            
+            
+            maxResults = undefined,
+            
+            
+            
+            nextToken = undefined,
+            
+            
+            
+            paginationToken = undefined,
+            
             
             
             startTime = undefined,
@@ -3712,19 +3630,31 @@ At most one of `pagination_token`, `next_token` may be provided.
             
             
             
-            nextToken = undefined,
+            sortOrder = undefined,
             
             
             
-            paginationToken = undefined,
+            postFields = [],
             
             
             
-            granularity = undefined,
+            expansions = [],
             
             
             
-            searchCountFields = undefined,
+            userFields = [],
+            
+            
+            
+            mediaFields = [],
+            
+            
+            
+            pollFields = [],
+            
+            
+            
+            placeFields = [],
             
             
             
@@ -3733,7 +3663,7 @@ At most one of `pagination_token`, `next_token` may be provided.
         
 
         // Build the path with path parameters
-        let path = '/2/tweets/counts/all';
+        let path = '/2/tweets/search/recent';
         
 
         // Build query parameters
@@ -3745,6 +3675,39 @@ At most one of `pagination_token`, `next_token` may be provided.
         if (query !== undefined) {
             
             params.append('query', String(query));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (nextToken !== undefined) {
+            
+            params.append('next_token', String(nextToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
             
         }
         
@@ -3797,20 +3760,9 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        if (nextToken !== undefined) {
+        if (sortOrder !== undefined) {
             
-            params.append('next_token', String(nextToken));
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (paginationToken !== undefined) {
-            
-            params.append('pagination_token', String(paginationToken));
+            params.append('sort_order', String(sortOrder));
             
         }
         
@@ -3819,9 +3771,11 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        if (granularity !== undefined) {
+        if (postFields !== undefined && postFields.length > 0) {
             
-            params.append('granularity', String(granularity));
+            
+            params.append('post.fields', normalizeFields(postFields).join(','));
+            
             
         }
         
@@ -3830,9 +3784,63 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        if (searchCountFields !== undefined) {
+        if (expansions !== undefined && expansions.length > 0) {
             
-            params.append('search_count.fields', String(searchCountFields));
+            
+            params.append('expansions', expansions.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
+            
+            
+            params.append('user.fields', normalizeFields(userFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (mediaFields !== undefined && mediaFields.length > 0) {
+            
+            
+            params.append('media.fields', normalizeFields(mediaFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (pollFields !== undefined && pollFields.length > 0) {
+            
+            
+            params.append('poll.fields', normalizeFields(pollFields).join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (placeFields !== undefined && placeFields.length > 0) {
+            
+            
+            params.append('place.fields', normalizeFields(placeFields).join(','));
+            
             
         }
         
@@ -3848,6 +3856,18 @@ At most one of `pagination_token`, `next_token` may be provided.
                 
                 {
                     
+                    'OAuth2UserToken': ['tweet.read', 'users.read'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                },
+                
+                {
+                    
                     'BearerToken': [],
                     
                 }
@@ -3859,7 +3879,7 @@ At most one of `pagination_token`, `next_token` may be provided.
             
         };
 
-        return this.client.request<GetCountsAllResponse>(
+        return this.client.request<SearchRecentResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -4145,120 +4165,8 @@ At most one of `pagination_token`, `next_token` may be provided.
 
 
   /**
-   * Hide Reply
-   * Hides or unhides a reply to a conversation owned by the authenticated user.
-
-
-   * @param tweetId tweet_id
-
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<HideReplyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    hideReply(
-        
-        
-        tweetId: Schemas.PostId,
-        
-        
-        
-        
-        body: HideReplyRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    hideReply(
-        
-        
-        tweetId: Schemas.PostId,
-        
-        
-        
-        
-        body: HideReplyRequest,
-        
-        
-    ): Promise<HideReplyResponse>;
-    // Implementation
-    async hideReply(
-        
-        
-        
-        tweetId: Schemas.PostId,
-        
-        
-        
-        
-        
-        
-        body: HideReplyRequest,
-        
-        
-        
-    ): Promise<HideReplyResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/tweets/{tweet_id}/hidden';
-        
-        
-        path = path.replace('{tweet_id}', encodeURIComponent(String(tweetId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'tweet.moderate.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<HideReplyResponse>(
-            'PUT',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Get Post by ID
-   * Retrieves details of a specific Post by its ID.
+   * Get Reposted By
+   * Retrieves a list of Users who reposted a specific Post by its ID.
 
 
    * @param id id
@@ -4266,10 +4174,10 @@ At most one of `pagination_token`, `next_token` may be provided.
 
 
 
-   * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<GetRepostedByResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    getById(
+    getRepostedBy(
         
         
         id: Schemas.PostId,
@@ -4278,11 +4186,11 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        options: GetByIdOptions & { requestOptions: { raw: true } }
+        options: GetRepostedByOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    getById(
+    getRepostedBy(
         
         
         id: Schemas.PostId,
@@ -4291,11 +4199,11 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        options?: GetByIdOptions
+        options?: GetRepostedByOptions
         
-    ): Promise<GetByIdResponse>;
+    ): Promise<GetRepostedByResponse>;
     // Implementation
-    async getById(
+    async getRepostedBy(
         
         
         
@@ -4308,18 +4216,20 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        options: GetByIdOptions = {}
+        options: GetRepostedByOptions = {}
         
-    ): Promise<GetByIdResponse | Response> {
+    ): Promise<GetRepostedByResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         
         const paramMappings: Record<string, string> = {
             
             
-            'post.fields': 'postFields',
+            'max_results': 'maxResults',
             
             
+            
+            'pagination_token': 'paginationToken',
             
             
             
@@ -4327,15 +4237,9 @@ At most one of `pagination_token`, `next_token` may be provided.
             
             
             
-            'media.fields': 'mediaFields',
             
             
-            
-            'poll.fields': 'pollFields',
-            
-            
-            
-            'place.fields': 'placeFields',
+            'post.fields': 'postFields',
             
             
         };
@@ -4346,11 +4250,11 @@ At most one of `pagination_token`, `next_token` may be provided.
         const {
             
             
-            postFields = [],
+            maxResults = undefined,
             
             
             
-            expansions = [],
+            paginationToken = undefined,
             
             
             
@@ -4358,15 +4262,11 @@ At most one of `pagination_token`, `next_token` may be provided.
             
             
             
-            mediaFields = [],
+            expansions = [],
             
             
             
-            pollFields = [],
-            
-            
-            
-            placeFields = [],
+            postFields = [],
             
             
             
@@ -4375,7 +4275,7 @@ At most one of `pagination_token`, `next_token` may be provided.
         
 
         // Build the path with path parameters
-        let path = '/2/tweets/{id}';
+        let path = '/2/tweets/{id}/retweeted_by';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -4388,10 +4288,32 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        if (postFields !== undefined && postFields.length > 0) {
+        if (maxResults !== undefined) {
+            
+            params.append('max_results', String(maxResults));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (paginationToken !== undefined) {
+            
+            params.append('pagination_token', String(paginationToken));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (userFields !== undefined && userFields.length > 0) {
             
             
-            params.append('post.fields', normalizeFields(postFields).join(','));
+            params.append('user.fields', normalizeFields(userFields).join(','));
             
             
         }
@@ -4414,49 +4336,10 @@ At most one of `pagination_token`, `next_token` may be provided.
         
         
         
-        if (userFields !== undefined && userFields.length > 0) {
+        if (postFields !== undefined && postFields.length > 0) {
             
             
-            params.append('user.fields', normalizeFields(userFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (mediaFields !== undefined && mediaFields.length > 0) {
-            
-            
-            params.append('media.fields', normalizeFields(mediaFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (pollFields !== undefined && pollFields.length > 0) {
-            
-            
-            params.append('poll.fields', normalizeFields(pollFields).join(','));
-            
-            
-        }
-        
-        
-        
-        
-        
-        
-        if (placeFields !== undefined && placeFields.length > 0) {
-            
-            
-            params.append('place.fields', normalizeFields(placeFields).join(','));
+            params.append('post.fields', normalizeFields(postFields).join(','));
             
             
         }
@@ -4496,7 +4379,7 @@ At most one of `pagination_token`, `next_token` may be provided.
             
         };
 
-        return this.client.request<GetByIdResponse>(
+        return this.client.request<GetRepostedByResponse>(
             'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -4505,71 +4388,188 @@ At most one of `pagination_token`, `next_token` may be provided.
 
 
   /**
-   * Delete Post
-   * Deletes a specific Post by its ID, if owned by the authenticated user.
-
-
-   * @param id id
+   * Get Post Analytics
+   * Retrieves analytics data for specified Posts within a defined time range.
 
 
 
+   * @param ids ids
 
-   * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+
+
+   * @param startTime start_time
+
+
+
+   * @param endTime end_time
+
+
+
+   * @returns {Promise<GetAnalyticsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    delete(
-        
-        
-        id: Schemas.PostId,
+    getAnalytics(
         
         
         
+        ids: Array<Schemas.AnalyticsId>,
         
         
-        options: { requestOptions: { raw: true } }
+        
+        startTime: string,
+        
+        
+        
+        endTime: string,
+        
+        
+        
+        
+        options: GetAnalyticsOptions & { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    delete(
-        
-        
-        id: Schemas.PostId,
+    getAnalytics(
         
         
         
+        ids: Array<Schemas.AnalyticsId>,
         
         
-    ): Promise<DeleteResponse>;
+        
+        startTime: string,
+        
+        
+        
+        endTime: string,
+        
+        
+        
+        
+        options?: GetAnalyticsOptions
+        
+    ): Promise<GetAnalyticsResponse>;
     // Implementation
-    async delete(
-        
-        
-        
-        id: Schemas.PostId,
+    async getAnalytics(
         
         
         
         
         
+        ids: Array<Schemas.AnalyticsId>,
         
         
         
-    ): Promise<DeleteResponse | Response> {
+        startTime: string,
+        
+        
+        
+        endTime: string,
+        
+        
+        
+        
+        
+        
+        options: GetAnalyticsOptions = {}
+        
+    ): Promise<GetAnalyticsResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
-        const requestOptions = {};
+        
+        const paramMappings: Record<string, string> = {
+            
+            
+            
+            
+            'analytics.fields': 'analyticsFields',
+            
+            
+        };
+        const normalizedOptions = this._normalizeOptions(options || {}, paramMappings);
+        
+        
+        // Destructure options (exclude path parameters, they're already function params)
+        const {
+            
+            
+            granularity = undefined,
+            
+            
+            
+            analyticsFields = [],
+            
+            
+            
+            requestOptions: requestOptions = {}
+        } = normalizedOptions;
         
 
         // Build the path with path parameters
-        let path = '/2/tweets/{id}';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/tweets/analytics';
         
 
         // Build query parameters
         const params = new URLSearchParams();
+        
+        
+        
+        
+        if (ids !== undefined && ids.length > 0) {
+            
+            
+            params.append('ids', ids.join(','));
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (startTime !== undefined) {
+            
+            params.append('start_time', String(startTime));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (endTime !== undefined) {
+            
+            params.append('end_time', String(endTime));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (granularity !== undefined) {
+            
+            params.append('granularity', String(granularity));
+            
+        }
+        
+        
+        
+        
+        
+        
+        if (analyticsFields !== undefined && analyticsFields.length > 0) {
+            
+            
+            params.append('analytics.fields', normalizeFields(analyticsFields).join(','));
+            
+            
+        }
+        
+        
         
 
         // Prepare request options
@@ -4581,7 +4581,7 @@ At most one of `pagination_token`, `next_token` may be provided.
                 
                 {
                     
-                    'OAuth2UserToken': ['users.read', 'tweet.read', 'tweet.write'],
+                    'OAuth2UserToken': ['tweet.read', 'users.read'],
                     
                 },
                 
@@ -4594,12 +4594,12 @@ At most one of `pagination_token`, `next_token` may be provided.
             ],
             
             
-            // No optional parameters, using empty request options
+            ...requestOptions
             
         };
 
-        return this.client.request<DeleteResponse>(
-            'DELETE',
+        return this.client.request<GetAnalyticsResponse>(
+            'GET',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );

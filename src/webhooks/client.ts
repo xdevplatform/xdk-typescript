@@ -11,26 +11,25 @@
 import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSnake } from '../client.js';
 import type * as Schemas from '../schemas.js';
 import {
-CreateWebhookReplayJobRequest,
 
-CreateWebhookReplayJobResponse,
+ValidateResponse,
+
+DeleteResponse,
 
 GetStreamLinksResponse,
-
-CreateStreamLinkResponse,
-
-DeleteStreamLinkResponse,
 
 GetResponse,
 CreateRequest,
 
 CreateResponse,
+CreateWebhookReplayJobRequest,
 
-ValidateResponse,
+CreateWebhookReplayJobResponse,
 
-DeleteResponse,
+CreateStreamLinkResponse,
+
+DeleteStreamLinkResponse,
 } from './models.js';
-
 
 
 
@@ -55,6 +54,7 @@ export interface GetOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
+
 
 
 
@@ -110,55 +110,67 @@ export class WebhooksClient {
 
 
   /**
-   * Create Replay Job for Webhook
-   * Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.
+   * Validate Webhook
+   * Triggers a CRC check for a given webhook.
+
+
+   * @param webhookId webhook_id
 
 
 
-   * @param body Request body
 
-   * @returns {Promise<CreateWebhookReplayJobResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<ValidateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    createWebhookReplayJob(
+    validate(
+        
+        
+        webhookId: string,
         
         
         
-        body: CreateWebhookReplayJobRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    createWebhookReplayJob(
+    validate(
+        
+        
+        webhookId: string,
         
         
         
-        body: CreateWebhookReplayJobRequest,
         
         
-    ): Promise<CreateWebhookReplayJobResponse>;
+    ): Promise<ValidateResponse>;
     // Implementation
-    async createWebhookReplayJob(
+    async validate(
+        
+        
+        
+        webhookId: string,
         
         
         
         
         
         
-        body: CreateWebhookReplayJobRequest,
         
         
-        
-    ): Promise<CreateWebhookReplayJobResponse | Response> {
+    ): Promise<ValidateResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/webhooks/replay';
+        let path = '/2/webhooks/{webhook_id}';
+        
+        
+        path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
+        
         
 
         // Build query parameters
@@ -168,11 +180,21 @@ export class WebhooksClient {
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
             
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
             
             // Pass security requirements for smart auth selection
             security: [
+                
+                {
+                    
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                },
                 
                 {
                     
@@ -187,8 +209,116 @@ export class WebhooksClient {
             
         };
 
-        return this.client.request<CreateWebhookReplayJobResponse>(
-            'POST',
+        return this.client.request<ValidateResponse>(
+            'PUT',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete Webhook
+   * Deletes an existing webhook configuration.
+
+
+   * @param webhookId webhook_id
+
+
+
+
+   * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    delete(
+        
+        
+        webhookId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    delete(
+        
+        
+        webhookId: string,
+        
+        
+        
+        
+        
+    ): Promise<DeleteResponse>;
+    // Implementation
+    async delete(
+        
+        
+        
+        webhookId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<DeleteResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/webhooks/{webhook_id}';
+        
+        
+        path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
+                    
+                },
+                
+                {
+                    
+                    'BearerToken': [],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<DeleteResponse>(
+            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -265,198 +395,6 @@ export class WebhooksClient {
 
         return this.client.request<GetStreamLinksResponse>(
             'GET',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create Stream Link
-   * Creates a link to deliver FilteredStream events to the given webhook.
-
-
-   * @param webhookId webhook_id
-
-
-
-
-   * @returns {Promise<CreateStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createStreamLink(
-        
-        
-        webhookId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createStreamLink(
-        
-        
-        webhookId: string,
-        
-        
-        
-        
-        
-    ): Promise<CreateStreamLinkResponse>;
-    // Implementation
-    async createStreamLink(
-        
-        
-        
-        webhookId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<CreateStreamLinkResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/tweets/search/webhooks/{webhook_id}';
-        
-        
-        path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateStreamLinkResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Delete Stream Link
-   * Deletes the link delivering FilteredStream events to the given webhook.
-
-
-   * @param webhookId webhook_id
-
-
-
-
-   * @returns {Promise<DeleteStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    deleteStreamLink(
-        
-        
-        webhookId: string,
-        
-        
-        
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    deleteStreamLink(
-        
-        
-        webhookId: string,
-        
-        
-        
-        
-        
-    ): Promise<DeleteStreamLinkResponse>;
-    // Implementation
-    async deleteStreamLink(
-        
-        
-        
-        webhookId: string,
-        
-        
-        
-        
-        
-        
-        
-        
-    ): Promise<DeleteStreamLinkResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/tweets/search/webhooks/{webhook_id}';
-        
-        
-        path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
-        
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'BearerToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<DeleteStreamLinkResponse>(
-            'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -687,67 +625,55 @@ export class WebhooksClient {
 
 
   /**
-   * Validate Webhook
-   * Triggers a CRC check for a given webhook.
-
-
-   * @param webhookId webhook_id
+   * Create Replay Job for Webhook
+   * Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.
 
 
 
+   * @param body Request body
 
-   * @returns {Promise<ValidateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<CreateWebhookReplayJobResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    validate(
-        
-        
-        webhookId: string,
+    createWebhookReplayJob(
         
         
         
+        body: CreateWebhookReplayJobRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    validate(
-        
-        
-        webhookId: string,
+    createWebhookReplayJob(
         
         
         
+        body: CreateWebhookReplayJobRequest,
         
         
-    ): Promise<ValidateResponse>;
+    ): Promise<CreateWebhookReplayJobResponse>;
     // Implementation
-    async validate(
-        
-        
-        
-        webhookId: string,
+    async createWebhookReplayJob(
         
         
         
         
         
         
+        body: CreateWebhookReplayJobRequest,
         
         
-    ): Promise<ValidateResponse | Response> {
+        
+    ): Promise<CreateWebhookReplayJobResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/webhooks/{webhook_id}';
-        
-        
-        path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
-        
+        let path = '/2/webhooks/replay';
         
 
         // Build query parameters
@@ -757,21 +683,11 @@ export class WebhooksClient {
         // Prepare request options
         const finalRequestOptions: RequestOptions = {
             
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
             
             // Pass security requirements for smart auth selection
             security: [
-                
-                {
-                    
-                    'OAuth2UserToken': [],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                },
                 
                 {
                     
@@ -786,8 +702,8 @@ export class WebhooksClient {
             
         };
 
-        return this.client.request<ValidateResponse>(
-            'PUT',
+        return this.client.request<CreateWebhookReplayJobResponse>(
+            'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
         );
@@ -795,8 +711,8 @@ export class WebhooksClient {
 
 
   /**
-   * Delete Webhook
-   * Deletes an existing webhook configuration.
+   * Create Stream Link
+   * Creates a link to deliver FilteredStream events to the given webhook.
 
 
    * @param webhookId webhook_id
@@ -804,10 +720,10 @@ export class WebhooksClient {
 
 
 
-   * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<CreateStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    delete(
+    createStreamLink(
         
         
         webhookId: string,
@@ -820,7 +736,7 @@ export class WebhooksClient {
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    delete(
+    createStreamLink(
         
         
         webhookId: string,
@@ -829,9 +745,9 @@ export class WebhooksClient {
         
         
         
-    ): Promise<DeleteResponse>;
+    ): Promise<CreateStreamLinkResponse>;
     // Implementation
-    async delete(
+    async createStreamLink(
         
         
         
@@ -844,14 +760,14 @@ export class WebhooksClient {
         
         
         
-    ): Promise<DeleteResponse | Response> {
+    ): Promise<CreateStreamLinkResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/webhooks/{webhook_id}';
+        let path = '/2/tweets/search/webhooks/{webhook_id}';
         
         
         path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
@@ -871,15 +787,99 @@ export class WebhooksClient {
                 
                 {
                     
-                    'OAuth2UserToken': [],
+                    'BearerToken': [],
                     
-                },
+                }
                 
-                {
-                    
-                    'UserToken': [],
-                    
-                },
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<CreateStreamLinkResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Delete Stream Link
+   * Deletes the link delivering FilteredStream events to the given webhook.
+
+
+   * @param webhookId webhook_id
+
+
+
+
+   * @returns {Promise<DeleteStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    deleteStreamLink(
+        
+        
+        webhookId: string,
+        
+        
+        
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    deleteStreamLink(
+        
+        
+        webhookId: string,
+        
+        
+        
+        
+        
+    ): Promise<DeleteStreamLinkResponse>;
+    // Implementation
+    async deleteStreamLink(
+        
+        
+        
+        webhookId: string,
+        
+        
+        
+        
+        
+        
+        
+        
+    ): Promise<DeleteStreamLinkResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/tweets/search/webhooks/{webhook_id}';
+        
+        
+        path = path.replace('{webhook_id}', encodeURIComponent(String(webhookId)));
+        
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
                 
                 {
                     
@@ -894,7 +894,7 @@ export class WebhooksClient {
             
         };
 
-        return this.client.request<DeleteResponse>(
+        return this.client.request<DeleteStreamLinkResponse>(
             'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

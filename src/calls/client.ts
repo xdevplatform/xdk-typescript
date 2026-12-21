@@ -16,9 +16,9 @@ ListScheduledResponse,
 ScheduleCallRequest,
 
 ScheduleCallResponse,
-LinkCallCalendarRequest,
+RespondToScheduledCallRequest,
 
-LinkCallCalendarResponse,
+RespondToScheduledCallResponse,
 
 GetCallResponse,
 
@@ -28,18 +28,18 @@ UpdateScheduledCallRequest,
 UpdateScheduledCallResponse,
 
 CancelScheduledCallResponse,
-JoinCallRequest,
-
-JoinCallResponse,
-LeaveCallRequest,
-
-LeaveCallResponse,
-RespondToScheduledCallRequest,
-
-RespondToScheduledCallResponse,
 CreateCallRequest,
 
 CreateCallResponse,
+LeaveCallRequest,
+
+LeaveCallResponse,
+LinkCallCalendarRequest,
+
+LinkCallCalendarResponse,
+JoinCallRequest,
+
+JoinCallResponse,
 } from './models.js';
 
 
@@ -593,55 +593,75 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
-   * Link a Call Calendar
-   * Links the Google or Outlook calendar the authenticated user has already connected in Grok to their X Calls calendar, replacing any existing link for that provider. If linking fails with a 409 Conflict because no Grok account is linked or the Google or Outlook calendar connector is not connected (or needs reconnecting) in Grok, prompt the user to connect that calendar connector in Grok first and then retry.
+   * Respond to a Scheduled Call
+   * Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
+
+
+   * @param id id
+
 
 
 
    * @param body Request body
 
-   * @returns {Promise<LinkCallCalendarResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<RespondToScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    linkCallCalendar(
+    respondToScheduledCall(
+        
+        
+        id: string,
         
         
         
-        body: LinkCallCalendarRequest,
+        
+        body: RespondToScheduledCallRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    linkCallCalendar(
+    respondToScheduledCall(
+        
+        
+        id: string,
         
         
         
-        body: LinkCallCalendarRequest,
+        
+        body: RespondToScheduledCallRequest,
         
         
-    ): Promise<LinkCallCalendarResponse>;
+    ): Promise<RespondToScheduledCallResponse>;
     // Implementation
-    async linkCallCalendar(
+    async respondToScheduledCall(
+        
+        
+        
+        id: string,
         
         
         
         
         
         
-        body: LinkCallCalendarRequest,
+        body: RespondToScheduledCallRequest,
         
         
         
-    ): Promise<LinkCallCalendarResponse | Response> {
+    ): Promise<RespondToScheduledCallResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/calls/calendar/link';
+        let path = '/2/calls/scheduled/{id}/rsvp';
+        
+        
+        path = path.replace('{id}', encodeURIComponent(String(id)));
+        
         
 
         // Build query parameters
@@ -659,7 +679,13 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['calls.calendar.write'],
+                    'OAuth2UserToken': ['calls.write'],
+                    
+                },
+                
+                {
+                    
+                    'UserToken': [],
                     
                 }
                 
@@ -670,7 +696,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
             
         };
 
-        return this.client.request<LinkCallCalendarResponse>(
+        return this.client.request<RespondToScheduledCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1343,75 +1369,55 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
-   * Join a Call
-   * Starts a media session that takes part in the call as the authenticated user, or as a guest when called with an OAuth 2.0 Application-Only token on an open call. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the participant enters the call when the WebSocket connects. On a closed or trusted call a user session asks the host first (admission: requires_approval).
-
-
-   * @param id id
-
+   * Create a Call
+   * Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
 
 
 
    * @param body Request body
 
-   * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<CreateCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    joinCall(
-        
-        
-        id: string,
+    createCall(
         
         
         
-        
-        body: JoinCallRequest,
+        body: CreateCallRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    joinCall(
-        
-        
-        id: string,
+    createCall(
         
         
         
+        body: CreateCallRequest,
         
-        body: JoinCallRequest,
         
-        
-    ): Promise<JoinCallResponse>;
+    ): Promise<CreateCallResponse>;
     // Implementation
-    async joinCall(
-        
-        
-        
-        id: string,
+    async createCall(
         
         
         
         
         
         
-        body: JoinCallRequest,
+        body: CreateCallRequest,
         
         
         
-    ): Promise<JoinCallResponse | Response> {
+    ): Promise<CreateCallResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/calls/{id}/join';
-        
-        
-        path = path.replace('{id}', encodeURIComponent(String(id)));
-        
+        let path = '/2/calls';
         
 
         // Build query parameters
@@ -1429,13 +1435,13 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['calls.join'],
+                    'OAuth2UserToken': ['calls.write'],
                     
                 },
                 
                 {
                     
-                    'BearerToken': [],
+                    'UserToken': [],
                     
                 }
                 
@@ -1446,7 +1452,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
             
         };
 
-        return this.client.request<JoinCallResponse>(
+        return this.client.request<CreateCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -1567,8 +1573,94 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
 
   /**
-   * Respond to a Scheduled Call
-   * Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
+   * Link a Call Calendar
+   * Links the Google or Outlook calendar the authenticated user has already connected in Grok to their X Calls calendar, replacing any existing link for that provider. If linking fails with a 409 Conflict because no Grok account is linked or the Google or Outlook calendar connector is not connected (or needs reconnecting) in Grok, prompt the user to connect that calendar connector in Grok first and then retry.
+
+
+
+   * @param body Request body
+
+   * @returns {Promise<LinkCallCalendarResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   */
+    // Overload 1: raw: true returns Response
+    linkCallCalendar(
+        
+        
+        
+        body: LinkCallCalendarRequest,
+        
+        
+        options: { requestOptions: { raw: true } }
+        
+    ): Promise<Response>;
+    // Overload 2: Default behavior returns parsed response
+    linkCallCalendar(
+        
+        
+        
+        body: LinkCallCalendarRequest,
+        
+        
+    ): Promise<LinkCallCalendarResponse>;
+    // Implementation
+    async linkCallCalendar(
+        
+        
+        
+        
+        
+        
+        body: LinkCallCalendarRequest,
+        
+        
+        
+    ): Promise<LinkCallCalendarResponse | Response> {
+        // Normalize options to handle both camelCase and original API parameter names
+        
+        const requestOptions = {};
+        
+
+        // Build the path with path parameters
+        let path = '/2/calls/calendar/link';
+        
+
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+
+        // Prepare request options
+        const finalRequestOptions: RequestOptions = {
+            
+            body: JSON.stringify(transformKeysToSnake(body || {})),
+            
+            
+            // Pass security requirements for smart auth selection
+            security: [
+                
+                {
+                    
+                    'OAuth2UserToken': ['calls.calendar.write'],
+                    
+                }
+                
+            ],
+            
+            
+            // No optional parameters, using empty request options
+            
+        };
+
+        return this.client.request<LinkCallCalendarResponse>(
+            'POST',
+            path + (params.toString() ? `?${params.toString()}` : ''),
+            finalRequestOptions
+        );
+    }
+
+
+  /**
+   * Join a Call
+   * Starts a media session that takes part in the call as the authenticated user, or as a guest when called with an OAuth 2.0 Application-Only token on an open call. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the participant enters the call when the WebSocket connects. On a closed or trusted call a user session asks the host first (admission: requires_approval).
 
 
    * @param id id
@@ -1578,10 +1670,10 @@ When both are provided, `start_time` must be earlier than `end_time`.
 
    * @param body Request body
 
-   * @returns {Promise<RespondToScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    respondToScheduledCall(
+    joinCall(
         
         
         id: string,
@@ -1589,14 +1681,14 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: RespondToScheduledCallRequest,
+        body: JoinCallRequest,
         
         
         options: { requestOptions: { raw: true } }
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    respondToScheduledCall(
+    joinCall(
         
         
         id: string,
@@ -1604,12 +1696,12 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: RespondToScheduledCallRequest,
+        body: JoinCallRequest,
         
         
-    ): Promise<RespondToScheduledCallResponse>;
+    ): Promise<JoinCallResponse>;
     // Implementation
-    async respondToScheduledCall(
+    async joinCall(
         
         
         
@@ -1620,18 +1712,18 @@ When both are provided, `start_time` must be earlier than `end_time`.
         
         
         
-        body: RespondToScheduledCallRequest,
+        body: JoinCallRequest,
         
         
         
-    ): Promise<RespondToScheduledCallResponse | Response> {
+    ): Promise<JoinCallResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/calls/scheduled/{id}/rsvp';
+        let path = '/2/calls/{id}/join';
         
         
         path = path.replace('{id}', encodeURIComponent(String(id)));
@@ -1653,13 +1745,13 @@ When both are provided, `start_time` must be earlier than `end_time`.
                 
                 {
                     
-                    'OAuth2UserToken': ['calls.write'],
+                    'OAuth2UserToken': ['calls.join'],
                     
                 },
                 
                 {
                     
-                    'UserToken': [],
+                    'BearerToken': [],
                     
                 }
                 
@@ -1670,99 +1762,7 @@ When both are provided, `start_time` must be earlier than `end_time`.
             
         };
 
-        return this.client.request<RespondToScheduledCallResponse>(
-            'POST',
-            path + (params.toString() ? `?${params.toString()}` : ''),
-            finalRequestOptions
-        );
-    }
-
-
-  /**
-   * Create a Call
-   * Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
-
-
-
-   * @param body Request body
-
-   * @returns {Promise<CreateCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-   */
-    // Overload 1: raw: true returns Response
-    createCall(
-        
-        
-        
-        body: CreateCallRequest,
-        
-        
-        options: { requestOptions: { raw: true } }
-        
-    ): Promise<Response>;
-    // Overload 2: Default behavior returns parsed response
-    createCall(
-        
-        
-        
-        body: CreateCallRequest,
-        
-        
-    ): Promise<CreateCallResponse>;
-    // Implementation
-    async createCall(
-        
-        
-        
-        
-        
-        
-        body: CreateCallRequest,
-        
-        
-        
-    ): Promise<CreateCallResponse | Response> {
-        // Normalize options to handle both camelCase and original API parameter names
-        
-        const requestOptions = {};
-        
-
-        // Build the path with path parameters
-        let path = '/2/calls';
-        
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        
-
-        // Prepare request options
-        const finalRequestOptions: RequestOptions = {
-            
-            body: JSON.stringify(transformKeysToSnake(body || {})),
-            
-            
-            // Pass security requirements for smart auth selection
-            security: [
-                
-                {
-                    
-                    'OAuth2UserToken': ['calls.write'],
-                    
-                },
-                
-                {
-                    
-                    'UserToken': [],
-                    
-                }
-                
-            ],
-            
-            
-            // No optional parameters, using empty request options
-            
-        };
-
-        return this.client.request<CreateCallResponse>(
+        return this.client.request<JoinCallResponse>(
             'POST',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

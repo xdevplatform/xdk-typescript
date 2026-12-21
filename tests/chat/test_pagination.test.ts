@@ -30,8 +30,8 @@ describe('ChatClient Pagination', () => {
   });
 
   
-  it('should create paginator for getConversations', () => {
-    const method = (chatClient as any)['getConversations'];
+  it('should create paginator for getMessageRequests', () => {
+    const method = (chatClient as any)['getMessageRequests'];
     
     // Should be able to create paginator without error
     const params: any = {
@@ -44,7 +44,7 @@ describe('ChatClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getConversations', async () => {
+  it('should paginate through pages for getMessageRequests', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -96,7 +96,7 @@ describe('ChatClient Pagination', () => {
     });
 
     try {
-      const method = (chatClient as any)['getConversations'];
+      const method = (chatClient as any)['getMessageRequests'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
@@ -134,7 +134,7 @@ describe('ChatClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getConversations', async () => {
+  it('should handle pagination parameters correctly for getMessageRequests', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -154,7 +154,7 @@ describe('ChatClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (chatClient as any)['getConversations'];
+      const method = (chatClient as any)['getMessageRequests'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
@@ -350,8 +350,8 @@ describe('ChatClient Pagination', () => {
   });
 
   
-  it('should create paginator for getMessageRequests', () => {
-    const method = (chatClient as any)['getMessageRequests'];
+  it('should create paginator for getConversations', () => {
+    const method = (chatClient as any)['getConversations'];
     
     // Should be able to create paginator without error
     const params: any = {
@@ -364,7 +364,7 @@ describe('ChatClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getMessageRequests', async () => {
+  it('should paginate through pages for getConversations', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -416,7 +416,7 @@ describe('ChatClient Pagination', () => {
     });
 
     try {
-      const method = (chatClient as any)['getMessageRequests'];
+      const method = (chatClient as any)['getConversations'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
@@ -454,7 +454,7 @@ describe('ChatClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getMessageRequests', async () => {
+  it('should handle pagination parameters correctly for getConversations', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -474,7 +474,7 @@ describe('ChatClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (chatClient as any)['getMessageRequests'];
+      const method = (chatClient as any)['getConversations'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [

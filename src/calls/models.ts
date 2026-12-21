@@ -33,19 +33,19 @@ export type ScheduleCallResponse = Schemas.ScheduleCallResponse;
 
 
 /**
- * Request for linkCallCalendar
+ * Request for respondToScheduledCall
  *
  * @public
  */
-export type LinkCallCalendarRequest = Schemas.LinkCallCalendarRequest;
+export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
 
 
 /**
- * Response for linkCallCalendar
+ * Response for respondToScheduledCall
  *
  * @public
  */
-export type LinkCallCalendarResponse = Schemas.LinkCallCalendarResponse;
+export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
 
 
 
@@ -92,19 +92,19 @@ export type CancelScheduledCallResponse = Schemas.CancelScheduledCallResponse;
 
 
 /**
- * Request for joinCall
+ * Request for createCall
  *
  * @public
  */
-export type JoinCallRequest = Schemas.JoinCallRequest;
+export type CreateCallRequest = Schemas.CreateCallRequest;
 
 
 /**
- * Response for joinCall
+ * Response for createCall
  *
  * @public
  */
-export type JoinCallResponse = Schemas.JoinCallResponse;
+export type CreateCallResponse = Schemas.CreateCallResponse;
 
 
 /**
@@ -124,33 +124,33 @@ export type LeaveCallResponse = Schemas.LeaveCallResponse;
 
 
 /**
- * Request for respondToScheduledCall
+ * Request for linkCallCalendar
  *
  * @public
  */
-export type RespondToScheduledCallRequest = Schemas.RespondToScheduledCallRequest;
+export type LinkCallCalendarRequest = Schemas.LinkCallCalendarRequest;
 
 
 /**
- * Response for respondToScheduledCall
+ * Response for linkCallCalendar
  *
  * @public
  */
-export type RespondToScheduledCallResponse = Schemas.RespondToScheduledCallResponse;
+export type LinkCallCalendarResponse = Schemas.LinkCallCalendarResponse;
 
 
 /**
- * Request for createCall
+ * Request for joinCall
  *
  * @public
  */
-export type CreateCallRequest = Schemas.CreateCallRequest;
+export type JoinCallRequest = Schemas.JoinCallRequest;
 
 
 /**
- * Response for createCall
+ * Response for joinCall
  *
  * @public
  */
-export type CreateCallResponse = Schemas.CreateCallResponse;
+export type JoinCallResponse = Schemas.JoinCallResponse;
 
