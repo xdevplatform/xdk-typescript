@@ -30,647 +30,6 @@ describe('BroadcastsClient Structure', () => {
 
   
   
-  it('should have listUser method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('listUser');
-    
-    // Check method is callable
-    const method = broadcastsClient.listUser;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have listUser method with return type annotation', () => {
-    const method = broadcastsClient.listUser;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have createUserBroadcast method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('createUserBroadcast');
-    
-    // Check method is callable
-    const method = broadcastsClient.createUserBroadcast;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createUserBroadcast method with return type annotation', () => {
-    const method = broadcastsClient.createUserBroadcast;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have deleteBroadcastChatMessage method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('deleteBroadcastChatMessage');
-    
-    // Check method is callable
-    const method = broadcastsClient.deleteBroadcastChatMessage;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-      'messageId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have deleteBroadcastChatMessage method with return type annotation', () => {
-    const method = broadcastsClient.deleteBroadcastChatMessage;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have listScheduled method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('listScheduled');
-    
-    // Check method is callable
-    const method = broadcastsClient.listScheduled;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have listScheduled method with return type annotation', () => {
-    const method = broadcastsClient.listScheduled;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-  it('should have listScheduled method with pagination parameters', () => {
-    const method = broadcastsClient.listScheduled;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
-  
-
-  
-  it('should have createScheduledBroadcast method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('createScheduledBroadcast');
-    
-    // Check method is callable
-    const method = broadcastsClient.createScheduledBroadcast;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createScheduledBroadcast method with return type annotation', () => {
-    const method = broadcastsClient.createScheduledBroadcast;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have list method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('list');
-    
-    // Check method is callable
-    const method = broadcastsClient.list;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have list method with return type annotation', () => {
-    const method = broadcastsClient.list;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-  it('should have list method with pagination parameters', () => {
-    const method = broadcastsClient.list;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
-  
-
-  
-  it('should have createBroadcast method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('createBroadcast');
-    
-    // Check method is callable
-    const method = broadcastsClient.createBroadcast;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createBroadcast method with return type annotation', () => {
-    const method = broadcastsClient.createBroadcast;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have removeChatModerator method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('removeChatModerator');
-    
-    // Check method is callable
-    const method = broadcastsClient.removeChatModerator;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'userId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have removeChatModerator method with return type annotation', () => {
-    const method = broadcastsClient.removeChatModerator;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getBroadcastCohosts method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('getBroadcastCohosts');
-    
-    // Check method is callable
-    const method = broadcastsClient.getBroadcastCohosts;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getBroadcastCohosts method with return type annotation', () => {
-    const method = broadcastsClient.getBroadcastCohosts;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have inviteBroadcastCohost method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('inviteBroadcastCohost');
-    
-    // Check method is callable
-    const method = broadcastsClient.inviteBroadcastCohost;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have inviteBroadcastCohost method with return type annotation', () => {
-    const method = broadcastsClient.inviteBroadcastCohost;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have listSources method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('listSources');
-    
-    // Check method is callable
-    const method = broadcastsClient.listSources;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have listSources method with return type annotation', () => {
-    const method = broadcastsClient.listSources;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have createSource method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('createSource');
-    
-    // Check method is callable
-    const method = broadcastsClient.createSource;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createSource method with return type annotation', () => {
-    const method = broadcastsClient.createSource;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have unmuteChatUser method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('unmuteChatUser');
-    
-    // Check method is callable
-    const method = broadcastsClient.unmuteChatUser;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'userId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have unmuteChatUser method with return type annotation', () => {
-    const method = broadcastsClient.unmuteChatUser;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have updateBroadcastState method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('updateBroadcastState');
-    
-    // Check method is callable
-    const method = broadcastsClient.updateBroadcastState;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have updateBroadcastState method with return type annotation', () => {
-    const method = broadcastsClient.updateBroadcastState;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have goLiveScheduledBroadcast method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('goLiveScheduledBroadcast');
-    
-    // Check method is callable
-    const method = broadcastsClient.goLiveScheduledBroadcast;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have goLiveScheduledBroadcast method with return type annotation', () => {
-    const method = broadcastsClient.goLiveScheduledBroadcast;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
   it('should have getChatMutedUsers method with correct signature', () => {
     // Check method exists
     expect(BroadcastsClient.prototype).toHaveProperty('getChatMutedUsers');
@@ -759,49 +118,6 @@ describe('BroadcastsClient Structure', () => {
 
   it('should have muteChatUser method with return type annotation', () => {
     const method = broadcastsClient.muteChatUser;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have updateUserBroadcastState method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('updateUserBroadcastState');
-    
-    // Check method is callable
-    const method = broadcastsClient.updateUserBroadcastState;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-      'broadcastId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have updateUserBroadcastState method with return type annotation', () => {
-    const method = broadcastsClient.updateUserBroadcastState;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -939,12 +255,12 @@ describe('BroadcastsClient Structure', () => {
   
 
   
-  it('should have listLiveCategories method with correct signature', () => {
+  it('should have getRegion method with correct signature', () => {
     // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('listLiveCategories');
+    expect(BroadcastsClient.prototype).toHaveProperty('getRegion');
     
     // Check method is callable
-    const method = broadcastsClient.listLiveCategories;
+    const method = broadcastsClient.getRegion;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -968,8 +284,8 @@ describe('BroadcastsClient Structure', () => {
     }
   });
 
-  it('should have listLiveCategories method with return type annotation', () => {
-    const method = broadcastsClient.listLiveCategories;
+  it('should have getRegion method with return type annotation', () => {
+    const method = broadcastsClient.getRegion;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -978,98 +294,12 @@ describe('BroadcastsClient Structure', () => {
   
 
   
-  it('should have getUserBroadcast method with correct signature', () => {
+  it('should have unmuteChatUser method with correct signature', () => {
     // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('getUserBroadcast');
+    expect(BroadcastsClient.prototype).toHaveProperty('unmuteChatUser');
     
     // Check method is callable
-    const method = broadcastsClient.getUserBroadcast;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-      'broadcastId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getUserBroadcast method with return type annotation', () => {
-    const method = broadcastsClient.getUserBroadcast;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have deleteUserBroadcast method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('deleteUserBroadcast');
-    
-    // Check method is callable
-    const method = broadcastsClient.deleteUserBroadcast;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-      'broadcastId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have deleteUserBroadcast method with return type annotation', () => {
-    const method = broadcastsClient.deleteUserBroadcast;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have updateBroadcastCohost method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('updateBroadcastCohost');
-    
-    // Check method is callable
-    const method = broadcastsClient.updateBroadcastCohost;
+    const method = broadcastsClient.unmuteChatUser;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1082,8 +312,6 @@ describe('BroadcastsClient Structure', () => {
       
       'userId',
       
-      'id',
-      
     ];
     
     for (const requiredParam of requiredParams) {
@@ -1097,151 +325,8 @@ describe('BroadcastsClient Structure', () => {
     }
   });
 
-  it('should have updateBroadcastCohost method with return type annotation', () => {
-    const method = broadcastsClient.updateBroadcastCohost;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have removeBroadcastCohost method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('removeBroadcastCohost');
-    
-    // Check method is callable
-    const method = broadcastsClient.removeBroadcastCohost;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'userId',
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have removeBroadcastCohost method with return type annotation', () => {
-    const method = broadcastsClient.removeBroadcastCohost;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getBroadcastChat method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('getBroadcastChat');
-    
-    // Check method is callable
-    const method = broadcastsClient.getBroadcastChat;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getBroadcastChat method with return type annotation', () => {
-    const method = broadcastsClient.getBroadcastChat;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-  it('should have getBroadcastChat method with pagination parameters', () => {
-    const method = broadcastsClient.getBroadcastChat;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
-  
-
-  
-  it('should have sendBroadcastChat method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('sendBroadcastChat');
-    
-    // Check method is callable
-    const method = broadcastsClient.sendBroadcastChat;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have sendBroadcastChat method with return type annotation', () => {
-    const method = broadcastsClient.sendBroadcastChat;
+  it('should have unmuteChatUser method with return type annotation', () => {
+    const method = broadcastsClient.unmuteChatUser;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1373,6 +458,502 @@ describe('BroadcastsClient Structure', () => {
   
 
   
+  it('should have getChatModerators method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('getChatModerators');
+    
+    // Check method is callable
+    const method = broadcastsClient.getChatModerators;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getChatModerators method with return type annotation', () => {
+    const method = broadcastsClient.getChatModerators;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have addChatModerator method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('addChatModerator');
+    
+    // Check method is callable
+    const method = broadcastsClient.addChatModerator;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have addChatModerator method with return type annotation', () => {
+    const method = broadcastsClient.addChatModerator;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getBroadcastCohosts method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('getBroadcastCohosts');
+    
+    // Check method is callable
+    const method = broadcastsClient.getBroadcastCohosts;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getBroadcastCohosts method with return type annotation', () => {
+    const method = broadcastsClient.getBroadcastCohosts;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have inviteBroadcastCohost method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('inviteBroadcastCohost');
+    
+    // Check method is callable
+    const method = broadcastsClient.inviteBroadcastCohost;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have inviteBroadcastCohost method with return type annotation', () => {
+    const method = broadcastsClient.inviteBroadcastCohost;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have updateBroadcastCohost method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('updateBroadcastCohost');
+    
+    // Check method is callable
+    const method = broadcastsClient.updateBroadcastCohost;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'userId',
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have updateBroadcastCohost method with return type annotation', () => {
+    const method = broadcastsClient.updateBroadcastCohost;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have removeBroadcastCohost method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('removeBroadcastCohost');
+    
+    // Check method is callable
+    const method = broadcastsClient.removeBroadcastCohost;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'userId',
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have removeBroadcastCohost method with return type annotation', () => {
+    const method = broadcastsClient.removeBroadcastCohost;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have unmuteBroadcastChatUser method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('unmuteBroadcastChatUser');
+    
+    // Check method is callable
+    const method = broadcastsClient.unmuteBroadcastChatUser;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+      'userId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have unmuteBroadcastChatUser method with return type annotation', () => {
+    const method = broadcastsClient.unmuteBroadcastChatUser;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have muteBroadcastChatUser method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('muteBroadcastChatUser');
+    
+    // Check method is callable
+    const method = broadcastsClient.muteBroadcastChatUser;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have muteBroadcastChatUser method with return type annotation', () => {
+    const method = broadcastsClient.muteBroadcastChatUser;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getUserBroadcast method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('getUserBroadcast');
+    
+    // Check method is callable
+    const method = broadcastsClient.getUserBroadcast;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+      'broadcastId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getUserBroadcast method with return type annotation', () => {
+    const method = broadcastsClient.getUserBroadcast;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deleteUserBroadcast method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('deleteUserBroadcast');
+    
+    // Check method is callable
+    const method = broadcastsClient.deleteUserBroadcast;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+      'broadcastId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deleteUserBroadcast method with return type annotation', () => {
+    const method = broadcastsClient.deleteUserBroadcast;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have listLiveCategories method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('listLiveCategories');
+    
+    // Check method is callable
+    const method = broadcastsClient.listLiveCategories;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have listLiveCategories method with return type annotation', () => {
+    const method = broadcastsClient.listLiveCategories;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have removeChatModerator method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('removeChatModerator');
+    
+    // Check method is callable
+    const method = broadcastsClient.removeChatModerator;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'userId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have removeChatModerator method with return type annotation', () => {
+    const method = broadcastsClient.removeChatModerator;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
   it('should have getSource method with correct signature', () => {
     // Check method exists
     expect(BroadcastsClient.prototype).toHaveProperty('getSource');
@@ -1496,6 +1077,84 @@ describe('BroadcastsClient Structure', () => {
   
 
   
+  it('should have listSources method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('listSources');
+    
+    // Check method is callable
+    const method = broadcastsClient.listSources;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have listSources method with return type annotation', () => {
+    const method = broadcastsClient.listSources;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have createSource method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('createSource');
+    
+    // Check method is callable
+    const method = broadcastsClient.createSource;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createSource method with return type annotation', () => {
+    const method = broadcastsClient.createSource;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
   it('should have getSourceStreamKey method with correct signature', () => {
     // Check method exists
     expect(BroadcastsClient.prototype).toHaveProperty('getSourceStreamKey');
@@ -1529,172 +1188,6 @@ describe('BroadcastsClient Structure', () => {
 
   it('should have getSourceStreamKey method with return type annotation', () => {
     const method = broadcastsClient.getSourceStreamKey;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have listUserSources method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('listUserSources');
-    
-    // Check method is callable
-    const method = broadcastsClient.listUserSources;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have listUserSources method with return type annotation', () => {
-    const method = broadcastsClient.listUserSources;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have createUserSource method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('createUserSource');
-    
-    // Check method is callable
-    const method = broadcastsClient.createUserSource;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createUserSource method with return type annotation', () => {
-    const method = broadcastsClient.createUserSource;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have unmuteBroadcastChatUser method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('unmuteBroadcastChatUser');
-    
-    // Check method is callable
-    const method = broadcastsClient.unmuteBroadcastChatUser;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-      'userId',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have unmuteBroadcastChatUser method with return type annotation', () => {
-    const method = broadcastsClient.unmuteBroadcastChatUser;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have muteBroadcastChatUser method with correct signature', () => {
-    // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('muteBroadcastChatUser');
-    
-    // Check method is callable
-    const method = broadcastsClient.muteBroadcastChatUser;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have muteBroadcastChatUser method with return type annotation', () => {
-    const method = broadcastsClient.muteBroadcastChatUser;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1826,12 +1319,12 @@ describe('BroadcastsClient Structure', () => {
   
 
   
-  it('should have getRegion method with correct signature', () => {
+  it('should have listUserSources method with correct signature', () => {
     // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('getRegion');
+    expect(BroadcastsClient.prototype).toHaveProperty('listUserSources');
     
     // Check method is callable
-    const method = broadcastsClient.getRegion;
+    const method = broadcastsClient.listUserSources;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1841,6 +1334,8 @@ describe('BroadcastsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'id',
       
     ];
     
@@ -1855,8 +1350,8 @@ describe('BroadcastsClient Structure', () => {
     }
   });
 
-  it('should have getRegion method with return type annotation', () => {
-    const method = broadcastsClient.getRegion;
+  it('should have listUserSources method with return type annotation', () => {
+    const method = broadcastsClient.listUserSources;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1865,12 +1360,12 @@ describe('BroadcastsClient Structure', () => {
   
 
   
-  it('should have getChatModerators method with correct signature', () => {
+  it('should have createUserSource method with correct signature', () => {
     // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('getChatModerators');
+    expect(BroadcastsClient.prototype).toHaveProperty('createUserSource');
     
     // Check method is callable
-    const method = broadcastsClient.getChatModerators;
+    const method = broadcastsClient.createUserSource;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1880,6 +1375,8 @@ describe('BroadcastsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'id',
       
     ];
     
@@ -1894,8 +1391,8 @@ describe('BroadcastsClient Structure', () => {
     }
   });
 
-  it('should have getChatModerators method with return type annotation', () => {
-    const method = broadcastsClient.getChatModerators;
+  it('should have createUserSource method with return type annotation', () => {
+    const method = broadcastsClient.createUserSource;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1904,12 +1401,12 @@ describe('BroadcastsClient Structure', () => {
   
 
   
-  it('should have addChatModerator method with correct signature', () => {
+  it('should have listScheduled method with correct signature', () => {
     // Check method exists
-    expect(BroadcastsClient.prototype).toHaveProperty('addChatModerator');
+    expect(BroadcastsClient.prototype).toHaveProperty('listScheduled');
     
     // Check method is callable
-    const method = broadcastsClient.addChatModerator;
+    const method = broadcastsClient.listScheduled;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -1933,8 +1430,511 @@ describe('BroadcastsClient Structure', () => {
     }
   });
 
-  it('should have addChatModerator method with return type annotation', () => {
-    const method = broadcastsClient.addChatModerator;
+  it('should have listScheduled method with return type annotation', () => {
+    const method = broadcastsClient.listScheduled;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+  it('should have listScheduled method with pagination parameters', () => {
+    const method = broadcastsClient.listScheduled;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
+  
+
+  
+  it('should have createScheduledBroadcast method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('createScheduledBroadcast');
+    
+    // Check method is callable
+    const method = broadcastsClient.createScheduledBroadcast;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createScheduledBroadcast method with return type annotation', () => {
+    const method = broadcastsClient.createScheduledBroadcast;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deleteBroadcastChatMessage method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('deleteBroadcastChatMessage');
+    
+    // Check method is callable
+    const method = broadcastsClient.deleteBroadcastChatMessage;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+      'messageId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deleteBroadcastChatMessage method with return type annotation', () => {
+    const method = broadcastsClient.deleteBroadcastChatMessage;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have updateUserBroadcastState method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('updateUserBroadcastState');
+    
+    // Check method is callable
+    const method = broadcastsClient.updateUserBroadcastState;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+      'broadcastId',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have updateUserBroadcastState method with return type annotation', () => {
+    const method = broadcastsClient.updateUserBroadcastState;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have goLiveScheduledBroadcast method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('goLiveScheduledBroadcast');
+    
+    // Check method is callable
+    const method = broadcastsClient.goLiveScheduledBroadcast;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have goLiveScheduledBroadcast method with return type annotation', () => {
+    const method = broadcastsClient.goLiveScheduledBroadcast;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have list method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('list');
+    
+    // Check method is callable
+    const method = broadcastsClient.list;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have list method with return type annotation', () => {
+    const method = broadcastsClient.list;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+  it('should have list method with pagination parameters', () => {
+    const method = broadcastsClient.list;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
+  
+
+  
+  it('should have createBroadcast method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('createBroadcast');
+    
+    // Check method is callable
+    const method = broadcastsClient.createBroadcast;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createBroadcast method with return type annotation', () => {
+    const method = broadcastsClient.createBroadcast;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have listUser method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('listUser');
+    
+    // Check method is callable
+    const method = broadcastsClient.listUser;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have listUser method with return type annotation', () => {
+    const method = broadcastsClient.listUser;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have createUserBroadcast method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('createUserBroadcast');
+    
+    // Check method is callable
+    const method = broadcastsClient.createUserBroadcast;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createUserBroadcast method with return type annotation', () => {
+    const method = broadcastsClient.createUserBroadcast;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getBroadcastChat method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('getBroadcastChat');
+    
+    // Check method is callable
+    const method = broadcastsClient.getBroadcastChat;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getBroadcastChat method with return type annotation', () => {
+    const method = broadcastsClient.getBroadcastChat;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+  it('should have getBroadcastChat method with pagination parameters', () => {
+    const method = broadcastsClient.getBroadcastChat;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
+  
+
+  
+  it('should have sendBroadcastChat method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('sendBroadcastChat');
+    
+    // Check method is callable
+    const method = broadcastsClient.sendBroadcastChat;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have sendBroadcastChat method with return type annotation', () => {
+    const method = broadcastsClient.sendBroadcastChat;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have updateBroadcastState method with correct signature', () => {
+    // Check method exists
+    expect(BroadcastsClient.prototype).toHaveProperty('updateBroadcastState');
+    
+    // Check method is callable
+    const method = broadcastsClient.updateBroadcastState;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have updateBroadcastState method with return type annotation', () => {
+    const method = broadcastsClient.updateBroadcastState;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -1947,41 +1947,9 @@ describe('BroadcastsClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'listUser',
-      
-      'createUserBroadcast',
-      
-      'deleteBroadcastChatMessage',
-      
-      'listScheduled',
-      
-      'createScheduledBroadcast',
-      
-      'list',
-      
-      'createBroadcast',
-      
-      'removeChatModerator',
-      
-      'getBroadcastCohosts',
-      
-      'inviteBroadcastCohost',
-      
-      'listSources',
-      
-      'createSource',
-      
-      'unmuteChatUser',
-      
-      'updateBroadcastState',
-      
-      'goLiveScheduledBroadcast',
-      
       'getChatMutedUsers',
       
       'muteChatUser',
-      
-      'updateUserBroadcastState',
       
       'getUserSource',
       
@@ -1989,19 +1957,9 @@ describe('BroadcastsClient Structure', () => {
       
       'deleteUserSource',
       
-      'listLiveCategories',
+      'getRegion',
       
-      'getUserBroadcast',
-      
-      'deleteUserBroadcast',
-      
-      'updateBroadcastCohost',
-      
-      'removeBroadcastCohost',
-      
-      'getBroadcastChat',
-      
-      'sendBroadcastChat',
+      'unmuteChatUser',
       
       'getBroadcast',
       
@@ -2009,21 +1967,41 @@ describe('BroadcastsClient Structure', () => {
       
       'deleteBroadcast',
       
+      'getChatModerators',
+      
+      'addChatModerator',
+      
+      'getBroadcastCohosts',
+      
+      'inviteBroadcastCohost',
+      
+      'updateBroadcastCohost',
+      
+      'removeBroadcastCohost',
+      
+      'unmuteBroadcastChatUser',
+      
+      'muteBroadcastChatUser',
+      
+      'getUserBroadcast',
+      
+      'deleteUserBroadcast',
+      
+      'listLiveCategories',
+      
+      'removeChatModerator',
+      
       'getSource',
       
       'updateSource',
       
       'deleteSource',
       
+      'listSources',
+      
+      'createSource',
+      
       'getSourceStreamKey',
-      
-      'listUserSources',
-      
-      'createUserSource',
-      
-      'unmuteBroadcastChatUser',
-      
-      'muteBroadcastChatUser',
       
       'getScheduledBroadcast',
       
@@ -2031,11 +2009,33 @@ describe('BroadcastsClient Structure', () => {
       
       'deleteScheduledBroadcast',
       
-      'getRegion',
+      'listUserSources',
       
-      'getChatModerators',
+      'createUserSource',
       
-      'addChatModerator',
+      'listScheduled',
+      
+      'createScheduledBroadcast',
+      
+      'deleteBroadcastChatMessage',
+      
+      'updateUserBroadcastState',
+      
+      'goLiveScheduledBroadcast',
+      
+      'list',
+      
+      'createBroadcast',
+      
+      'listUser',
+      
+      'createUserBroadcast',
+      
+      'getBroadcastChat',
+      
+      'sendBroadcastChat',
+      
+      'updateBroadcastState',
       
     ];
 

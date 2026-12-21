@@ -1714,6 +1714,17 @@ interface ComplianceJob {
     uploadUrl?: string;
 }
 /**
+ * Schema type for ConnectedAppKeysRequiredProblem
+ *
+ * @public
+ */
+interface ConnectedAppKeysRequiredProblem {
+    detail: string;
+    status?: number;
+    title: string;
+    type: "https://api.x.com/2/problems/connected-app-keys-required";
+}
+/**
  * Schema type for Connection
  *
  * @public
@@ -9361,7 +9372,7 @@ interface PostWithheldComplianceSchema {
  *
  * @public
  */
-type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | MissingScopesProblem | UnsupportedAuthenticationProblem | ClientForbiddenProblem | CreditsDepletedProblem | SpendCapReachedProblem | UsageCappedProblem | UserSuspendedProblem | UserDeactivatedProblem | ResponseTooLargeProblem | IdempotencyKeyMismatchProblem | IdempotencyConflictProblem | IdempotencyResponseUnavailableProblem | GenericProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
+type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | MissingScopesProblem | UnsupportedAuthenticationProblem | ClientForbiddenProblem | CreditsDepletedProblem | SpendCapReachedProblem | UsageCappedProblem | UserSuspendedProblem | UserDeactivatedProblem | ResponseTooLargeProblem | IdempotencyKeyMismatchProblem | IdempotencyConflictProblem | IdempotencyResponseUnavailableProblem | GenericProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | ConnectedAppKeysRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
 /**
  * Schema type for ProfileUpdateActivityResponsePayload
  *
@@ -13181,6 +13192,7 @@ type schemas_ClientForbiddenProblem = ClientForbiddenProblem;
 type schemas_Community = Community;
 type schemas_CommunityId = CommunityId;
 type schemas_ComplianceJob = ComplianceJob;
+type schemas_ConnectedAppKeysRequiredProblem = ConnectedAppKeysRequiredProblem;
 type schemas_Connection = Connection;
 type schemas_ConversationKeyOutOfDateProblem = ConversationKeyOutOfDateProblem;
 type schemas_CountryCode = CountryCode;
@@ -14091,6 +14103,7 @@ declare namespace schemas {
     schemas_Community as Community,
     schemas_CommunityId as CommunityId,
     schemas_ComplianceJob as ComplianceJob,
+    schemas_ConnectedAppKeysRequiredProblem as ConnectedAppKeysRequiredProblem,
     schemas_Connection as Connection,
     schemas_ConversationKeyOutOfDateProblem as ConversationKeyOutOfDateProblem,
     schemas_CountryCode as CountryCode,
@@ -14992,1310 +15005,21 @@ declare namespace schemas {
 }
 
 /**
- * Models for lists operations
- */
-
-/**
- * Response for getPosts
- *
- * @public
- */
-type GetPostsResponse$2 = GetListsPostsResponse;
-/**
- * Response for getMembers
- *
- * @public
- */
-type GetMembersResponse = GetListsMembersResponse;
-/**
- * Request for addMember
- *
- * @public
- */
-type AddMemberRequest = AddListsMemberRequest;
-/**
- * Response for addMember
- *
- * @public
- */
-type AddMemberResponse = AddListsMemberResponse;
-/**
- * Response for removeMemberByUserId
- *
- * @public
- */
-type RemoveMemberByUserIdResponse = RemoveListsMemberByUserIdResponse;
-/**
- * Request for create
- *
- * @public
- */
-type CreateRequest$3 = CreateListsRequest;
-/**
- * Response for create
- *
- * @public
- */
-type CreateResponse$3 = CreateListsResponse;
-/**
- * Response for getById
- *
- * @public
- */
-type GetByIdResponse$4 = GetListsByIdResponse;
-/**
- * Request for update
- *
- * @public
- */
-type UpdateRequest = UpdateListsRequest;
-/**
- * Response for update
- *
- * @public
- */
-type UpdateResponse = UpdateListsResponse;
-/**
- * Response for delete
- *
- * @public
- */
-type DeleteResponse$3 = DeleteListsResponse;
-/**
- * Response for getFollowers
- *
- * @public
- */
-type GetFollowersResponse$1 = GetListsFollowersResponse;
-
-type models$n_AddMemberRequest = AddMemberRequest;
-type models$n_AddMemberResponse = AddMemberResponse;
-type models$n_GetMembersResponse = GetMembersResponse;
-type models$n_RemoveMemberByUserIdResponse = RemoveMemberByUserIdResponse;
-type models$n_UpdateRequest = UpdateRequest;
-type models$n_UpdateResponse = UpdateResponse;
-declare namespace models$n {
-  export {
-    models$n_AddMemberRequest as AddMemberRequest,
-    models$n_AddMemberResponse as AddMemberResponse,
-    CreateRequest$3 as CreateRequest,
-    CreateResponse$3 as CreateResponse,
-    DeleteResponse$3 as DeleteResponse,
-    GetByIdResponse$4 as GetByIdResponse,
-    GetFollowersResponse$1 as GetFollowersResponse,
-    models$n_GetMembersResponse as GetMembersResponse,
-    GetPostsResponse$2 as GetPostsResponse,
-    models$n_RemoveMemberByUserIdResponse as RemoveMemberByUserIdResponse,
-    models$n_UpdateRequest as UpdateRequest,
-    models$n_UpdateResponse as UpdateResponse,
-  };
-}
-
-/**
- * lists client for the X API.
- *
- * This module provides a client for interacting with the lists endpoints of the X API.
- */
-
-/**
- * Options for getPosts method
- *
- * @public
- */
-interface GetPostsOptions$2 {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getMembers method
- *
- * @public
- */
-interface GetMembersOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A 64-bit signed integer.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for create method
- *
- * @public
- */
-interface CreateOptions$1 {
-    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored.
-     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
-    idempotencyKey?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getById method
- *
- * @public
- */
-interface GetByIdOptions$4 {
-    /** A comma separated list of List fields to display.
-     * Also accepts: list.fields or proper camelCase (e.g., listFields) */
-    listFields?: Array<"created_at" | "description" | "follower_count" | "id" | "member_count" | "name" | "private">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"owner_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getFollowers method
- *
- * @public
- */
-interface GetFollowersOptions$1 {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A 64-bit signed integer.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for lists operations
- *
- * This client provides methods for interacting with the lists endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all lists related operations.
- *
- * @category lists
- */
-declare class ListsClient {
-    private client;
-    /**
-     * Creates a new lists client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Get List Posts
-     * Retrieves a list of Posts associated with a specific List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getPosts(id: ListId, options: GetPostsOptions$2 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getPosts(id: ListId, options?: GetPostsOptions$2): Promise<GetPostsResponse$2>;
-    /**
-     * Get List Members
-     * Retrieves a list of Users who are members of a specific List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetMembersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMembers(id: ListId, options: GetMembersOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMembers(id: ListId, options?: GetMembersOptions): Promise<GetMembersResponse>;
-    /**
-     * Add List Member
-     * Adds a User to a specific List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddMemberResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addMember(id: ListId, body: AddMemberRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addMember(id: ListId, body: AddMemberRequest): Promise<AddMemberResponse>;
-    /**
-     * Remove List Member
-     * Removes a User from a List by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param userId user_id
-  
-  
-  
-  
-     * @returns {Promise<RemoveMemberByUserIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    removeMemberByUserId(id: ListId, userId: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    removeMemberByUserId(id: ListId, userId: UserId): Promise<RemoveMemberByUserIdResponse>;
-    /**
-     * Create List
-     * Creates a new List for the authenticated user.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    create(body: CreateRequest$3, options: CreateOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    create(body: CreateRequest$3, options?: CreateOptions$1): Promise<CreateResponse$3>;
-    /**
-     * Get List by ID
-     * Retrieves details of a specific List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getById(id: ListId, options: GetByIdOptions$4 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getById(id: ListId, options?: GetByIdOptions$4): Promise<GetByIdResponse$4>;
-    /**
-     * Update List
-     * Updates the details of a specific List owned by the authenticated user by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    update(id: ListId, body: UpdateRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    update(id: ListId, body: UpdateRequest): Promise<UpdateResponse>;
-    /**
-     * Delete List
-     * Deletes a specific List owned by the authenticated user by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    delete(id: ListId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    delete(id: ListId): Promise<DeleteResponse$3>;
-    /**
-     * Get List Followers
-     * Retrieves a list of Users who follow a specific List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetFollowersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getFollowers(id: ListId, options: GetFollowersOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getFollowers(id: ListId, options?: GetFollowersOptions$1): Promise<GetFollowersResponse$1>;
-}
-
-/**
- * Models for usage operations
- */
-
-/**
- * Response for getCredits
- *
- * @public
- */
-type GetCreditsResponse = GetUsageCreditsResponse;
-/**
- * Response for get
- *
- * @public
- */
-type GetResponse$3 = GetUsageResponse;
-
-type models$m_GetCreditsResponse = GetCreditsResponse;
-declare namespace models$m {
-  export {
-    models$m_GetCreditsResponse as GetCreditsResponse,
-    GetResponse$3 as GetResponse,
-  };
-}
-
-/**
- * usage client for the X API.
- *
- * This module provides a client for interacting with the usage endpoints of the X API.
- */
-
-/**
- * Options for get method
- *
- * @public
- */
-interface GetOptions$3 {
-    /** days
-     * Also accepts: days or proper camelCase (e.g., days) */
-    days?: number;
-    /** A comma separated list of Usage fields to display.
-     * Also accepts: usage.fields or proper camelCase (e.g., usageFields) */
-    usageFields?: Array<"cap_reset_day" | "daily_client_app_usage" | "daily_project_usage" | "project_cap" | "project_id" | "project_usage">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for usage operations
- *
- * This client provides methods for interacting with the usage endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all usage related operations.
- *
- * @category usage
- */
-declare class UsageClient {
-    private client;
-    /**
-     * Creates a new usage client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Get Usage Credits
-     * Returns the payer's developer-platform credit balance in USD. total_balance is max(0, prepaid_balance + free_balance); prepaid_balance may be negative.
-  
-  
-  
-     * @returns {Promise<GetCreditsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getCredits(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getCredits(): Promise<GetCreditsResponse>;
-    /**
-     * Get Usage
-     * Retrieves usage statistics for Posts over a specified number of days.
-  
-  
-  
-     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    get(options: GetOptions$3 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    get(options?: GetOptions$3): Promise<GetResponse$3>;
-}
-
-/**
- * Models for direct messages operations
- */
-
-/**
- * Response for getEventsByConversationId
- *
- * @public
- */
-type GetEventsByConversationIdResponse = GetDirectMessagesEventsByConversationIdResponse;
-/**
- * Request for createConversation
- *
- * @public
- */
-type CreateConversationRequest$1 = CreateDirectMessagesConversationRequest;
-/**
- * Response for createConversation
- *
- * @public
- */
-type CreateConversationResponse$1 = CreateDirectMessagesConversationResponse;
-/**
- * Response for getEventsByParticipantId
- *
- * @public
- */
-type GetEventsByParticipantIdResponse = GetDirectMessagesEventsByParticipantIdResponse;
-/**
- * Response for getEventsById
- *
- * @public
- */
-type GetEventsByIdResponse = GetDirectMessagesEventsByIdResponse;
-/**
- * Response for deleteEvents
- *
- * @public
- */
-type DeleteEventsResponse = DeleteDirectMessagesEventsResponse;
-/**
- * Request for createByParticipantId
- *
- * @public
- */
-type CreateByParticipantIdRequest = CreateDirectMessagesByParticipantIdRequest;
-/**
- * Response for createByParticipantId
- *
- * @public
- */
-type CreateByParticipantIdResponse = CreateDirectMessagesByParticipantIdResponse;
-/**
- * Response for getEvents
- *
- * @public
- */
-type GetEventsResponse = GetDirectMessagesEventsResponse;
-/**
- * Request for createByConversationId
- *
- * @public
- */
-type CreateByConversationIdRequest = CreateDirectMessagesByConversationIdRequest;
-/**
- * Response for createByConversationId
- *
- * @public
- */
-type CreateByConversationIdResponse = CreateDirectMessagesByConversationIdResponse;
-
-type models$l_CreateByConversationIdRequest = CreateByConversationIdRequest;
-type models$l_CreateByConversationIdResponse = CreateByConversationIdResponse;
-type models$l_CreateByParticipantIdRequest = CreateByParticipantIdRequest;
-type models$l_CreateByParticipantIdResponse = CreateByParticipantIdResponse;
-type models$l_DeleteEventsResponse = DeleteEventsResponse;
-type models$l_GetEventsByConversationIdResponse = GetEventsByConversationIdResponse;
-type models$l_GetEventsByIdResponse = GetEventsByIdResponse;
-type models$l_GetEventsByParticipantIdResponse = GetEventsByParticipantIdResponse;
-type models$l_GetEventsResponse = GetEventsResponse;
-declare namespace models$l {
-  export {
-    models$l_CreateByConversationIdRequest as CreateByConversationIdRequest,
-    models$l_CreateByConversationIdResponse as CreateByConversationIdResponse,
-    models$l_CreateByParticipantIdRequest as CreateByParticipantIdRequest,
-    models$l_CreateByParticipantIdResponse as CreateByParticipantIdResponse,
-    CreateConversationRequest$1 as CreateConversationRequest,
-    CreateConversationResponse$1 as CreateConversationResponse,
-    models$l_DeleteEventsResponse as DeleteEventsResponse,
-    models$l_GetEventsByConversationIdResponse as GetEventsByConversationIdResponse,
-    models$l_GetEventsByIdResponse as GetEventsByIdResponse,
-    models$l_GetEventsByParticipantIdResponse as GetEventsByParticipantIdResponse,
-    models$l_GetEventsResponse as GetEventsResponse,
-  };
-}
-
-/**
- * direct messages client for the X API.
- *
- * This module provides a client for interacting with the direct messages endpoints of the X API.
- */
-
-/**
- * Options for getEventsByConversationId method
- *
- * @public
- */
-interface GetEventsByConversationIdOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** event_types
-     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
-    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
-    /** A comma separated list of DmEvent fields to display.
-     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
-    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getEventsByParticipantId method
- *
- * @public
- */
-interface GetEventsByParticipantIdOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** event_types
-     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
-    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
-    /** A comma separated list of DmEvent fields to display.
-     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
-    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getEventsById method
- *
- * @public
- */
-interface GetEventsByIdOptions {
-    /** A comma separated list of DmEvent fields to display.
-     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
-    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getEvents method
- *
- * @public
- */
-interface GetEventsOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** event_types
-     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
-    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
-    /** A comma separated list of DmEvent fields to display.
-     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
-    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for direct messages operations
- *
- * This client provides methods for interacting with the direct messages endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all direct messages related operations.
- *
- * @category direct messages
- */
-declare class DirectMessagesClient {
-    private client;
-    /**
-     * Creates a new direct messages client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Get DM Events by Conversation ID
-     * Retrieves direct message events for a specific conversation by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetEventsByConversationIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getEventsByConversationId(id: string, options: GetEventsByConversationIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getEventsByConversationId(id: string, options?: GetEventsByConversationIdOptions): Promise<GetEventsByConversationIdResponse>;
-    /**
-     * Create DM Conversation
-     * Initiates a new direct message conversation with specified participants.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createConversation(body: CreateConversationRequest$1, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createConversation(body: CreateConversationRequest$1): Promise<CreateConversationResponse$1>;
-    /**
-     * Get DM Events by Participant ID
-     * Retrieves direct message events for the one-to-one conversation between the authenticated user and a specific participant.
-  
-  
-     * @param participantId participant_id
-  
-  
-  
-  
-     * @returns {Promise<GetEventsByParticipantIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getEventsByParticipantId(participantId: string, options: GetEventsByParticipantIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getEventsByParticipantId(participantId: string, options?: GetEventsByParticipantIdOptions): Promise<GetEventsByParticipantIdResponse>;
-    /**
-     * Get DM Event by ID
-     * Retrieves details of a specific direct message event by its ID.
-  
-  
-     * @param eventId event_id
-  
-  
-  
-  
-     * @returns {Promise<GetEventsByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getEventsById(eventId: string, options: GetEventsByIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getEventsById(eventId: string, options?: GetEventsByIdOptions): Promise<GetEventsByIdResponse>;
-    /**
-     * Delete DM Event
-     * Deletes a specific direct message event by its ID, if owned by the authenticated user.
-  
-  
-     * @param eventId event_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteEvents(eventId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteEvents(eventId: string): Promise<DeleteEventsResponse>;
-    /**
-     * Create DM Message by Participant ID
-     * Sends a new direct message to a specific participant by their ID.
-  
-  
-     * @param participantId participant_id
-  
-  
-  
-  
-     * @param body At least one of `text`, `attachments` is required.
-  
-     * @returns {Promise<CreateByParticipantIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createByParticipantId(participantId: string, body: CreateByParticipantIdRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createByParticipantId(participantId: string, body: CreateByParticipantIdRequest): Promise<CreateByParticipantIdResponse>;
-    /**
-     * Get DM Events
-     * Retrieves a list of recent direct message events across all conversations.
-  
-  
-  
-     * @returns {Promise<GetEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getEvents(options: GetEventsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getEvents(options?: GetEventsOptions): Promise<GetEventsResponse>;
-    /**
-     * Download DM Media
-     * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
-  
-  
-     * @param dmId dm_id
-  
-  
-  
-     * @param mediaId media_id
-  
-  
-  
-     * @param resourceId resource_id
-  
-  
-  
-  
-     * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
-     */
-    dmConversationsMediaDownload(dmId: string, mediaId: string, resourceId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    dmConversationsMediaDownload(dmId: string, mediaId: string, resourceId: string): Promise<ArrayBuffer>;
-    /**
-     * Create DM Message by Conversation ID
-     * Sends a new direct message to a specific conversation by its ID.
-  
-  
-     * @param dmConversationId dm_conversation_id
-  
-  
-  
-  
-     * @param body At least one of `text`, `attachments` is required.
-  
-     * @returns {Promise<CreateByConversationIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createByConversationId(dmConversationId: string, body: CreateByConversationIdRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createByConversationId(dmConversationId: string, body: CreateByConversationIdRequest): Promise<CreateByConversationIdResponse>;
-}
-
-/**
- * Models for community notes operations
- */
-
-/**
- * Response for searchWritten
- *
- * @public
- */
-type SearchWrittenResponse = SearchCommunityNotesWrittenResponse;
-/**
- * Response for getQuota
- *
- * @public
- */
-type GetQuotaResponse = GetCommunityNotesQuotaResponse;
-/**
- * Response for searchEligiblePosts
- *
- * @public
- */
-type SearchEligiblePostsResponse = SearchEligiblePostsResponse$1;
-/**
- * Request for evaluate
- *
- * @public
- */
-type EvaluateRequest = EvaluateCommunityNotesRequest;
-/**
- * Response for evaluate
- *
- * @public
- */
-type EvaluateResponse = EvaluateCommunityNotesResponse;
-/**
- * Request for create
- *
- * @public
- */
-type CreateRequest$2 = CreateCommunityNotesRequest;
-/**
- * Response for create
- *
- * @public
- */
-type CreateResponse$2 = CreateCommunityNotesResponse;
-/**
- * Response for delete
- *
- * @public
- */
-type DeleteResponse$2 = DeleteCommunityNotesResponse;
-
-type models$k_EvaluateRequest = EvaluateRequest;
-type models$k_EvaluateResponse = EvaluateResponse;
-type models$k_GetQuotaResponse = GetQuotaResponse;
-type models$k_SearchEligiblePostsResponse = SearchEligiblePostsResponse;
-type models$k_SearchWrittenResponse = SearchWrittenResponse;
-declare namespace models$k {
-  export {
-    CreateRequest$2 as CreateRequest,
-    CreateResponse$2 as CreateResponse,
-    DeleteResponse$2 as DeleteResponse,
-    models$k_EvaluateRequest as EvaluateRequest,
-    models$k_EvaluateResponse as EvaluateResponse,
-    models$k_GetQuotaResponse as GetQuotaResponse,
-    models$k_SearchEligiblePostsResponse as SearchEligiblePostsResponse,
-    models$k_SearchWrittenResponse as SearchWrittenResponse,
-  };
-}
-
-/**
- * community notes client for the X API.
- *
- * This module provides a client for interacting with the community notes endpoints of the X API.
- */
-
-/**
- * Options for searchWritten method
- *
- * @public
- */
-interface SearchWrittenOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** pagination_token
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of Note fields to display.
-     * Also accepts: note.fields or proper camelCase (e.g., noteFields) */
-    noteFields?: Array<"id" | "info" | "scoring_status" | "status" | "test_result">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for searchEligiblePosts method
- *
- * @public
- */
-interface SearchEligiblePostsOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** pagination_token
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** post_selection
-     * Also accepts: post_selection or proper camelCase (e.g., postSelection) */
-    postSelection?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for community notes operations
- *
- * This client provides methods for interacting with the community notes endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all community notes related operations.
- *
- * @category community notes
- */
-declare class CommunityNotesClient {
-    private client;
-    /**
-     * Creates a new community notes client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Search for Community Notes Written
-     * Retrieves the Community Notes written by the authenticated user.
-  
-  
-  
-     * @param testMode test_mode
-  
-  
-  
-     * @returns {Promise<SearchWrittenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    searchWritten(testMode: boolean, options: SearchWrittenOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    searchWritten(testMode: boolean, options?: SearchWrittenOptions): Promise<SearchWrittenResponse>;
-    /**
-     * Get Community Notes Quota
-     * Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.
-  
-  
-  
-     * @returns {Promise<GetQuotaResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getQuota(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getQuota(): Promise<GetQuotaResponse>;
-    /**
-     * Search for Posts Eligible for Community Notes
-     * Retrieves Posts that are eligible for Community Notes.
-  
-  
-  
-     * @param testMode test_mode
-  
-  
-  
-     * @returns {Promise<SearchEligiblePostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    searchEligiblePosts(testMode: boolean, options: SearchEligiblePostsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    searchEligiblePosts(testMode: boolean, options?: SearchEligiblePostsOptions): Promise<SearchEligiblePostsResponse>;
-    /**
-     * Evaluate a Community Note
-     * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<EvaluateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    evaluate(body: EvaluateRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    evaluate(body: EvaluateRequest): Promise<EvaluateResponse>;
-    /**
-     * Create a Community Note
-     * Creates a Community Note on a Post. With test_mode set to true, the note is only for testing and is not publicly visible.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    create(body: CreateRequest$2, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    create(body: CreateRequest$2): Promise<CreateResponse$2>;
-    /**
-     * Delete a Community Note
-     * Deletes a community note.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    delete(id: NoteId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    delete(id: NoteId): Promise<DeleteResponse$2>;
-}
-
-/**
- * Models for articles operations
- */
-
-/**
- * Request for articleCreateDraft
- *
- * @public
- */
-type ArticleCreateDraftRequest = ArticleCreateDraftRequest$1;
-/**
- * Response for articleCreateDraft
- *
- * @public
- */
-type ArticleCreateDraftResponse = ArticleCreateDraftResponse$1;
-/**
- * Response for articlePublish
- *
- * @public
- */
-type ArticlePublishResponse = ArticlePublishResponse$1;
-
-type models$j_ArticleCreateDraftRequest = ArticleCreateDraftRequest;
-type models$j_ArticleCreateDraftResponse = ArticleCreateDraftResponse;
-type models$j_ArticlePublishResponse = ArticlePublishResponse;
-declare namespace models$j {
-  export {
-    models$j_ArticleCreateDraftRequest as ArticleCreateDraftRequest,
-    models$j_ArticleCreateDraftResponse as ArticleCreateDraftResponse,
-    models$j_ArticlePublishResponse as ArticlePublishResponse,
-  };
-}
-
-/**
- * articles client for the X API.
- *
- * This module provides a client for interacting with the articles endpoints of the X API.
- */
-
-/**
- * Client for articles operations
- *
- * This client provides methods for interacting with the articles endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all articles related operations.
- *
- * @category articles
- */
-declare class ArticlesClient {
-    private client;
-    /**
-     * Creates a new articles client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Create Draft Article
-     * Creates a new Article draft that can later be published.
-  
-  
-  
-     * @param body Create a draft Article.
-  
-     * @returns {Promise<ArticleCreateDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    articleCreateDraft(body: ArticleCreateDraftRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    articleCreateDraft(body: ArticleCreateDraftRequest): Promise<ArticleCreateDraftResponse>;
-    /**
-     * Publish Article
-     * Publishes a draft Article, making it publicly visible.
-  
-  
-     * @param articleId article_id
-  
-  
-  
-  
-     * @returns {Promise<ArticlePublishResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    articlePublish(articleId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    articlePublish(articleId: string): Promise<ArticlePublishResponse>;
-}
-
-/**
  * Models for users operations
  */
 
+/**
+ * Response for getPublicKey
+ *
+ * @public
+ */
+type GetPublicKeyResponse = GetUsersPublicKeyResponse;
+/**
+ * Response for getMeFollowing
+ *
+ * @public
+ */
+type GetMeFollowingResponse = GetUsersMeFollowingResponse;
 /**
  * Response for getFollowedLists
  *
@@ -16327,275 +15051,17 @@ type LikePostRequest = LikePostRequest$1;
  */
 type LikePostResponse = LikePostResponse$1;
 /**
- * Response for unrepostPost
- *
- * @public
- */
-type UnrepostPostResponse = UnrepostPostResponse$1;
-/**
- * Response for getMentions
- *
- * @public
- */
-type GetMentionsResponse = GetUsersMentionsResponse;
-/**
- * Response for unmuteUser
- *
- * @public
- */
-type UnmuteUserResponse = UnmuteUserResponse$1;
-/**
- * Response for deleteBookmark
- *
- * @public
- */
-type DeleteBookmarkResponse = DeleteUsersBookmarkResponse;
-/**
- * Response for blockDms
- *
- * @public
- */
-type BlockDmsResponse = BlockUsersDmsResponse;
-/**
- * Response for getByIds
- *
- * @public
- */
-type GetByIdsResponse$2 = GetUsersByIdsResponse;
-/**
- * Response for getMuting
- *
- * @public
- */
-type GetMutingResponse = GetUsersMutingResponse;
-/**
- * Request for muteUser
- *
- * @public
- */
-type MuteUserRequest = MuteUserRequest$1;
-/**
- * Response for muteUser
- *
- * @public
- */
-type MuteUserResponse = MuteUserResponse$1;
-/**
- * Response for getPinnedLists
- *
- * @public
- */
-type GetPinnedListsResponse = GetUsersPinnedListsResponse;
-/**
- * Request for pinList
- *
- * @public
- */
-type PinListRequest = PinListRequest$1;
-/**
- * Response for pinList
- *
- * @public
- */
-type PinListResponse = PinListResponse$1;
-/**
- * Response for unpinList
- *
- * @public
- */
-type UnpinListResponse = UnpinListResponse$1;
-/**
  * Response for getById
  *
  * @public
  */
-type GetByIdResponse$3 = GetUsersByIdResponse;
-/**
- * Response for getAffiliates
- *
- * @public
- */
-type GetAffiliatesResponse = GetUsersAffiliatesResponse;
-/**
- * Response for getBookmarks
- *
- * @public
- */
-type GetBookmarksResponse = GetUsersBookmarksResponse;
-/**
- * Request for createBookmark
- *
- * @public
- */
-type CreateBookmarkRequest = CreateUsersBookmarkRequest;
-/**
- * Response for createBookmark
- *
- * @public
- */
-type CreateBookmarkResponse = CreateUsersBookmarkResponse;
-/**
- * Response for getMeFollowing
- *
- * @public
- */
-type GetMeFollowingResponse = GetUsersMeFollowingResponse;
-/**
- * Response for getPublicKeys
- *
- * @public
- */
-type GetPublicKeysResponse = GetUsersPublicKeysResponse;
-/**
- * Response for getTimeline
- *
- * @public
- */
-type GetTimelineResponse = GetUsersTimelineResponse;
-/**
- * Response for getFollowing
- *
- * @public
- */
-type GetFollowingResponse = GetUsersFollowingResponse;
-/**
- * Request for followUser
- *
- * @public
- */
-type FollowUserRequest = FollowUserRequest$1;
-/**
- * Response for followUser
- *
- * @public
- */
-type FollowUserResponse = FollowUserResponse$1;
-/**
- * Response for getByUsernames
- *
- * @public
- */
-type GetByUsernamesResponse = GetUsersByUsernamesResponse;
-/**
- * Request for repostPost
- *
- * @public
- */
-type RepostPostRequest = RepostPostRequest$1;
-/**
- * Response for repostPost
- *
- * @public
- */
-type RepostPostResponse = RepostPostResponse$1;
-/**
- * Response for unfollowUser
- *
- * @public
- */
-type UnfollowUserResponse = UnfollowUserResponse$1;
+type GetByIdResponse$4 = GetUsersByIdResponse;
 /**
  * Response for getByUsername
  *
  * @public
  */
 type GetByUsernameResponse = GetUsersByUsernameResponse;
-/**
- * Response for unfollowList
- *
- * @public
- */
-type UnfollowListResponse = UnfollowListResponse$1;
-/**
- * Response for unblockDms
- *
- * @public
- */
-type UnblockDmsResponse = UnblockUsersDmsResponse;
-/**
- * Response for getFollowers
- *
- * @public
- */
-type GetFollowersResponse = GetUsersFollowersResponse;
-/**
- * Response for getListMemberships
- *
- * @public
- */
-type GetListMembershipsResponse = GetUsersListMembershipsResponse;
-/**
- * Response for getPublicKey
- *
- * @public
- */
-type GetPublicKeyResponse = GetUsersPublicKeyResponse;
-/**
- * Response for getMe
- *
- * @public
- */
-type GetMeResponse = GetUsersMeResponse;
-/**
- * Response for getMeFollowers
- *
- * @public
- */
-type GetMeFollowersResponse = GetUsersMeFollowersResponse;
-/**
- * Response for getOwnedLists
- *
- * @public
- */
-type GetOwnedListsResponse = GetUsersOwnedListsResponse;
-/**
- * Response for getRepostsOfMe
- *
- * @public
- */
-type GetRepostsOfMeResponse = GetUsersRepostsOfMeResponse;
-/**
- * Response for getBookmarksByFolderId
- *
- * @public
- */
-type GetBookmarksByFolderIdResponse = GetUsersBookmarksByFolderIdResponse;
-/**
- * Response for search
- *
- * @public
- */
-type SearchResponse$3 = SearchUsersResponse;
-/**
- * Response for getLikedPosts
- *
- * @public
- */
-type GetLikedPostsResponse = GetUsersLikedPostsResponse;
-/**
- * Response for unlikePost
- *
- * @public
- */
-type UnlikePostResponse = UnlikePostResponse$1;
-/**
- * Response for getBlocking
- *
- * @public
- */
-type GetBlockingResponse = GetUsersBlockingResponse;
-/**
- * Request for idBlock
- *
- * @public
- */
-type IdBlockRequest = UsersIdBlockRequest;
-/**
- * Response for idBlock
- *
- * @public
- */
-type IdBlockResponse = UsersIdBlockResponse;
 /**
  * Response for getBookmarkFolders
  *
@@ -16615,126 +15081,371 @@ type CreateBookmarkFolderRequest = CreateUsersBookmarkFolderRequest;
  */
 type CreateBookmarkFolderResponse = CreateUsersBookmarkFolderResponse;
 /**
+ * Response for getTimeline
+ *
+ * @public
+ */
+type GetTimelineResponse = GetUsersTimelineResponse;
+/**
+ * Response for getListMemberships
+ *
+ * @public
+ */
+type GetListMembershipsResponse = GetUsersListMembershipsResponse;
+/**
+ * Response for blockDms
+ *
+ * @public
+ */
+type BlockDmsResponse = BlockUsersDmsResponse;
+/**
+ * Response for getByIds
+ *
+ * @public
+ */
+type GetByIdsResponse$2 = GetUsersByIdsResponse;
+/**
+ * Response for getOwnedLists
+ *
+ * @public
+ */
+type GetOwnedListsResponse = GetUsersOwnedListsResponse;
+/**
+ * Response for getPublicKeys
+ *
+ * @public
+ */
+type GetPublicKeysResponse = GetUsersPublicKeysResponse;
+/**
+ * Response for deleteBookmark
+ *
+ * @public
+ */
+type DeleteBookmarkResponse = DeleteUsersBookmarkResponse;
+/**
+ * Response for unmuteUser
+ *
+ * @public
+ */
+type UnmuteUserResponse = UnmuteUserResponse$1;
+/**
+ * Response for getMeFollowers
+ *
+ * @public
+ */
+type GetMeFollowersResponse = GetUsersMeFollowersResponse;
+/**
+ * Response for getMe
+ *
+ * @public
+ */
+type GetMeResponse = GetUsersMeResponse;
+/**
+ * Response for getAffiliates
+ *
+ * @public
+ */
+type GetAffiliatesResponse = GetUsersAffiliatesResponse;
+/**
+ * Response for unlikePost
+ *
+ * @public
+ */
+type UnlikePostResponse = UnlikePostResponse$1;
+/**
+ * Response for search
+ *
+ * @public
+ */
+type SearchResponse$3 = SearchUsersResponse;
+/**
+ * Response for getLikedPosts
+ *
+ * @public
+ */
+type GetLikedPostsResponse = GetUsersLikedPostsResponse;
+/**
+ * Response for getByUsernames
+ *
+ * @public
+ */
+type GetByUsernamesResponse = GetUsersByUsernamesResponse;
+/**
+ * Response for getFollowing
+ *
+ * @public
+ */
+type GetFollowingResponse = GetUsersFollowingResponse;
+/**
+ * Request for followUser
+ *
+ * @public
+ */
+type FollowUserRequest = FollowUserRequest$1;
+/**
+ * Response for followUser
+ *
+ * @public
+ */
+type FollowUserResponse = FollowUserResponse$1;
+/**
+ * Response for getMuting
+ *
+ * @public
+ */
+type GetMutingResponse = GetUsersMutingResponse;
+/**
+ * Request for muteUser
+ *
+ * @public
+ */
+type MuteUserRequest = MuteUserRequest$1;
+/**
+ * Response for muteUser
+ *
+ * @public
+ */
+type MuteUserResponse = MuteUserResponse$1;
+/**
+ * Response for getMentions
+ *
+ * @public
+ */
+type GetMentionsResponse = GetUsersMentionsResponse;
+/**
+ * Request for repostPost
+ *
+ * @public
+ */
+type RepostPostRequest = RepostPostRequest$1;
+/**
+ * Response for repostPost
+ *
+ * @public
+ */
+type RepostPostResponse = RepostPostResponse$1;
+/**
+ * Response for getBlocking
+ *
+ * @public
+ */
+type GetBlockingResponse = GetUsersBlockingResponse;
+/**
+ * Request for idBlock
+ *
+ * @public
+ */
+type IdBlockRequest = UsersIdBlockRequest;
+/**
+ * Response for idBlock
+ *
+ * @public
+ */
+type IdBlockResponse = UsersIdBlockResponse;
+/**
+ * Response for getBookmarksByFolderId
+ *
+ * @public
+ */
+type GetBookmarksByFolderIdResponse = GetUsersBookmarksByFolderIdResponse;
+/**
+ * Response for getPinnedLists
+ *
+ * @public
+ */
+type GetPinnedListsResponse = GetUsersPinnedListsResponse;
+/**
+ * Request for pinList
+ *
+ * @public
+ */
+type PinListRequest = PinListRequest$1;
+/**
+ * Response for pinList
+ *
+ * @public
+ */
+type PinListResponse = PinListResponse$1;
+/**
+ * Response for unfollowList
+ *
+ * @public
+ */
+type UnfollowListResponse = UnfollowListResponse$1;
+/**
+ * Response for unpinList
+ *
+ * @public
+ */
+type UnpinListResponse = UnpinListResponse$1;
+/**
  * Response for idUnblock
  *
  * @public
  */
 type IdUnblockResponse = UsersIdUnblockResponse;
 /**
+ * Response for unblockDms
+ *
+ * @public
+ */
+type UnblockDmsResponse = UnblockUsersDmsResponse;
+/**
+ * Response for getRepostsOfMe
+ *
+ * @public
+ */
+type GetRepostsOfMeResponse = GetUsersRepostsOfMeResponse;
+/**
+ * Response for getFollowers
+ *
+ * @public
+ */
+type GetFollowersResponse$1 = GetUsersFollowersResponse;
+/**
+ * Response for unrepostPost
+ *
+ * @public
+ */
+type UnrepostPostResponse = UnrepostPostResponse$1;
+/**
+ * Response for getBookmarks
+ *
+ * @public
+ */
+type GetBookmarksResponse = GetUsersBookmarksResponse;
+/**
+ * Request for createBookmark
+ *
+ * @public
+ */
+type CreateBookmarkRequest = CreateUsersBookmarkRequest;
+/**
+ * Response for createBookmark
+ *
+ * @public
+ */
+type CreateBookmarkResponse = CreateUsersBookmarkResponse;
+/**
  * Response for getPosts
  *
  * @public
  */
-type GetPostsResponse$1 = GetUsersPostsResponse;
+type GetPostsResponse$2 = GetUsersPostsResponse;
+/**
+ * Response for unfollowUser
+ *
+ * @public
+ */
+type UnfollowUserResponse = UnfollowUserResponse$1;
 
-type models$i_BlockDmsResponse = BlockDmsResponse;
-type models$i_CreateBookmarkFolderRequest = CreateBookmarkFolderRequest;
-type models$i_CreateBookmarkFolderResponse = CreateBookmarkFolderResponse;
-type models$i_CreateBookmarkRequest = CreateBookmarkRequest;
-type models$i_CreateBookmarkResponse = CreateBookmarkResponse;
-type models$i_DeleteBookmarkResponse = DeleteBookmarkResponse;
-type models$i_FollowListRequest = FollowListRequest;
-type models$i_FollowListResponse = FollowListResponse;
-type models$i_FollowUserRequest = FollowUserRequest;
-type models$i_FollowUserResponse = FollowUserResponse;
-type models$i_GetAffiliatesResponse = GetAffiliatesResponse;
-type models$i_GetBlockingResponse = GetBlockingResponse;
-type models$i_GetBookmarkFoldersResponse = GetBookmarkFoldersResponse;
-type models$i_GetBookmarksByFolderIdResponse = GetBookmarksByFolderIdResponse;
-type models$i_GetBookmarksResponse = GetBookmarksResponse;
-type models$i_GetByUsernameResponse = GetByUsernameResponse;
-type models$i_GetByUsernamesResponse = GetByUsernamesResponse;
-type models$i_GetFollowedListsResponse = GetFollowedListsResponse;
-type models$i_GetFollowersResponse = GetFollowersResponse;
-type models$i_GetFollowingResponse = GetFollowingResponse;
-type models$i_GetLikedPostsResponse = GetLikedPostsResponse;
-type models$i_GetListMembershipsResponse = GetListMembershipsResponse;
-type models$i_GetMeFollowersResponse = GetMeFollowersResponse;
-type models$i_GetMeFollowingResponse = GetMeFollowingResponse;
-type models$i_GetMeResponse = GetMeResponse;
-type models$i_GetMentionsResponse = GetMentionsResponse;
-type models$i_GetMutingResponse = GetMutingResponse;
-type models$i_GetOwnedListsResponse = GetOwnedListsResponse;
-type models$i_GetPinnedListsResponse = GetPinnedListsResponse;
-type models$i_GetPublicKeyResponse = GetPublicKeyResponse;
-type models$i_GetPublicKeysResponse = GetPublicKeysResponse;
-type models$i_GetRepostsOfMeResponse = GetRepostsOfMeResponse;
-type models$i_GetTimelineResponse = GetTimelineResponse;
-type models$i_IdBlockRequest = IdBlockRequest;
-type models$i_IdBlockResponse = IdBlockResponse;
-type models$i_IdUnblockResponse = IdUnblockResponse;
-type models$i_LikePostRequest = LikePostRequest;
-type models$i_LikePostResponse = LikePostResponse;
-type models$i_MuteUserRequest = MuteUserRequest;
-type models$i_MuteUserResponse = MuteUserResponse;
-type models$i_PinListRequest = PinListRequest;
-type models$i_PinListResponse = PinListResponse;
-type models$i_RepostPostRequest = RepostPostRequest;
-type models$i_RepostPostResponse = RepostPostResponse;
-type models$i_UnblockDmsResponse = UnblockDmsResponse;
-type models$i_UnfollowListResponse = UnfollowListResponse;
-type models$i_UnfollowUserResponse = UnfollowUserResponse;
-type models$i_UnlikePostResponse = UnlikePostResponse;
-type models$i_UnmuteUserResponse = UnmuteUserResponse;
-type models$i_UnpinListResponse = UnpinListResponse;
-type models$i_UnrepostPostResponse = UnrepostPostResponse;
-declare namespace models$i {
+type models$n_BlockDmsResponse = BlockDmsResponse;
+type models$n_CreateBookmarkFolderRequest = CreateBookmarkFolderRequest;
+type models$n_CreateBookmarkFolderResponse = CreateBookmarkFolderResponse;
+type models$n_CreateBookmarkRequest = CreateBookmarkRequest;
+type models$n_CreateBookmarkResponse = CreateBookmarkResponse;
+type models$n_DeleteBookmarkResponse = DeleteBookmarkResponse;
+type models$n_FollowListRequest = FollowListRequest;
+type models$n_FollowListResponse = FollowListResponse;
+type models$n_FollowUserRequest = FollowUserRequest;
+type models$n_FollowUserResponse = FollowUserResponse;
+type models$n_GetAffiliatesResponse = GetAffiliatesResponse;
+type models$n_GetBlockingResponse = GetBlockingResponse;
+type models$n_GetBookmarkFoldersResponse = GetBookmarkFoldersResponse;
+type models$n_GetBookmarksByFolderIdResponse = GetBookmarksByFolderIdResponse;
+type models$n_GetBookmarksResponse = GetBookmarksResponse;
+type models$n_GetByUsernameResponse = GetByUsernameResponse;
+type models$n_GetByUsernamesResponse = GetByUsernamesResponse;
+type models$n_GetFollowedListsResponse = GetFollowedListsResponse;
+type models$n_GetFollowingResponse = GetFollowingResponse;
+type models$n_GetLikedPostsResponse = GetLikedPostsResponse;
+type models$n_GetListMembershipsResponse = GetListMembershipsResponse;
+type models$n_GetMeFollowersResponse = GetMeFollowersResponse;
+type models$n_GetMeFollowingResponse = GetMeFollowingResponse;
+type models$n_GetMeResponse = GetMeResponse;
+type models$n_GetMentionsResponse = GetMentionsResponse;
+type models$n_GetMutingResponse = GetMutingResponse;
+type models$n_GetOwnedListsResponse = GetOwnedListsResponse;
+type models$n_GetPinnedListsResponse = GetPinnedListsResponse;
+type models$n_GetPublicKeyResponse = GetPublicKeyResponse;
+type models$n_GetPublicKeysResponse = GetPublicKeysResponse;
+type models$n_GetRepostsOfMeResponse = GetRepostsOfMeResponse;
+type models$n_GetTimelineResponse = GetTimelineResponse;
+type models$n_IdBlockRequest = IdBlockRequest;
+type models$n_IdBlockResponse = IdBlockResponse;
+type models$n_IdUnblockResponse = IdUnblockResponse;
+type models$n_LikePostRequest = LikePostRequest;
+type models$n_LikePostResponse = LikePostResponse;
+type models$n_MuteUserRequest = MuteUserRequest;
+type models$n_MuteUserResponse = MuteUserResponse;
+type models$n_PinListRequest = PinListRequest;
+type models$n_PinListResponse = PinListResponse;
+type models$n_RepostPostRequest = RepostPostRequest;
+type models$n_RepostPostResponse = RepostPostResponse;
+type models$n_UnblockDmsResponse = UnblockDmsResponse;
+type models$n_UnfollowListResponse = UnfollowListResponse;
+type models$n_UnfollowUserResponse = UnfollowUserResponse;
+type models$n_UnlikePostResponse = UnlikePostResponse;
+type models$n_UnmuteUserResponse = UnmuteUserResponse;
+type models$n_UnpinListResponse = UnpinListResponse;
+type models$n_UnrepostPostResponse = UnrepostPostResponse;
+declare namespace models$n {
   export {
-    models$i_BlockDmsResponse as BlockDmsResponse,
-    models$i_CreateBookmarkFolderRequest as CreateBookmarkFolderRequest,
-    models$i_CreateBookmarkFolderResponse as CreateBookmarkFolderResponse,
-    models$i_CreateBookmarkRequest as CreateBookmarkRequest,
-    models$i_CreateBookmarkResponse as CreateBookmarkResponse,
-    models$i_DeleteBookmarkResponse as DeleteBookmarkResponse,
-    models$i_FollowListRequest as FollowListRequest,
-    models$i_FollowListResponse as FollowListResponse,
-    models$i_FollowUserRequest as FollowUserRequest,
-    models$i_FollowUserResponse as FollowUserResponse,
-    models$i_GetAffiliatesResponse as GetAffiliatesResponse,
-    models$i_GetBlockingResponse as GetBlockingResponse,
-    models$i_GetBookmarkFoldersResponse as GetBookmarkFoldersResponse,
-    models$i_GetBookmarksByFolderIdResponse as GetBookmarksByFolderIdResponse,
-    models$i_GetBookmarksResponse as GetBookmarksResponse,
-    GetByIdResponse$3 as GetByIdResponse,
+    models$n_BlockDmsResponse as BlockDmsResponse,
+    models$n_CreateBookmarkFolderRequest as CreateBookmarkFolderRequest,
+    models$n_CreateBookmarkFolderResponse as CreateBookmarkFolderResponse,
+    models$n_CreateBookmarkRequest as CreateBookmarkRequest,
+    models$n_CreateBookmarkResponse as CreateBookmarkResponse,
+    models$n_DeleteBookmarkResponse as DeleteBookmarkResponse,
+    models$n_FollowListRequest as FollowListRequest,
+    models$n_FollowListResponse as FollowListResponse,
+    models$n_FollowUserRequest as FollowUserRequest,
+    models$n_FollowUserResponse as FollowUserResponse,
+    models$n_GetAffiliatesResponse as GetAffiliatesResponse,
+    models$n_GetBlockingResponse as GetBlockingResponse,
+    models$n_GetBookmarkFoldersResponse as GetBookmarkFoldersResponse,
+    models$n_GetBookmarksByFolderIdResponse as GetBookmarksByFolderIdResponse,
+    models$n_GetBookmarksResponse as GetBookmarksResponse,
+    GetByIdResponse$4 as GetByIdResponse,
     GetByIdsResponse$2 as GetByIdsResponse,
-    models$i_GetByUsernameResponse as GetByUsernameResponse,
-    models$i_GetByUsernamesResponse as GetByUsernamesResponse,
-    models$i_GetFollowedListsResponse as GetFollowedListsResponse,
-    models$i_GetFollowersResponse as GetFollowersResponse,
-    models$i_GetFollowingResponse as GetFollowingResponse,
-    models$i_GetLikedPostsResponse as GetLikedPostsResponse,
-    models$i_GetListMembershipsResponse as GetListMembershipsResponse,
-    models$i_GetMeFollowersResponse as GetMeFollowersResponse,
-    models$i_GetMeFollowingResponse as GetMeFollowingResponse,
-    models$i_GetMeResponse as GetMeResponse,
-    models$i_GetMentionsResponse as GetMentionsResponse,
-    models$i_GetMutingResponse as GetMutingResponse,
-    models$i_GetOwnedListsResponse as GetOwnedListsResponse,
-    models$i_GetPinnedListsResponse as GetPinnedListsResponse,
-    GetPostsResponse$1 as GetPostsResponse,
-    models$i_GetPublicKeyResponse as GetPublicKeyResponse,
-    models$i_GetPublicKeysResponse as GetPublicKeysResponse,
-    models$i_GetRepostsOfMeResponse as GetRepostsOfMeResponse,
-    models$i_GetTimelineResponse as GetTimelineResponse,
-    models$i_IdBlockRequest as IdBlockRequest,
-    models$i_IdBlockResponse as IdBlockResponse,
-    models$i_IdUnblockResponse as IdUnblockResponse,
-    models$i_LikePostRequest as LikePostRequest,
-    models$i_LikePostResponse as LikePostResponse,
-    models$i_MuteUserRequest as MuteUserRequest,
-    models$i_MuteUserResponse as MuteUserResponse,
-    models$i_PinListRequest as PinListRequest,
-    models$i_PinListResponse as PinListResponse,
-    models$i_RepostPostRequest as RepostPostRequest,
-    models$i_RepostPostResponse as RepostPostResponse,
+    models$n_GetByUsernameResponse as GetByUsernameResponse,
+    models$n_GetByUsernamesResponse as GetByUsernamesResponse,
+    models$n_GetFollowedListsResponse as GetFollowedListsResponse,
+    GetFollowersResponse$1 as GetFollowersResponse,
+    models$n_GetFollowingResponse as GetFollowingResponse,
+    models$n_GetLikedPostsResponse as GetLikedPostsResponse,
+    models$n_GetListMembershipsResponse as GetListMembershipsResponse,
+    models$n_GetMeFollowersResponse as GetMeFollowersResponse,
+    models$n_GetMeFollowingResponse as GetMeFollowingResponse,
+    models$n_GetMeResponse as GetMeResponse,
+    models$n_GetMentionsResponse as GetMentionsResponse,
+    models$n_GetMutingResponse as GetMutingResponse,
+    models$n_GetOwnedListsResponse as GetOwnedListsResponse,
+    models$n_GetPinnedListsResponse as GetPinnedListsResponse,
+    GetPostsResponse$2 as GetPostsResponse,
+    models$n_GetPublicKeyResponse as GetPublicKeyResponse,
+    models$n_GetPublicKeysResponse as GetPublicKeysResponse,
+    models$n_GetRepostsOfMeResponse as GetRepostsOfMeResponse,
+    models$n_GetTimelineResponse as GetTimelineResponse,
+    models$n_IdBlockRequest as IdBlockRequest,
+    models$n_IdBlockResponse as IdBlockResponse,
+    models$n_IdUnblockResponse as IdUnblockResponse,
+    models$n_LikePostRequest as LikePostRequest,
+    models$n_LikePostResponse as LikePostResponse,
+    models$n_MuteUserRequest as MuteUserRequest,
+    models$n_MuteUserResponse as MuteUserResponse,
+    models$n_PinListRequest as PinListRequest,
+    models$n_PinListResponse as PinListResponse,
+    models$n_RepostPostRequest as RepostPostRequest,
+    models$n_RepostPostResponse as RepostPostResponse,
     SearchResponse$3 as SearchResponse,
-    models$i_UnblockDmsResponse as UnblockDmsResponse,
-    models$i_UnfollowListResponse as UnfollowListResponse,
-    models$i_UnfollowUserResponse as UnfollowUserResponse,
-    models$i_UnlikePostResponse as UnlikePostResponse,
-    models$i_UnmuteUserResponse as UnmuteUserResponse,
-    models$i_UnpinListResponse as UnpinListResponse,
-    models$i_UnrepostPostResponse as UnrepostPostResponse,
+    models$n_UnblockDmsResponse as UnblockDmsResponse,
+    models$n_UnfollowListResponse as UnfollowListResponse,
+    models$n_UnfollowUserResponse as UnfollowUserResponse,
+    models$n_UnlikePostResponse as UnlikePostResponse,
+    models$n_UnmuteUserResponse as UnmuteUserResponse,
+    models$n_UnpinListResponse as UnpinListResponse,
+    models$n_UnrepostPostResponse as UnrepostPostResponse,
   };
 }
 
@@ -16744,6 +15455,46 @@ declare namespace models$i {
  * This module provides a client for interacting with the users endpoints of the X API.
  */
 
+/**
+ * Options for getPublicKey method
+ *
+ * @public
+ */
+interface GetPublicKeyOptions {
+    /** A comma separated list of PublicKey fields to display.
+     * Also accepts: public_key.fields or proper camelCase (e.g., publicKeyFields) */
+    publicKeyFields?: Array<"connected_apps" | "connected_apps_binding_signature" | "connected_apps_version" | "identity_public_key_signature" | "juicebox_config" | "public_key" | "public_key_version" | "signing_public_key" | "user_id">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getMeFollowing method
+ *
+ * @public
+ */
+interface GetMeFollowingOptions {
+    /** The maximum number of users to return.
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 /**
  * Options for getFollowedLists method
  *
@@ -16785,124 +15536,11 @@ interface LikePostOptions {
     [key: string]: any;
 }
 /**
- * Options for getMentions method
- *
- * @public
- */
-interface GetMentionsOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** Must be on or after 2010-11-06.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** Must be on or after 2010-11-06.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** since_id
-     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
-    sinceId?: string;
-    /** until_id
-     * Also accepts: until_id or proper camelCase (e.g., untilId) */
-    untilId?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByIds method
- *
- * @public
- */
-interface GetByIdsOptions$2 {
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getMuting method
- *
- * @public
- */
-interface GetMutingOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** pagination_token
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getPinnedLists method
- *
- * @public
- */
-interface GetPinnedListsOptions {
-    /** A comma separated list of List fields to display.
-     * Also accepts: list.fields or proper camelCase (e.g., listFields) */
-    listFields?: Array<"created_at" | "description" | "follower_count" | "id" | "member_count" | "name" | "private">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"owner_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
  * Options for getById method
  *
  * @public
  */
-interface GetByIdOptions$3 {
+interface GetByIdOptions$4 {
     /** A comma separated list of User fields to display.
      * Also accepts: user.fields or proper camelCase (e.g., userFields) */
     userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
@@ -16918,17 +15556,11 @@ interface GetByIdOptions$3 {
     [key: string]: any;
 }
 /**
- * Options for getAffiliates method
+ * Options for getByUsername method
  *
  * @public
  */
-interface GetAffiliatesOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A 64-bit signed integer.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
+interface GetByUsernameOptions {
     /** A comma separated list of User fields to display.
      * Also accepts: user.fields or proper camelCase (e.g., userFields) */
     userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
@@ -16944,89 +15576,17 @@ interface GetAffiliatesOptions {
     [key: string]: any;
 }
 /**
- * Options for getBookmarks method
+ * Options for getBookmarkFolders method
  *
  * @public
  */
-interface GetBookmarksOptions {
-    /** max_results
+interface GetBookmarkFoldersOptions {
+    /** The most results to return in a page. A page currently holds at most 20.
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
-    /** A base32hex-encoded pagination token.
+    /** `meta.next_token` from the previous page. A 64-bit signed integer.
      * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
     paginationToken?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for createBookmark method
- *
- * @public
- */
-interface CreateBookmarkOptions {
-    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored.
-     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
-    idempotencyKey?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getMeFollowing method
- *
- * @public
- */
-interface GetMeFollowingOptions {
-    /** The maximum number of users to return.
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getPublicKeys method
- *
- * @public
- */
-interface GetPublicKeysOptions {
-    /** A comma separated list of PublicKey fields to display.
-     * Also accepts: public_key.fields or proper camelCase (e.g., publicKeyFields) */
-    publicKeyFields?: Array<"connected_apps" | "connected_apps_binding_signature" | "connected_apps_version" | "identity_public_key_signature" | "juicebox_config" | "public_key" | "public_key_version" | "signing_public_key" | "user_id">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
@@ -17083,112 +15643,6 @@ interface GetTimelineOptions {
     [key: string]: any;
 }
 /**
- * Options for getFollowing method
- *
- * @public
- */
-interface GetFollowingOptions {
-    /** The maximum number of users to return.
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByUsernames method
- *
- * @public
- */
-interface GetByUsernamesOptions {
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for repostPost method
- *
- * @public
- */
-interface RepostPostOptions {
-    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored.
-     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
-    idempotencyKey?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByUsername method
- *
- * @public
- */
-interface GetByUsernameOptions {
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getFollowers method
- *
- * @public
- */
-interface GetFollowersOptions {
-    /** The maximum number of users to return.
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
  * Options for getListMemberships method
  *
  * @public
@@ -17215,51 +15669,11 @@ interface GetListMembershipsOptions {
     [key: string]: any;
 }
 /**
- * Options for getPublicKey method
+ * Options for getByIds method
  *
  * @public
  */
-interface GetPublicKeyOptions {
-    /** A comma separated list of PublicKey fields to display.
-     * Also accepts: public_key.fields or proper camelCase (e.g., publicKeyFields) */
-    publicKeyFields?: Array<"connected_apps" | "connected_apps_binding_signature" | "connected_apps_version" | "identity_public_key_signature" | "juicebox_config" | "public_key" | "public_key_version" | "signing_public_key" | "user_id">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getMe method
- *
- * @public
- */
-interface GetMeOptions {
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getMeFollowers method
- *
- * @public
- */
-interface GetMeFollowersOptions {
-    /** The maximum number of users to return.
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
+interface GetByIdsOptions$2 {
     /** A comma separated list of User fields to display.
      * Also accepts: user.fields or proper camelCase (e.g., userFields) */
     userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
@@ -17301,52 +15715,86 @@ interface GetOwnedListsOptions {
     [key: string]: any;
 }
 /**
- * Options for getRepostsOfMe method
+ * Options for getPublicKeys method
  *
  * @public
  */
-interface GetRepostsOfMeOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+interface GetPublicKeysOptions {
+    /** A comma separated list of PublicKey fields to display.
+     * Also accepts: public_key.fields or proper camelCase (e.g., publicKeyFields) */
+    publicKeyFields?: Array<"connected_apps" | "connected_apps_binding_signature" | "connected_apps_version" | "identity_public_key_signature" | "juicebox_config" | "public_key" | "public_key_version" | "signing_public_key" | "user_id">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getBookmarksByFolderId method
+ * Options for getMeFollowers method
  *
  * @public
  */
-interface GetBookmarksByFolderIdOptions {
-    /** The most results to return in a page. A page currently holds at most 20.
+interface GetMeFollowersOptions {
+    /** The maximum number of users to return.
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
-    /** `meta.next_token` from the previous page. A 64-bit signed integer.
+    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
      * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
     paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getMe method
+ *
+ * @public
+ */
+interface GetMeOptions {
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getAffiliates method
+ *
+ * @public
+ */
+interface GetAffiliatesOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A 64-bit signed integer.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
@@ -17414,6 +15862,139 @@ interface GetLikedPostsOptions {
     [key: string]: any;
 }
 /**
+ * Options for getByUsernames method
+ *
+ * @public
+ */
+interface GetByUsernamesOptions {
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getFollowing method
+ *
+ * @public
+ */
+interface GetFollowingOptions {
+    /** The maximum number of users to return.
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getMuting method
+ *
+ * @public
+ */
+interface GetMutingOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** pagination_token
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getMentions method
+ *
+ * @public
+ */
+interface GetMentionsOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** Must be on or after 2010-11-06.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** Must be on or after 2010-11-06.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** since_id
+     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
+    sinceId?: string;
+    /** until_id
+     * Also accepts: until_id or proper camelCase (e.g., untilId) */
+    untilId?: string;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for repostPost method
+ *
+ * @public
+ */
+interface RepostPostOptions {
+    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored.
+     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
+    idempotencyKey?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
  * Options for getBlocking method
  *
  * @public
@@ -17440,11 +16021,11 @@ interface GetBlockingOptions {
     [key: string]: any;
 }
 /**
- * Options for getBookmarkFolders method
+ * Options for getBookmarksByFolderId method
  *
  * @public
  */
-interface GetBookmarkFoldersOptions {
+interface GetBookmarksByFolderIdOptions {
     /** The most results to return in a page. A page currently holds at most 20.
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
@@ -17457,11 +16038,141 @@ interface GetBookmarkFoldersOptions {
     [key: string]: any;
 }
 /**
+ * Options for getPinnedLists method
+ *
+ * @public
+ */
+interface GetPinnedListsOptions {
+    /** A comma separated list of List fields to display.
+     * Also accepts: list.fields or proper camelCase (e.g., listFields) */
+    listFields?: Array<"created_at" | "description" | "follower_count" | "id" | "member_count" | "name" | "private">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"owner_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getRepostsOfMe method
+ *
+ * @public
+ */
+interface GetRepostsOfMeOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getFollowers method
+ *
+ * @public
+ */
+interface GetFollowersOptions$1 {
+    /** The maximum number of users to return.
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** The next_token or previous_token from a previous response, to fetch that page. A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getBookmarks method
+ *
+ * @public
+ */
+interface GetBookmarksOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for createBookmark method
+ *
+ * @public
+ */
+interface CreateBookmarkOptions {
+    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored.
+     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
+    idempotencyKey?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
  * Options for getPosts method
  *
  * @public
  */
-interface GetPostsOptions$1 {
+interface GetPostsOptions$2 {
     /** max_results
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
@@ -17529,6 +16240,40 @@ declare class UsersClient {
      */
     private _normalizeOptions;
     /**
+     * Get User Public Keys
+     * Returns a user's registered public keys for X Chat encryption.
+  
+  Every key field is returned by default, so public_key.fields can be left out. It takes public_key, signing_public_key, identity_public_key_signature, public_key_version, juicebox_config, connected_apps, connected_apps_version and connected_apps_binding_signature.
+  
+  
+     * @param id Numeric user ID, not `me`. For your own keys, use the `id` from Get My User (`GET /2/users/me`).
+  
+  
+  
+  
+     * @returns {Promise<GetPublicKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPublicKey(id: UserId, options: GetPublicKeyOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPublicKey(id: UserId, options?: GetPublicKeyOptions): Promise<GetPublicKeyResponse>;
+    /**
+     * Get the Users the Authenticated User Follows
+     * Returns the Users the authenticated user follows. Same results as `GET /2/users/{id}/following` with your own user ID, without looking it up.
+  
+  
+  
+     * @returns {Promise<GetMeFollowingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMeFollowing(options: GetMeFollowingOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMeFollowing(options?: GetMeFollowingOptions): Promise<GetMeFollowingResponse>;
+    /**
      * Get Followed Lists
      * Retrieves a list of Lists followed by a specific User by their ID.
   
@@ -17587,226 +16332,6 @@ declare class UsersClient {
     }): Promise<Response>;
     likePost(id: UserId, body: LikePostRequest, options?: LikePostOptions): Promise<LikePostResponse>;
     /**
-     * Unrepost Post
-     * Causes the authenticated user to unrepost a specific Post by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param sourceTweetId source_tweet_id
-  
-  
-  
-  
-     * @returns {Promise<UnrepostPostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unrepostPost(id: UserId, sourceTweetId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unrepostPost(id: UserId, sourceTweetId: string): Promise<UnrepostPostResponse>;
-    /**
-     * Get Mentions
-     * Retrieves a list of Posts that mention a specific User by their ID.
-  
-  When both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetMentionsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMentions(id: UserId, options: GetMentionsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMentions(id: UserId, options?: GetMentionsOptions): Promise<GetMentionsResponse>;
-    /**
-     * Unmute User
-     * Causes the authenticated user to unmute the target user.
-  
-  
-     * @param sourceUserId source_user_id
-  
-  
-  
-     * @param targetUserId target_user_id
-  
-  
-  
-  
-     * @returns {Promise<UnmuteUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unmuteUser(sourceUserId: UserId, targetUserId: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unmuteUser(sourceUserId: UserId, targetUserId: UserId): Promise<UnmuteUserResponse>;
-    /**
-     * Delete Bookmark
-     * Removes a Post from the authenticated user's Bookmarks by its ID.
-  
-  
-     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
-  
-  
-  
-     * @param tweetId tweet_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteBookmarkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteBookmark(id: UserId, tweetId: PostId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteBookmark(id: UserId, tweetId: PostId): Promise<DeleteBookmarkResponse>;
-    /**
-     * Block DMs
-     * Blocks direct messages to or from a specific User by their ID for the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<BlockDmsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    blockDms(id: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    blockDms(id: UserId): Promise<BlockDmsResponse>;
-    /**
-     * Get Users by IDs
-     * Retrieves details of multiple Users by their IDs.
-  
-  
-  
-     * @param ids ids
-  
-  
-  
-     * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByIds(ids: Array<UserId>, options: GetByIdsOptions$2 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByIds(ids: Array<UserId>, options?: GetByIdsOptions$2): Promise<GetByIdsResponse$2>;
-    /**
-     * Get Muting
-     * Retrieves a list of Users muted by the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetMutingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMuting(id: UserId, options: GetMutingOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMuting(id: UserId, options?: GetMutingOptions): Promise<GetMutingResponse>;
-    /**
-     * Mute User
-     * Causes the authenticated user to mute a specific User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<MuteUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    muteUser(id: UserId, body: MuteUserRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    muteUser(id: UserId, body: MuteUserRequest): Promise<MuteUserResponse>;
-    /**
-     * Get Pinned Lists
-     * Retrieves a list of Lists pinned by the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetPinnedListsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getPinnedLists(id: UserId, options: GetPinnedListsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getPinnedLists(id: UserId, options?: GetPinnedListsOptions): Promise<GetPinnedListsResponse>;
-    /**
-     * Pin List
-     * Causes the authenticated user to pin a specific List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<PinListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    pinList(id: UserId, body: PinListRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    pinList(id: UserId, body: PinListRequest): Promise<PinListResponse>;
-    /**
-     * Unpin List
-     * Causes the authenticated user to unpin a List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param listId list_id
-  
-  
-  
-  
-     * @returns {Promise<UnpinListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unpinList(id: UserId, listId: ListId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unpinList(id: UserId, listId: ListId): Promise<UnpinListResponse>;
-    /**
      * Get User by ID
      * Retrieves details of a specific User by their ID.
   
@@ -17818,220 +16343,12 @@ declare class UsersClient {
   
      * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getById(id: UserId, options: GetByIdOptions$3 & {
+    getById(id: UserId, options: GetByIdOptions$4 & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getById(id: UserId, options?: GetByIdOptions$3): Promise<GetByIdResponse$3>;
-    /**
-     * Get Affiliates
-     * Retrieves a list of Users who are affiliated with a specific organization User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetAffiliatesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getAffiliates(id: UserId, options: GetAffiliatesOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getAffiliates(id: UserId, options?: GetAffiliatesOptions): Promise<GetAffiliatesResponse>;
-    /**
-     * Get Bookmarks
-     * Retrieves a list of Posts bookmarked by the authenticated user.
-  
-  
-     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
-  
-  
-  
-  
-     * @returns {Promise<GetBookmarksResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBookmarks(id: UserId, options: GetBookmarksOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBookmarks(id: UserId, options?: GetBookmarksOptions): Promise<GetBookmarksResponse>;
-    /**
-     * Create Bookmark
-     * Adds one or more Posts to the authenticated user's Bookmarks. Supply `tweet_id` for a single Post, or `tweet_ids` (at most 25) to bookmark several in one request. Optional `folder_id` applies to every Post in the request. Billing and rate limits still apply per HTTP request.
-  
-  
-     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
-  
-  
-  
-  
-     * @param body At least one of `tweet_id`, `tweet_ids` is required.
-  
-     * @returns {Promise<CreateBookmarkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createBookmark(id: UserId, body: CreateBookmarkRequest, options: CreateBookmarkOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createBookmark(id: UserId, body: CreateBookmarkRequest, options?: CreateBookmarkOptions): Promise<CreateBookmarkResponse>;
-    /**
-     * Get the Users the Authenticated User Follows
-     * Returns the Users the authenticated user follows. Same results as `GET /2/users/{id}/following` with your own user ID, without looking it up.
-  
-  
-  
-     * @returns {Promise<GetMeFollowingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMeFollowing(options: GetMeFollowingOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMeFollowing(options?: GetMeFollowingOptions): Promise<GetMeFollowingResponse>;
-    /**
-     * Get Public Keys for Multiple Users
-     * Returns the public keys that up to 100 users registered for X Chat encryption, looked up by numeric user ID. Each key carries the user_id of the user it belongs to.
-  
-  Every key field is returned by default, so public_key.fields can be left out. It takes public_key, signing_public_key, identity_public_key_signature, public_key_version, juicebox_config, connected_apps, connected_apps_version, connected_apps_binding_signature and user_id.
-  
-  
-  
-     * @param ids Comma-separated numeric user IDs (1-100), not @usernames.
-  
-  
-  
-     * @returns {Promise<GetPublicKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getPublicKeys(ids: Array<PublicKeyId>, options: GetPublicKeysOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getPublicKeys(ids: Array<PublicKeyId>, options?: GetPublicKeysOptions): Promise<GetPublicKeysResponse>;
-    /**
-     * Get Timeline
-     * Retrieves a reverse chronological list of Posts in the authenticated user's Timeline.
-  
-  When both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetTimelineResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getTimeline(id: UserId, options: GetTimelineOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getTimeline(id: UserId, options?: GetTimelineOptions): Promise<GetTimelineResponse>;
-    /**
-     * Get Following
-     * Retrieves a list of Users followed by a specific User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetFollowingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getFollowing(id: UserId, options: GetFollowingOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getFollowing(id: UserId, options?: GetFollowingOptions): Promise<GetFollowingResponse>;
-    /**
-     * Follow User
-     * Causes the authenticated user to follow a specific User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<FollowUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    followUser(id: UserId, body: FollowUserRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    followUser(id: UserId, body: FollowUserRequest): Promise<FollowUserResponse>;
-    /**
-     * Get Users by Usernames
-     * Retrieves details of multiple Users by their usernames.
-  
-  
-  
-     * @param usernames usernames
-  
-  
-  
-     * @returns {Promise<GetByUsernamesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByUsernames(usernames: Array<string>, options: GetByUsernamesOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByUsernames(usernames: Array<string>, options?: GetByUsernamesOptions): Promise<GetByUsernamesResponse>;
-    /**
-     * Repost Post
-     * Causes the authenticated user to repost a specific Post by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<RepostPostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    repostPost(id: UserId, body: RepostPostRequest, options: RepostPostOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    repostPost(id: UserId, body: RepostPostRequest, options?: RepostPostOptions): Promise<RepostPostResponse>;
-    /**
-     * Unfollow User
-     * Causes the authenticated user to unfollow a specific user by their ID.
-  
-  
-     * @param sourceUserId source_user_id
-  
-  
-  
-     * @param targetUserId target_user_id
-  
-  
-  
-  
-     * @returns {Promise<UnfollowUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unfollowUser(sourceUserId: UserId, targetUserId: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unfollowUser(sourceUserId: UserId, targetUserId: UserId): Promise<UnfollowUserResponse>;
+    getById(id: UserId, options?: GetByIdOptions$4): Promise<GetByIdResponse$4>;
     /**
      * Get User by Username
      * Retrieves details of a specific User by their username.
@@ -18050,280 +16367,6 @@ declare class UsersClient {
         };
     }): Promise<Response>;
     getByUsername(username: string, options?: GetByUsernameOptions): Promise<GetByUsernameResponse>;
-    /**
-     * Unfollow List
-     * Causes the authenticated user to unfollow a List by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param listId list_id
-  
-  
-  
-  
-     * @returns {Promise<UnfollowListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unfollowList(id: UserId, listId: ListId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unfollowList(id: UserId, listId: ListId): Promise<UnfollowListResponse>;
-    /**
-     * Unblock DMs
-     * Unblocks direct messages to or from a specific User by their ID for the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<UnblockDmsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unblockDms(id: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unblockDms(id: UserId): Promise<UnblockDmsResponse>;
-    /**
-     * Get Followers
-     * Retrieves a list of Users who follow a specific User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetFollowersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getFollowers(id: UserId, options: GetFollowersOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getFollowers(id: UserId, options?: GetFollowersOptions): Promise<GetFollowersResponse>;
-    /**
-     * Get List Memberships
-     * Retrieves a list of Lists that a specific User is a member of by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetListMembershipsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getListMemberships(id: UserId, options: GetListMembershipsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getListMemberships(id: UserId, options?: GetListMembershipsOptions): Promise<GetListMembershipsResponse>;
-    /**
-     * Get User Public Keys
-     * Returns a user's registered public keys for X Chat encryption.
-  
-  Every key field is returned by default, so public_key.fields can be left out. It takes public_key, signing_public_key, identity_public_key_signature, public_key_version, juicebox_config, connected_apps, connected_apps_version and connected_apps_binding_signature.
-  
-  
-     * @param id Numeric user ID, not `me`. For your own keys, use the `id` from Get My User (`GET /2/users/me`).
-  
-  
-  
-  
-     * @returns {Promise<GetPublicKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getPublicKey(id: UserId, options: GetPublicKeyOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getPublicKey(id: UserId, options?: GetPublicKeyOptions): Promise<GetPublicKeyResponse>;
-    /**
-     * Get My User
-     * Retrieves details of the authenticated user.
-  
-  
-  
-     * @returns {Promise<GetMeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMe(options: GetMeOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMe(options?: GetMeOptions): Promise<GetMeResponse>;
-    /**
-     * Get the Authenticated User's Followers
-     * Returns the Users who follow the authenticated user. Same results as `GET /2/users/{id}/followers` with your own user ID, without looking it up.
-  
-  
-  
-     * @returns {Promise<GetMeFollowersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMeFollowers(options: GetMeFollowersOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMeFollowers(options?: GetMeFollowersOptions): Promise<GetMeFollowersResponse>;
-    /**
-     * Get Owned Lists
-     * Retrieves a list of Lists owned by a specific User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetOwnedListsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getOwnedLists(id: UserId, options: GetOwnedListsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getOwnedLists(id: UserId, options?: GetOwnedListsOptions): Promise<GetOwnedListsResponse>;
-    /**
-     * Get Reposts of Me
-     * Retrieves a list of Posts that repost content from the authenticated user.
-  
-  
-  
-     * @returns {Promise<GetRepostsOfMeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getRepostsOfMe(options: GetRepostsOfMeOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getRepostsOfMe(options?: GetRepostsOfMeOptions): Promise<GetRepostsOfMeResponse>;
-    /**
-     * Get Bookmarks by Folder ID
-     * Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`, and keep paging until a response has no `next_token`; that last response can be empty. A page currently holds at most 20 Posts, even when `max_results` is higher.
-  
-  
-     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
-  
-  
-  
-     * @param folderId folder_id
-  
-  
-  
-  
-     * @returns {Promise<GetBookmarksByFolderIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBookmarksByFolderId(id: UserId, folderId: string, options: GetBookmarksByFolderIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBookmarksByFolderId(id: UserId, folderId: string, options?: GetBookmarksByFolderIdOptions): Promise<GetBookmarksByFolderIdResponse>;
-    /**
-     * Search Users
-     * Retrieves a list of Users matching a search query.
-  
-  
-  
-     * @param query A name or @username (1-50 chars): letters and digits in any language, spaces, and _ ' . - @ & "
-  
-  
-  
-     * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    search(query: string, options: SearchOptions$3 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    search(query: string, options?: SearchOptions$3): Promise<SearchResponse$3>;
-    /**
-     * Get Liked Posts
-     * Retrieves a list of Posts liked by a specific User by their ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetLikedPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getLikedPosts(id: UserId, options: GetLikedPostsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getLikedPosts(id: UserId, options?: GetLikedPostsOptions): Promise<GetLikedPostsResponse>;
-    /**
-     * Unlike Post
-     * Causes the authenticated user to unlike a specific Post by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param tweetId tweet_id
-  
-  
-  
-  
-     * @returns {Promise<UnlikePostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unlikePost(id: UserId, tweetId: PostId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unlikePost(id: UserId, tweetId: PostId): Promise<UnlikePostResponse>;
-    /**
-     * Get Blocked Users
-     * Returns the Users that the given User is blocking.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetBlockingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBlocking(id: UserId, options: GetBlockingOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBlocking(id: UserId, options?: GetBlockingOptions): Promise<GetBlockingResponse>;
-    /**
-     * Block User
-     * Causes the source User to block the target User. A block also removes any follow between the two Users, in both directions, and unblocking does not restore it. Each call blocks one account: block only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to block them.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<IdBlockResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    idBlock(id: UserId, body: IdBlockRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    idBlock(id: UserId, body: IdBlockRequest): Promise<IdBlockResponse>;
     /**
      * Get Bookmark Folders
      * Retrieves a list of Bookmark folders created by the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`; the last page has no `next_token`. A page currently holds at most 20 folders, even when `max_results` is higher.
@@ -18363,6 +16406,542 @@ declare class UsersClient {
     }): Promise<Response>;
     createBookmarkFolder(id: UserId, body: CreateBookmarkFolderRequest): Promise<CreateBookmarkFolderResponse>;
     /**
+     * Get Timeline
+     * Retrieves a reverse chronological list of Posts in the authenticated user's Timeline.
+  
+  When both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetTimelineResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getTimeline(id: UserId, options: GetTimelineOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getTimeline(id: UserId, options?: GetTimelineOptions): Promise<GetTimelineResponse>;
+    /**
+     * Get List Memberships
+     * Retrieves a list of Lists that a specific User is a member of by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetListMembershipsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getListMemberships(id: UserId, options: GetListMembershipsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getListMemberships(id: UserId, options?: GetListMembershipsOptions): Promise<GetListMembershipsResponse>;
+    /**
+     * Block DMs
+     * Blocks direct messages to or from a specific User by their ID for the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<BlockDmsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    blockDms(id: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    blockDms(id: UserId): Promise<BlockDmsResponse>;
+    /**
+     * Get Users by IDs
+     * Retrieves details of multiple Users by their IDs.
+  
+  
+  
+     * @param ids ids
+  
+  
+  
+     * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getByIds(ids: Array<UserId>, options: GetByIdsOptions$2 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getByIds(ids: Array<UserId>, options?: GetByIdsOptions$2): Promise<GetByIdsResponse$2>;
+    /**
+     * Get Owned Lists
+     * Retrieves a list of Lists owned by a specific User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetOwnedListsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getOwnedLists(id: UserId, options: GetOwnedListsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getOwnedLists(id: UserId, options?: GetOwnedListsOptions): Promise<GetOwnedListsResponse>;
+    /**
+     * Get Public Keys for Multiple Users
+     * Returns the public keys that up to 100 users registered for X Chat encryption, looked up by numeric user ID. Each key carries the user_id of the user it belongs to.
+  
+  Every key field is returned by default, so public_key.fields can be left out. It takes public_key, signing_public_key, identity_public_key_signature, public_key_version, juicebox_config, connected_apps, connected_apps_version, connected_apps_binding_signature and user_id.
+  
+  
+  
+     * @param ids Comma-separated numeric user IDs (1-100), not @usernames.
+  
+  
+  
+     * @returns {Promise<GetPublicKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPublicKeys(ids: Array<PublicKeyId>, options: GetPublicKeysOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPublicKeys(ids: Array<PublicKeyId>, options?: GetPublicKeysOptions): Promise<GetPublicKeysResponse>;
+    /**
+     * Delete Bookmark
+     * Removes a Post from the authenticated user's Bookmarks by its ID.
+  
+  
+     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
+  
+  
+  
+     * @param tweetId tweet_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteBookmarkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteBookmark(id: UserId, tweetId: PostId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteBookmark(id: UserId, tweetId: PostId): Promise<DeleteBookmarkResponse>;
+    /**
+     * Unmute User
+     * Causes the authenticated user to unmute the target user.
+  
+  
+     * @param sourceUserId source_user_id
+  
+  
+  
+     * @param targetUserId target_user_id
+  
+  
+  
+  
+     * @returns {Promise<UnmuteUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unmuteUser(sourceUserId: UserId, targetUserId: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unmuteUser(sourceUserId: UserId, targetUserId: UserId): Promise<UnmuteUserResponse>;
+    /**
+     * Get the Authenticated User's Followers
+     * Returns the Users who follow the authenticated user. Same results as `GET /2/users/{id}/followers` with your own user ID, without looking it up.
+  
+  
+  
+     * @returns {Promise<GetMeFollowersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMeFollowers(options: GetMeFollowersOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMeFollowers(options?: GetMeFollowersOptions): Promise<GetMeFollowersResponse>;
+    /**
+     * Get My User
+     * Retrieves details of the authenticated user.
+  
+  
+  
+     * @returns {Promise<GetMeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMe(options: GetMeOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMe(options?: GetMeOptions): Promise<GetMeResponse>;
+    /**
+     * Get Affiliates
+     * Retrieves a list of Users who are affiliated with a specific organization User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetAffiliatesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getAffiliates(id: UserId, options: GetAffiliatesOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getAffiliates(id: UserId, options?: GetAffiliatesOptions): Promise<GetAffiliatesResponse>;
+    /**
+     * Unlike Post
+     * Causes the authenticated user to unlike a specific Post by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param tweetId tweet_id
+  
+  
+  
+  
+     * @returns {Promise<UnlikePostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unlikePost(id: UserId, tweetId: PostId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unlikePost(id: UserId, tweetId: PostId): Promise<UnlikePostResponse>;
+    /**
+     * Search Users
+     * Retrieves a list of Users matching a search query.
+  
+  
+  
+     * @param query A name or @username (1-50 chars): letters and digits in any language, spaces, and _ ' . - @ & "
+  
+  
+  
+     * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    search(query: string, options: SearchOptions$3 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    search(query: string, options?: SearchOptions$3): Promise<SearchResponse$3>;
+    /**
+     * Get Liked Posts
+     * Retrieves a list of Posts liked by a specific User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetLikedPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getLikedPosts(id: UserId, options: GetLikedPostsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getLikedPosts(id: UserId, options?: GetLikedPostsOptions): Promise<GetLikedPostsResponse>;
+    /**
+     * Get Users by Usernames
+     * Retrieves details of multiple Users by their usernames.
+  
+  
+  
+     * @param usernames usernames
+  
+  
+  
+     * @returns {Promise<GetByUsernamesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getByUsernames(usernames: Array<string>, options: GetByUsernamesOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getByUsernames(usernames: Array<string>, options?: GetByUsernamesOptions): Promise<GetByUsernamesResponse>;
+    /**
+     * Get Following
+     * Retrieves a list of Users followed by a specific User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetFollowingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getFollowing(id: UserId, options: GetFollowingOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getFollowing(id: UserId, options?: GetFollowingOptions): Promise<GetFollowingResponse>;
+    /**
+     * Follow User
+     * Causes the authenticated user to follow a specific User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<FollowUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    followUser(id: UserId, body: FollowUserRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    followUser(id: UserId, body: FollowUserRequest): Promise<FollowUserResponse>;
+    /**
+     * Get Muting
+     * Retrieves a list of Users muted by the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetMutingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMuting(id: UserId, options: GetMutingOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMuting(id: UserId, options?: GetMutingOptions): Promise<GetMutingResponse>;
+    /**
+     * Mute User
+     * Causes the authenticated user to mute a specific User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<MuteUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    muteUser(id: UserId, body: MuteUserRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    muteUser(id: UserId, body: MuteUserRequest): Promise<MuteUserResponse>;
+    /**
+     * Get Mentions
+     * Retrieves a list of Posts that mention a specific User by their ID.
+  
+  When both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetMentionsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMentions(id: UserId, options: GetMentionsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMentions(id: UserId, options?: GetMentionsOptions): Promise<GetMentionsResponse>;
+    /**
+     * Repost Post
+     * Causes the authenticated user to repost a specific Post by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<RepostPostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    repostPost(id: UserId, body: RepostPostRequest, options: RepostPostOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    repostPost(id: UserId, body: RepostPostRequest, options?: RepostPostOptions): Promise<RepostPostResponse>;
+    /**
+     * Get Blocked Users
+     * Returns the Users that the given User is blocking.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetBlockingResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBlocking(id: UserId, options: GetBlockingOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBlocking(id: UserId, options?: GetBlockingOptions): Promise<GetBlockingResponse>;
+    /**
+     * Block User
+     * Causes the source User to block the target User. A block also removes any follow between the two Users, in both directions, and unblocking does not restore it. Each call blocks one account: block only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to block them.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<IdBlockResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    idBlock(id: UserId, body: IdBlockRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    idBlock(id: UserId, body: IdBlockRequest): Promise<IdBlockResponse>;
+    /**
+     * Get Bookmarks by Folder ID
+     * Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`, and keep paging until a response has no `next_token`; that last response can be empty. A page currently holds at most 20 Posts, even when `max_results` is higher.
+  
+  
+     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
+  
+  
+  
+     * @param folderId folder_id
+  
+  
+  
+  
+     * @returns {Promise<GetBookmarksByFolderIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBookmarksByFolderId(id: UserId, folderId: string, options: GetBookmarksByFolderIdOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBookmarksByFolderId(id: UserId, folderId: string, options?: GetBookmarksByFolderIdOptions): Promise<GetBookmarksByFolderIdResponse>;
+    /**
+     * Get Pinned Lists
+     * Retrieves a list of Lists pinned by the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetPinnedListsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPinnedLists(id: UserId, options: GetPinnedListsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPinnedLists(id: UserId, options?: GetPinnedListsOptions): Promise<GetPinnedListsResponse>;
+    /**
+     * Pin List
+     * Causes the authenticated user to pin a specific List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<PinListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    pinList(id: UserId, body: PinListRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    pinList(id: UserId, body: PinListRequest): Promise<PinListResponse>;
+    /**
+     * Unfollow List
+     * Causes the authenticated user to unfollow a List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param listId list_id
+  
+  
+  
+  
+     * @returns {Promise<UnfollowListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unfollowList(id: UserId, listId: ListId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unfollowList(id: UserId, listId: ListId): Promise<UnfollowListResponse>;
+    /**
+     * Unpin List
+     * Causes the authenticated user to unpin a List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param listId list_id
+  
+  
+  
+  
+     * @returns {Promise<UnpinListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unpinList(id: UserId, listId: ListId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unpinList(id: UserId, listId: ListId): Promise<UnpinListResponse>;
+    /**
      * Unblock User
      * Causes the source User to unblock the target User. Unblocking does not restore any follow the block removed, so blocking and then unblocking a follower removes them as a follower: do that only for followers the authenticated User approved removing.
   
@@ -18385,6 +16964,116 @@ declare class UsersClient {
     }): Promise<Response>;
     idUnblock(sourceUserId: UserId, targetUserId: UserId): Promise<IdUnblockResponse>;
     /**
+     * Unblock DMs
+     * Unblocks direct messages to or from a specific User by their ID for the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<UnblockDmsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unblockDms(id: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unblockDms(id: UserId): Promise<UnblockDmsResponse>;
+    /**
+     * Get Reposts of Me
+     * Retrieves a list of Posts that repost content from the authenticated user.
+  
+  
+  
+     * @returns {Promise<GetRepostsOfMeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getRepostsOfMe(options: GetRepostsOfMeOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getRepostsOfMe(options?: GetRepostsOfMeOptions): Promise<GetRepostsOfMeResponse>;
+    /**
+     * Get Followers
+     * Retrieves a list of Users who follow a specific User by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetFollowersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getFollowers(id: UserId, options: GetFollowersOptions$1 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getFollowers(id: UserId, options?: GetFollowersOptions$1): Promise<GetFollowersResponse$1>;
+    /**
+     * Unrepost Post
+     * Causes the authenticated user to unrepost a specific Post by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param sourceTweetId source_tweet_id
+  
+  
+  
+  
+     * @returns {Promise<UnrepostPostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unrepostPost(id: UserId, sourceTweetId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unrepostPost(id: UserId, sourceTweetId: string): Promise<UnrepostPostResponse>;
+    /**
+     * Get Bookmarks
+     * Retrieves a list of Posts bookmarked by the authenticated user.
+  
+  
+     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
+  
+  
+  
+  
+     * @returns {Promise<GetBookmarksResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBookmarks(id: UserId, options: GetBookmarksOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBookmarks(id: UserId, options?: GetBookmarksOptions): Promise<GetBookmarksResponse>;
+    /**
+     * Create Bookmark
+     * Adds one or more Posts to the authenticated user's Bookmarks. Supply `tweet_id` for a single Post, or `tweet_ids` (at most 25) to bookmark several in one request. Optional `folder_id` applies to every Post in the request. Billing and rate limits still apply per HTTP request.
+  
+  
+     * @param id The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`).
+  
+  
+  
+  
+     * @param body At least one of `tweet_id`, `tweet_ids` is required.
+  
+     * @returns {Promise<CreateBookmarkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createBookmark(id: UserId, body: CreateBookmarkRequest, options: CreateBookmarkOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createBookmark(id: UserId, body: CreateBookmarkRequest, options?: CreateBookmarkOptions): Promise<CreateBookmarkResponse>;
+    /**
      * Get Posts
      * Retrieves a list of Posts authored by a specific User by their ID.
   
@@ -18398,375 +17087,626 @@ declare class UsersClient {
   
      * @returns {Promise<GetPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getPosts(id: UserId, options: GetPostsOptions$1 & {
+    getPosts(id: UserId, options: GetPostsOptions$2 & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getPosts(id: UserId, options?: GetPostsOptions$1): Promise<GetPostsResponse$1>;
+    getPosts(id: UserId, options?: GetPostsOptions$2): Promise<GetPostsResponse$2>;
+    /**
+     * Unfollow User
+     * Causes the authenticated user to unfollow a specific user by their ID.
+  
+  
+     * @param sourceUserId source_user_id
+  
+  
+  
+     * @param targetUserId target_user_id
+  
+  
+  
+  
+     * @returns {Promise<UnfollowUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unfollowUser(sourceUserId: UserId, targetUserId: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unfollowUser(sourceUserId: UserId, targetUserId: UserId): Promise<UnfollowUserResponse>;
 }
 
 /**
- * Models for account operations
+ * Models for posts operations
  */
 
 /**
- * Response for getDeveloper
+ * Response for getAnalytics
  *
  * @public
  */
-type GetDeveloperResponse = GetDeveloperAccountResponse;
+type GetAnalyticsResponse$1 = GetPostsAnalyticsResponse;
 /**
- * Request for ensure
+ * Response for deletePostDraft
  *
  * @public
  */
-type EnsureRequest = EnsureAccountRequest;
+type DeletePostDraftResponse = DeletePostDraftResponse$1;
 /**
- * Response for ensure
+ * Response for getByIds
  *
  * @public
  */
-type EnsureResponse = EnsureAccountResponse;
+type GetByIdsResponse$1 = GetPostsByIdsResponse;
+/**
+ * Request for create
+ *
+ * @public
+ */
+type CreateRequest$3 = CreatePostsRequest;
+/**
+ * Response for create
+ *
+ * @public
+ */
+type CreateResponse$3 = CreatePostsResponse;
+/**
+ * Response for searchAll
+ *
+ * @public
+ */
+type SearchAllResponse = SearchPostsAllResponse;
+/**
+ * Response for getLikingUsers
+ *
+ * @public
+ */
+type GetLikingUsersResponse = GetPostsLikingUsersResponse;
+/**
+ * Response for searchRecent
+ *
+ * @public
+ */
+type SearchRecentResponse = SearchPostsRecentResponse;
+/**
+ * Response for getPostDrafts
+ *
+ * @public
+ */
+type GetPostDraftsResponse = GetPostDraftsResponse$1;
+/**
+ * Request for createPostDraft
+ *
+ * @public
+ */
+type CreatePostDraftRequest = CreatePostDraftRequest$1;
+/**
+ * Response for createPostDraft
+ *
+ * @public
+ */
+type CreatePostDraftResponse = CreatePostDraftResponse$1;
+/**
+ * Response for getRepostedBy
+ *
+ * @public
+ */
+type GetRepostedByResponse = GetPostsRepostedByResponse;
+/**
+ * Response for getQuoted
+ *
+ * @public
+ */
+type GetQuotedResponse = GetPostsQuotedPostsResponse;
+/**
+ * Response for getReposts
+ *
+ * @public
+ */
+type GetRepostsResponse = GetPostsRepostsResponse;
+/**
+ * Response for getCountsAll
+ *
+ * @public
+ */
+type GetCountsAllResponse = GetPostsCountsAllResponse;
+/**
+ * Response for getCountsRecent
+ *
+ * @public
+ */
+type GetCountsRecentResponse = GetPostsCountsRecentResponse;
+/**
+ * Request for hideReply
+ *
+ * @public
+ */
+type HideReplyRequest = HidePostsReplyRequest;
+/**
+ * Response for hideReply
+ *
+ * @public
+ */
+type HideReplyResponse = HidePostsReplyResponse;
+/**
+ * Response for getById
+ *
+ * @public
+ */
+type GetByIdResponse$3 = GetPostsByIdResponse;
+/**
+ * Response for delete
+ *
+ * @public
+ */
+type DeleteResponse$3 = DeletePostsResponse;
 
-type models$h_EnsureRequest = EnsureRequest;
-type models$h_EnsureResponse = EnsureResponse;
-type models$h_GetDeveloperResponse = GetDeveloperResponse;
-declare namespace models$h {
+type models$m_CreatePostDraftRequest = CreatePostDraftRequest;
+type models$m_CreatePostDraftResponse = CreatePostDraftResponse;
+type models$m_DeletePostDraftResponse = DeletePostDraftResponse;
+type models$m_GetCountsAllResponse = GetCountsAllResponse;
+type models$m_GetCountsRecentResponse = GetCountsRecentResponse;
+type models$m_GetLikingUsersResponse = GetLikingUsersResponse;
+type models$m_GetPostDraftsResponse = GetPostDraftsResponse;
+type models$m_GetQuotedResponse = GetQuotedResponse;
+type models$m_GetRepostedByResponse = GetRepostedByResponse;
+type models$m_GetRepostsResponse = GetRepostsResponse;
+type models$m_HideReplyRequest = HideReplyRequest;
+type models$m_HideReplyResponse = HideReplyResponse;
+type models$m_SearchAllResponse = SearchAllResponse;
+type models$m_SearchRecentResponse = SearchRecentResponse;
+declare namespace models$m {
   export {
-    models$h_EnsureRequest as EnsureRequest,
-    models$h_EnsureResponse as EnsureResponse,
-    models$h_GetDeveloperResponse as GetDeveloperResponse,
+    models$m_CreatePostDraftRequest as CreatePostDraftRequest,
+    models$m_CreatePostDraftResponse as CreatePostDraftResponse,
+    CreateRequest$3 as CreateRequest,
+    CreateResponse$3 as CreateResponse,
+    models$m_DeletePostDraftResponse as DeletePostDraftResponse,
+    DeleteResponse$3 as DeleteResponse,
+    GetAnalyticsResponse$1 as GetAnalyticsResponse,
+    GetByIdResponse$3 as GetByIdResponse,
+    GetByIdsResponse$1 as GetByIdsResponse,
+    models$m_GetCountsAllResponse as GetCountsAllResponse,
+    models$m_GetCountsRecentResponse as GetCountsRecentResponse,
+    models$m_GetLikingUsersResponse as GetLikingUsersResponse,
+    models$m_GetPostDraftsResponse as GetPostDraftsResponse,
+    models$m_GetQuotedResponse as GetQuotedResponse,
+    models$m_GetRepostedByResponse as GetRepostedByResponse,
+    models$m_GetRepostsResponse as GetRepostsResponse,
+    models$m_HideReplyRequest as HideReplyRequest,
+    models$m_HideReplyResponse as HideReplyResponse,
+    models$m_SearchAllResponse as SearchAllResponse,
+    models$m_SearchRecentResponse as SearchRecentResponse,
   };
 }
 
 /**
- * account client for the X API.
+ * posts client for the X API.
  *
- * This module provides a client for interacting with the account endpoints of the X API.
+ * This module provides a client for interacting with the posts endpoints of the X API.
  */
 
 /**
- * Client for account operations
+ * Options for getAnalytics method
  *
- * This client provides methods for interacting with the account endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all account related operations.
- *
- * @category account
+ * @public
  */
-declare class AccountClient {
-    private client;
-    /**
-     * Creates a new account client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Get Developer Account
-     * Returns the X Developer Platform account that is billed for the authenticated user's API access. A user with no such account gets a resource-not-found error entry.
-  
-  
-  
-     * @returns {Promise<GetDeveloperResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getDeveloper(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getDeveloper(): Promise<GetDeveloperResponse>;
-    /**
-     * Ensure Developer Account
-     * Creates an X Developer Platform account for the authenticated user if they do not already have one, and returns it. Idempotent: when the user already has an account it is returned unchanged with `created` false.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<EnsureResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    ensure(body: EnsureRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    ensure(body: EnsureRequest): Promise<EnsureResponse>;
+interface GetAnalyticsOptions$1 {
+    /** granularity
+     * Also accepts: granularity or proper camelCase (e.g., granularity) */
+    granularity?: "hourly" | "weekly" | "daily" | "total";
+    /** A comma separated list of Analytics fields to display.
+     * Also accepts: analytics.fields or proper camelCase (e.g., analyticsFields) */
+    analyticsFields?: Array<"app_install_attempts" | "app_opens" | "bookmarks" | "detail_expands" | "email_tweet" | "engagements" | "follows" | "hashtag_clicks" | "id" | "impressions" | "likes" | "media_views" | "permalink_clicks" | "quote_tweets" | "replies" | "retweets" | "shares" | "timestamp" | "timestamped_metrics" | "unfollows" | "unlikes" | "url_clicks" | "user_profile_clicks">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
 }
-
 /**
- * Models for calls operations
- */
-
-/**
- * Response for getCall
+ * Options for getByIds method
  *
  * @public
  */
-type GetCallResponse = GetCallResponse$1;
-/**
- * Request for leaveCall
- *
- * @public
- */
-type LeaveCallRequest = LeaveCallRequest$1;
-/**
- * Response for leaveCall
- *
- * @public
- */
-type LeaveCallResponse = LeaveCallResponse$1;
-/**
- * Request for createCall
- *
- * @public
- */
-type CreateCallRequest = CreateCallRequest$1;
-/**
- * Response for createCall
- *
- * @public
- */
-type CreateCallResponse = CreateCallResponse$1;
-/**
- * Request for joinCall
- *
- * @public
- */
-type JoinCallRequest = JoinCallRequest$1;
-/**
- * Response for joinCall
- *
- * @public
- */
-type JoinCallResponse = JoinCallResponse$1;
-/**
- * Request for linkCallCalendar
- *
- * @public
- */
-type LinkCallCalendarRequest = LinkCallCalendarRequest$1;
-/**
- * Response for linkCallCalendar
- *
- * @public
- */
-type LinkCallCalendarResponse = LinkCallCalendarResponse$1;
-/**
- * Response for getScheduledCall
- *
- * @public
- */
-type GetScheduledCallResponse = GetScheduledCallResponse$1;
-/**
- * Request for updateScheduledCall
- *
- * @public
- */
-type UpdateScheduledCallRequest = UpdateScheduledCallRequest$1;
-/**
- * Response for updateScheduledCall
- *
- * @public
- */
-type UpdateScheduledCallResponse = UpdateScheduledCallResponse$1;
-/**
- * Response for cancelScheduledCall
- *
- * @public
- */
-type CancelScheduledCallResponse = CancelScheduledCallResponse$1;
-/**
- * Request for respondToScheduledCall
- *
- * @public
- */
-type RespondToScheduledCallRequest = RespondToScheduledCallRequest$1;
-/**
- * Response for respondToScheduledCall
- *
- * @public
- */
-type RespondToScheduledCallResponse = RespondToScheduledCallResponse$1;
-/**
- * Response for listScheduled
- *
- * @public
- */
-type ListScheduledResponse$1 = ListScheduledCallsResponse;
-/**
- * Request for scheduleCall
- *
- * @public
- */
-type ScheduleCallRequest = ScheduleCallRequest$1;
-/**
- * Response for scheduleCall
- *
- * @public
- */
-type ScheduleCallResponse = ScheduleCallResponse$1;
-
-type models$g_CancelScheduledCallResponse = CancelScheduledCallResponse;
-type models$g_CreateCallRequest = CreateCallRequest;
-type models$g_CreateCallResponse = CreateCallResponse;
-type models$g_GetCallResponse = GetCallResponse;
-type models$g_GetScheduledCallResponse = GetScheduledCallResponse;
-type models$g_JoinCallRequest = JoinCallRequest;
-type models$g_JoinCallResponse = JoinCallResponse;
-type models$g_LeaveCallRequest = LeaveCallRequest;
-type models$g_LeaveCallResponse = LeaveCallResponse;
-type models$g_LinkCallCalendarRequest = LinkCallCalendarRequest;
-type models$g_LinkCallCalendarResponse = LinkCallCalendarResponse;
-type models$g_RespondToScheduledCallRequest = RespondToScheduledCallRequest;
-type models$g_RespondToScheduledCallResponse = RespondToScheduledCallResponse;
-type models$g_ScheduleCallRequest = ScheduleCallRequest;
-type models$g_ScheduleCallResponse = ScheduleCallResponse;
-type models$g_UpdateScheduledCallRequest = UpdateScheduledCallRequest;
-type models$g_UpdateScheduledCallResponse = UpdateScheduledCallResponse;
-declare namespace models$g {
-  export {
-    models$g_CancelScheduledCallResponse as CancelScheduledCallResponse,
-    models$g_CreateCallRequest as CreateCallRequest,
-    models$g_CreateCallResponse as CreateCallResponse,
-    models$g_GetCallResponse as GetCallResponse,
-    models$g_GetScheduledCallResponse as GetScheduledCallResponse,
-    models$g_JoinCallRequest as JoinCallRequest,
-    models$g_JoinCallResponse as JoinCallResponse,
-    models$g_LeaveCallRequest as LeaveCallRequest,
-    models$g_LeaveCallResponse as LeaveCallResponse,
-    models$g_LinkCallCalendarRequest as LinkCallCalendarRequest,
-    models$g_LinkCallCalendarResponse as LinkCallCalendarResponse,
-    ListScheduledResponse$1 as ListScheduledResponse,
-    models$g_RespondToScheduledCallRequest as RespondToScheduledCallRequest,
-    models$g_RespondToScheduledCallResponse as RespondToScheduledCallResponse,
-    models$g_ScheduleCallRequest as ScheduleCallRequest,
-    models$g_ScheduleCallResponse as ScheduleCallResponse,
-    models$g_UpdateScheduledCallRequest as UpdateScheduledCallRequest,
-    models$g_UpdateScheduledCallResponse as UpdateScheduledCallResponse,
-  };
-}
-
-/**
- * calls client for the X API.
- *
- * This module provides a client for interacting with the calls endpoints of the X API.
- */
-
-/**
- * Options for getCall method
- *
- * @public
- */
-interface GetCallOptions {
-    /** A comma separated list of Call fields to display.
-     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
-    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
+interface GetByIdsOptions$1 {
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     /** A comma separated list of fields to expand.
      * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"host_id">;
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
     /** A comma separated list of User fields to display.
      * Also accepts: user.fields or proper camelCase (e.g., userFields) */
     userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getScheduledCall method
+ * Options for create method
  *
  * @public
  */
-interface GetScheduledCallOptions {
-    /** A comma separated list of ScheduledCall fields to display.
-     * Also accepts: scheduled_call.fields or proper camelCase (e.g., scheduledCallFields) */
-    scheduledCallFields?: Array<"calendar" | "call_id" | "description" | "end_time" | "id" | "join_url" | "occurrence_start_time" | "recurrence" | "start_time" | "status" | "time_zone" | "title">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"call_id" | "invitees" | "organizer_id">;
-    /** A comma separated list of Call fields to display.
-     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
-    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+interface CreateOptions$1 {
+    /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored.
+     * Also accepts: Idempotency-Key or proper camelCase (e.g., idempotencyKey) */
+    idempotencyKey?: string;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for cancelScheduledCall method
+ * Options for searchAll method
  *
  * @public
  */
-interface CancelScheduledCallOptions {
-    /** Which occurrences: all (the default without occurrence_start_time), this (the default with it), or this_and_following.
-     * Also accepts: scope or proper camelCase (e.g., scope) */
-    scope?: "all" | "this" | "this_and_following";
-    /** Start of the occurrence that scope this or this_and_following refers to (RFC 3339).
-     * Also accepts: occurrence_start_time or proper camelCase (e.g., occurrenceStartTime) */
-    occurrenceStartTime?: string;
-    /** Whether invitees get an email about it. Defaults to true.
-     * Also accepts: notify_invitees or proper camelCase (e.g., notifyInvitees) */
-    notifyInvitees?: boolean;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for listScheduled method
- *
- * @public
- */
-interface ListScheduledOptions$1 {
-    /** Calls still running at this time or starting after it (RFC 3339). Defaults to now.
+interface SearchAllOptions {
+    /** start_time
      * Also accepts: start_time or proper camelCase (e.g., startTime) */
     startTime?: string;
-    /** Calls starting before this time (RFC 3339). Defaults to 24 hours after start_time.
+    /** end_time
      * Also accepts: end_time or proper camelCase (e.g., endTime) */
     endTime?: string;
-    /** The most calls to return. Defaults to 20.
+    /** since_id
+     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
+    sinceId?: string;
+    /** until_id
+     * Also accepts: until_id or proper camelCase (e.g., untilId) */
+    untilId?: string;
+    /** max_results
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
-    /** A comma separated list of ScheduledCall fields to display.
-     * Also accepts: scheduled_call.fields or proper camelCase (e.g., scheduledCallFields) */
-    scheduledCallFields?: Array<"calendar" | "call_id" | "description" | "end_time" | "id" | "join_url" | "occurrence_start_time" | "recurrence" | "start_time" | "status" | "time_zone" | "title">;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
+    nextToken?: string;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** sort_order
+     * Also accepts: sort_order or proper camelCase (e.g., sortOrder) */
+    sortOrder?: "recency" | "relevancy";
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
     /** A comma separated list of fields to expand.
      * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"call_id" | "invitees" | "organizer_id">;
-    /** A comma separated list of Call fields to display.
-     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
-    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
     /** A comma separated list of User fields to display.
      * Also accepts: user.fields or proper camelCase (e.g., userFields) */
     userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Client for calls operations
+ * Options for getLikingUsers method
  *
- * This client provides methods for interacting with the calls endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all calls related operations.
- *
- * @category calls
+ * @public
  */
-declare class CallsClient {
+interface GetLikingUsersOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for searchRecent method
+ *
+ * @public
+ */
+interface SearchRecentOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
+    nextToken?: string;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** Must be within the last 7 days.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** end_time
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** since_id
+     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
+    sinceId?: string;
+    /** until_id
+     * Also accepts: until_id or proper camelCase (e.g., untilId) */
+    untilId?: string;
+    /** sort_order
+     * Also accepts: sort_order or proper camelCase (e.g., sortOrder) */
+    sortOrder?: "recency" | "relevancy";
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getPostDrafts method
+ *
+ * @public
+ */
+interface GetPostDraftsOptions {
+    /** The maximum number of drafts to return.
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** The meta.next_token of the previous page.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getRepostedBy method
+ *
+ * @public
+ */
+interface GetRepostedByOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getQuoted method
+ *
+ * @public
+ */
+interface GetQuotedOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** exclude
+     * Also accepts: exclude or proper camelCase (e.g., exclude) */
+    exclude?: Array<"replies" | "retweets">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getReposts method
+ *
+ * @public
+ */
+interface GetRepostsOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getCountsAll method
+ *
+ * @public
+ */
+interface GetCountsAllOptions {
+    /** start_time
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** end_time
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** since_id
+     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
+    sinceId?: string;
+    /** until_id
+     * Also accepts: until_id or proper camelCase (e.g., untilId) */
+    untilId?: string;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
+    nextToken?: string;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** granularity
+     * Also accepts: granularity or proper camelCase (e.g., granularity) */
+    granularity?: "minute" | "hour" | "day";
+    /** search_count.fields
+     * Also accepts: search_count.fields or proper camelCase (e.g., searchCountFields) */
+    searchCountFields?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getCountsRecent method
+ *
+ * @public
+ */
+interface GetCountsRecentOptions {
+    /** Must be within the last 7 days.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** end_time
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** since_id
+     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
+    sinceId?: string;
+    /** until_id
+     * Also accepts: until_id or proper camelCase (e.g., untilId) */
+    untilId?: string;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
+    nextToken?: string;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** granularity
+     * Also accepts: granularity or proper camelCase (e.g., granularity) */
+    granularity?: "minute" | "hour" | "day";
+    /** search_count.fields
+     * Also accepts: search_count.fields or proper camelCase (e.g., searchCountFields) */
+    searchCountFields?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getById method
+ *
+ * @public
+ */
+interface GetByIdOptions$3 {
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for posts operations
+ *
+ * This client provides methods for interacting with the posts endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all posts related operations.
+ *
+ * @category posts
+ */
+declare class PostsClient {
     private client;
     /**
-     * Creates a new calls client instance
+     * Creates a new posts client instance
      *
      * @param client - The main X API client instance
      */
@@ -18777,62 +17717,288 @@ declare class CallsClient {
      */
     private _normalizeOptions;
     /**
-     * Get a Call
-     * Returns a call's title, join policy, host and participant count, and whether the authenticated user may join it without asking the host.
-  
-  
-     * @param id id
+     * Get Post Analytics
+     * Retrieves analytics data for specified Posts within a defined time range.
   
   
   
+     * @param ids ids
   
-     * @returns {Promise<GetCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+  
+  
+     * @param startTime start_time
+  
+  
+  
+     * @param endTime end_time
+  
+  
+  
+     * @returns {Promise<GetAnalyticsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getCall(id: string, options: GetCallOptions & {
+    getAnalytics(ids: Array<AnalyticsId>, startTime: string, endTime: string, options: GetAnalyticsOptions$1 & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getCall(id: string, options?: GetCallOptions): Promise<GetCallResponse>;
+    getAnalytics(ids: Array<AnalyticsId>, startTime: string, endTime: string, options?: GetAnalyticsOptions$1): Promise<GetAnalyticsResponse$1>;
     /**
-     * Leave a Call
-     * Ends the media session in the call (its WebSocket receives session.ended with reason left) and removes the participant from the call. OAuth 2.0 Application-Only callers must pass the guest session_id returned by join.
+     * Delete Post Draft
+     * Deletes one of the authenticated user's Post drafts by its ID. The whole draft is deleted, including any part Get Post Drafts does not list, and cannot be restored. An ID that is not one of the user's drafts also returns deleted: true.
+  
+  
+     * @param id The ID of the draft to delete.
+  
+  
+  
+  
+     * @returns {Promise<DeletePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deletePostDraft(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deletePostDraft(id: string): Promise<DeletePostDraftResponse>;
+    /**
+     * Get Posts by IDs
+     * Retrieves details of multiple Posts by their IDs.
+  
+  
+  
+     * @param ids ids
+  
+  
+  
+     * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getByIds(ids: Array<PostId>, options: GetByIdsOptions$1 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getByIds(ids: Array<PostId>, options?: GetByIdsOptions$1): Promise<GetByIdsResponse$1>;
+    /**
+     * Create or Edit Post
+     * Creates a new Post for the authenticated user, or edits an existing Post when edit_options are provided. Media in media.media_ids is attached in the order given; get the ids by uploading each image with Upload Media, or a video with Initialize Media Upload. Supports paid partnership disclosure via the paid_partnership field. To share a clip of another Post's video, set clip to that Post's id and a range of 5 to 60 seconds.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    create(body: CreateRequest$3, options: CreateOptions$1 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    create(body: CreateRequest$3, options?: CreateOptions$1): Promise<CreateResponse$3>;
+    /**
+     * Search All Posts
+     * Retrieves Posts from the full archive matching a search query.
+  
+  At most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.
+  
+  
+  
+     * @param query query
+  
+  
+  
+     * @returns {Promise<SearchAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    searchAll(query: string, options: SearchAllOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    searchAll(query: string, options?: SearchAllOptions): Promise<SearchAllResponse>;
+    /**
+     * Get Liking Users
+     * Retrieves a list of Users who liked a specific Post by its ID.
   
   
      * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetLikingUsersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getLikingUsers(id: PostId, options: GetLikingUsersOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getLikingUsers(id: PostId, options?: GetLikingUsersOptions): Promise<GetLikingUsersResponse>;
+    /**
+     * Search Recent Posts
+     * Retrieves Posts from the last 7 days matching a search query.
+  
+  At most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.
+  
+  
+  
+     * @param query query
+  
+  
+  
+     * @returns {Promise<SearchRecentResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    searchRecent(query: string, options: SearchRecentOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    searchRecent(query: string, options?: SearchRecentOptions): Promise<SearchRecentResponse>;
+    /**
+     * Get Post Drafts
+     * Returns the authenticated user's Post drafts, newest first, in the fields of the Create or Edit Post body. thread holds the Posts after the first. A draft with unsupported_content is not listed in full: do not publish it from this list or delete it unless the user asks. Needs the tweet.write scope.
+  
+  
+  
+     * @returns {Promise<GetPostDraftsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPostDrafts(options: GetPostDraftsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPostDrafts(options?: GetPostDraftsOptions): Promise<GetPostDraftsResponse>;
+    /**
+     * Create Post Draft
+     * Saves a Post draft to the authenticated user's X account without publishing it. Takes the body of Create or Edit Post, of which a draft stores text, media with tagged users, a reply and the AI and paid partnership disclosures. Any other field that is set is a 400 that names it.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreatePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createPostDraft(body: CreatePostDraftRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createPostDraft(body: CreatePostDraftRequest): Promise<CreatePostDraftResponse>;
+    /**
+     * Get Reposted By
+     * Retrieves a list of Users who reposted a specific Post by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetRepostedByResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getRepostedBy(id: PostId, options: GetRepostedByOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getRepostedBy(id: PostId, options?: GetRepostedByOptions): Promise<GetRepostedByResponse>;
+    /**
+     * Get Quoted Posts
+     * Retrieves a list of Posts that quote a specific Post by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetQuotedResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getQuoted(id: PostId, options: GetQuotedOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getQuoted(id: PostId, options?: GetQuotedOptions): Promise<GetQuotedResponse>;
+    /**
+     * Get Reposts
+     * Retrieves a list of Posts that repost a specific Post by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetRepostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getReposts(id: PostId, options: GetRepostsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getReposts(id: PostId, options?: GetRepostsOptions): Promise<GetRepostsResponse>;
+    /**
+     * Get Count of All Posts
+     * Retrieves the count of Posts matching a search query from the full archive.
+  
+  At most one of `pagination_token`, `next_token` may be provided.
+  
+  
+  
+     * @param query query
+  
+  
+  
+     * @returns {Promise<GetCountsAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getCountsAll(query: string, options: GetCountsAllOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getCountsAll(query: string, options?: GetCountsAllOptions): Promise<GetCountsAllResponse>;
+    /**
+     * Get Count of Recent Posts
+     * Retrieves the count of Posts from the last 7 days matching a search query.
+  
+  At most one of `pagination_token`, `next_token` may be provided.
+  
+  
+  
+     * @param query query
+  
+  
+  
+     * @returns {Promise<GetCountsRecentResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getCountsRecent(query: string, options: GetCountsRecentOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getCountsRecent(query: string, options?: GetCountsRecentOptions): Promise<GetCountsRecentResponse>;
+    /**
+     * Hide Reply
+     * Hides or unhides a reply to a conversation owned by the authenticated user.
+  
+  
+     * @param tweetId tweet_id
   
   
   
   
      * @param body Request body
   
-     * @returns {Promise<LeaveCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<HideReplyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    leaveCall(id: string, body: LeaveCallRequest, options: {
+    hideReply(tweetId: PostId, body: HideReplyRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    leaveCall(id: string, body: LeaveCallRequest): Promise<LeaveCallResponse>;
+    hideReply(tweetId: PostId, body: HideReplyRequest): Promise<HideReplyResponse>;
     /**
-     * Create a Call
-     * Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createCall(body: CreateCallRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createCall(body: CreateCallRequest): Promise<CreateCallResponse>;
-    /**
-     * Join a Call
-     * Starts a media session that takes part in the call as the authenticated user, or as a guest when called with an OAuth 2.0 Application-Only token on an open call. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the participant enters the call when the WebSocket connects. On a closed or trusted call a user session asks the host first (admission: requires_approval).
+     * Get Post by ID
+     * Retrieves details of a specific Post by its ID.
   
   
      * @param id id
@@ -18840,35 +18006,17 @@ declare class CallsClient {
   
   
   
-     * @param body Request body
-  
-     * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    joinCall(id: string, body: JoinCallRequest, options: {
+    getById(id: PostId, options: GetByIdOptions$3 & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    joinCall(id: string, body: JoinCallRequest): Promise<JoinCallResponse>;
+    getById(id: PostId, options?: GetByIdOptions$3): Promise<GetByIdResponse$3>;
     /**
-     * Link a Call Calendar
-     * Links the Google or Outlook calendar the authenticated user has already connected in Grok to their X Calls calendar, replacing any existing link for that provider. If linking fails with a 409 Conflict because no Grok account is linked or the Google or Outlook calendar connector is not connected (or needs reconnecting) in Grok, prompt the user to connect that calendar connector in Grok first and then retry.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<LinkCallCalendarResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    linkCallCalendar(body: LinkCallCalendarRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    linkCallCalendar(body: LinkCallCalendarRequest): Promise<LinkCallCalendarResponse>;
-    /**
-     * Get a Scheduled Call
-     * Returns a scheduled call the authenticated user organizes or is invited to, at its occurrence running now or its next one within a year: its time, call, recurrence and who is invited and how they answered. Changes can take a few seconds to show here. Use scheduled_call.fields to select which fields are returned.
+     * Delete Post
+     * Deletes a specific Post by its ID, if owned by the authenticated user.
   
   
      * @param id id
@@ -18876,17 +18024,208 @@ declare class CallsClient {
   
   
   
-     * @returns {Promise<GetScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getScheduledCall(id: string, options: GetScheduledCallOptions & {
+    delete(id: PostId, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getScheduledCall(id: string, options?: GetScheduledCallOptions): Promise<GetScheduledCallResponse>;
+    delete(id: PostId): Promise<DeleteResponse$3>;
+}
+
+/**
+ * Models for community notes operations
+ */
+
+/**
+ * Response for searchEligiblePosts
+ *
+ * @public
+ */
+type SearchEligiblePostsResponse = SearchEligiblePostsResponse$1;
+/**
+ * Response for getQuota
+ *
+ * @public
+ */
+type GetQuotaResponse = GetCommunityNotesQuotaResponse;
+/**
+ * Response for delete
+ *
+ * @public
+ */
+type DeleteResponse$2 = DeleteCommunityNotesResponse;
+/**
+ * Request for evaluate
+ *
+ * @public
+ */
+type EvaluateRequest = EvaluateCommunityNotesRequest;
+/**
+ * Response for evaluate
+ *
+ * @public
+ */
+type EvaluateResponse = EvaluateCommunityNotesResponse;
+/**
+ * Request for create
+ *
+ * @public
+ */
+type CreateRequest$2 = CreateCommunityNotesRequest;
+/**
+ * Response for create
+ *
+ * @public
+ */
+type CreateResponse$2 = CreateCommunityNotesResponse;
+/**
+ * Response for searchWritten
+ *
+ * @public
+ */
+type SearchWrittenResponse = SearchCommunityNotesWrittenResponse;
+
+type models$l_EvaluateRequest = EvaluateRequest;
+type models$l_EvaluateResponse = EvaluateResponse;
+type models$l_GetQuotaResponse = GetQuotaResponse;
+type models$l_SearchEligiblePostsResponse = SearchEligiblePostsResponse;
+type models$l_SearchWrittenResponse = SearchWrittenResponse;
+declare namespace models$l {
+  export {
+    CreateRequest$2 as CreateRequest,
+    CreateResponse$2 as CreateResponse,
+    DeleteResponse$2 as DeleteResponse,
+    models$l_EvaluateRequest as EvaluateRequest,
+    models$l_EvaluateResponse as EvaluateResponse,
+    models$l_GetQuotaResponse as GetQuotaResponse,
+    models$l_SearchEligiblePostsResponse as SearchEligiblePostsResponse,
+    models$l_SearchWrittenResponse as SearchWrittenResponse,
+  };
+}
+
+/**
+ * community notes client for the X API.
+ *
+ * This module provides a client for interacting with the community notes endpoints of the X API.
+ */
+
+/**
+ * Options for searchEligiblePosts method
+ *
+ * @public
+ */
+interface SearchEligiblePostsOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** pagination_token
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** post_selection
+     * Also accepts: post_selection or proper camelCase (e.g., postSelection) */
+    postSelection?: string;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for searchWritten method
+ *
+ * @public
+ */
+interface SearchWrittenOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** pagination_token
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of Note fields to display.
+     * Also accepts: note.fields or proper camelCase (e.g., noteFields) */
+    noteFields?: Array<"id" | "info" | "scoring_status" | "status" | "test_result">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for community notes operations
+ *
+ * This client provides methods for interacting with the community notes endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all community notes related operations.
+ *
+ * @category community notes
+ */
+declare class CommunityNotesClient {
+    private client;
     /**
-     * Update a Scheduled Call
-     * Moves, renames or re-invites a scheduled call the authenticated user organizes. Only the fields sent change. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it.
+     * Creates a new community notes client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Search for Posts Eligible for Community Notes
+     * Retrieves Posts that are eligible for Community Notes.
+  
+  
+  
+     * @param testMode test_mode
+  
+  
+  
+     * @returns {Promise<SearchEligiblePostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    searchEligiblePosts(testMode: boolean, options: SearchEligiblePostsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    searchEligiblePosts(testMode: boolean, options?: SearchEligiblePostsOptions): Promise<SearchEligiblePostsResponse>;
+    /**
+     * Get Community Notes Quota
+     * Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.
+  
+  
+  
+     * @returns {Promise<GetQuotaResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getQuota(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getQuota(): Promise<GetQuotaResponse>;
+    /**
+     * Delete a Community Note
+     * Deletes a community note.
   
   
      * @param id id
@@ -18894,86 +18233,162 @@ declare class CallsClient {
   
   
   
-     * @param body At least one of `start_time`, `duration_minutes`, `title`, `description`, `invitee_ids`, `recurrence`, `time_zone` is required.
-  
-     * @returns {Promise<UpdateScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    updateScheduledCall(id: string, body: UpdateScheduledCallRequest, options: {
+    delete(id: NoteId, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    updateScheduledCall(id: string, body: UpdateScheduledCallRequest): Promise<UpdateScheduledCallResponse>;
+    delete(id: NoteId): Promise<DeleteResponse$2>;
     /**
-     * Cancel a Scheduled Call
-     * Cancels a scheduled call the authenticated user organizes, and takes it off invitees' calendars. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it. Cancelling what is already cancelled succeeds.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<CancelScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    cancelScheduledCall(id: string, options: CancelScheduledCallOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    cancelScheduledCall(id: string, options?: CancelScheduledCallOptions): Promise<CancelScheduledCallResponse>;
-    /**
-     * Respond to a Scheduled Call
-     * Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
-  
-  
-     * @param id id
-  
+     * Evaluate a Community Note
+     * Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.
   
   
   
      * @param body Request body
   
-     * @returns {Promise<RespondToScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<EvaluateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    respondToScheduledCall(id: string, body: RespondToScheduledCallRequest, options: {
+    evaluate(body: EvaluateRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    respondToScheduledCall(id: string, body: RespondToScheduledCallRequest): Promise<RespondToScheduledCallResponse>;
+    evaluate(body: EvaluateRequest): Promise<EvaluateResponse>;
     /**
-     * List Scheduled Calls
-     * Returns the X calls on the authenticated user's calendar, earliest first: events on their X Calls calendar, and events on the Microsoft Outlook calendars they linked to X whose conference is an X call. Calls still running at start_time are included. The window defaults to the next 24 hours and may span at most 7 days. Use scheduled_call.fields to select which fields are returned.
-  
-  When both are provided, `start_time` must be earlier than `end_time`.
-  
-  
-  
-     * @returns {Promise<ListScheduledResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    listScheduled(options: ListScheduledOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    listScheduled(options?: ListScheduledOptions$1): Promise<ListScheduledResponse$1>;
-    /**
-     * Schedule a Call
-     * Puts an X call on the authenticated user's X Calls calendar, with them as its organizer, and invites people to it. The call exists right away: share its join_url, or put an agent in it at start time with POST /2/calls/:id/join. A recurrence (an RFC 5545 RRULE) repeats it. Invitees get an email unless notify_invitees is false.
+     * Create a Community Note
+     * Creates a Community Note on a Post. With test_mode set to true, the note is only for testing and is not publicly visible.
   
   
   
      * @param body Request body
   
-     * @returns {Promise<ScheduleCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    scheduleCall(body: ScheduleCallRequest, options: {
+    create(body: CreateRequest$2, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    scheduleCall(body: ScheduleCallRequest): Promise<ScheduleCallResponse>;
+    create(body: CreateRequest$2): Promise<CreateResponse$2>;
+    /**
+     * Search for Community Notes Written
+     * Retrieves the Community Notes written by the authenticated user.
+  
+  
+  
+     * @param testMode test_mode
+  
+  
+  
+     * @returns {Promise<SearchWrittenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    searchWritten(testMode: boolean, options: SearchWrittenOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    searchWritten(testMode: boolean, options?: SearchWrittenOptions): Promise<SearchWrittenResponse>;
+}
+
+/**
+ * Models for articles operations
+ */
+
+/**
+ * Response for articlePublish
+ *
+ * @public
+ */
+type ArticlePublishResponse = ArticlePublishResponse$1;
+/**
+ * Request for articleCreateDraft
+ *
+ * @public
+ */
+type ArticleCreateDraftRequest = ArticleCreateDraftRequest$1;
+/**
+ * Response for articleCreateDraft
+ *
+ * @public
+ */
+type ArticleCreateDraftResponse = ArticleCreateDraftResponse$1;
+
+type models$k_ArticleCreateDraftRequest = ArticleCreateDraftRequest;
+type models$k_ArticleCreateDraftResponse = ArticleCreateDraftResponse;
+type models$k_ArticlePublishResponse = ArticlePublishResponse;
+declare namespace models$k {
+  export {
+    models$k_ArticleCreateDraftRequest as ArticleCreateDraftRequest,
+    models$k_ArticleCreateDraftResponse as ArticleCreateDraftResponse,
+    models$k_ArticlePublishResponse as ArticlePublishResponse,
+  };
+}
+
+/**
+ * articles client for the X API.
+ *
+ * This module provides a client for interacting with the articles endpoints of the X API.
+ */
+
+/**
+ * Client for articles operations
+ *
+ * This client provides methods for interacting with the articles endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all articles related operations.
+ *
+ * @category articles
+ */
+declare class ArticlesClient {
+    private client;
+    /**
+     * Creates a new articles client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Publish Article
+     * Publishes a draft Article, making it publicly visible.
+  
+  
+     * @param articleId article_id
+  
+  
+  
+  
+     * @returns {Promise<ArticlePublishResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    articlePublish(articleId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    articlePublish(articleId: string): Promise<ArticlePublishResponse>;
+    /**
+     * Create Draft Article
+     * Creates a new Article draft that can later be published.
+  
+  
+  
+     * @param body Create a draft Article.
+  
+     * @returns {Promise<ArticleCreateDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    articleCreateDraft(body: ArticleCreateDraftRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    articleCreateDraft(body: ArticleCreateDraftRequest): Promise<ArticleCreateDraftResponse>;
 }
 
 interface StreamDataEvent {
@@ -19110,11 +18525,101 @@ declare class EventDrivenStream {
  */
 
 /**
+ * Response for usersCompliance
+ *
+ * @public
+ */
+type UsersComplianceResponse = StreamUsersComplianceResponse;
+/**
+ * Response for postsSample
+ *
+ * @public
+ */
+type PostsSampleResponse = StreamPostsSampleResponse;
+/**
+ * Response for posts
+ *
+ * @public
+ */
+type PostsResponse = StreamPostsResponse;
+/**
+ * Response for getRuleCounts
+ *
+ * @public
+ */
+type GetRuleCountsResponse = GetRuleCountsResponse$1;
+/**
+ * Response for likesFirehose
+ *
+ * @public
+ */
+type LikesFirehoseResponse = StreamLikesFirehoseResponse;
+/**
+ * Response for postsFirehose
+ *
+ * @public
+ */
+type PostsFirehoseResponse = StreamPostsFirehoseResponse;
+/**
+ * Response for postsFirehosePt
+ *
+ * @public
+ */
+type PostsFirehosePtResponse = StreamPostsFirehosePtResponse;
+/**
+ * Response for likesCompliance
+ *
+ * @public
+ */
+type LikesComplianceResponse = StreamLikesComplianceResponse;
+/**
  * Response for activity
  *
  * @public
  */
 type ActivityResponse = ActivityStreamResponse;
+/**
+ * Response for postsSample10
+ *
+ * @public
+ */
+type PostsSample10Response = StreamPostsSample10Response;
+/**
+ * Response for postsFirehoseEn
+ *
+ * @public
+ */
+type PostsFirehoseEnResponse = StreamPostsFirehoseEnResponse;
+/**
+ * Response for likesSample10
+ *
+ * @public
+ */
+type LikesSample10Response = StreamLikesSample10Response;
+/**
+ * Response for postsFirehoseJa
+ *
+ * @public
+ */
+type PostsFirehoseJaResponse = StreamPostsFirehoseJaResponse;
+/**
+ * Response for postsCompliance
+ *
+ * @public
+ */
+type PostsComplianceResponse = StreamPostsComplianceResponse;
+/**
+ * Response for postsFirehoseKo
+ *
+ * @public
+ */
+type PostsFirehoseKoResponse = StreamPostsFirehoseKoResponse;
+/**
+ * Response for labelsCompliance
+ *
+ * @public
+ */
+type LabelsComplianceResponse = StreamLabelsComplianceResponse;
 /**
  * Response for getRules
  *
@@ -19133,137 +18638,47 @@ type UpdateRulesRequest = UpdateRulesRequest$1;
  * @public
  */
 type UpdateRulesResponse = UpdateRulesResponse$1;
-/**
- * Response for postsCompliance
- *
- * @public
- */
-type PostsComplianceResponse = StreamPostsComplianceResponse;
-/**
- * Response for labelsCompliance
- *
- * @public
- */
-type LabelsComplianceResponse = StreamLabelsComplianceResponse;
-/**
- * Response for postsFirehose
- *
- * @public
- */
-type PostsFirehoseResponse = StreamPostsFirehoseResponse;
-/**
- * Response for likesSample10
- *
- * @public
- */
-type LikesSample10Response = StreamLikesSample10Response;
-/**
- * Response for likesCompliance
- *
- * @public
- */
-type LikesComplianceResponse = StreamLikesComplianceResponse;
-/**
- * Response for likesFirehose
- *
- * @public
- */
-type LikesFirehoseResponse = StreamLikesFirehoseResponse;
-/**
- * Response for postsSample
- *
- * @public
- */
-type PostsSampleResponse = StreamPostsSampleResponse;
-/**
- * Response for postsFirehosePt
- *
- * @public
- */
-type PostsFirehosePtResponse = StreamPostsFirehosePtResponse;
-/**
- * Response for getRuleCounts
- *
- * @public
- */
-type GetRuleCountsResponse = GetRuleCountsResponse$1;
-/**
- * Response for usersCompliance
- *
- * @public
- */
-type UsersComplianceResponse = StreamUsersComplianceResponse;
-/**
- * Response for postsFirehoseEn
- *
- * @public
- */
-type PostsFirehoseEnResponse = StreamPostsFirehoseEnResponse;
-/**
- * Response for postsSample10
- *
- * @public
- */
-type PostsSample10Response = StreamPostsSample10Response;
-/**
- * Response for posts
- *
- * @public
- */
-type PostsResponse = StreamPostsResponse;
-/**
- * Response for postsFirehoseJa
- *
- * @public
- */
-type PostsFirehoseJaResponse = StreamPostsFirehoseJaResponse;
-/**
- * Response for postsFirehoseKo
- *
- * @public
- */
-type PostsFirehoseKoResponse = StreamPostsFirehoseKoResponse;
 
-type models$f_ActivityResponse = ActivityResponse;
-type models$f_GetRuleCountsResponse = GetRuleCountsResponse;
-type models$f_GetRulesResponse = GetRulesResponse;
-type models$f_LabelsComplianceResponse = LabelsComplianceResponse;
-type models$f_LikesComplianceResponse = LikesComplianceResponse;
-type models$f_LikesFirehoseResponse = LikesFirehoseResponse;
-type models$f_LikesSample10Response = LikesSample10Response;
-type models$f_PostsComplianceResponse = PostsComplianceResponse;
-type models$f_PostsFirehoseEnResponse = PostsFirehoseEnResponse;
-type models$f_PostsFirehoseJaResponse = PostsFirehoseJaResponse;
-type models$f_PostsFirehoseKoResponse = PostsFirehoseKoResponse;
-type models$f_PostsFirehosePtResponse = PostsFirehosePtResponse;
-type models$f_PostsFirehoseResponse = PostsFirehoseResponse;
-type models$f_PostsResponse = PostsResponse;
-type models$f_PostsSample10Response = PostsSample10Response;
-type models$f_PostsSampleResponse = PostsSampleResponse;
-type models$f_UpdateRulesRequest = UpdateRulesRequest;
-type models$f_UpdateRulesResponse = UpdateRulesResponse;
-type models$f_UsersComplianceResponse = UsersComplianceResponse;
-declare namespace models$f {
+type models$j_ActivityResponse = ActivityResponse;
+type models$j_GetRuleCountsResponse = GetRuleCountsResponse;
+type models$j_GetRulesResponse = GetRulesResponse;
+type models$j_LabelsComplianceResponse = LabelsComplianceResponse;
+type models$j_LikesComplianceResponse = LikesComplianceResponse;
+type models$j_LikesFirehoseResponse = LikesFirehoseResponse;
+type models$j_LikesSample10Response = LikesSample10Response;
+type models$j_PostsComplianceResponse = PostsComplianceResponse;
+type models$j_PostsFirehoseEnResponse = PostsFirehoseEnResponse;
+type models$j_PostsFirehoseJaResponse = PostsFirehoseJaResponse;
+type models$j_PostsFirehoseKoResponse = PostsFirehoseKoResponse;
+type models$j_PostsFirehosePtResponse = PostsFirehosePtResponse;
+type models$j_PostsFirehoseResponse = PostsFirehoseResponse;
+type models$j_PostsResponse = PostsResponse;
+type models$j_PostsSample10Response = PostsSample10Response;
+type models$j_PostsSampleResponse = PostsSampleResponse;
+type models$j_UpdateRulesRequest = UpdateRulesRequest;
+type models$j_UpdateRulesResponse = UpdateRulesResponse;
+type models$j_UsersComplianceResponse = UsersComplianceResponse;
+declare namespace models$j {
   export {
-    models$f_ActivityResponse as ActivityResponse,
-    models$f_GetRuleCountsResponse as GetRuleCountsResponse,
-    models$f_GetRulesResponse as GetRulesResponse,
-    models$f_LabelsComplianceResponse as LabelsComplianceResponse,
-    models$f_LikesComplianceResponse as LikesComplianceResponse,
-    models$f_LikesFirehoseResponse as LikesFirehoseResponse,
-    models$f_LikesSample10Response as LikesSample10Response,
-    models$f_PostsComplianceResponse as PostsComplianceResponse,
-    models$f_PostsFirehoseEnResponse as PostsFirehoseEnResponse,
-    models$f_PostsFirehoseJaResponse as PostsFirehoseJaResponse,
-    models$f_PostsFirehoseKoResponse as PostsFirehoseKoResponse,
-    models$f_PostsFirehosePtResponse as PostsFirehosePtResponse,
-    models$f_PostsFirehoseResponse as PostsFirehoseResponse,
-    models$f_PostsResponse as PostsResponse,
-    models$f_PostsSample10Response as PostsSample10Response,
-    models$f_PostsSampleResponse as PostsSampleResponse,
-    models$f_UpdateRulesRequest as UpdateRulesRequest,
-    models$f_UpdateRulesResponse as UpdateRulesResponse,
-    models$f_UsersComplianceResponse as UsersComplianceResponse,
+    models$j_ActivityResponse as ActivityResponse,
+    models$j_GetRuleCountsResponse as GetRuleCountsResponse,
+    models$j_GetRulesResponse as GetRulesResponse,
+    models$j_LabelsComplianceResponse as LabelsComplianceResponse,
+    models$j_LikesComplianceResponse as LikesComplianceResponse,
+    models$j_LikesFirehoseResponse as LikesFirehoseResponse,
+    models$j_LikesSample10Response as LikesSample10Response,
+    models$j_PostsComplianceResponse as PostsComplianceResponse,
+    models$j_PostsFirehoseEnResponse as PostsFirehoseEnResponse,
+    models$j_PostsFirehoseJaResponse as PostsFirehoseJaResponse,
+    models$j_PostsFirehoseKoResponse as PostsFirehoseKoResponse,
+    models$j_PostsFirehosePtResponse as PostsFirehosePtResponse,
+    models$j_PostsFirehoseResponse as PostsFirehoseResponse,
+    models$j_PostsResponse as PostsResponse,
+    models$j_PostsSample10Response as PostsSample10Response,
+    models$j_PostsSampleResponse as PostsSampleResponse,
+    models$j_UpdateRulesRequest as UpdateRulesRequest,
+    models$j_UpdateRulesResponse as UpdateRulesResponse,
+    models$j_UsersComplianceResponse as UsersComplianceResponse,
   };
 }
 
@@ -19273,6 +18688,353 @@ declare namespace models$f {
  * This module provides a client for interacting with the streaming endpoints of the X API.
  */
 
+/**
+ * Options for usersCompliance method
+ *
+ * @public
+ */
+interface UsersComplianceStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the User Compliance events will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the User Compliance events will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for postsSample method
+ *
+ * @public
+ */
+interface PostsSampleStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** A comma separated list of Tweet fields to display.
+     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
+    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for posts method
+ *
+ * @public
+ */
+interface PostsStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** A comma separated list of Tweet fields to display.
+     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
+    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getRuleCounts method
+ *
+ * @public
+ */
+interface GetRuleCountsStreamingOptions {
+    /** rules_count.fields
+     * Also accepts: rules_count.fields or proper camelCase (e.g., rulesCountFields) */
+    rulesCountFields?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for likesFirehose method
+ *
+ * @public
+ */
+interface LikesFirehoseStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Likes will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** A comma separated list of LikeWithTweetAuthor fields to display.
+     * Also accepts: like_with_tweet_author.fields or proper camelCase (e.g., likeWithTweetAuthorFields) */
+    likeWithTweetAuthorFields?: Array<"attachments_media_keys" | "created_at" | "id" | "liked_tweet_author_id" | "liked_tweet_id" | "timestamp_ms">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"attachments.media_keys" | "liked_tweet_author_id" | "liked_tweet_id">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Tweet fields to display.
+     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
+    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for postsFirehose method
+ *
+ * @public
+ */
+interface PostsFirehoseStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** A comma separated list of Tweet fields to display.
+     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
+    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for postsFirehosePt method
+ *
+ * @public
+ */
+interface PostsFirehosePtStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** A comma separated list of Tweet fields to display.
+     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
+    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for likesCompliance method
+ *
+ * @public
+ */
+interface LikesComplianceStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the Likes Compliance events will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the Likes Compliance events will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 /**
  * Options for activity method
  *
@@ -19308,83 +19070,36 @@ interface ActivityStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for getRules method
+ * Options for postsSample10 method
  *
  * @public
  */
-interface GetRulesStreamingOptions {
-    /** ids
-     * Also accepts: ids or proper camelCase (e.g., ids) */
-    ids?: Array<string>;
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token that decodes to 8 bytes.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for updateRules method
- *
- * @public
- */
-interface UpdateRulesStreamingOptions {
-    /** dry_run
-     * Also accepts: dry_run or proper camelCase (e.g., dryRun) */
-    dryRun?: boolean;
-    /** delete_all
-     * Also accepts: delete_all or proper camelCase (e.g., deleteAll) */
-    deleteAll?: boolean;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for postsCompliance method
- *
- * @public
- */
-interface PostsComplianceStreamingOptions {
+interface PostsSample10StreamingOptions {
     /** The number of minutes of backfill requested.
      * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
     backfillMinutes?: number;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the Post Compliance events will be provided.
+    /** A comma separated list of Tweet fields to display.
+     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
+    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
      * Also accepts: start_time or proper camelCase (e.g., startTime) */
     startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the Post Compliance events will be provided.
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
      * Also accepts: end_time or proper camelCase (e.g., endTime) */
     endTime?: string;
     /** Additional request options */
@@ -19407,45 +19122,11 @@ interface PostsComplianceStreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for labelsCompliance method
+ * Options for postsFirehoseEn method
  *
  * @public
  */
-interface LabelsComplianceStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the Post labels will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the Post labels will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for postsFirehose method
- *
- * @public
- */
-interface PostsFirehoseStreamingOptions {
+interface PostsFirehoseEnStreamingOptions {
     /** The number of minutes of backfill requested.
      * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
     backfillMinutes?: number;
@@ -19542,405 +19223,6 @@ interface LikesSample10StreamingOptions {
     [key: string]: any;
 }
 /**
- * Options for likesCompliance method
- *
- * @public
- */
-interface LikesComplianceStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the Likes Compliance events will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the Likes Compliance events will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for likesFirehose method
- *
- * @public
- */
-interface LikesFirehoseStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Likes will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** A comma separated list of LikeWithTweetAuthor fields to display.
-     * Also accepts: like_with_tweet_author.fields or proper camelCase (e.g., likeWithTweetAuthorFields) */
-    likeWithTweetAuthorFields?: Array<"attachments_media_keys" | "created_at" | "id" | "liked_tweet_author_id" | "liked_tweet_id" | "timestamp_ms">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"attachments.media_keys" | "liked_tweet_author_id" | "liked_tweet_id">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Tweet fields to display.
-     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
-    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for postsSample method
- *
- * @public
- */
-interface PostsSampleStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** A comma separated list of Tweet fields to display.
-     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
-    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for postsFirehosePt method
- *
- * @public
- */
-interface PostsFirehosePtStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** A comma separated list of Tweet fields to display.
-     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
-    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getRuleCounts method
- *
- * @public
- */
-interface GetRuleCountsStreamingOptions {
-    /** rules_count.fields
-     * Also accepts: rules_count.fields or proper camelCase (e.g., rulesCountFields) */
-    rulesCountFields?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for usersCompliance method
- *
- * @public
- */
-interface UsersComplianceStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the User Compliance events will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the User Compliance events will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for postsFirehoseEn method
- *
- * @public
- */
-interface PostsFirehoseEnStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** A comma separated list of Tweet fields to display.
-     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
-    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for postsSample10 method
- *
- * @public
- */
-interface PostsSample10StreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** A comma separated list of Tweet fields to display.
-     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
-    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for posts method
- *
- * @public
- */
-interface PostsStreamingOptions {
-    /** The number of minutes of backfill requested.
-     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
-    backfillMinutes?: number;
-    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp to which the Posts will be provided.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** A comma separated list of Tweet fields to display.
-     * Also accepts: tweet.fields or proper camelCase (e.g., tweetFields) */
-    tweetFields?: Array<"article" | "attachments" | "author_id" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "edit_history_tweet_ids" | "entities" | "geo" | "id" | "in_reply_to_user_id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_request_suggestions" | "note_tweet" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "referenced_tweets" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_tweet_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "entities.note.mentions.username" | "referenced_tweets.id" | "referenced_tweets.id.attachments.media_keys" | "referenced_tweets.id.author_id">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"affiliation" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "most_recent_tweet_id" | "name" | "parody" | "pinned_tweet_id" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_dm" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Additional headers */
-    headers?: Record<string, string>;
-    /** AbortSignal for cancelling the request */
-    signal?: AbortSignal;
-    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
-    autoReconnect?: boolean;
-    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
-    reconnectOnClose?: boolean;
-    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
-    maxReconnectAttempts?: number;
-    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
-    reconnectDelayMs?: number;
-    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
-    idleTimeoutMs?: number;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
  * Options for postsFirehoseJa method
  *
  * @public
@@ -19971,6 +19253,40 @@ interface PostsFirehoseJaStreamingOptions {
      * Also accepts: start_time or proper camelCase (e.g., startTime) */
     startTime?: string;
     /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp to which the Posts will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for postsCompliance method
+ *
+ * @public
+ */
+interface PostsComplianceStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the Post Compliance events will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the Post Compliance events will be provided.
      * Also accepts: end_time or proper camelCase (e.g., endTime) */
     endTime?: string;
     /** Additional request options */
@@ -20044,6 +19360,105 @@ interface PostsFirehoseKoStreamingOptions {
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
+/**
+ * Options for labelsCompliance method
+ *
+ * @public
+ */
+interface LabelsComplianceStreamingOptions {
+    /** The number of minutes of backfill requested.
+     * Also accepts: backfill_minutes or proper camelCase (e.g., backfillMinutes) */
+    backfillMinutes?: number;
+    /** YYYY-MM-DDTHH:mm:ssZ. The earliest UTC timestamp from which the Post labels will be provided.
+     * Also accepts: start_time or proper camelCase (e.g., startTime) */
+    startTime?: string;
+    /** YYYY-MM-DDTHH:mm:ssZ. The latest UTC timestamp from which the Post labels will be provided.
+     * Also accepts: end_time or proper camelCase (e.g., endTime) */
+    endTime?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getRules method
+ *
+ * @public
+ */
+interface GetRulesStreamingOptions {
+    /** ids
+     * Also accepts: ids or proper camelCase (e.g., ids) */
+    ids?: Array<string>;
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token that decodes to 8 bytes.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for updateRules method
+ *
+ * @public
+ */
+interface UpdateRulesStreamingOptions {
+    /** dry_run
+     * Also accepts: dry_run or proper camelCase (e.g., dryRun) */
+    dryRun?: boolean;
+    /** delete_all
+     * Also accepts: delete_all or proper camelCase (e.g., deleteAll) */
+    deleteAll?: boolean;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Additional headers */
+    headers?: Record<string, string>;
+    /** AbortSignal for cancelling the request */
+    signal?: AbortSignal;
+    /** Automatically reconnect on mid-stream disconnects (defaults to false) */
+    autoReconnect?: boolean;
+    /** Automatically reconnect when server closes the stream cleanly (defaults to false) */
+    reconnectOnClose?: boolean;
+    /** Maximum automatic reconnect attempts (defaults to 5; set -1 for unlimited) */
+    maxReconnectAttempts?: number;
+    /** Initial backoff delay in milliseconds between reconnect attempts (defaults to 1000) */
+    reconnectDelayMs?: number;
+    /** Reconnect (or error, without autoReconnect) when no posts or heartbeats arrive for this many milliseconds, e.g. 60000; disabled by default */
+    idleTimeoutMs?: number;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 declare class StreamClient {
     private client;
     constructor(client: Client);
@@ -20052,143 +19467,6 @@ declare class StreamClient {
      * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
      */
     private _normalizeOptions;
-    /**
-     * Activity Stream
-     * Stream of X Activities
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    activity(options?: ActivityStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream Posts Compliance Data
-     * Streams all compliance data related to Posts.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @param partition The partition number.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    postsCompliance(partition: number, options?: PostsComplianceStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream Post Labels
-     * Streams all labeling events applied to Posts.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    labelsCompliance(options?: LabelsComplianceStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream All Posts
-     * Streams all public Posts in real-time.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @param partition The partition number.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    postsFirehose(partition: number, options?: PostsFirehoseStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream Sampled Likes
-     * Streams a 10% sample of public Likes in real-time.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @param partition The partition number.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    likesSample10(partition: number, options?: LikesSample10StreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream Likes Compliance Data
-     * Streams all compliance data related to Likes for Users.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    likesCompliance(options?: LikesComplianceStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream All Likes
-     * Streams all public Likes in real-time.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @param partition The partition number.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    likesFirehose(partition: number, options?: LikesFirehoseStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream Sampled Posts
-     * Streams a 1% sample of public Posts in real-time.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    postsSample(options?: PostsSampleStreamingOptions): Promise<EventDrivenStream>;
-    /**
-     * Stream Portuguese Posts
-     * Streams all public Portuguese-language Posts in real-time.
-     *
-     * Returns an event-driven stream that's easy to use.
-     * Use .on() to listen for events like 'data', 'error', 'close'.
-     * Also supports async iteration with for await...of.
-
-
-
-     * @param partition The partition number.
-
-
-
-     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
-     */
-    postsFirehosePt(partition: number, options?: PostsFirehosePtStreamingOptions): Promise<EventDrivenStream>;
     /**
      * Stream Users Compliance Data
      * Streams all compliance data related to Users.
@@ -20207,8 +19485,34 @@ declare class StreamClient {
      */
     usersCompliance(partition: number, options?: UsersComplianceStreamingOptions): Promise<EventDrivenStream>;
     /**
-     * Stream English Posts
-     * Streams all public English-language Posts in real-time.
+     * Stream Sampled Posts
+     * Streams a 1% sample of public Posts in real-time.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    postsSample(options?: PostsSampleStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Stream Filtered Posts
+     * Streams Posts in real-time matching the active rule set.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    posts(options?: PostsStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Stream All Likes
+     * Streams all public Likes in real-time.
      *
      * Returns an event-driven stream that's easy to use.
      * Use .on() to listen for events like 'data', 'error', 'close'.
@@ -20222,7 +19526,67 @@ declare class StreamClient {
 
      * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
      */
-    postsFirehoseEn(partition: number, options?: PostsFirehoseEnStreamingOptions): Promise<EventDrivenStream>;
+    likesFirehose(partition: number, options?: LikesFirehoseStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Stream All Posts
+     * Streams all public Posts in real-time.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @param partition The partition number.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    postsFirehose(partition: number, options?: PostsFirehoseStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Stream Portuguese Posts
+     * Streams all public Portuguese-language Posts in real-time.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @param partition The partition number.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    postsFirehosePt(partition: number, options?: PostsFirehosePtStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Stream Likes Compliance Data
+     * Streams all compliance data related to Likes for Users.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    likesCompliance(options?: LikesComplianceStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Activity Stream
+     * Stream of X Activities
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    activity(options?: ActivityStreamingOptions): Promise<EventDrivenStream>;
     /**
      * Stream 10% Sampled Posts
      * Streams a 10% sample of public Posts in real-time.
@@ -20241,8 +19605,8 @@ declare class StreamClient {
      */
     postsSample10(partition: number, options?: PostsSample10StreamingOptions): Promise<EventDrivenStream>;
     /**
-     * Stream Filtered Posts
-     * Streams Posts in real-time matching the active rule set.
+     * Stream English Posts
+     * Streams all public English-language Posts in real-time.
      *
      * Returns an event-driven stream that's easy to use.
      * Use .on() to listen for events like 'data', 'error', 'close'.
@@ -20250,9 +19614,30 @@ declare class StreamClient {
 
 
 
+     * @param partition The partition number.
+
+
+
      * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
      */
-    posts(options?: PostsStreamingOptions): Promise<EventDrivenStream>;
+    postsFirehoseEn(partition: number, options?: PostsFirehoseEnStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Stream Sampled Likes
+     * Streams a 10% sample of public Likes in real-time.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @param partition The partition number.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    likesSample10(partition: number, options?: LikesSample10StreamingOptions): Promise<EventDrivenStream>;
     /**
      * Stream Japanese Posts
      * Streams all public Japanese-language Posts in real-time.
@@ -20271,6 +19656,23 @@ declare class StreamClient {
      */
     postsFirehoseJa(partition: number, options?: PostsFirehoseJaStreamingOptions): Promise<EventDrivenStream>;
     /**
+     * Stream Posts Compliance Data
+     * Streams all compliance data related to Posts.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @param partition The partition number.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    postsCompliance(partition: number, options?: PostsComplianceStreamingOptions): Promise<EventDrivenStream>;
+    /**
      * Stream Korean Posts
      * Streams all public Korean-language Posts in real-time.
      *
@@ -20288,6 +19690,26 @@ declare class StreamClient {
      */
     postsFirehoseKo(partition: number, options?: PostsFirehoseKoStreamingOptions): Promise<EventDrivenStream>;
     /**
+     * Stream Post Labels
+     * Streams all labeling events applied to Posts.
+     *
+     * Returns an event-driven stream that's easy to use.
+     * Use .on() to listen for events like 'data', 'error', 'close'.
+     * Also supports async iteration with for await...of.
+
+
+
+     * @returns {Promise<EventDrivenStream>} Event-driven stream for handling streaming data
+     */
+    labelsCompliance(options?: LabelsComplianceStreamingOptions): Promise<EventDrivenStream>;
+    /**
+     * Get Stream Rule Counts
+     * Retrieves the count of rules in the active rule set for the filtered stream.
+     *
+     * @returns Promise with the API response
+     */
+    getRuleCounts(options?: GetRuleCountsStreamingOptions): Promise<GetRuleCountsResponse>;
+    /**
      * Get Stream Rules
      * Returns the active filtered-stream rules for the authenticated app. Provide `ids` to fetch specific rules; omit it to list all rules.
      *
@@ -20301,1158 +19723,6 @@ declare class StreamClient {
      * @returns Promise with the API response
      */
     updateRules(body: any, options?: UpdateRulesStreamingOptions): Promise<UpdateRulesResponse>;
-    /**
-     * Get Stream Rule Counts
-     * Retrieves the count of rules in the active rule set for the filtered stream.
-     *
-     * @returns Promise with the API response
-     */
-    getRuleCounts(options?: GetRuleCountsStreamingOptions): Promise<GetRuleCountsResponse>;
-}
-
-/**
- * Models for compliance operations
- */
-
-/**
- * Response for uploadJobSubmission
- *
- * @public
- */
-type UploadJobSubmissionResponse = UploadComplianceJobSubmissionResponse;
-/**
- * Response for getJobsById
- *
- * @public
- */
-type GetJobsByIdResponse = GetComplianceJobsByIdResponse;
-/**
- * Response for deleteJobsById
- *
- * @public
- */
-type DeleteJobsByIdResponse = DeleteComplianceJobsByIdResponse;
-/**
- * Response for getJobs
- *
- * @public
- */
-type GetJobsResponse = GetComplianceJobsResponse;
-/**
- * Request for createJobs
- *
- * @public
- */
-type CreateJobsRequest = CreateComplianceJobsRequest;
-/**
- * Response for createJobs
- *
- * @public
- */
-type CreateJobsResponse = CreateComplianceJobsResponse;
-
-type models$e_CreateJobsRequest = CreateJobsRequest;
-type models$e_CreateJobsResponse = CreateJobsResponse;
-type models$e_DeleteJobsByIdResponse = DeleteJobsByIdResponse;
-type models$e_GetJobsByIdResponse = GetJobsByIdResponse;
-type models$e_GetJobsResponse = GetJobsResponse;
-type models$e_UploadJobSubmissionResponse = UploadJobSubmissionResponse;
-declare namespace models$e {
-  export {
-    models$e_CreateJobsRequest as CreateJobsRequest,
-    models$e_CreateJobsResponse as CreateJobsResponse,
-    models$e_DeleteJobsByIdResponse as DeleteJobsByIdResponse,
-    models$e_GetJobsByIdResponse as GetJobsByIdResponse,
-    models$e_GetJobsResponse as GetJobsResponse,
-    models$e_UploadJobSubmissionResponse as UploadJobSubmissionResponse,
-  };
-}
-
-/**
- * compliance client for the X API.
- *
- * This module provides a client for interacting with the compliance endpoints of the X API.
- */
-
-/**
- * Options for uploadJobSubmission method
- *
- * @public
- */
-interface UploadJobSubmissionOptions {
-    /** A comma separated list of ComplianceJob fields to display.
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for downloadJobResults method
- *
- * @public
- */
-interface DownloadJobResultsOptions {
-    /** A comma separated list of ComplianceJob fields to display.
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getJobsById method
- *
- * @public
- */
-interface GetJobsByIdOptions {
-    /** A comma separated list of ComplianceJob fields to display.
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for deleteJobsById method
- *
- * @public
- */
-interface DeleteJobsByIdOptions {
-    /** A comma separated list of ComplianceJob fields to display.
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getJobs method
- *
- * @public
- */
-interface GetJobsOptions {
-    /** status
-     * Also accepts: status or proper camelCase (e.g., status) */
-    status?: "created" | "in_progress" | "failed" | "complete";
-    /** A comma separated list of ComplianceJob fields to display.
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for createJobs method
- *
- * @public
- */
-interface CreateJobsOptions {
-    /** A comma separated list of ComplianceJob fields to display.
-     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
-    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for compliance operations
- *
- * This client provides methods for interacting with the compliance endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all compliance related operations.
- *
- * @category compliance
- */
-declare class ComplianceClient {
-    private client;
-    /**
-     * Creates a new compliance client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Upload Compliance Job Submission
-     * Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param token Signed upload token from the job's upload_url.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UploadJobSubmissionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    uploadJobSubmission(id: string, token: string, body: any, options: UploadJobSubmissionOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    uploadJobSubmission(id: string, token: string, body: any, options?: UploadJobSubmissionOptions): Promise<UploadJobSubmissionResponse>;
-    /**
-     * Download Compliance Job Results
-     * Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param token Signed download token from the job's download_url.
-  
-  
-  
-     * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
-     */
-    downloadJobResults(id: string, token: string, options: DownloadJobResultsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    downloadJobResults(id: string, token: string, options?: DownloadJobResultsOptions): Promise<ArrayBuffer>;
-    /**
-     * Get Compliance Job by ID
-     * Retrieves details of a specific Compliance Job by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetJobsByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getJobsById(id: string, options: GetJobsByIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getJobsById(id: string, options?: GetJobsByIdOptions): Promise<GetJobsByIdResponse>;
-    /**
-     * Cancel Compliance Job
-     * Cancels a Compliance Job that has not finished processing; its status becomes failed and a new job of the same type can be created.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<DeleteJobsByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteJobsById(id: string, options: DeleteJobsByIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteJobsById(id: string, options?: DeleteJobsByIdOptions): Promise<DeleteJobsByIdResponse>;
-    /**
-     * Get Compliance Jobs
-     * Retrieves a list of Compliance Jobs filtered by job type and optional status.
-  
-  
-  
-     * @param type type
-  
-  
-  
-     * @returns {Promise<GetJobsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getJobs(type: "tweets" | "users", options: GetJobsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getJobs(type: "tweets" | "users", options?: GetJobsOptions): Promise<GetJobsResponse>;
-    /**
-     * Create Compliance Job
-     * Creates a new Compliance Job for the specified job type.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateJobsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createJobs(body: CreateJobsRequest, options: CreateJobsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createJobs(body: CreateJobsRequest, options?: CreateJobsOptions): Promise<CreateJobsResponse>;
-}
-
-/**
- * Models for account activity operations
- */
-
-/**
- * Response for validateSubscription
- *
- * @public
- */
-type ValidateSubscriptionResponse = ValidateAccountActivitySubscriptionResponse;
-/**
- * Request for createSubscription
- *
- * @public
- */
-type CreateSubscriptionRequest$1 = CreateAccountActivitySubscriptionRequest;
-/**
- * Response for createSubscription
- *
- * @public
- */
-type CreateSubscriptionResponse$1 = CreateAccountActivitySubscriptionResponse;
-/**
- * Response for getSubscriptionCount
- *
- * @public
- */
-type GetSubscriptionCountResponse = GetAccountActivitySubscriptionCountResponse;
-/**
- * Response for deleteSubscription
- *
- * @public
- */
-type DeleteSubscriptionResponse$1 = DeleteAccountActivitySubscriptionResponse;
-/**
- * Response for getSubscriptions
- *
- * @public
- */
-type GetSubscriptionsResponse$1 = GetAccountActivitySubscriptionsResponse;
-
-type models$d_GetSubscriptionCountResponse = GetSubscriptionCountResponse;
-type models$d_ValidateSubscriptionResponse = ValidateSubscriptionResponse;
-declare namespace models$d {
-  export {
-    CreateSubscriptionRequest$1 as CreateSubscriptionRequest,
-    CreateSubscriptionResponse$1 as CreateSubscriptionResponse,
-    DeleteSubscriptionResponse$1 as DeleteSubscriptionResponse,
-    models$d_GetSubscriptionCountResponse as GetSubscriptionCountResponse,
-    GetSubscriptionsResponse$1 as GetSubscriptionsResponse,
-    models$d_ValidateSubscriptionResponse as ValidateSubscriptionResponse,
-  };
-}
-
-/**
- * account activity client for the X API.
- *
- * This module provides a client for interacting with the account activity endpoints of the X API.
- */
-
-/**
- * Client for account activity operations
- *
- * This client provides methods for interacting with the account activity endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all account activity related operations.
- *
- * @category account activity
- */
-declare class AccountActivityClient {
-    private client;
-    /**
-     * Creates a new account activity client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Validate Subscription
-     * Checks a user's Account Activity subscription for a given webhook.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @returns {Promise<ValidateSubscriptionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    validateSubscription(webhookId: WebhookConfigId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    validateSubscription(webhookId: WebhookConfigId): Promise<ValidateSubscriptionResponse>;
-    /**
-     * Create Subscription
-     * Creates an Account Activity subscription for the user and the given webhook.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateSubscriptionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createSubscription(webhookId: WebhookConfigId, body: CreateSubscriptionRequest$1, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createSubscription(webhookId: WebhookConfigId, body: CreateSubscriptionRequest$1): Promise<CreateSubscriptionResponse$1>;
-    /**
-     * Get Subscription Count
-     * Retrieves a count of currently active Account Activity subscriptions.
-  
-  
-  
-     * @returns {Promise<GetSubscriptionCountResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getSubscriptionCount(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getSubscriptionCount(): Promise<GetSubscriptionCountResponse>;
-    /**
-     * Delete Subscription
-     * Deletes an Account Activity subscription for the given webhook and user ID.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-     * @param userId user_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteSubscriptionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteSubscription(webhookId: WebhookConfigId, userId: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteSubscription(webhookId: WebhookConfigId, userId: UserId): Promise<DeleteSubscriptionResponse$1>;
-    /**
-     * Get Subscriptions
-     * Retrieves a list of all active subscriptions for a given webhook.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @returns {Promise<GetSubscriptionsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getSubscriptions(webhookId: WebhookConfigId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getSubscriptions(webhookId: WebhookConfigId): Promise<GetSubscriptionsResponse$1>;
-}
-
-/**
- * Models for media operations
- */
-
-/**
- * Request for updateInLibrary
- *
- * @public
- */
-type UpdateInLibraryRequest = UpdateMediaInLibraryRequest;
-/**
- * Response for updateInLibrary
- *
- * @public
- */
-type UpdateInLibraryResponse = UpdateMediaInLibraryResponse;
-/**
- * Request for removeFromLibrary
- *
- * @public
- */
-type RemoveFromLibraryRequest = RemoveMediaFromLibraryRequest;
-/**
- * Response for removeFromLibrary
- *
- * @public
- */
-type RemoveFromLibraryResponse = RemoveMediaFromLibraryResponse;
-/**
- * Response for finalizeUpload
- *
- * @public
- */
-type FinalizeUploadResponse = FinalizeMediaUploadResponse;
-/**
- * Request for addPostToAmplifyPrograms
- *
- * @public
- */
-type AddPostToAmplifyProgramsRequest = AddPostToAmplifyProgramsRequest$1;
-/**
- * Response for addPostToAmplifyPrograms
- *
- * @public
- */
-type AddPostToAmplifyProgramsResponse = AddPostToAmplifyProgramsResponse$1;
-/**
- * Response for getAmplifyProgram
- *
- * @public
- */
-type GetAmplifyProgramResponse = GetAmplifyProgramResponse$1;
-/**
- * Request for createSubtitles
- *
- * @public
- */
-type CreateSubtitlesRequest = CreateMediaSubtitlesRequest;
-/**
- * Response for createSubtitles
- *
- * @public
- */
-type CreateSubtitlesResponse = CreateMediaSubtitlesResponse;
-/**
- * Request for deleteSubtitles
- *
- * @public
- */
-type DeleteSubtitlesRequest = DeleteMediaSubtitlesRequest;
-/**
- * Response for deleteSubtitles
- *
- * @public
- */
-type DeleteSubtitlesResponse = DeleteMediaSubtitlesResponse;
-/**
- * Request for addToLibrary
- *
- * @public
- */
-type AddToLibraryRequest = AddMediaToLibraryRequest;
-/**
- * Response for addToLibrary
- *
- * @public
- */
-type AddToLibraryResponse = AddMediaToLibraryResponse;
-/**
- * Request for initializeUpload
- *
- * @public
- */
-type InitializeUploadRequest = InitializeMediaUploadRequest;
-/**
- * Response for initializeUpload
- *
- * @public
- */
-type InitializeUploadResponse = InitializeMediaUploadResponse;
-/**
- * Response for getLibraryCategories
- *
- * @public
- */
-type GetLibraryCategoriesResponse = GetMediaLibraryCategoriesResponse;
-/**
- * Request for createMetadata
- *
- * @public
- */
-type CreateMetadataRequest = CreateMediaMetadataRequest;
-/**
- * Response for createMetadata
- *
- * @public
- */
-type CreateMetadataResponse = CreateMediaMetadataResponse;
-/**
- * Response for getAmplifyProgramPosts
- *
- * @public
- */
-type GetAmplifyProgramPostsResponse = GetAmplifyProgramPostsResponse$1;
-/**
- * Request for appendUpload
- *
- * @public
- */
-type AppendUploadRequest = AppendMediaUploadRequest;
-/**
- * Response for appendUpload
- *
- * @public
- */
-type AppendUploadResponse = AppendMediaUploadResponse;
-/**
- * Response for getByKey
- *
- * @public
- */
-type GetByKeyResponse = GetMediaByMediaKeyResponse;
-/**
- * Response for getAmplifyPrograms
- *
- * @public
- */
-type GetAmplifyProgramsResponse = GetAmplifyProgramsResponse$1;
-/**
- * Response for getByKeys
- *
- * @public
- */
-type GetByKeysResponse = GetMediaByMediaKeysResponse;
-/**
- * Response for getAnalytics
- *
- * @public
- */
-type GetAnalyticsResponse$1 = GetMediaAnalyticsResponse;
-/**
- * Response for getUploadStatus
- *
- * @public
- */
-type GetUploadStatusResponse = GetMediaUploadStatusResponse;
-/**
- * Request for upload
- *
- * @public
- */
-type UploadRequest = MediaUploadRequest;
-/**
- * Response for upload
- *
- * @public
- */
-type UploadResponse = MediaUploadResponse;
-
-type models$c_AddPostToAmplifyProgramsRequest = AddPostToAmplifyProgramsRequest;
-type models$c_AddPostToAmplifyProgramsResponse = AddPostToAmplifyProgramsResponse;
-type models$c_AddToLibraryRequest = AddToLibraryRequest;
-type models$c_AddToLibraryResponse = AddToLibraryResponse;
-type models$c_AppendUploadRequest = AppendUploadRequest;
-type models$c_AppendUploadResponse = AppendUploadResponse;
-type models$c_CreateMetadataRequest = CreateMetadataRequest;
-type models$c_CreateMetadataResponse = CreateMetadataResponse;
-type models$c_CreateSubtitlesRequest = CreateSubtitlesRequest;
-type models$c_CreateSubtitlesResponse = CreateSubtitlesResponse;
-type models$c_DeleteSubtitlesRequest = DeleteSubtitlesRequest;
-type models$c_DeleteSubtitlesResponse = DeleteSubtitlesResponse;
-type models$c_FinalizeUploadResponse = FinalizeUploadResponse;
-type models$c_GetAmplifyProgramPostsResponse = GetAmplifyProgramPostsResponse;
-type models$c_GetAmplifyProgramResponse = GetAmplifyProgramResponse;
-type models$c_GetAmplifyProgramsResponse = GetAmplifyProgramsResponse;
-type models$c_GetByKeyResponse = GetByKeyResponse;
-type models$c_GetByKeysResponse = GetByKeysResponse;
-type models$c_GetLibraryCategoriesResponse = GetLibraryCategoriesResponse;
-type models$c_GetUploadStatusResponse = GetUploadStatusResponse;
-type models$c_InitializeUploadRequest = InitializeUploadRequest;
-type models$c_InitializeUploadResponse = InitializeUploadResponse;
-type models$c_RemoveFromLibraryRequest = RemoveFromLibraryRequest;
-type models$c_RemoveFromLibraryResponse = RemoveFromLibraryResponse;
-type models$c_UpdateInLibraryRequest = UpdateInLibraryRequest;
-type models$c_UpdateInLibraryResponse = UpdateInLibraryResponse;
-type models$c_UploadRequest = UploadRequest;
-type models$c_UploadResponse = UploadResponse;
-declare namespace models$c {
-  export {
-    models$c_AddPostToAmplifyProgramsRequest as AddPostToAmplifyProgramsRequest,
-    models$c_AddPostToAmplifyProgramsResponse as AddPostToAmplifyProgramsResponse,
-    models$c_AddToLibraryRequest as AddToLibraryRequest,
-    models$c_AddToLibraryResponse as AddToLibraryResponse,
-    models$c_AppendUploadRequest as AppendUploadRequest,
-    models$c_AppendUploadResponse as AppendUploadResponse,
-    models$c_CreateMetadataRequest as CreateMetadataRequest,
-    models$c_CreateMetadataResponse as CreateMetadataResponse,
-    models$c_CreateSubtitlesRequest as CreateSubtitlesRequest,
-    models$c_CreateSubtitlesResponse as CreateSubtitlesResponse,
-    models$c_DeleteSubtitlesRequest as DeleteSubtitlesRequest,
-    models$c_DeleteSubtitlesResponse as DeleteSubtitlesResponse,
-    models$c_FinalizeUploadResponse as FinalizeUploadResponse,
-    models$c_GetAmplifyProgramPostsResponse as GetAmplifyProgramPostsResponse,
-    models$c_GetAmplifyProgramResponse as GetAmplifyProgramResponse,
-    models$c_GetAmplifyProgramsResponse as GetAmplifyProgramsResponse,
-    GetAnalyticsResponse$1 as GetAnalyticsResponse,
-    models$c_GetByKeyResponse as GetByKeyResponse,
-    models$c_GetByKeysResponse as GetByKeysResponse,
-    models$c_GetLibraryCategoriesResponse as GetLibraryCategoriesResponse,
-    models$c_GetUploadStatusResponse as GetUploadStatusResponse,
-    models$c_InitializeUploadRequest as InitializeUploadRequest,
-    models$c_InitializeUploadResponse as InitializeUploadResponse,
-    models$c_RemoveFromLibraryRequest as RemoveFromLibraryRequest,
-    models$c_RemoveFromLibraryResponse as RemoveFromLibraryResponse,
-    models$c_UpdateInLibraryRequest as UpdateInLibraryRequest,
-    models$c_UpdateInLibraryResponse as UpdateInLibraryResponse,
-    models$c_UploadRequest as UploadRequest,
-    models$c_UploadResponse as UploadResponse,
-  };
-}
-
-/**
- * media client for the X API.
- *
- * This module provides a client for interacting with the media endpoints of the X API.
- */
-
-/**
- * Options for getLibraryCategories method
- *
- * @public
- */
-interface GetLibraryCategoriesOptions {
-    /** Language tag for category descriptions, e.g. `en` or `pt-BR`.
-     * Also accepts: lang or proper camelCase (e.g., lang) */
-    lang?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByKey method
- *
- * @public
- */
-interface GetByKeyOptions {
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByKeys method
- *
- * @public
- */
-interface GetByKeysOptions {
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getAnalytics method
- *
- * @public
- */
-interface GetAnalyticsOptions$1 {
-    /** granularity
-     * Also accepts: granularity or proper camelCase (e.g., granularity) */
-    granularity?: "hourly" | "daily" | "total";
-    /** A comma separated list of MediaAnalytics fields to display.
-     * Also accepts: media_analytics.fields or proper camelCase (e.g., mediaAnalyticsFields) */
-    mediaAnalyticsFields?: Array<"cta_url_clicks" | "cta_watch_clicks" | "media_key" | "play_from_tap" | "playback25" | "playback50" | "playback75" | "playback_complete" | "playback_start" | "timestamp" | "timestamped_metrics" | "video_views" | "watch_time_ms">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getUploadStatus method
- *
- * @public
- */
-interface GetUploadStatusOptions {
-    /** Always STATUS; can be left out.
-     * Also accepts: command or proper camelCase (e.g., command) */
-    command?: "STATUS";
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for media operations
- *
- * This client provides methods for interacting with the media endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all media related operations.
- *
- * @category media
- */
-declare class MediaClient {
-    private client;
-    /**
-     * Creates a new media client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Update Media Library Item
-     * Updates the library metadata of an item in the authenticated user's Media Library. Only the fields sent are changed; the others keep their values. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.
-  
-  
-     * @param mediaKey The media key of the library item to update.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateInLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateInLibrary(mediaKey: string, body: UpdateInLibraryRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateInLibrary(mediaKey: string, body: UpdateInLibraryRequest): Promise<UpdateInLibraryResponse>;
-    /**
-     * Remove Media Library Item
-     * Removes an item from the authenticated user's Media Library. Posts scheduled through the API that have not yet been published and still use the media are cancelled. Published posts and the underlying media are not affected.
-  
-  
-     * @param mediaKey The media key of the library item to remove.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<RemoveFromLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    removeFromLibrary(mediaKey: string, body: RemoveFromLibraryRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    removeFromLibrary(mediaKey: string, body: RemoveFromLibraryRequest): Promise<RemoveFromLibraryResponse>;
-    /**
-     * Finalize Media Upload
-     * Completes a chunked upload once every segment is appended. For video the result carries processing_info: the media can go on a Post only when its state is succeeded, so call Get Media Upload Status until it is. A result without processing_info is ready to use.
-  
-  
-     * @param id The upload id from Initialize Media Upload.
-  
-  
-  
-  
-     * @returns {Promise<FinalizeUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    finalizeUpload(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    finalizeUpload(id: string): Promise<FinalizeUploadResponse>;
-    /**
-     * Add Post to Amplify Programs
-     * Publishes one of the authenticated user's video posts into one or more active Amplify pre-roll programs the user is enrolled in as a publisher.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddPostToAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addPostToAmplifyPrograms(body: AddPostToAmplifyProgramsRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addPostToAmplifyPrograms(body: AddPostToAmplifyProgramsRequest): Promise<AddPostToAmplifyProgramsResponse>;
-    /**
-     * Get Amplify Program
-     * Returns one Amplify pre-roll program the authenticated user is enrolled in as a publisher. A program the user is not enrolled in is reported as not found.
-  
-  
-     * @param programId Identifier of the program.
-  
-  
-  
-  
-     * @returns {Promise<GetAmplifyProgramResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getAmplifyProgram(programId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getAmplifyProgram(programId: string): Promise<GetAmplifyProgramResponse>;
-    /**
-     * Create Media Subtitles
-     * Creates subtitles for a specific Media file.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createSubtitles(body: CreateSubtitlesRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createSubtitles(body: CreateSubtitlesRequest): Promise<CreateSubtitlesResponse>;
-    /**
-     * Delete Media Subtitles
-     * Deletes subtitles for a specific Media file.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<DeleteSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteSubtitles(body: DeleteSubtitlesRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteSubtitles(body: DeleteSubtitlesRequest): Promise<DeleteSubtitlesResponse>;
-    /**
-     * Add Media to Library
-     * Adds previously uploaded media to the authenticated user's Media Library with its library metadata. The user must own the media. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddToLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addToLibrary(body: AddToLibraryRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addToLibrary(body: AddToLibraryRequest): Promise<AddToLibraryResponse>;
-    /**
-     * Initialize Media Upload
-     * Starts a chunked media upload and returns its id. Use it for video and for other files too large for one request. For a video on a Post, set media_category to tweet_video, media_type to the file's type (for example video/mp4) and total_bytes to the file's size. Send the file with Append Media Upload, call Finalize Media Upload, then pass the id in media.media_ids on Create or Edit Post.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<InitializeUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    initializeUpload(body: InitializeUploadRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    initializeUpload(body: InitializeUploadRequest): Promise<InitializeUploadResponse>;
-    /**
-     * Get Media Library Categories
-     * Returns the video categories a publisher can assign to a media library item and the advertiser categories whose ads can be blocked from running against it.
-  
-  
-  
-     * @returns {Promise<GetLibraryCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getLibraryCategories(options: GetLibraryCategoriesOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getLibraryCategories(options?: GetLibraryCategoriesOptions): Promise<GetLibraryCategoriesResponse>;
-    /**
-     * Create Media Metadata
-     * Creates metadata for a Media file.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateMetadataResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createMetadata(body: CreateMetadataRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createMetadata(body: CreateMetadataRequest): Promise<CreateMetadataResponse>;
-    /**
-     * Get Amplify Program Posts
-     * Returns the posts published into an Amplify pre-roll program the authenticated user is enrolled in as a publisher.
-  
-  
-     * @param programId Identifier of the program.
-  
-  
-  
-  
-     * @returns {Promise<GetAmplifyProgramPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getAmplifyProgramPosts(programId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getAmplifyProgramPosts(programId: string): Promise<GetAmplifyProgramPostsResponse>;
-    /**
-     * Append Media Upload
-     * Appends one segment of the file to a chunked upload. Send the segment base64-encoded in media (raw bytes in multipart bodies) and its position in the file in segment_index, counting from 0. A segment can be up to 8 MB; in a JSON body keep it to 4 MB or less, because base64 adds a third. After the last segment, call Finalize Media Upload.
-  
-  
-     * @param id The upload id from Initialize Media Upload.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AppendUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    appendUpload(id: string, body: AppendUploadRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    appendUpload(id: string, body: AppendUploadRequest): Promise<AppendUploadResponse>;
-    /**
-     * Get Media by Media Key
-     * Retrieves details of a specific Media file by its media key.
-  
-  
-     * @param mediaKey media_key
-  
-  
-  
-  
-     * @returns {Promise<GetByKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByKey(mediaKey: string, options: GetByKeyOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByKey(mediaKey: string, options?: GetByKeyOptions): Promise<GetByKeyResponse>;
-    /**
-     * Get Amplify Programs
-     * Returns the Amplify pre-roll programs the authenticated user is enrolled in as a publisher.
-  
-  
-  
-     * @returns {Promise<GetAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getAmplifyPrograms(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getAmplifyPrograms(): Promise<GetAmplifyProgramsResponse>;
-    /**
-     * Get Media by Media Keys
-     * Retrieves details of Media files by their media keys.
-  
-  
-  
-     * @param mediaKeys media_keys
-  
-  
-  
-     * @returns {Promise<GetByKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByKeys(mediaKeys: Array<string>, options: GetByKeysOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByKeys(mediaKeys: Array<string>, options?: GetByKeysOptions): Promise<GetByKeysResponse>;
-    /**
-     * Get Media Analytics
-     * Retrieves analytics data for media.
-  
-  
-  
-     * @param mediaKeys media_keys
-  
-  
-  
-     * @param startTime start_time
-  
-  
-  
-     * @param endTime end_time
-  
-  
-  
-     * @returns {Promise<GetAnalyticsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getAnalytics(mediaKeys: Array<string>, startTime: string, endTime: string, options: GetAnalyticsOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getAnalytics(mediaKeys: Array<string>, startTime: string, endTime: string, options?: GetAnalyticsOptions$1): Promise<GetAnalyticsResponse$1>;
-    /**
-     * Get Media Upload Status
-     * Returns how far X has processed an uploaded media file, in processing_info.state: pending, in_progress, succeeded or failed. Call it after Finalize Media Upload returns processing_info, waiting check_after_secs between calls, until the state is succeeded. A failed state means the media can't be used.
-  
-  
-  
-     * @param mediaId The media id from Initialize Media Upload.
-  
-  
-  
-     * @returns {Promise<GetUploadStatusResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getUploadStatus(mediaId: MediaId, options: GetUploadStatusOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getUploadStatus(mediaId: MediaId, options?: GetUploadStatusOptions): Promise<GetUploadStatusResponse>;
-    /**
-     * Upload Media
-     * Uploads a media file in one request and returns its id. Send the file base64-encoded in media (raw bytes in multipart bodies). For a Post, set media_category to tweet_image (JPG, PNG, GIF or WEBP, up to 5 MB) or tweet_gif, then pass the returned id in media.media_ids on Create or Edit Post. DM media uses dm_image or dm_gif. For video, use Initialize Media Upload.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    upload(body: UploadRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    upload(body: UploadRequest): Promise<UploadResponse>;
 }
 
 /**
@@ -21460,107 +19730,29 @@ declare class MediaClient {
  */
 
 /**
- * Request for unmuteConversation
+ * Request for addUserPublicKey
  *
  * @public
  */
-type UnmuteConversationRequest = UnmuteChatConversationRequest;
+type AddUserPublicKeyRequest = AddUserPublicKeyRequest$1;
 /**
- * Response for unmuteConversation
+ * Response for addUserPublicKey
  *
  * @public
  */
-type UnmuteConversationResponse = UnmuteChatConversationResponse;
+type AddUserPublicKeyResponse = AddUserPublicKeyResponse$1;
 /**
- * Response for getConversations
+ * Request for addGroupMembers
  *
  * @public
  */
-type GetConversationsResponse = GetChatConversationsResponse;
+type AddGroupMembersRequest = AddChatGroupMembersRequest;
 /**
- * Response for sendTypingIndicator
+ * Response for addGroupMembers
  *
  * @public
  */
-type SendTypingIndicatorResponse = SendChatTypingIndicatorResponse;
-/**
- * Request for archiveConversation
- *
- * @public
- */
-type ArchiveConversationRequest = ArchiveChatConversationRequest;
-/**
- * Response for archiveConversation
- *
- * @public
- */
-type ArchiveConversationResponse = ArchiveChatConversationResponse;
-/**
- * Request for unarchiveConversationLegacy
- *
- * @public
- */
-type UnarchiveConversationLegacyRequest = UnarchiveChatConversationLegacyRequest;
-/**
- * Response for unarchiveConversationLegacy
- *
- * @public
- */
-type UnarchiveConversationLegacyResponse = UnarchiveChatConversationLegacyResponse;
-/**
- * Request for rejectGroupAdminRequest
- *
- * @public
- */
-type RejectGroupAdminRequestRequest = RejectChatGroupAdminRequestRequest;
-/**
- * Response for rejectGroupAdminRequest
- *
- * @public
- */
-type RejectGroupAdminRequestResponse = RejectChatGroupAdminRequestResponse;
-/**
- * Request for enableGroupInvite
- *
- * @public
- */
-type EnableGroupInviteRequest = EnableChatGroupInviteRequest;
-/**
- * Response for enableGroupInvite
- *
- * @public
- */
-type EnableGroupInviteResponse = EnableChatGroupInviteResponse;
-/**
- * Response for getConversationPinnedMessages
- *
- * @public
- */
-type GetConversationPinnedMessagesResponse = GetChatConversationPinnedMessagesResponse;
-/**
- * Request for removeGroupAdmins
- *
- * @public
- */
-type RemoveGroupAdminsRequest = RemoveChatGroupAdminsRequest;
-/**
- * Response for removeGroupAdmins
- *
- * @public
- */
-type RemoveGroupAdminsResponse = RemoveChatGroupAdminsResponse;
-/**
- * Response for getMessageRequests
- *
- * @public
- */
-type GetMessageRequestsResponse = GetChatMessageRequestsResponse;
-/**
- * Response for markConversationUnread
- *
- * @public
- */
-type MarkConversationUnreadResponse = MarkChatConversationUnreadResponse;
+type AddGroupMembersResponse = AddChatGroupMembersResponse;
 /**
  * Request for mediaUploadAppend
  *
@@ -21586,126 +19778,6 @@ type DeleteConversationRequest = DeleteChatConversationRequest;
  */
 type DeleteConversationResponse = DeleteChatConversationResponse;
 /**
- * Request for markConversationRead
- *
- * @public
- */
-type MarkConversationReadRequest = MarkChatConversationReadRequest;
-/**
- * Response for markConversationRead
- *
- * @public
- */
-type MarkConversationReadResponse = MarkChatConversationReadResponse;
-/**
- * Response for getSettings
- *
- * @public
- */
-type GetSettingsResponse = GetChatSettingsResponse;
-/**
- * Request for updateSettings
- *
- * @public
- */
-type UpdateSettingsRequest = UpdateChatSettingsRequest;
-/**
- * Response for updateSettings
- *
- * @public
- */
-type UpdateSettingsResponse = UpdateChatSettingsResponse;
-/**
- * Request for updateConversationScreenCapture
- *
- * @public
- */
-type UpdateConversationScreenCaptureRequest = UpdateChatConversationScreenCaptureRequest;
-/**
- * Response for updateConversationScreenCapture
- *
- * @public
- */
-type UpdateConversationScreenCaptureResponse = UpdateChatConversationScreenCaptureResponse;
-/**
- * Request for mediaUploadFinalize
- *
- * @public
- */
-type MediaUploadFinalizeRequest = ChatMediaUploadFinalizeRequest;
-/**
- * Response for mediaUploadFinalize
- *
- * @public
- */
-type MediaUploadFinalizeResponse = ChatMediaUploadFinalizeResponse;
-/**
- * Request for mediaUploadInitialize
- *
- * @public
- */
-type MediaUploadInitializeRequest = ChatMediaUploadInitializeRequest;
-/**
- * Response for mediaUploadInitialize
- *
- * @public
- */
-type MediaUploadInitializeResponse = ChatMediaUploadInitializeResponse;
-/**
- * Response for initializeGroup
- *
- * @public
- */
-type InitializeGroupResponse = InitializeChatGroupResponse;
-/**
- * Request for updateGroupAdminSettings
- *
- * @public
- */
-type UpdateGroupAdminSettingsRequest = UpdateChatGroupAdminSettingsRequest;
-/**
- * Response for updateGroupAdminSettings
- *
- * @public
- */
-type UpdateGroupAdminSettingsResponse = UpdateChatGroupAdminSettingsResponse;
-/**
- * Response for getGroupAdminRequests
- *
- * @public
- */
-type GetGroupAdminRequestsResponse = GetChatGroupAdminRequestsResponse;
-/**
- * Request for createGroupAdminRequest
- *
- * @public
- */
-type CreateGroupAdminRequestRequest = CreateChatGroupAdminRequestRequest;
-/**
- * Response for createGroupAdminRequest
- *
- * @public
- */
-type CreateGroupAdminRequestResponse = CreateChatGroupAdminRequestResponse;
-/**
- * Response for getConversationKeys
- *
- * @public
- */
-type GetConversationKeysResponse = GetChatConversationKeysResponse;
-/**
- * Request for addConversationKeys
- *
- * @public
- */
-type AddConversationKeysRequest = AddConversationKeysRequest$1;
-/**
- * Response for addConversationKeys
- *
- * @public
- */
-type AddConversationKeysResponse = AddConversationKeysResponse$1;
-/**
  * Request for removeGroupMembers
  *
  * @public
@@ -21718,95 +19790,41 @@ type RemoveGroupMembersRequest = RemoveChatGroupMembersRequest;
  */
 type RemoveGroupMembersResponse = RemoveChatGroupMembersResponse;
 /**
- * Request for rejectGroupJoinRequests
+ * Request for createConversation
  *
  * @public
  */
-type RejectGroupJoinRequestsRequest = RejectChatGroupJoinRequestsRequest;
+type CreateConversationRequest$1 = CreateChatConversationRequest;
 /**
- * Response for rejectGroupJoinRequests
+ * Response for createConversation
  *
  * @public
  */
-type RejectGroupJoinRequestsResponse = RejectChatGroupJoinRequestsResponse;
+type CreateConversationResponse$1 = CreateChatConversationResponse;
 /**
- * Response for getGroupInvite
+ * Request for muteConversation
  *
  * @public
  */
-type GetGroupInviteResponse = GetChatGroupInviteResponse;
+type MuteConversationRequest = MuteChatConversationRequest;
 /**
- * Request for addUserPublicKey
+ * Response for muteConversation
  *
  * @public
  */
-type AddUserPublicKeyRequest = AddUserPublicKeyRequest$1;
+type MuteConversationResponse = MuteChatConversationResponse;
 /**
- * Response for addUserPublicKey
+ * Request for rejectGroupAdminRequest
  *
  * @public
  */
-type AddUserPublicKeyResponse = AddUserPublicKeyResponse$1;
+type RejectGroupAdminRequestRequest = RejectChatGroupAdminRequestRequest;
 /**
- * Response for acceptMessageRequest
+ * Response for rejectGroupAdminRequest
  *
  * @public
  */
-type AcceptMessageRequestResponse = AcceptChatMessageRequestResponse;
-/**
- * Request for deleteMessages
- *
- * @public
- */
-type DeleteMessagesRequest = DeleteChatMessagesRequest;
-/**
- * Response for deleteMessages
- *
- * @public
- */
-type DeleteMessagesResponse = DeleteChatMessagesResponse;
-/**
- * Request for deleteConversationMessageTtl
- *
- * @public
- */
-type DeleteConversationMessageTtlRequest = DeleteChatConversationMessageTtlRequest;
-/**
- * Response for deleteConversationMessageTtl
- *
- * @public
- */
-type DeleteConversationMessageTtlResponse = DeleteChatConversationMessageTtlResponse;
-/**
- * Response for getConversationEvents
- *
- * @public
- */
-type GetConversationEventsResponse = GetChatConversationEventsResponse;
-/**
- * Request for createGroupJoinRequest
- *
- * @public
- */
-type CreateGroupJoinRequestRequest = CreateChatGroupJoinRequestRequest;
-/**
- * Response for createGroupJoinRequest
- *
- * @public
- */
-type CreateGroupJoinRequestResponse = CreateChatGroupJoinRequestResponse;
-/**
- * Request for unarchiveConversation
- *
- * @public
- */
-type UnarchiveConversationRequest = UnarchiveChatConversationRequest;
-/**
- * Response for unarchiveConversation
- *
- * @public
- */
-type UnarchiveConversationResponse = UnarchiveChatConversationResponse;
+type RejectGroupAdminRequestResponse = RejectChatGroupAdminRequestResponse;
 /**
  * Request for approveGroupAdminRequest
  *
@@ -21820,6 +19838,102 @@ type ApproveGroupAdminRequestRequest = ApproveChatGroupAdminRequestRequest;
  */
 type ApproveGroupAdminRequestResponse = ApproveChatGroupAdminRequestResponse;
 /**
+ * Request for rejectGroupJoinRequests
+ *
+ * @public
+ */
+type RejectGroupJoinRequestsRequest = RejectChatGroupJoinRequestsRequest;
+/**
+ * Response for rejectGroupJoinRequests
+ *
+ * @public
+ */
+type RejectGroupJoinRequestsResponse = RejectChatGroupJoinRequestsResponse;
+/**
+ * Request for removeGroupAdmins
+ *
+ * @public
+ */
+type RemoveGroupAdminsRequest = RemoveChatGroupAdminsRequest;
+/**
+ * Response for removeGroupAdmins
+ *
+ * @public
+ */
+type RemoveGroupAdminsResponse = RemoveChatGroupAdminsResponse;
+/**
+ * Request for sendMessage
+ *
+ * @public
+ */
+type SendMessageRequest = SendChatMessageRequest;
+/**
+ * Response for sendMessage
+ *
+ * @public
+ */
+type SendMessageResponse = SendChatMessageResponse;
+/**
+ * Response for markConversationUnread
+ *
+ * @public
+ */
+type MarkConversationUnreadResponse = MarkChatConversationUnreadResponse;
+/**
+ * Request for mediaUploadFinalize
+ *
+ * @public
+ */
+type MediaUploadFinalizeRequest = ChatMediaUploadFinalizeRequest;
+/**
+ * Response for mediaUploadFinalize
+ *
+ * @public
+ */
+type MediaUploadFinalizeResponse = ChatMediaUploadFinalizeResponse;
+/**
+ * Request for updateGroupAdminSettings
+ *
+ * @public
+ */
+type UpdateGroupAdminSettingsRequest = UpdateChatGroupAdminSettingsRequest;
+/**
+ * Response for updateGroupAdminSettings
+ *
+ * @public
+ */
+type UpdateGroupAdminSettingsResponse = UpdateChatGroupAdminSettingsResponse;
+/**
+ * Request for archiveConversation
+ *
+ * @public
+ */
+type ArchiveConversationRequest = ArchiveChatConversationRequest;
+/**
+ * Response for archiveConversation
+ *
+ * @public
+ */
+type ArchiveConversationResponse = ArchiveChatConversationResponse;
+/**
+ * Request for unarchiveConversationLegacy
+ *
+ * @public
+ */
+type UnarchiveConversationLegacyRequest = UnarchiveChatConversationLegacyRequest;
+/**
+ * Response for unarchiveConversationLegacy
+ *
+ * @public
+ */
+type UnarchiveConversationLegacyResponse = UnarchiveChatConversationLegacyResponse;
+/**
+ * Response for acceptMessageRequest
+ *
+ * @public
+ */
+type AcceptMessageRequestResponse = AcceptChatMessageRequestResponse;
+/**
  * Request for disableGroupInvite
  *
  * @public
@@ -21831,6 +19945,54 @@ type DisableGroupInviteRequest = DisableChatGroupInviteRequest;
  * @public
  */
 type DisableGroupInviteResponse = DisableChatGroupInviteResponse;
+/**
+ * Request for addGroupAdmins
+ *
+ * @public
+ */
+type AddGroupAdminsRequest = AddChatGroupAdminsRequest;
+/**
+ * Response for addGroupAdmins
+ *
+ * @public
+ */
+type AddGroupAdminsResponse = AddChatGroupAdminsResponse;
+/**
+ * Request for mediaUploadInitialize
+ *
+ * @public
+ */
+type MediaUploadInitializeRequest = ChatMediaUploadInitializeRequest;
+/**
+ * Response for mediaUploadInitialize
+ *
+ * @public
+ */
+type MediaUploadInitializeResponse = ChatMediaUploadInitializeResponse;
+/**
+ * Request for unmuteConversation
+ *
+ * @public
+ */
+type UnmuteConversationRequest = UnmuteChatConversationRequest;
+/**
+ * Response for unmuteConversation
+ *
+ * @public
+ */
+type UnmuteConversationResponse = UnmuteChatConversationResponse;
+/**
+ * Response for getGroupInvite
+ *
+ * @public
+ */
+type GetGroupInviteResponse = GetChatGroupInviteResponse;
+/**
+ * Response for getMessageRequest
+ *
+ * @public
+ */
+type GetMessageRequestResponse = GetChatMessageRequestResponse;
 /**
  * Response for getConversation
  *
@@ -21862,65 +20024,179 @@ type DeleteConversationLegacyRequest = DeleteChatConversationLegacyRequest;
  */
 type DeleteConversationLegacyResponse = DeleteChatConversationLegacyResponse;
 /**
- * Request for createConversation
+ * Response for getSettings
  *
  * @public
  */
-type CreateConversationRequest = CreateChatConversationRequest;
+type GetSettingsResponse = GetChatSettingsResponse;
 /**
- * Response for createConversation
+ * Request for updateSettings
  *
  * @public
  */
-type CreateConversationResponse = CreateChatConversationResponse;
+type UpdateSettingsRequest = UpdateChatSettingsRequest;
 /**
- * Request for sendMessage
+ * Response for updateSettings
  *
  * @public
  */
-type SendMessageRequest = SendChatMessageRequest;
+type UpdateSettingsResponse = UpdateChatSettingsResponse;
 /**
- * Response for sendMessage
+ * Request for deleteConversationMessageTtl
  *
  * @public
  */
-type SendMessageResponse = SendChatMessageResponse;
+type DeleteConversationMessageTtlRequest = DeleteChatConversationMessageTtlRequest;
 /**
- * Request for addGroupAdmins
+ * Response for deleteConversationMessageTtl
  *
  * @public
  */
-type AddGroupAdminsRequest = AddChatGroupAdminsRequest;
+type DeleteConversationMessageTtlResponse = DeleteChatConversationMessageTtlResponse;
 /**
- * Response for addGroupAdmins
+ * Response for initializeGroup
  *
  * @public
  */
-type AddGroupAdminsResponse = AddChatGroupAdminsResponse;
+type InitializeGroupResponse = InitializeChatGroupResponse;
 /**
- * Request for addGroupMembers
+ * Request for enableGroupInvite
  *
  * @public
  */
-type AddGroupMembersRequest = AddChatGroupMembersRequest;
+type EnableGroupInviteRequest = EnableChatGroupInviteRequest;
 /**
- * Response for addGroupMembers
+ * Response for enableGroupInvite
  *
  * @public
  */
-type AddGroupMembersResponse = AddChatGroupMembersResponse;
+type EnableGroupInviteResponse = EnableChatGroupInviteResponse;
 /**
- * Request for muteConversation
+ * Response for getConversationKeys
  *
  * @public
  */
-type MuteConversationRequest = MuteChatConversationRequest;
+type GetConversationKeysResponse = GetChatConversationKeysResponse;
 /**
- * Response for muteConversation
+ * Request for addConversationKeys
  *
  * @public
  */
-type MuteConversationResponse = MuteChatConversationResponse;
+type AddConversationKeysRequest = AddConversationKeysRequest$1;
+/**
+ * Response for addConversationKeys
+ *
+ * @public
+ */
+type AddConversationKeysResponse = AddConversationKeysResponse$1;
+/**
+ * Request for unarchiveConversation
+ *
+ * @public
+ */
+type UnarchiveConversationRequest = UnarchiveChatConversationRequest;
+/**
+ * Response for unarchiveConversation
+ *
+ * @public
+ */
+type UnarchiveConversationResponse = UnarchiveChatConversationResponse;
+/**
+ * Response for getConversations
+ *
+ * @public
+ */
+type GetConversationsResponse = GetChatConversationsResponse;
+/**
+ * Response for getConversationPinnedMessages
+ *
+ * @public
+ */
+type GetConversationPinnedMessagesResponse = GetChatConversationPinnedMessagesResponse;
+/**
+ * Response for getConversationEvents
+ *
+ * @public
+ */
+type GetConversationEventsResponse = GetChatConversationEventsResponse;
+/**
+ * Request for updateConversationScreenCapture
+ *
+ * @public
+ */
+type UpdateConversationScreenCaptureRequest = UpdateChatConversationScreenCaptureRequest;
+/**
+ * Response for updateConversationScreenCapture
+ *
+ * @public
+ */
+type UpdateConversationScreenCaptureResponse = UpdateChatConversationScreenCaptureResponse;
+/**
+ * Request for markConversationRead
+ *
+ * @public
+ */
+type MarkConversationReadRequest = MarkChatConversationReadRequest;
+/**
+ * Response for markConversationRead
+ *
+ * @public
+ */
+type MarkConversationReadResponse = MarkChatConversationReadResponse;
+/**
+ * Request for createGroupJoinRequest
+ *
+ * @public
+ */
+type CreateGroupJoinRequestRequest = CreateChatGroupJoinRequestRequest;
+/**
+ * Response for createGroupJoinRequest
+ *
+ * @public
+ */
+type CreateGroupJoinRequestResponse = CreateChatGroupJoinRequestResponse;
+/**
+ * Response for getMessageRequests
+ *
+ * @public
+ */
+type GetMessageRequestsResponse = GetChatMessageRequestsResponse;
+/**
+ * Request for deleteMessages
+ *
+ * @public
+ */
+type DeleteMessagesRequest = DeleteChatMessagesRequest;
+/**
+ * Response for deleteMessages
+ *
+ * @public
+ */
+type DeleteMessagesResponse = DeleteChatMessagesResponse;
+/**
+ * Response for getGroupAdminRequests
+ *
+ * @public
+ */
+type GetGroupAdminRequestsResponse = GetChatGroupAdminRequestsResponse;
+/**
+ * Request for createGroupAdminRequest
+ *
+ * @public
+ */
+type CreateGroupAdminRequestRequest = CreateChatGroupAdminRequestRequest;
+/**
+ * Response for createGroupAdminRequest
+ *
+ * @public
+ */
+type CreateGroupAdminRequestResponse = CreateChatGroupAdminRequestResponse;
+/**
+ * Response for sendTypingIndicator
+ *
+ * @public
+ */
+type SendTypingIndicatorResponse = SendChatTypingIndicatorResponse;
 /**
  * Request for updateConversationMessageTtl
  *
@@ -21933,175 +20209,167 @@ type UpdateConversationMessageTtlRequest = UpdateChatConversationMessageTtlReque
  * @public
  */
 type UpdateConversationMessageTtlResponse = UpdateChatConversationMessageTtlResponse;
-/**
- * Response for getMessageRequest
- *
- * @public
- */
-type GetMessageRequestResponse = GetChatMessageRequestResponse;
 
-type models$b_AcceptMessageRequestResponse = AcceptMessageRequestResponse;
-type models$b_AddConversationKeysRequest = AddConversationKeysRequest;
-type models$b_AddConversationKeysResponse = AddConversationKeysResponse;
-type models$b_AddGroupAdminsRequest = AddGroupAdminsRequest;
-type models$b_AddGroupAdminsResponse = AddGroupAdminsResponse;
-type models$b_AddGroupMembersRequest = AddGroupMembersRequest;
-type models$b_AddGroupMembersResponse = AddGroupMembersResponse;
-type models$b_AddUserPublicKeyRequest = AddUserPublicKeyRequest;
-type models$b_AddUserPublicKeyResponse = AddUserPublicKeyResponse;
-type models$b_ApproveGroupAdminRequestRequest = ApproveGroupAdminRequestRequest;
-type models$b_ApproveGroupAdminRequestResponse = ApproveGroupAdminRequestResponse;
-type models$b_ArchiveConversationRequest = ArchiveConversationRequest;
-type models$b_ArchiveConversationResponse = ArchiveConversationResponse;
-type models$b_CreateConversationRequest = CreateConversationRequest;
-type models$b_CreateConversationResponse = CreateConversationResponse;
-type models$b_CreateGroupAdminRequestRequest = CreateGroupAdminRequestRequest;
-type models$b_CreateGroupAdminRequestResponse = CreateGroupAdminRequestResponse;
-type models$b_CreateGroupJoinRequestRequest = CreateGroupJoinRequestRequest;
-type models$b_CreateGroupJoinRequestResponse = CreateGroupJoinRequestResponse;
-type models$b_DeleteConversationLegacyRequest = DeleteConversationLegacyRequest;
-type models$b_DeleteConversationLegacyResponse = DeleteConversationLegacyResponse;
-type models$b_DeleteConversationMessageTtlRequest = DeleteConversationMessageTtlRequest;
-type models$b_DeleteConversationMessageTtlResponse = DeleteConversationMessageTtlResponse;
-type models$b_DeleteConversationRequest = DeleteConversationRequest;
-type models$b_DeleteConversationResponse = DeleteConversationResponse;
-type models$b_DeleteMessagesRequest = DeleteMessagesRequest;
-type models$b_DeleteMessagesResponse = DeleteMessagesResponse;
-type models$b_DisableGroupInviteRequest = DisableGroupInviteRequest;
-type models$b_DisableGroupInviteResponse = DisableGroupInviteResponse;
-type models$b_EnableGroupInviteRequest = EnableGroupInviteRequest;
-type models$b_EnableGroupInviteResponse = EnableGroupInviteResponse;
-type models$b_GetConversationEventsResponse = GetConversationEventsResponse;
-type models$b_GetConversationKeysResponse = GetConversationKeysResponse;
-type models$b_GetConversationPinnedMessagesResponse = GetConversationPinnedMessagesResponse;
-type models$b_GetConversationResponse = GetConversationResponse;
-type models$b_GetConversationsResponse = GetConversationsResponse;
-type models$b_GetGroupAdminRequestsResponse = GetGroupAdminRequestsResponse;
-type models$b_GetGroupInviteResponse = GetGroupInviteResponse;
-type models$b_GetMessageRequestResponse = GetMessageRequestResponse;
-type models$b_GetMessageRequestsResponse = GetMessageRequestsResponse;
-type models$b_GetSettingsResponse = GetSettingsResponse;
-type models$b_InitializeGroupResponse = InitializeGroupResponse;
-type models$b_MarkConversationReadRequest = MarkConversationReadRequest;
-type models$b_MarkConversationReadResponse = MarkConversationReadResponse;
-type models$b_MarkConversationUnreadResponse = MarkConversationUnreadResponse;
-type models$b_MediaUploadAppendRequest = MediaUploadAppendRequest;
-type models$b_MediaUploadAppendResponse = MediaUploadAppendResponse;
-type models$b_MediaUploadFinalizeRequest = MediaUploadFinalizeRequest;
-type models$b_MediaUploadFinalizeResponse = MediaUploadFinalizeResponse;
-type models$b_MediaUploadInitializeRequest = MediaUploadInitializeRequest;
-type models$b_MediaUploadInitializeResponse = MediaUploadInitializeResponse;
-type models$b_MuteConversationRequest = MuteConversationRequest;
-type models$b_MuteConversationResponse = MuteConversationResponse;
-type models$b_RejectGroupAdminRequestRequest = RejectGroupAdminRequestRequest;
-type models$b_RejectGroupAdminRequestResponse = RejectGroupAdminRequestResponse;
-type models$b_RejectGroupJoinRequestsRequest = RejectGroupJoinRequestsRequest;
-type models$b_RejectGroupJoinRequestsResponse = RejectGroupJoinRequestsResponse;
-type models$b_RemoveGroupAdminsRequest = RemoveGroupAdminsRequest;
-type models$b_RemoveGroupAdminsResponse = RemoveGroupAdminsResponse;
-type models$b_RemoveGroupMembersRequest = RemoveGroupMembersRequest;
-type models$b_RemoveGroupMembersResponse = RemoveGroupMembersResponse;
-type models$b_SendMessageRequest = SendMessageRequest;
-type models$b_SendMessageResponse = SendMessageResponse;
-type models$b_SendTypingIndicatorResponse = SendTypingIndicatorResponse;
-type models$b_UnarchiveConversationLegacyRequest = UnarchiveConversationLegacyRequest;
-type models$b_UnarchiveConversationLegacyResponse = UnarchiveConversationLegacyResponse;
-type models$b_UnarchiveConversationRequest = UnarchiveConversationRequest;
-type models$b_UnarchiveConversationResponse = UnarchiveConversationResponse;
-type models$b_UnmuteConversationRequest = UnmuteConversationRequest;
-type models$b_UnmuteConversationResponse = UnmuteConversationResponse;
-type models$b_UpdateConversationMessageTtlRequest = UpdateConversationMessageTtlRequest;
-type models$b_UpdateConversationMessageTtlResponse = UpdateConversationMessageTtlResponse;
-type models$b_UpdateConversationScreenCaptureRequest = UpdateConversationScreenCaptureRequest;
-type models$b_UpdateConversationScreenCaptureResponse = UpdateConversationScreenCaptureResponse;
-type models$b_UpdateGroupAdminSettingsRequest = UpdateGroupAdminSettingsRequest;
-type models$b_UpdateGroupAdminSettingsResponse = UpdateGroupAdminSettingsResponse;
-type models$b_UpdateGroupRequest = UpdateGroupRequest;
-type models$b_UpdateGroupResponse = UpdateGroupResponse;
-type models$b_UpdateSettingsRequest = UpdateSettingsRequest;
-type models$b_UpdateSettingsResponse = UpdateSettingsResponse;
-declare namespace models$b {
+type models$i_AcceptMessageRequestResponse = AcceptMessageRequestResponse;
+type models$i_AddConversationKeysRequest = AddConversationKeysRequest;
+type models$i_AddConversationKeysResponse = AddConversationKeysResponse;
+type models$i_AddGroupAdminsRequest = AddGroupAdminsRequest;
+type models$i_AddGroupAdminsResponse = AddGroupAdminsResponse;
+type models$i_AddGroupMembersRequest = AddGroupMembersRequest;
+type models$i_AddGroupMembersResponse = AddGroupMembersResponse;
+type models$i_AddUserPublicKeyRequest = AddUserPublicKeyRequest;
+type models$i_AddUserPublicKeyResponse = AddUserPublicKeyResponse;
+type models$i_ApproveGroupAdminRequestRequest = ApproveGroupAdminRequestRequest;
+type models$i_ApproveGroupAdminRequestResponse = ApproveGroupAdminRequestResponse;
+type models$i_ArchiveConversationRequest = ArchiveConversationRequest;
+type models$i_ArchiveConversationResponse = ArchiveConversationResponse;
+type models$i_CreateGroupAdminRequestRequest = CreateGroupAdminRequestRequest;
+type models$i_CreateGroupAdminRequestResponse = CreateGroupAdminRequestResponse;
+type models$i_CreateGroupJoinRequestRequest = CreateGroupJoinRequestRequest;
+type models$i_CreateGroupJoinRequestResponse = CreateGroupJoinRequestResponse;
+type models$i_DeleteConversationLegacyRequest = DeleteConversationLegacyRequest;
+type models$i_DeleteConversationLegacyResponse = DeleteConversationLegacyResponse;
+type models$i_DeleteConversationMessageTtlRequest = DeleteConversationMessageTtlRequest;
+type models$i_DeleteConversationMessageTtlResponse = DeleteConversationMessageTtlResponse;
+type models$i_DeleteConversationRequest = DeleteConversationRequest;
+type models$i_DeleteConversationResponse = DeleteConversationResponse;
+type models$i_DeleteMessagesRequest = DeleteMessagesRequest;
+type models$i_DeleteMessagesResponse = DeleteMessagesResponse;
+type models$i_DisableGroupInviteRequest = DisableGroupInviteRequest;
+type models$i_DisableGroupInviteResponse = DisableGroupInviteResponse;
+type models$i_EnableGroupInviteRequest = EnableGroupInviteRequest;
+type models$i_EnableGroupInviteResponse = EnableGroupInviteResponse;
+type models$i_GetConversationEventsResponse = GetConversationEventsResponse;
+type models$i_GetConversationKeysResponse = GetConversationKeysResponse;
+type models$i_GetConversationPinnedMessagesResponse = GetConversationPinnedMessagesResponse;
+type models$i_GetConversationResponse = GetConversationResponse;
+type models$i_GetConversationsResponse = GetConversationsResponse;
+type models$i_GetGroupAdminRequestsResponse = GetGroupAdminRequestsResponse;
+type models$i_GetGroupInviteResponse = GetGroupInviteResponse;
+type models$i_GetMessageRequestResponse = GetMessageRequestResponse;
+type models$i_GetMessageRequestsResponse = GetMessageRequestsResponse;
+type models$i_GetSettingsResponse = GetSettingsResponse;
+type models$i_InitializeGroupResponse = InitializeGroupResponse;
+type models$i_MarkConversationReadRequest = MarkConversationReadRequest;
+type models$i_MarkConversationReadResponse = MarkConversationReadResponse;
+type models$i_MarkConversationUnreadResponse = MarkConversationUnreadResponse;
+type models$i_MediaUploadAppendRequest = MediaUploadAppendRequest;
+type models$i_MediaUploadAppendResponse = MediaUploadAppendResponse;
+type models$i_MediaUploadFinalizeRequest = MediaUploadFinalizeRequest;
+type models$i_MediaUploadFinalizeResponse = MediaUploadFinalizeResponse;
+type models$i_MediaUploadInitializeRequest = MediaUploadInitializeRequest;
+type models$i_MediaUploadInitializeResponse = MediaUploadInitializeResponse;
+type models$i_MuteConversationRequest = MuteConversationRequest;
+type models$i_MuteConversationResponse = MuteConversationResponse;
+type models$i_RejectGroupAdminRequestRequest = RejectGroupAdminRequestRequest;
+type models$i_RejectGroupAdminRequestResponse = RejectGroupAdminRequestResponse;
+type models$i_RejectGroupJoinRequestsRequest = RejectGroupJoinRequestsRequest;
+type models$i_RejectGroupJoinRequestsResponse = RejectGroupJoinRequestsResponse;
+type models$i_RemoveGroupAdminsRequest = RemoveGroupAdminsRequest;
+type models$i_RemoveGroupAdminsResponse = RemoveGroupAdminsResponse;
+type models$i_RemoveGroupMembersRequest = RemoveGroupMembersRequest;
+type models$i_RemoveGroupMembersResponse = RemoveGroupMembersResponse;
+type models$i_SendMessageRequest = SendMessageRequest;
+type models$i_SendMessageResponse = SendMessageResponse;
+type models$i_SendTypingIndicatorResponse = SendTypingIndicatorResponse;
+type models$i_UnarchiveConversationLegacyRequest = UnarchiveConversationLegacyRequest;
+type models$i_UnarchiveConversationLegacyResponse = UnarchiveConversationLegacyResponse;
+type models$i_UnarchiveConversationRequest = UnarchiveConversationRequest;
+type models$i_UnarchiveConversationResponse = UnarchiveConversationResponse;
+type models$i_UnmuteConversationRequest = UnmuteConversationRequest;
+type models$i_UnmuteConversationResponse = UnmuteConversationResponse;
+type models$i_UpdateConversationMessageTtlRequest = UpdateConversationMessageTtlRequest;
+type models$i_UpdateConversationMessageTtlResponse = UpdateConversationMessageTtlResponse;
+type models$i_UpdateConversationScreenCaptureRequest = UpdateConversationScreenCaptureRequest;
+type models$i_UpdateConversationScreenCaptureResponse = UpdateConversationScreenCaptureResponse;
+type models$i_UpdateGroupAdminSettingsRequest = UpdateGroupAdminSettingsRequest;
+type models$i_UpdateGroupAdminSettingsResponse = UpdateGroupAdminSettingsResponse;
+type models$i_UpdateGroupRequest = UpdateGroupRequest;
+type models$i_UpdateGroupResponse = UpdateGroupResponse;
+type models$i_UpdateSettingsRequest = UpdateSettingsRequest;
+type models$i_UpdateSettingsResponse = UpdateSettingsResponse;
+declare namespace models$i {
   export {
-    models$b_AcceptMessageRequestResponse as AcceptMessageRequestResponse,
-    models$b_AddConversationKeysRequest as AddConversationKeysRequest,
-    models$b_AddConversationKeysResponse as AddConversationKeysResponse,
-    models$b_AddGroupAdminsRequest as AddGroupAdminsRequest,
-    models$b_AddGroupAdminsResponse as AddGroupAdminsResponse,
-    models$b_AddGroupMembersRequest as AddGroupMembersRequest,
-    models$b_AddGroupMembersResponse as AddGroupMembersResponse,
-    models$b_AddUserPublicKeyRequest as AddUserPublicKeyRequest,
-    models$b_AddUserPublicKeyResponse as AddUserPublicKeyResponse,
-    models$b_ApproveGroupAdminRequestRequest as ApproveGroupAdminRequestRequest,
-    models$b_ApproveGroupAdminRequestResponse as ApproveGroupAdminRequestResponse,
-    models$b_ArchiveConversationRequest as ArchiveConversationRequest,
-    models$b_ArchiveConversationResponse as ArchiveConversationResponse,
-    models$b_CreateConversationRequest as CreateConversationRequest,
-    models$b_CreateConversationResponse as CreateConversationResponse,
-    models$b_CreateGroupAdminRequestRequest as CreateGroupAdminRequestRequest,
-    models$b_CreateGroupAdminRequestResponse as CreateGroupAdminRequestResponse,
-    models$b_CreateGroupJoinRequestRequest as CreateGroupJoinRequestRequest,
-    models$b_CreateGroupJoinRequestResponse as CreateGroupJoinRequestResponse,
-    models$b_DeleteConversationLegacyRequest as DeleteConversationLegacyRequest,
-    models$b_DeleteConversationLegacyResponse as DeleteConversationLegacyResponse,
-    models$b_DeleteConversationMessageTtlRequest as DeleteConversationMessageTtlRequest,
-    models$b_DeleteConversationMessageTtlResponse as DeleteConversationMessageTtlResponse,
-    models$b_DeleteConversationRequest as DeleteConversationRequest,
-    models$b_DeleteConversationResponse as DeleteConversationResponse,
-    models$b_DeleteMessagesRequest as DeleteMessagesRequest,
-    models$b_DeleteMessagesResponse as DeleteMessagesResponse,
-    models$b_DisableGroupInviteRequest as DisableGroupInviteRequest,
-    models$b_DisableGroupInviteResponse as DisableGroupInviteResponse,
-    models$b_EnableGroupInviteRequest as EnableGroupInviteRequest,
-    models$b_EnableGroupInviteResponse as EnableGroupInviteResponse,
-    models$b_GetConversationEventsResponse as GetConversationEventsResponse,
-    models$b_GetConversationKeysResponse as GetConversationKeysResponse,
-    models$b_GetConversationPinnedMessagesResponse as GetConversationPinnedMessagesResponse,
-    models$b_GetConversationResponse as GetConversationResponse,
-    models$b_GetConversationsResponse as GetConversationsResponse,
-    models$b_GetGroupAdminRequestsResponse as GetGroupAdminRequestsResponse,
-    models$b_GetGroupInviteResponse as GetGroupInviteResponse,
-    models$b_GetMessageRequestResponse as GetMessageRequestResponse,
-    models$b_GetMessageRequestsResponse as GetMessageRequestsResponse,
-    models$b_GetSettingsResponse as GetSettingsResponse,
-    models$b_InitializeGroupResponse as InitializeGroupResponse,
-    models$b_MarkConversationReadRequest as MarkConversationReadRequest,
-    models$b_MarkConversationReadResponse as MarkConversationReadResponse,
-    models$b_MarkConversationUnreadResponse as MarkConversationUnreadResponse,
-    models$b_MediaUploadAppendRequest as MediaUploadAppendRequest,
-    models$b_MediaUploadAppendResponse as MediaUploadAppendResponse,
-    models$b_MediaUploadFinalizeRequest as MediaUploadFinalizeRequest,
-    models$b_MediaUploadFinalizeResponse as MediaUploadFinalizeResponse,
-    models$b_MediaUploadInitializeRequest as MediaUploadInitializeRequest,
-    models$b_MediaUploadInitializeResponse as MediaUploadInitializeResponse,
-    models$b_MuteConversationRequest as MuteConversationRequest,
-    models$b_MuteConversationResponse as MuteConversationResponse,
-    models$b_RejectGroupAdminRequestRequest as RejectGroupAdminRequestRequest,
-    models$b_RejectGroupAdminRequestResponse as RejectGroupAdminRequestResponse,
-    models$b_RejectGroupJoinRequestsRequest as RejectGroupJoinRequestsRequest,
-    models$b_RejectGroupJoinRequestsResponse as RejectGroupJoinRequestsResponse,
-    models$b_RemoveGroupAdminsRequest as RemoveGroupAdminsRequest,
-    models$b_RemoveGroupAdminsResponse as RemoveGroupAdminsResponse,
-    models$b_RemoveGroupMembersRequest as RemoveGroupMembersRequest,
-    models$b_RemoveGroupMembersResponse as RemoveGroupMembersResponse,
-    models$b_SendMessageRequest as SendMessageRequest,
-    models$b_SendMessageResponse as SendMessageResponse,
-    models$b_SendTypingIndicatorResponse as SendTypingIndicatorResponse,
-    models$b_UnarchiveConversationLegacyRequest as UnarchiveConversationLegacyRequest,
-    models$b_UnarchiveConversationLegacyResponse as UnarchiveConversationLegacyResponse,
-    models$b_UnarchiveConversationRequest as UnarchiveConversationRequest,
-    models$b_UnarchiveConversationResponse as UnarchiveConversationResponse,
-    models$b_UnmuteConversationRequest as UnmuteConversationRequest,
-    models$b_UnmuteConversationResponse as UnmuteConversationResponse,
-    models$b_UpdateConversationMessageTtlRequest as UpdateConversationMessageTtlRequest,
-    models$b_UpdateConversationMessageTtlResponse as UpdateConversationMessageTtlResponse,
-    models$b_UpdateConversationScreenCaptureRequest as UpdateConversationScreenCaptureRequest,
-    models$b_UpdateConversationScreenCaptureResponse as UpdateConversationScreenCaptureResponse,
-    models$b_UpdateGroupAdminSettingsRequest as UpdateGroupAdminSettingsRequest,
-    models$b_UpdateGroupAdminSettingsResponse as UpdateGroupAdminSettingsResponse,
-    models$b_UpdateGroupRequest as UpdateGroupRequest,
-    models$b_UpdateGroupResponse as UpdateGroupResponse,
-    models$b_UpdateSettingsRequest as UpdateSettingsRequest,
-    models$b_UpdateSettingsResponse as UpdateSettingsResponse,
+    models$i_AcceptMessageRequestResponse as AcceptMessageRequestResponse,
+    models$i_AddConversationKeysRequest as AddConversationKeysRequest,
+    models$i_AddConversationKeysResponse as AddConversationKeysResponse,
+    models$i_AddGroupAdminsRequest as AddGroupAdminsRequest,
+    models$i_AddGroupAdminsResponse as AddGroupAdminsResponse,
+    models$i_AddGroupMembersRequest as AddGroupMembersRequest,
+    models$i_AddGroupMembersResponse as AddGroupMembersResponse,
+    models$i_AddUserPublicKeyRequest as AddUserPublicKeyRequest,
+    models$i_AddUserPublicKeyResponse as AddUserPublicKeyResponse,
+    models$i_ApproveGroupAdminRequestRequest as ApproveGroupAdminRequestRequest,
+    models$i_ApproveGroupAdminRequestResponse as ApproveGroupAdminRequestResponse,
+    models$i_ArchiveConversationRequest as ArchiveConversationRequest,
+    models$i_ArchiveConversationResponse as ArchiveConversationResponse,
+    CreateConversationRequest$1 as CreateConversationRequest,
+    CreateConversationResponse$1 as CreateConversationResponse,
+    models$i_CreateGroupAdminRequestRequest as CreateGroupAdminRequestRequest,
+    models$i_CreateGroupAdminRequestResponse as CreateGroupAdminRequestResponse,
+    models$i_CreateGroupJoinRequestRequest as CreateGroupJoinRequestRequest,
+    models$i_CreateGroupJoinRequestResponse as CreateGroupJoinRequestResponse,
+    models$i_DeleteConversationLegacyRequest as DeleteConversationLegacyRequest,
+    models$i_DeleteConversationLegacyResponse as DeleteConversationLegacyResponse,
+    models$i_DeleteConversationMessageTtlRequest as DeleteConversationMessageTtlRequest,
+    models$i_DeleteConversationMessageTtlResponse as DeleteConversationMessageTtlResponse,
+    models$i_DeleteConversationRequest as DeleteConversationRequest,
+    models$i_DeleteConversationResponse as DeleteConversationResponse,
+    models$i_DeleteMessagesRequest as DeleteMessagesRequest,
+    models$i_DeleteMessagesResponse as DeleteMessagesResponse,
+    models$i_DisableGroupInviteRequest as DisableGroupInviteRequest,
+    models$i_DisableGroupInviteResponse as DisableGroupInviteResponse,
+    models$i_EnableGroupInviteRequest as EnableGroupInviteRequest,
+    models$i_EnableGroupInviteResponse as EnableGroupInviteResponse,
+    models$i_GetConversationEventsResponse as GetConversationEventsResponse,
+    models$i_GetConversationKeysResponse as GetConversationKeysResponse,
+    models$i_GetConversationPinnedMessagesResponse as GetConversationPinnedMessagesResponse,
+    models$i_GetConversationResponse as GetConversationResponse,
+    models$i_GetConversationsResponse as GetConversationsResponse,
+    models$i_GetGroupAdminRequestsResponse as GetGroupAdminRequestsResponse,
+    models$i_GetGroupInviteResponse as GetGroupInviteResponse,
+    models$i_GetMessageRequestResponse as GetMessageRequestResponse,
+    models$i_GetMessageRequestsResponse as GetMessageRequestsResponse,
+    models$i_GetSettingsResponse as GetSettingsResponse,
+    models$i_InitializeGroupResponse as InitializeGroupResponse,
+    models$i_MarkConversationReadRequest as MarkConversationReadRequest,
+    models$i_MarkConversationReadResponse as MarkConversationReadResponse,
+    models$i_MarkConversationUnreadResponse as MarkConversationUnreadResponse,
+    models$i_MediaUploadAppendRequest as MediaUploadAppendRequest,
+    models$i_MediaUploadAppendResponse as MediaUploadAppendResponse,
+    models$i_MediaUploadFinalizeRequest as MediaUploadFinalizeRequest,
+    models$i_MediaUploadFinalizeResponse as MediaUploadFinalizeResponse,
+    models$i_MediaUploadInitializeRequest as MediaUploadInitializeRequest,
+    models$i_MediaUploadInitializeResponse as MediaUploadInitializeResponse,
+    models$i_MuteConversationRequest as MuteConversationRequest,
+    models$i_MuteConversationResponse as MuteConversationResponse,
+    models$i_RejectGroupAdminRequestRequest as RejectGroupAdminRequestRequest,
+    models$i_RejectGroupAdminRequestResponse as RejectGroupAdminRequestResponse,
+    models$i_RejectGroupJoinRequestsRequest as RejectGroupJoinRequestsRequest,
+    models$i_RejectGroupJoinRequestsResponse as RejectGroupJoinRequestsResponse,
+    models$i_RemoveGroupAdminsRequest as RemoveGroupAdminsRequest,
+    models$i_RemoveGroupAdminsResponse as RemoveGroupAdminsResponse,
+    models$i_RemoveGroupMembersRequest as RemoveGroupMembersRequest,
+    models$i_RemoveGroupMembersResponse as RemoveGroupMembersResponse,
+    models$i_SendMessageRequest as SendMessageRequest,
+    models$i_SendMessageResponse as SendMessageResponse,
+    models$i_SendTypingIndicatorResponse as SendTypingIndicatorResponse,
+    models$i_UnarchiveConversationLegacyRequest as UnarchiveConversationLegacyRequest,
+    models$i_UnarchiveConversationLegacyResponse as UnarchiveConversationLegacyResponse,
+    models$i_UnarchiveConversationRequest as UnarchiveConversationRequest,
+    models$i_UnarchiveConversationResponse as UnarchiveConversationResponse,
+    models$i_UnmuteConversationRequest as UnmuteConversationRequest,
+    models$i_UnmuteConversationResponse as UnmuteConversationResponse,
+    models$i_UpdateConversationMessageTtlRequest as UpdateConversationMessageTtlRequest,
+    models$i_UpdateConversationMessageTtlResponse as UpdateConversationMessageTtlResponse,
+    models$i_UpdateConversationScreenCaptureRequest as UpdateConversationScreenCaptureRequest,
+    models$i_UpdateConversationScreenCaptureResponse as UpdateConversationScreenCaptureResponse,
+    models$i_UpdateGroupAdminSettingsRequest as UpdateGroupAdminSettingsRequest,
+    models$i_UpdateGroupAdminSettingsResponse as UpdateGroupAdminSettingsResponse,
+    models$i_UpdateGroupRequest as UpdateGroupRequest,
+    models$i_UpdateGroupResponse as UpdateGroupResponse,
+    models$i_UpdateSettingsRequest as UpdateSettingsRequest,
+    models$i_UpdateSettingsResponse as UpdateSettingsResponse,
   };
 }
 
@@ -22111,6 +20379,85 @@ declare namespace models$b {
  * This module provides a client for interacting with the chat endpoints of the X API.
  */
 
+/**
+ * Options for getGroupInvite method
+ *
+ * @public
+ */
+interface GetGroupInviteOptions {
+    /** A comma separated list of ChatGroupInvite fields to display.
+     * Also accepts: chat_group_invite.fields or proper camelCase (e.g., chatGroupInviteFields) */
+    chatGroupInviteFields?: Array<"conversation_id" | "expires_at" | "group_avatar_url" | "group_name" | "invite_url" | "join_state" | "member_count" | "token" | "welcome_message">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getMessageRequest method
+ *
+ * @public
+ */
+interface GetMessageRequestOptions {
+    /** A comma separated list of ChatMessageRequestDetail fields to display.
+     * Also accepts: chat_message_request_detail.fields or proper camelCase (e.g., chatMessageRequestDetailFields) */
+    chatMessageRequestDetailFields?: Array<"conversation_id" | "conversation_key_events" | "has_more_events" | "message_events" | "message_request_state" | "participant_id">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getConversation method
+ *
+ * @public
+ */
+interface GetConversationOptions {
+    /** A comma separated list of ChatConversation fields to display.
+     * Also accepts: chat_conversation.fields or proper camelCase (e.g., chatConversationFields) */
+    chatConversationFields?: Array<"admin_settings" | "created_at" | "group_avatar_url" | "group_description" | "group_description_key_version" | "group_name" | "id" | "invite" | "is_archived" | "is_muted" | "last_read_event_id" | "message_ttl_ms" | "newest_event_id" | "pending_member_ids" | "screen_capture_blocking_enabled" | "screen_capture_detection_enabled" | "type" | "unread" | "updated_at">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"admin_ids" | "member_ids" | "participant_ids">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getSettings method
+ *
+ * @public
+ */
+interface GetSettingsOptions {
+    /** A comma separated list of ChatSettings fields to display.
+     * Also accepts: chat_settings.fields or proper camelCase (e.g., chatSettingsFields) */
+    chatSettingsFields?: Array<"allow_dms_from" | "always_allow_dms_from_subscribers" | "av_settings" | "dm_quality_filter" | "dm_receipt_settings">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getConversationKeys method
+ *
+ * @public
+ */
+interface GetConversationKeysOptions {
+    /** Comma-separated positive integer conversation key versions to fetch (1-20). Omit to fetch the latest conversation key.
+     * Also accepts: key_versions or proper camelCase (e.g., keyVersions) */
+    keyVersions?: Array<string>;
+    /** A comma separated list of ChatConversationKey fields to display.
+     * Also accepts: chat_conversation_key.fields or proper camelCase (e.g., chatConversationKeyFields) */
+    chatConversationKeyFields?: Array<"conversation_id" | "encoded_event" | "key_version">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
 /**
  * Options for getConversations method
  *
@@ -22179,6 +20526,26 @@ interface GetConversationPinnedMessagesOptions {
     [key: string]: any;
 }
 /**
+ * Options for getConversationEvents method
+ *
+ * @public
+ */
+interface GetConversationEventsOptions {
+    /** The maximum number of events to return.
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** The next_token from a previous response, to fetch the next page.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of ChatMessageEvent fields to display.
+     * Also accepts: chat_message_event.fields or proper camelCase (e.g., chatMessageEventFields) */
+    chatMessageEventFields?: Array<"conversation_id" | "conversation_key_version" | "conversation_token" | "created_at" | "encoded_event" | "id" | "is_trusted" | "message_event_signature" | "previous_id" | "sender_id">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
  * Options for getMessageRequests method
  *
  * @public
@@ -22196,20 +20563,6 @@ interface GetMessageRequestsOptions {
     /** A comma separated list of ChatMessageRequest fields to display.
      * Also accepts: chat_message_request.fields or proper camelCase (e.g., chatMessageRequestFields) */
     chatMessageRequestFields?: Array<"conversation_id" | "conversation_key_events" | "encoded_message_create_event" | "has_more_events" | "message_events" | "sender_id" | "sender_recently_modified_profile" | "social_proof_user_ids">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getSettings method
- *
- * @public
- */
-interface GetSettingsOptions {
-    /** A comma separated list of ChatSettings fields to display.
-     * Also accepts: chat_settings.fields or proper camelCase (e.g., chatSettingsFields) */
-    chatSettingsFields?: Array<"allow_dms_from" | "always_allow_dms_from_subscribers" | "av_settings" | "dm_quality_filter" | "dm_receipt_settings">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
@@ -22239,91 +20592,6 @@ interface GetGroupAdminRequestsOptions {
     [key: string]: any;
 }
 /**
- * Options for getConversationKeys method
- *
- * @public
- */
-interface GetConversationKeysOptions {
-    /** Comma-separated positive integer conversation key versions to fetch (1-20). Omit to fetch the latest conversation key.
-     * Also accepts: key_versions or proper camelCase (e.g., keyVersions) */
-    keyVersions?: Array<string>;
-    /** A comma separated list of ChatConversationKey fields to display.
-     * Also accepts: chat_conversation_key.fields or proper camelCase (e.g., chatConversationKeyFields) */
-    chatConversationKeyFields?: Array<"conversation_id" | "encoded_event" | "key_version">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getGroupInvite method
- *
- * @public
- */
-interface GetGroupInviteOptions {
-    /** A comma separated list of ChatGroupInvite fields to display.
-     * Also accepts: chat_group_invite.fields or proper camelCase (e.g., chatGroupInviteFields) */
-    chatGroupInviteFields?: Array<"conversation_id" | "expires_at" | "group_avatar_url" | "group_name" | "invite_url" | "join_state" | "member_count" | "token" | "welcome_message">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getConversationEvents method
- *
- * @public
- */
-interface GetConversationEventsOptions {
-    /** The maximum number of events to return.
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** The next_token from a previous response, to fetch the next page.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of ChatMessageEvent fields to display.
-     * Also accepts: chat_message_event.fields or proper camelCase (e.g., chatMessageEventFields) */
-    chatMessageEventFields?: Array<"conversation_id" | "conversation_key_version" | "conversation_token" | "created_at" | "encoded_event" | "id" | "is_trusted" | "message_event_signature" | "previous_id" | "sender_id">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getConversation method
- *
- * @public
- */
-interface GetConversationOptions {
-    /** A comma separated list of ChatConversation fields to display.
-     * Also accepts: chat_conversation.fields or proper camelCase (e.g., chatConversationFields) */
-    chatConversationFields?: Array<"admin_settings" | "created_at" | "group_avatar_url" | "group_description" | "group_description_key_version" | "group_name" | "id" | "invite" | "is_archived" | "is_muted" | "last_read_event_id" | "message_ttl_ms" | "newest_event_id" | "pending_member_ids" | "screen_capture_blocking_enabled" | "screen_capture_detection_enabled" | "type" | "unread" | "updated_at">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"admin_ids" | "member_ids" | "participant_ids">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getMessageRequest method
- *
- * @public
- */
-interface GetMessageRequestOptions {
-    /** A comma separated list of ChatMessageRequestDetail fields to display.
-     * Also accepts: chat_message_request_detail.fields or proper camelCase (e.g., chatMessageRequestDetailFields) */
-    chatMessageRequestDetailFields?: Array<"conversation_id" | "conversation_key_events" | "has_more_events" | "message_events" | "message_request_state" | "participant_id">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
  * Client for chat operations
  *
  * This client provides methods for interacting with the chat endpoints
@@ -22346,48 +20614,8 @@ declare class ChatClient {
      */
     private _normalizeOptions;
     /**
-     * Unmute a Chat Conversation
-     * Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UnmuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unmuteConversation(id: string, body: UnmuteConversationRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unmuteConversation(id: string, body: UnmuteConversationRequest): Promise<UnmuteConversationResponse>;
-    /**
-     * Get Chat Conversations
-     * Retrieves a list of Chat conversations for the authenticated user's inbox, newest first: the most recently active conversation comes first. To find the chat with a particular person, start with participant_query set to their @username or name; with expansions=participant_ids, user.fields=receives_your_chat says how you can message each match. The unread, last_read_event_id and newest_event_id fields give your read state, computed from your latest read receipt and each conversation's latest notifying message. Request them with chat_conversation.fields=unread,last_read_event_id,newest_event_id.
-  
-  The filters unread_only, type, is_archived, is_muted, participant_ids, participant_query, start_time and end_time are optional, and all filters must match (AND). participant_query keeps conversations where another participant's username, or a word of their display name, starts with the query, ignoring case and accents; with a leading @ it matches usernames only. It considers the 100 people who best match the query, uses only public profile information, and never matches group names, nicknames or messages. start_time and end_time apply to the time of each conversation's latest message.
-  
-  Each page covers max_results conversations and returns those that match, so a page can hold fewer than max_results, or none, while meta.next_token is set and has_more is true: keep paging, passing meta.next_token as pagination_token. Once a page reaches a conversation whose latest message is older than start_time, has_more is false. A pagination_token only works with the same filters as the request that returned it; with other filters, the request fails with a 400.
-  
-  When both are provided, `start_time` must be earlier than `end_time`.
-  
-  
-  
-     * @returns {Promise<GetConversationsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getConversations(options: GetConversationsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getConversations(options?: GetConversationsOptions): Promise<GetConversationsResponse>;
-    /**
-     * Send Typing Indicator
-     * Sends a typing indicator to a specific Chat conversation on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+     * Add Public Key
+     * Registers a user's public key for X Chat encryption.
   
   
      * @param id id
@@ -22395,153 +20623,19 @@ declare class ChatClient {
   
   
   
-     * @returns {Promise<SendTypingIndicatorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    sendTypingIndicator(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    sendTypingIndicator(id: string): Promise<SendTypingIndicatorResponse>;
-    /**
-     * Archive a Chat Conversation
-     * Archives a Chat conversation for the authenticated user only. Archiving an archived conversation changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-  
-  
-  
-  
      * @param body Request body
   
-     * @returns {Promise<ArchiveConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<AddUserPublicKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    archiveConversation(id: string, body: ArchiveConversationRequest, options: {
+    addUserPublicKey(id: UserId, body: AddUserPublicKeyRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    archiveConversation(id: string, body: ArchiveConversationRequest): Promise<ArchiveConversationResponse>;
+    addUserPublicKey(id: UserId, body: AddUserPublicKeyRequest): Promise<AddUserPublicKeyResponse>;
     /**
-     * Unarchive a Chat Conversation Using the Legacy Route
-     * Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/unarchive`, which takes the same request and returns the same response.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UnarchiveConversationLegacyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unarchiveConversationLegacy(id: string, body: UnarchiveConversationLegacyRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unarchiveConversationLegacy(id: string, body: UnarchiveConversationLegacyRequest): Promise<UnarchiveConversationLegacyResponse>;
-    /**
-     * Reject an Admin Request in a Chat Group Conversation
-     * Declines a user's pending request for admin permissions in an encrypted Chat group conversation. Only a group admin can reject.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-     * @param userId The ID of the user who requested admin permissions.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<RejectGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    rejectGroupAdminRequest(id: string, userId: string, body: RejectGroupAdminRequestRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    rejectGroupAdminRequest(id: string, userId: string, body: RejectGroupAdminRequestRequest): Promise<RejectGroupAdminRequestResponse>;
-    /**
-     * Enable a Chat Group Invite Link
-     * Turns on the invite link for an encrypted Chat group conversation and returns the link details. The client builds the link and sends it as invite_url, in the form https://x.com/i/chat/group_join/<conversation_id>/<token>, where the token is exactly 10 letters, digits, '-' or '_'. invite_url is required when action_signatures is sent. To make the link expire, send validity_duration_msec or validity_expiry_timestamp_msec. With action_signatures, send validity_expiry_timestamp_msec, because the signed payload carries the expiry. The group name and avatar sent here are stored unencrypted and shown to anyone who opens the link.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<EnableGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    enableGroupInvite(id: string, body: EnableGroupInviteRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    enableGroupInvite(id: string, body: EnableGroupInviteRequest): Promise<EnableGroupInviteResponse>;
-    /**
-     * Get Chat Conversation Pinned Messages
-     * Retrieves the pinned message events of a Chat conversation with pagination support. Each event is a Base64-encoded Thrift pin event whose contents are end-to-end encrypted; decode and decrypt it client-side. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-  
-  
-  
-  
-     * @returns {Promise<GetConversationPinnedMessagesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getConversationPinnedMessages(id: string, options: GetConversationPinnedMessagesOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getConversationPinnedMessages(id: string, options?: GetConversationPinnedMessagesOptions): Promise<GetConversationPinnedMessagesResponse>;
-    /**
-     * Remove Admins from a Chat Group Conversation
-     * Revokes admin rights from one or more admins of an existing encrypted Chat group conversation. They stay members of the group.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<RemoveGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    removeGroupAdmins(id: string, body: RemoveGroupAdminsRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    removeGroupAdmins(id: string, body: RemoveGroupAdminsRequest): Promise<RemoveGroupAdminsResponse>;
-    /**
-     * Get Chat Message Requests
-     * Retrieves the authenticated user's pending Chat message requests from one inbox. Message contents are end-to-end encrypted unless the conversation is unencrypted. Accepting or deleting requests between pages can skip or repeat requests, and a page can be empty while `next_token` is set.
-  
-  
-  
-     * @returns {Promise<GetMessageRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMessageRequests(options: GetMessageRequestsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMessageRequests(options?: GetMessageRequestsOptions): Promise<GetMessageRequestsResponse>;
-    /**
-     * Mark Conversation as Unread
-     * Marks a specific Chat conversation as unread on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+     * Add Members to a Chat Group Conversation
+     * Adds one or more members to an existing encrypted Chat group conversation, rotating the conversation key. Adding a user who has a pending join request approves that request; approval needs the same key-rotation body as adding any member.
   
   
      * @param id id
@@ -22549,14 +20643,16 @@ declare class ChatClient {
   
   
   
-     * @returns {Promise<MarkConversationUnreadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @param body Request body
+  
+     * @returns {Promise<AddGroupMembersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    markConversationUnread(id: string, options: {
+    addGroupMembers(id: string, body: AddGroupMembersRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    markConversationUnread(id: string): Promise<MarkConversationUnreadResponse>;
+    addGroupMembers(id: string, body: AddGroupMembersRequest): Promise<AddGroupMembersResponse>;
     /**
      * Append Chat Media Upload
      * Appends media data to an XChat upload session.
@@ -22598,244 +20694,6 @@ declare class ChatClient {
     }): Promise<Response>;
     deleteConversation(id: string, body: DeleteConversationRequest): Promise<DeleteConversationResponse>;
     /**
-     * Mark Conversation as Read
-     * Marks a specific Chat conversation as read on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Without action_signatures the conversation is marked read up to its newest event and the read receipt is unsigned. With one action signature over a MarkConversationReadEvent, the server sends that signed read receipt, marking the conversation read up to the event it names. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<MarkConversationReadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    markConversationRead(id: string, body: MarkConversationReadRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    markConversationRead(id: string, body: MarkConversationReadRequest): Promise<MarkConversationReadResponse>;
-    /**
-     * Download Chat Media
-     * Downloads encrypted media bytes from an XChat conversation. The response body contains raw binary bytes. A media item too large to return in one response fails with a 413 problem of type `https://api.x.com/2/problems/response-too-large`, and a retry fails the same way.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param mediaHashKey media_hash_key
-  
-  
-  
-  
-     * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
-     */
-    mediaDownload(id: string, mediaHashKey: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    mediaDownload(id: string, mediaHashKey: string): Promise<ArrayBuffer>;
-    /**
-     * Get Chat Settings
-     * Returns the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions.
-  
-  
-  
-     * @returns {Promise<GetSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getSettings(options: GetSettingsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getSettings(options?: GetSettingsOptions): Promise<GetSettingsResponse>;
-    /**
-     * Update Chat Settings
-     * Updates the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions. allow_dms_from, dm_receipt_settings, and dm_quality_filter accept only their listed values, matched exactly and case-sensitively; anything else is a 400. av_settings must set at least one of its settings. Whether settings omitted from a partial av_settings keep their values or are reset is not yet confirmed; send every av_settings field you want to keep.
-  
-  
-  
-     * @param body At least one of `allow_dms_from`, `always_allow_dms_from_subscribers`, `dm_quality_filter`, `dm_receipt_settings`, `av_settings` is required.
-  
-     * @returns {Promise<UpdateSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateSettings(body: UpdateSettingsRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateSettings(body: UpdateSettingsRequest): Promise<UpdateSettingsResponse>;
-    /**
-     * Update Screen Capture Settings for a Chat Conversation
-     * Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-  
-  
-  
-  
-     * @param body At least one of `blocking`, `detection` is required.
-  
-     * @returns {Promise<UpdateConversationScreenCaptureResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateConversationScreenCapture(id: string, body: UpdateConversationScreenCaptureRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateConversationScreenCapture(id: string, body: UpdateConversationScreenCaptureRequest): Promise<UpdateConversationScreenCaptureResponse>;
-    /**
-     * Finalize Chat Media Upload
-     * Finalizes an XChat media upload session.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<MediaUploadFinalizeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    mediaUploadFinalize(id: string, body: MediaUploadFinalizeRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    mediaUploadFinalize(id: string, body: MediaUploadFinalizeRequest): Promise<MediaUploadFinalizeResponse>;
-    /**
-     * Initialize Chat Media Upload
-     * Initializes an XChat media upload session.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<MediaUploadInitializeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    mediaUploadInitialize(body: MediaUploadInitializeRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    mediaUploadInitialize(body: MediaUploadInitializeRequest): Promise<MediaUploadInitializeResponse>;
-    /**
-     * Initialize Chat Group
-     * Initializes a new Chat group conversation and returns a unique conversation ID. Use the returned conversation_id in a subsequent POST /chat/conversations/group call to fully create and configure the group.
-  
-  
-  
-     * @returns {Promise<InitializeGroupResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    initializeGroup(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    initializeGroup(): Promise<InitializeGroupResponse>;
-    /**
-     * Update the Admin-Only Settings of a Chat Group Conversation
-     * Sets which actions only admins can perform in an existing encrypted Chat group conversation. A setting set to true restricts that action to admins, and false opens it to all members. Setting `send_message` to true makes the group announcement-only. Omitted settings keep their stored value. When sending `action_signatures`, sign over the full merged settings: the stored values with this request's changes applied, not only the settings in the request.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-  
-     * @param body At least one of `add_member`, `edit_group_info`, `send_message`, `start_call`, `edit_message_ttl`, `block_screen_capture` is required.
-  
-     * @returns {Promise<UpdateGroupAdminSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateGroupAdminSettings(id: string, body: UpdateGroupAdminSettingsRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateGroupAdminSettings(id: string, body: UpdateGroupAdminSettingsRequest): Promise<UpdateGroupAdminSettingsResponse>;
-    /**
-     * Get Pending Admin Requests for a Chat Group Conversation
-     * Returns the users who have asked to become admins of an encrypted Chat group conversation. Only a group admin can list admin requests. Use user.fields to select which profile fields are returned.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-  
-     * @returns {Promise<GetGroupAdminRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getGroupAdminRequests(id: string, options: GetGroupAdminRequestsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getGroupAdminRequests(id: string, options?: GetGroupAdminRequestsOptions): Promise<GetGroupAdminRequestsResponse>;
-    /**
-     * Request Admin Permissions in a Chat Group Conversation
-     * Asks the admins of an encrypted Chat group conversation to make the authenticated user an admin. An admin approves or rejects the request.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createGroupAdminRequest(id: string, body: CreateGroupAdminRequestRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createGroupAdminRequest(id: string, body: CreateGroupAdminRequestRequest): Promise<CreateGroupAdminRequestResponse>;
-    /**
-     * Get Chat Conversation Keys
-     * Retrieves conversation encryption keys for a Chat conversation without fetching message history. Each item in `data` is a `ChatConversationKey` with `key_version`, `conversation_id`, and `encoded_event` (a Base64-encoded Thrift `MessageEvent` wrapping a `ConversationKeyChangeEvent` that the Chat XDK decodes and decrypts client-side). Every key field is returned by default, so `chat_conversation_key.fields` can be left out. Omit `key_versions` to fetch the latest conversation key; pass up to 20 comma-separated `key_versions` to fetch specific versions. Missing or unauthorized conversations stay HTTP 200 and return a `resource-not-found` or `not-authorized-for-resource` entry in `errors`, and missing `key_versions` are reported per version in `errors` alongside any found keys in `data`. For 1:1 conversations, provide the recipient's user ID or both user IDs joined by a hyphen; for groups, provide the `g`-prefixed group ID.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
-  
-  
-  
-  
-     * @returns {Promise<GetConversationKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getConversationKeys(id: string, options: GetConversationKeysOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getConversationKeys(id: string, options?: GetConversationKeysOptions): Promise<GetConversationKeysResponse>;
-    /**
-     * Add Conversation Keys
-     * Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient's user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key). For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddConversationKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addConversationKeys(id: string, body: AddConversationKeysRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addConversationKeys(id: string, body: AddConversationKeysRequest): Promise<AddConversationKeysResponse>;
-    /**
      * Remove Members from a Chat Group Conversation
      * Removes one or more members from an existing encrypted Chat group conversation. To leave a group, pass your own user ID. Leaving does not delete the conversation for the caller. When the removal rotates the conversation key, send group_key_rotation_data and the action signatures for the removal and the key change, in that order.
   
@@ -22856,108 +20714,24 @@ declare class ChatClient {
     }): Promise<Response>;
     removeGroupMembers(id: string, body: RemoveGroupMembersRequest): Promise<RemoveGroupMembersResponse>;
     /**
-     * Reject Join Requests for a Chat Group Conversation
-     * Rejects pending requests to join an encrypted Chat group conversation. Only group admins can reject requests. To approve a request instead, add the requesting users with addChatGroupMembers; adding a user clears their pending request.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
+     * Create Chat Group Conversation
+     * Creates a new encrypted Chat group conversation on behalf of the authenticated user.
   
   
   
      * @param body Request body
   
-     * @returns {Promise<RejectGroupJoinRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<CreateConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    rejectGroupJoinRequests(id: string, body: RejectGroupJoinRequestsRequest, options: {
+    createConversation(body: CreateConversationRequest$1, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    rejectGroupJoinRequests(id: string, body: RejectGroupJoinRequestsRequest): Promise<RejectGroupJoinRequestsResponse>;
+    createConversation(body: CreateConversationRequest$1): Promise<CreateConversationResponse$1>;
     /**
-     * Get a Chat Group Invite Link
-     * Returns the preview of an encrypted Chat group conversation from its invite link: group name, avatar, member count, and the authenticated user's join state. The conversation ID and the token both come from the invite link.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-     * @param token The 10-character invite token from the group's invite link.
-  
-  
-  
-  
-     * @returns {Promise<GetGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getGroupInvite(id: string, token: string, options: GetGroupInviteOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getGroupInvite(id: string, token: string, options?: GetGroupInviteOptions): Promise<GetGroupInviteResponse>;
-    /**
-     * Add Public Key
-     * Registers a user's public key for X Chat encryption.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddUserPublicKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addUserPublicKey(id: UserId, body: AddUserPublicKeyRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addUserPublicKey(id: UserId, body: AddUserPublicKeyRequest): Promise<AddUserPublicKeyResponse>;
-    /**
-     * Accept a Chat Message Request
-     * Accepts the other user's pending message request in a 1:1 Chat conversation, which moves to the authenticated user's inbox. Without a pending request, including after a successful accept, the response is 404. Replying to a request does not accept it.
-  
-  
-     * @param id The other user's ID, or both user IDs joined by a hyphen.
-  
-  
-  
-  
-     * @returns {Promise<AcceptMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    acceptMessageRequest(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    acceptMessageRequest(id: string): Promise<AcceptMessageRequestResponse>;
-    /**
-     * Delete Chat Messages
-     * Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<DeleteMessagesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteMessages(id: string, body: DeleteMessagesRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteMessages(id: string, body: DeleteMessagesRequest): Promise<DeleteMessagesResponse>;
-    /**
-     * Turn Off Disappearing Messages in a Chat Conversation
-     * Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+     * Mute a Chat Conversation
+     * Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
   
   
      * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
@@ -22967,72 +20741,38 @@ declare class ChatClient {
   
      * @param body Request body
   
-     * @returns {Promise<DeleteConversationMessageTtlResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<MuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    deleteConversationMessageTtl(id: string, body: DeleteConversationMessageTtlRequest, options: {
+    muteConversation(id: string, body: MuteConversationRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    deleteConversationMessageTtl(id: string, body: DeleteConversationMessageTtlRequest): Promise<DeleteConversationMessageTtlResponse>;
+    muteConversation(id: string, body: MuteConversationRequest): Promise<MuteConversationResponse>;
     /**
-     * Get Chat Conversation Events
-     * Retrieves the events of a specific Chat conversation, newest first, with pagination support: messages, key changes, group changes, and read receipts. Events with an id above the conversation's last_read_event_id are unread: they come after the point you read up to. To collect them, page until an event's id is at or below it. Only `id` and `encoded_event` are always present. Events are either end-to-end encrypted or unencrypted, such as messages sent before the conversation was encrypted. Encrypted events carry `conversation_key_version`, and usually `conversation_token` and `message_event_signature`; treat an encrypted event without `message_event_signature` as unverified. An event without `conversation_key_version` is unencrypted. Decode each `encoded_event` client-side, and decrypt it with the conversation key named by `conversation_key_version` when that is present. A page holds up to `max_results` events and can hold fewer while `has_more` is true. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetConversationEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getConversationEvents(id: string, options: GetConversationEventsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getConversationEvents(id: string, options?: GetConversationEventsOptions): Promise<GetConversationEventsResponse>;
-    /**
-     * Request to Join a Chat Group
-     * Asks to join an encrypted Chat group conversation through its invite link. The request stays pending until a group admin adds the user to the group.
+     * Reject an Admin Request in a Chat Group Conversation
+     * Declines a user's pending request for admin permissions in an encrypted Chat group conversation. Only a group admin can reject.
   
   
      * @param id The ID of the group conversation, starting with `g`.
   
   
   
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateGroupJoinRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createGroupJoinRequest(id: string, body: CreateGroupJoinRequestRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createGroupJoinRequest(id: string, body: CreateGroupJoinRequestRequest): Promise<CreateGroupJoinRequestResponse>;
-    /**
-     * Unarchive a Chat Conversation
-     * Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
-  
-  
-     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+     * @param userId The ID of the user who requested admin permissions.
   
   
   
   
      * @param body Request body
   
-     * @returns {Promise<UnarchiveConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<RejectGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    unarchiveConversation(id: string, body: UnarchiveConversationRequest, options: {
+    rejectGroupAdminRequest(id: string, userId: string, body: RejectGroupAdminRequestRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    unarchiveConversation(id: string, body: UnarchiveConversationRequest): Promise<UnarchiveConversationResponse>;
+    rejectGroupAdminRequest(id: string, userId: string, body: RejectGroupAdminRequestRequest): Promise<RejectGroupAdminRequestResponse>;
     /**
      * Approve an Admin Request in a Chat Group Conversation
      * Makes the user who requested admin permissions an admin of an encrypted Chat group conversation. Only a group admin can approve.
@@ -23058,6 +20798,182 @@ declare class ChatClient {
     }): Promise<Response>;
     approveGroupAdminRequest(id: string, userId: string, body: ApproveGroupAdminRequestRequest): Promise<ApproveGroupAdminRequestResponse>;
     /**
+     * Reject Join Requests for a Chat Group Conversation
+     * Rejects pending requests to join an encrypted Chat group conversation. Only group admins can reject requests. To approve a request instead, add the requesting users with addChatGroupMembers; adding a user clears their pending request.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<RejectGroupJoinRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    rejectGroupJoinRequests(id: string, body: RejectGroupJoinRequestsRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    rejectGroupJoinRequests(id: string, body: RejectGroupJoinRequestsRequest): Promise<RejectGroupJoinRequestsResponse>;
+    /**
+     * Remove Admins from a Chat Group Conversation
+     * Revokes admin rights from one or more admins of an existing encrypted Chat group conversation. They stay members of the group.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<RemoveGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    removeGroupAdmins(id: string, body: RemoveGroupAdminsRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    removeGroupAdmins(id: string, body: RemoveGroupAdminsRequest): Promise<RemoveGroupAdminsResponse>;
+    /**
+     * Send Chat Message
+     * Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. Enterprise apps can use `content.message` to send a message request to a user who doesn't follow or trust them yet when the recipient's inbox is open; the response sets `is_message_request` to `true` when delivered as a message request. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable. On an encrypted send, HTTP 400 https://api.x.com/2/problems/conversation-key-out-of-date means the conversation key was rotated (re-fetch via Get Chat Conversation Keys and re-encrypt) and HTTP 400 https://api.x.com/2/problems/recipient-key-changed means a participant registered a newer public key (re-fetch public keys and re-initialize or rotate conversation keys).
+  
+  
+     * @param id A conversation's id from Get Chat Conversations, or the recipient's user ID for a 1:1 chat.
+  
+  
+  
+  
+     * @param body At least one of `encoded_message_create_event`, `content` is required.
+  
+     * @returns {Promise<SendMessageResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    sendMessage(id: string, body: SendMessageRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    sendMessage(id: string, body: SendMessageRequest): Promise<SendMessageResponse>;
+    /**
+     * Mark Conversation as Unread
+     * Marks a specific Chat conversation as unread on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<MarkConversationUnreadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    markConversationUnread(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    markConversationUnread(id: string): Promise<MarkConversationUnreadResponse>;
+    /**
+     * Finalize Chat Media Upload
+     * Finalizes an XChat media upload session.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<MediaUploadFinalizeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    mediaUploadFinalize(id: string, body: MediaUploadFinalizeRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    mediaUploadFinalize(id: string, body: MediaUploadFinalizeRequest): Promise<MediaUploadFinalizeResponse>;
+    /**
+     * Update the Admin-Only Settings of a Chat Group Conversation
+     * Sets which actions only admins can perform in an existing encrypted Chat group conversation. A setting set to true restricts that action to admins, and false opens it to all members. Setting `send_message` to true makes the group announcement-only. Omitted settings keep their stored value. When sending `action_signatures`, sign over the full merged settings: the stored values with this request's changes applied, not only the settings in the request.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body At least one of `add_member`, `edit_group_info`, `send_message`, `start_call`, `edit_message_ttl`, `block_screen_capture` is required.
+  
+     * @returns {Promise<UpdateGroupAdminSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateGroupAdminSettings(id: string, body: UpdateGroupAdminSettingsRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateGroupAdminSettings(id: string, body: UpdateGroupAdminSettingsRequest): Promise<UpdateGroupAdminSettingsResponse>;
+    /**
+     * Archive a Chat Conversation
+     * Archives a Chat conversation for the authenticated user only. Archiving an archived conversation changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<ArchiveConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    archiveConversation(id: string, body: ArchiveConversationRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    archiveConversation(id: string, body: ArchiveConversationRequest): Promise<ArchiveConversationResponse>;
+    /**
+     * Unarchive a Chat Conversation Using the Legacy Route
+     * Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/unarchive`, which takes the same request and returns the same response.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UnarchiveConversationLegacyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unarchiveConversationLegacy(id: string, body: UnarchiveConversationLegacyRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unarchiveConversationLegacy(id: string, body: UnarchiveConversationLegacyRequest): Promise<UnarchiveConversationLegacyResponse>;
+    /**
+     * Accept a Chat Message Request
+     * Accepts the other user's pending message request in a 1:1 Chat conversation, which moves to the authenticated user's inbox. Without a pending request, including after a successful accept, the response is 404. Replying to a request does not accept it.
+  
+  
+     * @param id The other user's ID, or both user IDs joined by a hyphen.
+  
+  
+  
+  
+     * @returns {Promise<AcceptMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    acceptMessageRequest(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    acceptMessageRequest(id: string): Promise<AcceptMessageRequestResponse>;
+    /**
      * Disable a Chat Group Invite Link
      * Turns off the invite link for an encrypted Chat group conversation. The existing link stops working.
   
@@ -23077,6 +20993,102 @@ declare class ChatClient {
         };
     }): Promise<Response>;
     disableGroupInvite(id: string, body: DisableGroupInviteRequest): Promise<DisableGroupInviteResponse>;
+    /**
+     * Add Admins to a Chat Group Conversation
+     * Grants admin rights to one or more members of an existing encrypted Chat group conversation.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<AddGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    addGroupAdmins(id: string, body: AddGroupAdminsRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    addGroupAdmins(id: string, body: AddGroupAdminsRequest): Promise<AddGroupAdminsResponse>;
+    /**
+     * Initialize Chat Media Upload
+     * Initializes an XChat media upload session.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<MediaUploadInitializeResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    mediaUploadInitialize(body: MediaUploadInitializeRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    mediaUploadInitialize(body: MediaUploadInitializeRequest): Promise<MediaUploadInitializeResponse>;
+    /**
+     * Unmute a Chat Conversation
+     * Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UnmuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unmuteConversation(id: string, body: UnmuteConversationRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unmuteConversation(id: string, body: UnmuteConversationRequest): Promise<UnmuteConversationResponse>;
+    /**
+     * Get a Chat Group Invite Link
+     * Returns the preview of an encrypted Chat group conversation from its invite link: group name, avatar, member count, and the authenticated user's join state. The conversation ID and the token both come from the invite link.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+     * @param token The 10-character invite token from the group's invite link.
+  
+  
+  
+  
+     * @returns {Promise<GetGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getGroupInvite(id: string, token: string, options: GetGroupInviteOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getGroupInvite(id: string, token: string, options?: GetGroupInviteOptions): Promise<GetGroupInviteResponse>;
+    /**
+     * Get Chat Message Request
+     * Retrieves the message request state of a 1:1 Chat conversation and its newest message events. Like opening the request in an X app, reading it marks the returned messages as delivered and updates the unread badge.
+  
+  
+     * @param id The other user's ID, or both user IDs joined by a hyphen.
+  
+  
+  
+  
+     * @returns {Promise<GetMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMessageRequest(id: string, options: GetMessageRequestOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMessageRequest(id: string, options?: GetMessageRequestOptions): Promise<GetMessageRequestResponse>;
     /**
      * Get Chat Conversation
      * Returns metadata for a Chat conversation including type, muted status, group details, and your unread state. For the unread state, request chat_conversation.fields=unread,last_read_event_id,newest_event_id: those fields give your read state, computed from your latest read receipt and the conversation's latest notifying message. Use chat_conversation.fields to select which fields are returned. Use expansions to hydrate member, admin, or participant user objects. Use user.fields to control which profile fields are returned for expanded users; in a 1:1 chat, user.fields=receives_your_chat on the participant says how you can message them: encrypted, unencrypted, or none.
@@ -23136,84 +21148,38 @@ declare class ChatClient {
     }): Promise<Response>;
     deleteConversationLegacy(id: string, body: DeleteConversationLegacyRequest): Promise<DeleteConversationLegacyResponse>;
     /**
-     * Create Chat Group Conversation
-     * Creates a new encrypted Chat group conversation on behalf of the authenticated user.
+     * Get Chat Settings
+     * Returns the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions.
   
   
   
-     * @param body Request body
-  
-     * @returns {Promise<CreateConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    createConversation(body: CreateConversationRequest, options: {
+    getSettings(options: GetSettingsOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    createConversation(body: CreateConversationRequest): Promise<CreateConversationResponse>;
+    getSettings(options?: GetSettingsOptions): Promise<GetSettingsResponse>;
     /**
-     * Send Chat Message
-     * Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. Enterprise apps can use `content.message` to send a message request to a user who doesn't follow or trust them yet when the recipient's inbox is open; the response sets `is_message_request` to `true` when delivered as a message request. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable. On an encrypted send, HTTP 400 https://api.x.com/2/problems/conversation-key-out-of-date means the conversation key was rotated (re-fetch via Get Chat Conversation Keys and re-encrypt) and HTTP 400 https://api.x.com/2/problems/recipient-key-changed means a participant registered a newer public key (re-fetch public keys and re-initialize or rotate conversation keys).
-  
-  
-     * @param id A conversation's id from Get Chat Conversations, or the recipient's user ID for a 1:1 chat.
+     * Update Chat Settings
+     * Updates the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions. allow_dms_from, dm_receipt_settings, and dm_quality_filter accept only their listed values, matched exactly and case-sensitively; anything else is a 400. av_settings must set at least one of its settings. Whether settings omitted from a partial av_settings keep their values or are reset is not yet confirmed; send every av_settings field you want to keep.
   
   
   
+     * @param body At least one of `allow_dms_from`, `always_allow_dms_from_subscribers`, `dm_quality_filter`, `dm_receipt_settings`, `av_settings` is required.
   
-     * @param body At least one of `encoded_message_create_event`, `content` is required.
-  
-     * @returns {Promise<SendMessageResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<UpdateSettingsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    sendMessage(id: string, body: SendMessageRequest, options: {
+    updateSettings(body: UpdateSettingsRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    sendMessage(id: string, body: SendMessageRequest): Promise<SendMessageResponse>;
+    updateSettings(body: UpdateSettingsRequest): Promise<UpdateSettingsResponse>;
     /**
-     * Add Admins to a Chat Group Conversation
-     * Grants admin rights to one or more members of an existing encrypted Chat group conversation.
-  
-  
-     * @param id The ID of the group conversation, starting with `g`.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddGroupAdminsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addGroupAdmins(id: string, body: AddGroupAdminsRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addGroupAdmins(id: string, body: AddGroupAdminsRequest): Promise<AddGroupAdminsResponse>;
-    /**
-     * Add Members to a Chat Group Conversation
-     * Adds one or more members to an existing encrypted Chat group conversation, rotating the conversation key. Adding a user who has a pending join request approves that request; approval needs the same key-rotation body as adding any member.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddGroupMembersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addGroupMembers(id: string, body: AddGroupMembersRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addGroupMembers(id: string, body: AddGroupMembersRequest): Promise<AddGroupMembersResponse>;
-    /**
-     * Mute a Chat Conversation
-     * Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+     * Turn Off Disappearing Messages in a Chat Conversation
+     * Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
   
   
      * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
@@ -23223,14 +21189,334 @@ declare class ChatClient {
   
      * @param body Request body
   
-     * @returns {Promise<MuteConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<DeleteConversationMessageTtlResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    muteConversation(id: string, body: MuteConversationRequest, options: {
+    deleteConversationMessageTtl(id: string, body: DeleteConversationMessageTtlRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    muteConversation(id: string, body: MuteConversationRequest): Promise<MuteConversationResponse>;
+    deleteConversationMessageTtl(id: string, body: DeleteConversationMessageTtlRequest): Promise<DeleteConversationMessageTtlResponse>;
+    /**
+     * Initialize Chat Group
+     * Initializes a new Chat group conversation and returns a unique conversation ID. Use the returned conversation_id in a subsequent POST /chat/conversations/group call to fully create and configure the group.
+  
+  
+  
+     * @returns {Promise<InitializeGroupResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    initializeGroup(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    initializeGroup(): Promise<InitializeGroupResponse>;
+    /**
+     * Enable a Chat Group Invite Link
+     * Turns on the invite link for an encrypted Chat group conversation and returns the link details. The client builds the link and sends it as invite_url, in the form https://x.com/i/chat/group_join/<conversation_id>/<token>, where the token is exactly 10 letters, digits, '-' or '_'. invite_url is required when action_signatures is sent. To make the link expire, send validity_duration_msec or validity_expiry_timestamp_msec. With action_signatures, send validity_expiry_timestamp_msec, because the signed payload carries the expiry. The group name and avatar sent here are stored unencrypted and shown to anyone who opens the link.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<EnableGroupInviteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    enableGroupInvite(id: string, body: EnableGroupInviteRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    enableGroupInvite(id: string, body: EnableGroupInviteRequest): Promise<EnableGroupInviteResponse>;
+    /**
+     * Get Chat Conversation Keys
+     * Retrieves conversation encryption keys for a Chat conversation without fetching message history. Each item in `data` is a `ChatConversationKey` with `key_version`, `conversation_id`, and `encoded_event` (a Base64-encoded Thrift `MessageEvent` wrapping a `ConversationKeyChangeEvent` that the Chat XDK decodes and decrypts client-side). Every key field is returned by default, so `chat_conversation_key.fields` can be left out. Omit `key_versions` to fetch the latest conversation key; pass up to 20 comma-separated `key_versions` to fetch specific versions. Missing or unauthorized conversations stay HTTP 200 and return a `resource-not-found` or `not-authorized-for-resource` entry in `errors`, and missing `key_versions` are reported per version in `errors` alongside any found keys in `data`. For 1:1 conversations, provide the recipient's user ID or both user IDs joined by a hyphen; for groups, provide the `g`-prefixed group ID.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @returns {Promise<GetConversationKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getConversationKeys(id: string, options: GetConversationKeysOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getConversationKeys(id: string, options?: GetConversationKeysOptions): Promise<GetConversationKeysResponse>;
+    /**
+     * Add Conversation Keys
+     * Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient's user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key). For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. In a 1:1 conversation where a participant has authorized a connected app, connected_app_conversation_keys must carry a copy of the conversation key for that app: read both participants' connected_apps with Get Public Keys for Multiple Users and add one item per app owner. Without a copy, nothing is changed and the request returns HTTP 400 https://api.x.com/2/problems/connected-app-keys-required.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<AddConversationKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    addConversationKeys(id: string, body: AddConversationKeysRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    addConversationKeys(id: string, body: AddConversationKeysRequest): Promise<AddConversationKeysResponse>;
+    /**
+     * Unarchive a Chat Conversation
+     * Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UnarchiveConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unarchiveConversation(id: string, body: UnarchiveConversationRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unarchiveConversation(id: string, body: UnarchiveConversationRequest): Promise<UnarchiveConversationResponse>;
+    /**
+     * Get Chat Conversations
+     * Retrieves a list of Chat conversations for the authenticated user's inbox, newest first: the most recently active conversation comes first. To find the chat with a particular person, start with participant_query set to their @username or name; with expansions=participant_ids, user.fields=receives_your_chat says how you can message each match. The unread, last_read_event_id and newest_event_id fields give your read state, computed from your latest read receipt and each conversation's latest notifying message. Request them with chat_conversation.fields=unread,last_read_event_id,newest_event_id.
+  
+  The filters unread_only, type, is_archived, is_muted, participant_ids, participant_query, start_time and end_time are optional, and all filters must match (AND). participant_query keeps conversations where another participant's username, or a word of their display name, starts with the query, ignoring case and accents; with a leading @ it matches usernames only. It considers the 100 people who best match the query, uses only public profile information, and never matches group names, nicknames or messages. start_time and end_time apply to the time of each conversation's latest message.
+  
+  Each page covers max_results conversations and returns those that match, so a page can hold fewer than max_results, or none, while meta.next_token is set and has_more is true: keep paging, passing meta.next_token as pagination_token. Once a page reaches a conversation whose latest message is older than start_time, has_more is false. A pagination_token only works with the same filters as the request that returned it; with other filters, the request fails with a 400.
+  
+  When both are provided, `start_time` must be earlier than `end_time`.
+  
+  
+  
+     * @returns {Promise<GetConversationsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getConversations(options: GetConversationsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getConversations(options?: GetConversationsOptions): Promise<GetConversationsResponse>;
+    /**
+     * Get Chat Conversation Pinned Messages
+     * Retrieves the pinned message events of a Chat conversation with pagination support. Each event is a Base64-encoded Thrift pin event whose contents are end-to-end encrypted; decode and decrypt it client-side. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @returns {Promise<GetConversationPinnedMessagesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getConversationPinnedMessages(id: string, options: GetConversationPinnedMessagesOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getConversationPinnedMessages(id: string, options?: GetConversationPinnedMessagesOptions): Promise<GetConversationPinnedMessagesResponse>;
+    /**
+     * Download Chat Media
+     * Downloads encrypted media bytes from an XChat conversation. The response body contains raw binary bytes. A media item too large to return in one response fails with a 413 problem of type `https://api.x.com/2/problems/response-too-large`, and a retry fails the same way.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param mediaHashKey media_hash_key
+  
+  
+  
+  
+     * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
+     */
+    mediaDownload(id: string, mediaHashKey: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    mediaDownload(id: string, mediaHashKey: string): Promise<ArrayBuffer>;
+    /**
+     * Get Chat Conversation Events
+     * Retrieves the events of a specific Chat conversation, newest first, with pagination support: messages, key changes, group changes, and read receipts. Events with an id above the conversation's last_read_event_id are unread: they come after the point you read up to. To collect them, page until an event's id is at or below it. Only `id` and `encoded_event` are always present. Events are either end-to-end encrypted or unencrypted, such as messages sent before the conversation was encrypted. Encrypted events carry `conversation_key_version`, and usually `conversation_token` and `message_event_signature`; treat an encrypted event without `message_event_signature` as unverified. An event without `conversation_key_version` is unencrypted. Decode each `encoded_event` client-side, and decrypt it with the conversation key named by `conversation_key_version` when that is present. A page holds up to `max_results` events and can hold fewer while `has_more` is true. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetConversationEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getConversationEvents(id: string, options: GetConversationEventsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getConversationEvents(id: string, options?: GetConversationEventsOptions): Promise<GetConversationEventsResponse>;
+    /**
+     * Update Screen Capture Settings for a Chat Conversation
+     * Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.
+  
+  
+     * @param id The ID of the conversation: a group ID starting with `g`, the other user's ID for a 1:1 conversation, or both user IDs of a 1:1 conversation joined by a hyphen.
+  
+  
+  
+  
+     * @param body At least one of `blocking`, `detection` is required.
+  
+     * @returns {Promise<UpdateConversationScreenCaptureResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateConversationScreenCapture(id: string, body: UpdateConversationScreenCaptureRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateConversationScreenCapture(id: string, body: UpdateConversationScreenCaptureRequest): Promise<UpdateConversationScreenCaptureResponse>;
+    /**
+     * Mark Conversation as Read
+     * Marks a specific Chat conversation as read on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Without action_signatures the conversation is marked read up to its newest event and the read receipt is unsigned. With one action signature over a MarkConversationReadEvent, the server sends that signed read receipt, marking the conversation read up to the event it names. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<MarkConversationReadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    markConversationRead(id: string, body: MarkConversationReadRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    markConversationRead(id: string, body: MarkConversationReadRequest): Promise<MarkConversationReadResponse>;
+    /**
+     * Request to Join a Chat Group
+     * Asks to join an encrypted Chat group conversation through its invite link. The request stays pending until a group admin adds the user to the group.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateGroupJoinRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createGroupJoinRequest(id: string, body: CreateGroupJoinRequestRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createGroupJoinRequest(id: string, body: CreateGroupJoinRequestRequest): Promise<CreateGroupJoinRequestResponse>;
+    /**
+     * Get Chat Message Requests
+     * Retrieves the authenticated user's pending Chat message requests from one inbox. Message contents are end-to-end encrypted unless the conversation is unencrypted. Accepting or deleting requests between pages can skip or repeat requests, and a page can be empty while `next_token` is set.
+  
+  
+  
+     * @returns {Promise<GetMessageRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMessageRequests(options: GetMessageRequestsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMessageRequests(options?: GetMessageRequestsOptions): Promise<GetMessageRequestsResponse>;
+    /**
+     * Delete Chat Messages
+     * Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<DeleteMessagesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteMessages(id: string, body: DeleteMessagesRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteMessages(id: string, body: DeleteMessagesRequest): Promise<DeleteMessagesResponse>;
+    /**
+     * Get Pending Admin Requests for a Chat Group Conversation
+     * Returns the users who have asked to become admins of an encrypted Chat group conversation. Only a group admin can list admin requests. Use user.fields to select which profile fields are returned.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @returns {Promise<GetGroupAdminRequestsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getGroupAdminRequests(id: string, options: GetGroupAdminRequestsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getGroupAdminRequests(id: string, options?: GetGroupAdminRequestsOptions): Promise<GetGroupAdminRequestsResponse>;
+    /**
+     * Request Admin Permissions in a Chat Group Conversation
+     * Asks the admins of an encrypted Chat group conversation to make the authenticated user an admin. An admin approves or rejects the request.
+  
+  
+     * @param id The ID of the group conversation, starting with `g`.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateGroupAdminRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createGroupAdminRequest(id: string, body: CreateGroupAdminRequestRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createGroupAdminRequest(id: string, body: CreateGroupAdminRequestRequest): Promise<CreateGroupAdminRequestResponse>;
+    /**
+     * Send Typing Indicator
+     * Sends a typing indicator to a specific Chat conversation on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<SendTypingIndicatorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    sendTypingIndicator(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    sendTypingIndicator(id: string): Promise<SendTypingIndicatorResponse>;
     /**
      * Turn On Disappearing Messages in a Chat Conversation
      * Sets how long new messages in a 1:1 or group Chat conversation last before they disappear, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.
@@ -23251,260 +21537,3803 @@ declare class ChatClient {
         };
     }): Promise<Response>;
     updateConversationMessageTtl(id: string, body: UpdateConversationMessageTtlRequest): Promise<UpdateConversationMessageTtlResponse>;
-    /**
-     * Get Chat Message Request
-     * Retrieves the message request state of a 1:1 Chat conversation and its newest message events. Like opening the request in an X app, reading it marks the returned messages as delivered and updates the unread badge.
-  
-  
-     * @param id The other user's ID, or both user IDs joined by a hyphen.
-  
-  
-  
-  
-     * @returns {Promise<GetMessageRequestResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getMessageRequest(id: string, options: GetMessageRequestOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getMessageRequest(id: string, options?: GetMessageRequestOptions): Promise<GetMessageRequestResponse>;
 }
 
 /**
- * Models for posts operations
+ * Models for calls operations
  */
 
 /**
- * Response for searchAll
+ * Response for listScheduled
  *
  * @public
  */
-type SearchAllResponse = SearchPostsAllResponse;
+type ListScheduledResponse$1 = ListScheduledCallsResponse;
 /**
- * Response for getRepostedBy
+ * Request for scheduleCall
  *
  * @public
  */
-type GetRepostedByResponse = GetPostsRepostedByResponse;
+type ScheduleCallRequest = ScheduleCallRequest$1;
 /**
- * Response for getCountsRecent
+ * Response for scheduleCall
  *
  * @public
  */
-type GetCountsRecentResponse = GetPostsCountsRecentResponse;
+type ScheduleCallResponse = ScheduleCallResponse$1;
 /**
- * Response for getPostDrafts
+ * Request for linkCallCalendar
  *
  * @public
  */
-type GetPostDraftsResponse = GetPostDraftsResponse$1;
+type LinkCallCalendarRequest = LinkCallCalendarRequest$1;
 /**
- * Request for createPostDraft
+ * Response for linkCallCalendar
  *
  * @public
  */
-type CreatePostDraftRequest = CreatePostDraftRequest$1;
+type LinkCallCalendarResponse = LinkCallCalendarResponse$1;
 /**
- * Response for createPostDraft
+ * Response for getCall
  *
  * @public
  */
-type CreatePostDraftResponse = CreatePostDraftResponse$1;
+type GetCallResponse = GetCallResponse$1;
 /**
- * Response for getByIds
+ * Response for getScheduledCall
  *
  * @public
  */
-type GetByIdsResponse$1 = GetPostsByIdsResponse;
+type GetScheduledCallResponse = GetScheduledCallResponse$1;
 /**
- * Request for create
+ * Request for updateScheduledCall
  *
  * @public
  */
-type CreateRequest$1 = CreatePostsRequest;
+type UpdateScheduledCallRequest = UpdateScheduledCallRequest$1;
 /**
- * Response for create
+ * Response for updateScheduledCall
  *
  * @public
  */
-type CreateResponse$1 = CreatePostsResponse;
+type UpdateScheduledCallResponse = UpdateScheduledCallResponse$1;
 /**
- * Response for searchRecent
+ * Response for cancelScheduledCall
  *
  * @public
  */
-type SearchRecentResponse = SearchPostsRecentResponse;
+type CancelScheduledCallResponse = CancelScheduledCallResponse$1;
 /**
- * Response for getAnalytics
+ * Request for joinCall
  *
  * @public
  */
-type GetAnalyticsResponse = GetPostsAnalyticsResponse;
+type JoinCallRequest = JoinCallRequest$1;
 /**
- * Response for deletePostDraft
+ * Response for joinCall
  *
  * @public
  */
-type DeletePostDraftResponse = DeletePostDraftResponse$1;
+type JoinCallResponse = JoinCallResponse$1;
 /**
- * Response for getCountsAll
+ * Request for leaveCall
  *
  * @public
  */
-type GetCountsAllResponse = GetPostsCountsAllResponse;
+type LeaveCallRequest = LeaveCallRequest$1;
 /**
- * Response for getReposts
+ * Response for leaveCall
  *
  * @public
  */
-type GetRepostsResponse = GetPostsRepostsResponse;
+type LeaveCallResponse = LeaveCallResponse$1;
 /**
- * Request for hideReply
+ * Request for respondToScheduledCall
  *
  * @public
  */
-type HideReplyRequest = HidePostsReplyRequest;
+type RespondToScheduledCallRequest = RespondToScheduledCallRequest$1;
 /**
- * Response for hideReply
+ * Response for respondToScheduledCall
  *
  * @public
  */
-type HideReplyResponse = HidePostsReplyResponse;
+type RespondToScheduledCallResponse = RespondToScheduledCallResponse$1;
 /**
- * Response for getQuoted
+ * Request for createCall
  *
  * @public
  */
-type GetQuotedResponse = GetPostsQuotedPostsResponse;
+type CreateCallRequest = CreateCallRequest$1;
 /**
- * Response for getById
+ * Response for createCall
  *
  * @public
  */
-type GetByIdResponse$2 = GetPostsByIdResponse;
-/**
- * Response for delete
- *
- * @public
- */
-type DeleteResponse$1 = DeletePostsResponse;
-/**
- * Response for getLikingUsers
- *
- * @public
- */
-type GetLikingUsersResponse = GetPostsLikingUsersResponse;
+type CreateCallResponse = CreateCallResponse$1;
 
-type models$a_CreatePostDraftRequest = CreatePostDraftRequest;
-type models$a_CreatePostDraftResponse = CreatePostDraftResponse;
-type models$a_DeletePostDraftResponse = DeletePostDraftResponse;
-type models$a_GetAnalyticsResponse = GetAnalyticsResponse;
-type models$a_GetCountsAllResponse = GetCountsAllResponse;
-type models$a_GetCountsRecentResponse = GetCountsRecentResponse;
-type models$a_GetLikingUsersResponse = GetLikingUsersResponse;
-type models$a_GetPostDraftsResponse = GetPostDraftsResponse;
-type models$a_GetQuotedResponse = GetQuotedResponse;
-type models$a_GetRepostedByResponse = GetRepostedByResponse;
-type models$a_GetRepostsResponse = GetRepostsResponse;
-type models$a_HideReplyRequest = HideReplyRequest;
-type models$a_HideReplyResponse = HideReplyResponse;
-type models$a_SearchAllResponse = SearchAllResponse;
-type models$a_SearchRecentResponse = SearchRecentResponse;
-declare namespace models$a {
+type models$h_CancelScheduledCallResponse = CancelScheduledCallResponse;
+type models$h_CreateCallRequest = CreateCallRequest;
+type models$h_CreateCallResponse = CreateCallResponse;
+type models$h_GetCallResponse = GetCallResponse;
+type models$h_GetScheduledCallResponse = GetScheduledCallResponse;
+type models$h_JoinCallRequest = JoinCallRequest;
+type models$h_JoinCallResponse = JoinCallResponse;
+type models$h_LeaveCallRequest = LeaveCallRequest;
+type models$h_LeaveCallResponse = LeaveCallResponse;
+type models$h_LinkCallCalendarRequest = LinkCallCalendarRequest;
+type models$h_LinkCallCalendarResponse = LinkCallCalendarResponse;
+type models$h_RespondToScheduledCallRequest = RespondToScheduledCallRequest;
+type models$h_RespondToScheduledCallResponse = RespondToScheduledCallResponse;
+type models$h_ScheduleCallRequest = ScheduleCallRequest;
+type models$h_ScheduleCallResponse = ScheduleCallResponse;
+type models$h_UpdateScheduledCallRequest = UpdateScheduledCallRequest;
+type models$h_UpdateScheduledCallResponse = UpdateScheduledCallResponse;
+declare namespace models$h {
   export {
-    models$a_CreatePostDraftRequest as CreatePostDraftRequest,
-    models$a_CreatePostDraftResponse as CreatePostDraftResponse,
-    CreateRequest$1 as CreateRequest,
-    CreateResponse$1 as CreateResponse,
-    models$a_DeletePostDraftResponse as DeletePostDraftResponse,
-    DeleteResponse$1 as DeleteResponse,
-    models$a_GetAnalyticsResponse as GetAnalyticsResponse,
-    GetByIdResponse$2 as GetByIdResponse,
-    GetByIdsResponse$1 as GetByIdsResponse,
-    models$a_GetCountsAllResponse as GetCountsAllResponse,
-    models$a_GetCountsRecentResponse as GetCountsRecentResponse,
-    models$a_GetLikingUsersResponse as GetLikingUsersResponse,
-    models$a_GetPostDraftsResponse as GetPostDraftsResponse,
-    models$a_GetQuotedResponse as GetQuotedResponse,
-    models$a_GetRepostedByResponse as GetRepostedByResponse,
-    models$a_GetRepostsResponse as GetRepostsResponse,
-    models$a_HideReplyRequest as HideReplyRequest,
-    models$a_HideReplyResponse as HideReplyResponse,
-    models$a_SearchAllResponse as SearchAllResponse,
-    models$a_SearchRecentResponse as SearchRecentResponse,
+    models$h_CancelScheduledCallResponse as CancelScheduledCallResponse,
+    models$h_CreateCallRequest as CreateCallRequest,
+    models$h_CreateCallResponse as CreateCallResponse,
+    models$h_GetCallResponse as GetCallResponse,
+    models$h_GetScheduledCallResponse as GetScheduledCallResponse,
+    models$h_JoinCallRequest as JoinCallRequest,
+    models$h_JoinCallResponse as JoinCallResponse,
+    models$h_LeaveCallRequest as LeaveCallRequest,
+    models$h_LeaveCallResponse as LeaveCallResponse,
+    models$h_LinkCallCalendarRequest as LinkCallCalendarRequest,
+    models$h_LinkCallCalendarResponse as LinkCallCalendarResponse,
+    ListScheduledResponse$1 as ListScheduledResponse,
+    models$h_RespondToScheduledCallRequest as RespondToScheduledCallRequest,
+    models$h_RespondToScheduledCallResponse as RespondToScheduledCallResponse,
+    models$h_ScheduleCallRequest as ScheduleCallRequest,
+    models$h_ScheduleCallResponse as ScheduleCallResponse,
+    models$h_UpdateScheduledCallRequest as UpdateScheduledCallRequest,
+    models$h_UpdateScheduledCallResponse as UpdateScheduledCallResponse,
   };
 }
 
 /**
- * posts client for the X API.
+ * calls client for the X API.
  *
- * This module provides a client for interacting with the posts endpoints of the X API.
+ * This module provides a client for interacting with the calls endpoints of the X API.
  */
 
 /**
- * Options for searchAll method
+ * Options for listScheduled method
  *
  * @public
  */
-interface SearchAllOptions {
-    /** start_time
+interface ListScheduledOptions$1 {
+    /** Calls still running at this time or starting after it (RFC 3339). Defaults to now.
      * Also accepts: start_time or proper camelCase (e.g., startTime) */
     startTime?: string;
-    /** end_time
+    /** Calls starting before this time (RFC 3339). Defaults to 24 hours after start_time.
      * Also accepts: end_time or proper camelCase (e.g., endTime) */
     endTime?: string;
-    /** since_id
-     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
-    sinceId?: string;
-    /** until_id
-     * Also accepts: until_id or proper camelCase (e.g., untilId) */
-    untilId?: string;
-    /** max_results
+    /** The most calls to return. Defaults to 20.
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
-    nextToken?: string;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** sort_order
-     * Also accepts: sort_order or proper camelCase (e.g., sortOrder) */
-    sortOrder?: "recency" | "relevancy";
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of ScheduledCall fields to display.
+     * Also accepts: scheduled_call.fields or proper camelCase (e.g., scheduledCallFields) */
+    scheduledCallFields?: Array<"calendar" | "call_id" | "description" | "end_time" | "id" | "join_url" | "occurrence_start_time" | "recurrence" | "start_time" | "status" | "time_zone" | "title">;
     /** A comma separated list of fields to expand.
      * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    expansions?: Array<"call_id" | "invitees" | "organizer_id">;
+    /** A comma separated list of Call fields to display.
+     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
+    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
     /** A comma separated list of User fields to display.
      * Also accepts: user.fields or proper camelCase (e.g., userFields) */
     userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getRepostedBy method
+ * Options for getCall method
  *
  * @public
  */
-interface GetRepostedByOptions {
+interface GetCallOptions {
+    /** A comma separated list of Call fields to display.
+     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
+    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"host_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getScheduledCall method
+ *
+ * @public
+ */
+interface GetScheduledCallOptions {
+    /** A comma separated list of ScheduledCall fields to display.
+     * Also accepts: scheduled_call.fields or proper camelCase (e.g., scheduledCallFields) */
+    scheduledCallFields?: Array<"calendar" | "call_id" | "description" | "end_time" | "id" | "join_url" | "occurrence_start_time" | "recurrence" | "start_time" | "status" | "time_zone" | "title">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"call_id" | "invitees" | "organizer_id">;
+    /** A comma separated list of Call fields to display.
+     * Also accepts: call.fields or proper camelCase (e.g., callFields) */
+    callFields?: Array<"conversation_id" | "created_at" | "id" | "join_policy" | "join_url" | "participant_count" | "title" | "viewer_may_join">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for cancelScheduledCall method
+ *
+ * @public
+ */
+interface CancelScheduledCallOptions {
+    /** Which occurrences: all (the default without occurrence_start_time), this (the default with it), or this_and_following.
+     * Also accepts: scope or proper camelCase (e.g., scope) */
+    scope?: "all" | "this" | "this_and_following";
+    /** Start of the occurrence that scope this or this_and_following refers to (RFC 3339).
+     * Also accepts: occurrence_start_time or proper camelCase (e.g., occurrenceStartTime) */
+    occurrenceStartTime?: string;
+    /** Whether invitees get an email about it. Defaults to true.
+     * Also accepts: notify_invitees or proper camelCase (e.g., notifyInvitees) */
+    notifyInvitees?: boolean;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for calls operations
+ *
+ * This client provides methods for interacting with the calls endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all calls related operations.
+ *
+ * @category calls
+ */
+declare class CallsClient {
+    private client;
+    /**
+     * Creates a new calls client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * List Scheduled Calls
+     * Returns the X calls on the authenticated user's calendar, earliest first: events on their X Calls calendar, and events on the Microsoft Outlook calendars they linked to X whose conference is an X call. Calls still running at start_time are included. The window defaults to the next 24 hours and may span at most 7 days. Use scheduled_call.fields to select which fields are returned.
+  
+  When both are provided, `start_time` must be earlier than `end_time`.
+  
+  
+  
+     * @returns {Promise<ListScheduledResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    listScheduled(options: ListScheduledOptions$1 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    listScheduled(options?: ListScheduledOptions$1): Promise<ListScheduledResponse$1>;
+    /**
+     * Schedule a Call
+     * Puts an X call on the authenticated user's X Calls calendar, with them as its organizer, and invites people to it. The call exists right away: share its join_url, or put an agent in it at start time with POST /2/calls/:id/join. A recurrence (an RFC 5545 RRULE) repeats it. Invitees get an email unless notify_invitees is false.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<ScheduleCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    scheduleCall(body: ScheduleCallRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    scheduleCall(body: ScheduleCallRequest): Promise<ScheduleCallResponse>;
+    /**
+     * Link a Call Calendar
+     * Links the Google or Outlook calendar the authenticated user has already connected in Grok to their X Calls calendar, replacing any existing link for that provider. If linking fails with a 409 Conflict because no Grok account is linked or the Google or Outlook calendar connector is not connected (or needs reconnecting) in Grok, prompt the user to connect that calendar connector in Grok first and then retry.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<LinkCallCalendarResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    linkCallCalendar(body: LinkCallCalendarRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    linkCallCalendar(body: LinkCallCalendarRequest): Promise<LinkCallCalendarResponse>;
+    /**
+     * Get a Call
+     * Returns a call's title, join policy, host and participant count, and whether the authenticated user may join it without asking the host.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getCall(id: string, options: GetCallOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getCall(id: string, options?: GetCallOptions): Promise<GetCallResponse>;
+    /**
+     * Get a Scheduled Call
+     * Returns a scheduled call the authenticated user organizes or is invited to, at its occurrence running now or its next one within a year: its time, call, recurrence and who is invited and how they answered. Changes can take a few seconds to show here. Use scheduled_call.fields to select which fields are returned.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getScheduledCall(id: string, options: GetScheduledCallOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getScheduledCall(id: string, options?: GetScheduledCallOptions): Promise<GetScheduledCallResponse>;
+    /**
+     * Update a Scheduled Call
+     * Moves, renames or re-invites a scheduled call the authenticated user organizes. Only the fields sent change. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body At least one of `start_time`, `duration_minutes`, `title`, `description`, `invitee_ids`, `recurrence`, `time_zone` is required.
+  
+     * @returns {Promise<UpdateScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateScheduledCall(id: string, body: UpdateScheduledCallRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateScheduledCall(id: string, body: UpdateScheduledCallRequest): Promise<UpdateScheduledCallResponse>;
+    /**
+     * Cancel a Scheduled Call
+     * Cancels a scheduled call the authenticated user organizes, and takes it off invitees' calendars. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it. Cancelling what is already cancelled succeeds.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<CancelScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    cancelScheduledCall(id: string, options: CancelScheduledCallOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    cancelScheduledCall(id: string, options?: CancelScheduledCallOptions): Promise<CancelScheduledCallResponse>;
+    /**
+     * Join a Call
+     * Starts a media session that takes part in the call as the authenticated user, or as a guest when called with an OAuth 2.0 Application-Only token on an open call. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the participant enters the call when the WebSocket connects. On a closed or trusted call a user session asks the host first (admission: requires_approval).
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<JoinCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    joinCall(id: string, body: JoinCallRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    joinCall(id: string, body: JoinCallRequest): Promise<JoinCallResponse>;
+    /**
+     * Leave a Call
+     * Ends the media session in the call (its WebSocket receives session.ended with reason left) and removes the participant from the call. OAuth 2.0 Application-Only callers must pass the guest session_id returned by join.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<LeaveCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    leaveCall(id: string, body: LeaveCallRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    leaveCall(id: string, body: LeaveCallRequest): Promise<LeaveCallResponse>;
+    /**
+     * Respond to a Scheduled Call
+     * Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<RespondToScheduledCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    respondToScheduledCall(id: string, body: RespondToScheduledCallRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    respondToScheduledCall(id: string, body: RespondToScheduledCallRequest): Promise<RespondToScheduledCallResponse>;
+    /**
+     * Create a Call
+     * Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateCallResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createCall(body: CreateCallRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createCall(body: CreateCallRequest): Promise<CreateCallResponse>;
+}
+
+/**
+ * Models for broadcasts operations
+ */
+
+/**
+ * Response for getChatMutedUsers
+ *
+ * @public
+ */
+type GetChatMutedUsersResponse = GetChatMutedUsersResponse$1;
+/**
+ * Request for muteChatUser
+ *
+ * @public
+ */
+type MuteChatUserRequest = MuteChatUserRequest$1;
+/**
+ * Response for muteChatUser
+ *
+ * @public
+ */
+type MuteChatUserResponse = MuteChatUserResponse$1;
+/**
+ * Response for getUserSource
+ *
+ * @public
+ */
+type GetUserSourceResponse = GetUserSourceResponse$1;
+/**
+ * Request for updateUserSource
+ *
+ * @public
+ */
+type UpdateUserSourceRequest = UpdateUserSourceRequest$1;
+/**
+ * Response for updateUserSource
+ *
+ * @public
+ */
+type UpdateUserSourceResponse = UpdateUserSourceResponse$1;
+/**
+ * Response for deleteUserSource
+ *
+ * @public
+ */
+type DeleteUserSourceResponse = DeleteUserSourceResponse$1;
+/**
+ * Response for getRegion
+ *
+ * @public
+ */
+type GetRegionResponse = GetRegionResponse$1;
+/**
+ * Response for unmuteChatUser
+ *
+ * @public
+ */
+type UnmuteChatUserResponse = UnmuteChatUserResponse$1;
+/**
+ * Response for getBroadcast
+ *
+ * @public
+ */
+type GetBroadcastResponse = GetBroadcastResponse$1;
+/**
+ * Request for updateBroadcast
+ *
+ * @public
+ */
+type UpdateBroadcastRequest = UpdateBroadcastRequest$1;
+/**
+ * Response for updateBroadcast
+ *
+ * @public
+ */
+type UpdateBroadcastResponse = UpdateBroadcastResponse$1;
+/**
+ * Response for deleteBroadcast
+ *
+ * @public
+ */
+type DeleteBroadcastResponse = DeleteBroadcastResponse$1;
+/**
+ * Response for getChatModerators
+ *
+ * @public
+ */
+type GetChatModeratorsResponse = GetChatModeratorsResponse$1;
+/**
+ * Request for addChatModerator
+ *
+ * @public
+ */
+type AddChatModeratorRequest = AddChatModeratorRequest$1;
+/**
+ * Response for addChatModerator
+ *
+ * @public
+ */
+type AddChatModeratorResponse = AddChatModeratorResponse$1;
+/**
+ * Response for getBroadcastCohosts
+ *
+ * @public
+ */
+type GetBroadcastCohostsResponse = GetBroadcastCohostsResponse$1;
+/**
+ * Request for inviteBroadcastCohost
+ *
+ * @public
+ */
+type InviteBroadcastCohostRequest = InviteBroadcastCohostRequest$1;
+/**
+ * Response for inviteBroadcastCohost
+ *
+ * @public
+ */
+type InviteBroadcastCohostResponse = InviteBroadcastCohostResponse$1;
+/**
+ * Request for updateBroadcastCohost
+ *
+ * @public
+ */
+type UpdateBroadcastCohostRequest = UpdateBroadcastCohostRequest$1;
+/**
+ * Response for updateBroadcastCohost
+ *
+ * @public
+ */
+type UpdateBroadcastCohostResponse = UpdateBroadcastCohostResponse$1;
+/**
+ * Response for removeBroadcastCohost
+ *
+ * @public
+ */
+type RemoveBroadcastCohostResponse = RemoveBroadcastCohostResponse$1;
+/**
+ * Response for unmuteBroadcastChatUser
+ *
+ * @public
+ */
+type UnmuteBroadcastChatUserResponse = UnmuteBroadcastChatUserResponse$1;
+/**
+ * Request for muteBroadcastChatUser
+ *
+ * @public
+ */
+type MuteBroadcastChatUserRequest = MuteBroadcastChatUserRequest$1;
+/**
+ * Response for muteBroadcastChatUser
+ *
+ * @public
+ */
+type MuteBroadcastChatUserResponse = MuteBroadcastChatUserResponse$1;
+/**
+ * Response for getUserBroadcast
+ *
+ * @public
+ */
+type GetUserBroadcastResponse = GetUserBroadcastResponse$1;
+/**
+ * Response for deleteUserBroadcast
+ *
+ * @public
+ */
+type DeleteUserBroadcastResponse = DeleteUserBroadcastResponse$1;
+/**
+ * Response for listLiveCategories
+ *
+ * @public
+ */
+type ListLiveCategoriesResponse = ListLiveCategoriesResponse$1;
+/**
+ * Response for removeChatModerator
+ *
+ * @public
+ */
+type RemoveChatModeratorResponse = RemoveChatModeratorResponse$1;
+/**
+ * Response for getSource
+ *
+ * @public
+ */
+type GetSourceResponse = GetSourceResponse$1;
+/**
+ * Request for updateSource
+ *
+ * @public
+ */
+type UpdateSourceRequest = UpdateSourceRequest$1;
+/**
+ * Response for updateSource
+ *
+ * @public
+ */
+type UpdateSourceResponse = UpdateSourceResponse$1;
+/**
+ * Response for deleteSource
+ *
+ * @public
+ */
+type DeleteSourceResponse = DeleteSourceResponse$1;
+/**
+ * Response for listSources
+ *
+ * @public
+ */
+type ListSourcesResponse = ListSourcesResponse$1;
+/**
+ * Request for createSource
+ *
+ * @public
+ */
+type CreateSourceRequest = CreateSourceRequest$1;
+/**
+ * Response for createSource
+ *
+ * @public
+ */
+type CreateSourceResponse = CreateSourceResponse$1;
+/**
+ * Response for getSourceStreamKey
+ *
+ * @public
+ */
+type GetSourceStreamKeyResponse = GetSourceStreamKeyResponse$1;
+/**
+ * Response for getScheduledBroadcast
+ *
+ * @public
+ */
+type GetScheduledBroadcastResponse = GetScheduledBroadcastResponse$1;
+/**
+ * Request for updateScheduledBroadcast
+ *
+ * @public
+ */
+type UpdateScheduledBroadcastRequest = UpdateScheduledBroadcastRequest$1;
+/**
+ * Response for updateScheduledBroadcast
+ *
+ * @public
+ */
+type UpdateScheduledBroadcastResponse = UpdateScheduledBroadcastResponse$1;
+/**
+ * Response for deleteScheduledBroadcast
+ *
+ * @public
+ */
+type DeleteScheduledBroadcastResponse = DeleteScheduledBroadcastResponse$1;
+/**
+ * Response for listUserSources
+ *
+ * @public
+ */
+type ListUserSourcesResponse = ListUserSourcesResponse$1;
+/**
+ * Request for createUserSource
+ *
+ * @public
+ */
+type CreateUserSourceRequest = CreateUserSourceRequest$1;
+/**
+ * Response for createUserSource
+ *
+ * @public
+ */
+type CreateUserSourceResponse = CreateUserSourceResponse$1;
+/**
+ * Response for listScheduled
+ *
+ * @public
+ */
+type ListScheduledResponse = ListScheduledBroadcastsResponse;
+/**
+ * Request for createScheduledBroadcast
+ *
+ * @public
+ */
+type CreateScheduledBroadcastRequest = CreateScheduledBroadcastRequest$1;
+/**
+ * Response for createScheduledBroadcast
+ *
+ * @public
+ */
+type CreateScheduledBroadcastResponse = CreateScheduledBroadcastResponse$1;
+/**
+ * Response for deleteBroadcastChatMessage
+ *
+ * @public
+ */
+type DeleteBroadcastChatMessageResponse = DeleteBroadcastChatMessageResponse$1;
+/**
+ * Request for updateUserBroadcastState
+ *
+ * @public
+ */
+type UpdateUserBroadcastStateRequest = UpdateUserBroadcastStateRequest$1;
+/**
+ * Response for updateUserBroadcastState
+ *
+ * @public
+ */
+type UpdateUserBroadcastStateResponse = UpdateUserBroadcastStateResponse$1;
+/**
+ * Response for goLiveScheduledBroadcast
+ *
+ * @public
+ */
+type GoLiveScheduledBroadcastResponse = GoLiveScheduledBroadcastResponse$1;
+/**
+ * Response for list
+ *
+ * @public
+ */
+type ListResponse = ListBroadcastsResponse;
+/**
+ * Request for createBroadcast
+ *
+ * @public
+ */
+type CreateBroadcastRequest = CreateBroadcastRequest$1;
+/**
+ * Response for createBroadcast
+ *
+ * @public
+ */
+type CreateBroadcastResponse = CreateBroadcastResponse$1;
+/**
+ * Response for listUser
+ *
+ * @public
+ */
+type ListUserResponse = ListUserBroadcastsResponse;
+/**
+ * Request for createUserBroadcast
+ *
+ * @public
+ */
+type CreateUserBroadcastRequest = CreateUserBroadcastRequest$1;
+/**
+ * Response for createUserBroadcast
+ *
+ * @public
+ */
+type CreateUserBroadcastResponse = CreateUserBroadcastResponse$1;
+/**
+ * Response for getBroadcastChat
+ *
+ * @public
+ */
+type GetBroadcastChatResponse = GetBroadcastChatResponse$1;
+/**
+ * Request for sendBroadcastChat
+ *
+ * @public
+ */
+type SendBroadcastChatRequest = SendBroadcastChatRequest$1;
+/**
+ * Response for sendBroadcastChat
+ *
+ * @public
+ */
+type SendBroadcastChatResponse = SendBroadcastChatResponse$1;
+/**
+ * Request for updateBroadcastState
+ *
+ * @public
+ */
+type UpdateBroadcastStateRequest = UpdateBroadcastStateRequest$1;
+/**
+ * Response for updateBroadcastState
+ *
+ * @public
+ */
+type UpdateBroadcastStateResponse = UpdateBroadcastStateResponse$1;
+
+type models$g_AddChatModeratorRequest = AddChatModeratorRequest;
+type models$g_AddChatModeratorResponse = AddChatModeratorResponse;
+type models$g_CreateBroadcastRequest = CreateBroadcastRequest;
+type models$g_CreateBroadcastResponse = CreateBroadcastResponse;
+type models$g_CreateScheduledBroadcastRequest = CreateScheduledBroadcastRequest;
+type models$g_CreateScheduledBroadcastResponse = CreateScheduledBroadcastResponse;
+type models$g_CreateSourceRequest = CreateSourceRequest;
+type models$g_CreateSourceResponse = CreateSourceResponse;
+type models$g_CreateUserBroadcastRequest = CreateUserBroadcastRequest;
+type models$g_CreateUserBroadcastResponse = CreateUserBroadcastResponse;
+type models$g_CreateUserSourceRequest = CreateUserSourceRequest;
+type models$g_CreateUserSourceResponse = CreateUserSourceResponse;
+type models$g_DeleteBroadcastChatMessageResponse = DeleteBroadcastChatMessageResponse;
+type models$g_DeleteBroadcastResponse = DeleteBroadcastResponse;
+type models$g_DeleteScheduledBroadcastResponse = DeleteScheduledBroadcastResponse;
+type models$g_DeleteSourceResponse = DeleteSourceResponse;
+type models$g_DeleteUserBroadcastResponse = DeleteUserBroadcastResponse;
+type models$g_DeleteUserSourceResponse = DeleteUserSourceResponse;
+type models$g_GetBroadcastChatResponse = GetBroadcastChatResponse;
+type models$g_GetBroadcastCohostsResponse = GetBroadcastCohostsResponse;
+type models$g_GetBroadcastResponse = GetBroadcastResponse;
+type models$g_GetChatModeratorsResponse = GetChatModeratorsResponse;
+type models$g_GetChatMutedUsersResponse = GetChatMutedUsersResponse;
+type models$g_GetRegionResponse = GetRegionResponse;
+type models$g_GetScheduledBroadcastResponse = GetScheduledBroadcastResponse;
+type models$g_GetSourceResponse = GetSourceResponse;
+type models$g_GetSourceStreamKeyResponse = GetSourceStreamKeyResponse;
+type models$g_GetUserBroadcastResponse = GetUserBroadcastResponse;
+type models$g_GetUserSourceResponse = GetUserSourceResponse;
+type models$g_GoLiveScheduledBroadcastResponse = GoLiveScheduledBroadcastResponse;
+type models$g_InviteBroadcastCohostRequest = InviteBroadcastCohostRequest;
+type models$g_InviteBroadcastCohostResponse = InviteBroadcastCohostResponse;
+type models$g_ListLiveCategoriesResponse = ListLiveCategoriesResponse;
+type models$g_ListResponse = ListResponse;
+type models$g_ListScheduledResponse = ListScheduledResponse;
+type models$g_ListSourcesResponse = ListSourcesResponse;
+type models$g_ListUserResponse = ListUserResponse;
+type models$g_ListUserSourcesResponse = ListUserSourcesResponse;
+type models$g_MuteBroadcastChatUserRequest = MuteBroadcastChatUserRequest;
+type models$g_MuteBroadcastChatUserResponse = MuteBroadcastChatUserResponse;
+type models$g_MuteChatUserRequest = MuteChatUserRequest;
+type models$g_MuteChatUserResponse = MuteChatUserResponse;
+type models$g_RemoveBroadcastCohostResponse = RemoveBroadcastCohostResponse;
+type models$g_RemoveChatModeratorResponse = RemoveChatModeratorResponse;
+type models$g_SendBroadcastChatRequest = SendBroadcastChatRequest;
+type models$g_SendBroadcastChatResponse = SendBroadcastChatResponse;
+type models$g_UnmuteBroadcastChatUserResponse = UnmuteBroadcastChatUserResponse;
+type models$g_UnmuteChatUserResponse = UnmuteChatUserResponse;
+type models$g_UpdateBroadcastCohostRequest = UpdateBroadcastCohostRequest;
+type models$g_UpdateBroadcastCohostResponse = UpdateBroadcastCohostResponse;
+type models$g_UpdateBroadcastRequest = UpdateBroadcastRequest;
+type models$g_UpdateBroadcastResponse = UpdateBroadcastResponse;
+type models$g_UpdateBroadcastStateRequest = UpdateBroadcastStateRequest;
+type models$g_UpdateBroadcastStateResponse = UpdateBroadcastStateResponse;
+type models$g_UpdateScheduledBroadcastRequest = UpdateScheduledBroadcastRequest;
+type models$g_UpdateScheduledBroadcastResponse = UpdateScheduledBroadcastResponse;
+type models$g_UpdateSourceRequest = UpdateSourceRequest;
+type models$g_UpdateSourceResponse = UpdateSourceResponse;
+type models$g_UpdateUserBroadcastStateRequest = UpdateUserBroadcastStateRequest;
+type models$g_UpdateUserBroadcastStateResponse = UpdateUserBroadcastStateResponse;
+type models$g_UpdateUserSourceRequest = UpdateUserSourceRequest;
+type models$g_UpdateUserSourceResponse = UpdateUserSourceResponse;
+declare namespace models$g {
+  export {
+    models$g_AddChatModeratorRequest as AddChatModeratorRequest,
+    models$g_AddChatModeratorResponse as AddChatModeratorResponse,
+    models$g_CreateBroadcastRequest as CreateBroadcastRequest,
+    models$g_CreateBroadcastResponse as CreateBroadcastResponse,
+    models$g_CreateScheduledBroadcastRequest as CreateScheduledBroadcastRequest,
+    models$g_CreateScheduledBroadcastResponse as CreateScheduledBroadcastResponse,
+    models$g_CreateSourceRequest as CreateSourceRequest,
+    models$g_CreateSourceResponse as CreateSourceResponse,
+    models$g_CreateUserBroadcastRequest as CreateUserBroadcastRequest,
+    models$g_CreateUserBroadcastResponse as CreateUserBroadcastResponse,
+    models$g_CreateUserSourceRequest as CreateUserSourceRequest,
+    models$g_CreateUserSourceResponse as CreateUserSourceResponse,
+    models$g_DeleteBroadcastChatMessageResponse as DeleteBroadcastChatMessageResponse,
+    models$g_DeleteBroadcastResponse as DeleteBroadcastResponse,
+    models$g_DeleteScheduledBroadcastResponse as DeleteScheduledBroadcastResponse,
+    models$g_DeleteSourceResponse as DeleteSourceResponse,
+    models$g_DeleteUserBroadcastResponse as DeleteUserBroadcastResponse,
+    models$g_DeleteUserSourceResponse as DeleteUserSourceResponse,
+    models$g_GetBroadcastChatResponse as GetBroadcastChatResponse,
+    models$g_GetBroadcastCohostsResponse as GetBroadcastCohostsResponse,
+    models$g_GetBroadcastResponse as GetBroadcastResponse,
+    models$g_GetChatModeratorsResponse as GetChatModeratorsResponse,
+    models$g_GetChatMutedUsersResponse as GetChatMutedUsersResponse,
+    models$g_GetRegionResponse as GetRegionResponse,
+    models$g_GetScheduledBroadcastResponse as GetScheduledBroadcastResponse,
+    models$g_GetSourceResponse as GetSourceResponse,
+    models$g_GetSourceStreamKeyResponse as GetSourceStreamKeyResponse,
+    models$g_GetUserBroadcastResponse as GetUserBroadcastResponse,
+    models$g_GetUserSourceResponse as GetUserSourceResponse,
+    models$g_GoLiveScheduledBroadcastResponse as GoLiveScheduledBroadcastResponse,
+    models$g_InviteBroadcastCohostRequest as InviteBroadcastCohostRequest,
+    models$g_InviteBroadcastCohostResponse as InviteBroadcastCohostResponse,
+    models$g_ListLiveCategoriesResponse as ListLiveCategoriesResponse,
+    models$g_ListResponse as ListResponse,
+    models$g_ListScheduledResponse as ListScheduledResponse,
+    models$g_ListSourcesResponse as ListSourcesResponse,
+    models$g_ListUserResponse as ListUserResponse,
+    models$g_ListUserSourcesResponse as ListUserSourcesResponse,
+    models$g_MuteBroadcastChatUserRequest as MuteBroadcastChatUserRequest,
+    models$g_MuteBroadcastChatUserResponse as MuteBroadcastChatUserResponse,
+    models$g_MuteChatUserRequest as MuteChatUserRequest,
+    models$g_MuteChatUserResponse as MuteChatUserResponse,
+    models$g_RemoveBroadcastCohostResponse as RemoveBroadcastCohostResponse,
+    models$g_RemoveChatModeratorResponse as RemoveChatModeratorResponse,
+    models$g_SendBroadcastChatRequest as SendBroadcastChatRequest,
+    models$g_SendBroadcastChatResponse as SendBroadcastChatResponse,
+    models$g_UnmuteBroadcastChatUserResponse as UnmuteBroadcastChatUserResponse,
+    models$g_UnmuteChatUserResponse as UnmuteChatUserResponse,
+    models$g_UpdateBroadcastCohostRequest as UpdateBroadcastCohostRequest,
+    models$g_UpdateBroadcastCohostResponse as UpdateBroadcastCohostResponse,
+    models$g_UpdateBroadcastRequest as UpdateBroadcastRequest,
+    models$g_UpdateBroadcastResponse as UpdateBroadcastResponse,
+    models$g_UpdateBroadcastStateRequest as UpdateBroadcastStateRequest,
+    models$g_UpdateBroadcastStateResponse as UpdateBroadcastStateResponse,
+    models$g_UpdateScheduledBroadcastRequest as UpdateScheduledBroadcastRequest,
+    models$g_UpdateScheduledBroadcastResponse as UpdateScheduledBroadcastResponse,
+    models$g_UpdateSourceRequest as UpdateSourceRequest,
+    models$g_UpdateSourceResponse as UpdateSourceResponse,
+    models$g_UpdateUserBroadcastStateRequest as UpdateUserBroadcastStateRequest,
+    models$g_UpdateUserBroadcastStateResponse as UpdateUserBroadcastStateResponse,
+    models$g_UpdateUserSourceRequest as UpdateUserSourceRequest,
+    models$g_UpdateUserSourceResponse as UpdateUserSourceResponse,
+  };
+}
+
+/**
+ * broadcasts client for the X API.
+ *
+ * This module provides a client for interacting with the broadcasts endpoints of the X API.
+ */
+
+/**
+ * Options for getChatMutedUsers method
+ *
+ * @public
+ */
+interface GetChatMutedUsersOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** pagination_token
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of BroadcastChatMute fields to display.
+     * Also accepts: broadcast_chat_mute.fields or proper camelCase (e.g., broadcastChatMuteFields) */
+    broadcastChatMuteFields?: Array<"end_at_ms">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"user_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for unmuteChatUser method
+ *
+ * @public
+ */
+interface UnmuteChatUserOptions {
+    /** A live broadcast whose host's chats the user is unmuted in. Cannot be combined with `host_id`.
+     * Also accepts: broadcast_id or proper camelCase (e.g., broadcastId) */
+    broadcastId?: string;
+    /** The host whose chats the user is unmuted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`. A 64-bit signed integer.
+     * Also accepts: host_id or proper camelCase (e.g., hostId) */
+    hostId?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getBroadcast method
+ *
+ * @public
+ */
+interface GetBroadcastOptions {
+    /** A comma separated list of Broadcast fields to display.
+     * Also accepts: broadcast.fields or proper camelCase (e.g., broadcastFields) */
+    broadcastFields?: Array<"available_for_replay" | "broadcast_id" | "chat_option" | "created_at_ms" | "end_ms" | "height" | "id" | "image_url" | "image_url_medium" | "image_url_small" | "is_high_latency" | "language" | "live_category_id" | "media_key" | "scheduled_end_ms" | "scheduled_start_ms" | "share_url" | "source_id" | "start_ms" | "state" | "title" | "total_watched" | "total_watching" | "tweet_id" | "twitter_user_id" | "updated_at_ms" | "width">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getChatModerators method
+ *
+ * @public
+ */
+interface GetChatModeratorsOptions {
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getBroadcastCohosts method
+ *
+ * @public
+ */
+interface GetBroadcastCohostsOptions {
+    /** A comma separated list of BroadcastCohost fields to display.
+     * Also accepts: broadcast_cohost.fields or proper camelCase (e.g., broadcastCohostFields) */
+    broadcastCohostFields?: Array<"on_air" | "state" | "user_id">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for deleteScheduledBroadcast method
+ *
+ * @public
+ */
+interface DeleteScheduledBroadcastOptions {
+    /** Deprecated: recurring schedules are being retired and `true` will be rejected.
+     * Also accepts: roll_forward or proper camelCase (e.g., rollForward) */
+    rollForward?: boolean;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for listScheduled method
+ *
+ * @public
+ */
+interface ListScheduledOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** oldest_start_time
+     * Also accepts: oldest_start_time or proper camelCase (e.g., oldestStartTime) */
+    oldestStartTime?: string;
+    /** newest_start_time
+     * Also accepts: newest_start_time or proper camelCase (e.g., newestStartTime) */
+    newestStartTime?: string;
+    /** pagination_token
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for list method
+ *
+ * @public
+ */
+interface ListOptions {
+    /** Comma-separated broadcast IDs to retrieve instead of listing broadcasts.
+     * Also accepts: ids or proper camelCase (e.g., ids) */
+    ids?: Array<string>;
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** pagination_token
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of Broadcast fields to display.
+     * Also accepts: broadcast.fields or proper camelCase (e.g., broadcastFields) */
+    broadcastFields?: Array<"available_for_replay" | "broadcast_id" | "chat_option" | "created_at_ms" | "end_ms" | "height" | "id" | "image_url" | "image_url_medium" | "image_url_small" | "is_high_latency" | "language" | "live_category_id" | "media_key" | "scheduled_end_ms" | "scheduled_start_ms" | "share_url" | "source_id" | "start_ms" | "state" | "title" | "total_watched" | "total_watching" | "tweet_id" | "twitter_user_id" | "updated_at_ms" | "width">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for listUser method
+ *
+ * @public
+ */
+interface ListUserOptions {
+    /** `next_token.offset` from the previous page. Empty reads the first page.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getBroadcastChat method
+ *
+ * @public
+ */
+interface GetBroadcastChatOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A 64-bit signed integer.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of BroadcastChatMessage fields to display.
+     * Also accepts: broadcast_chat_message.fields or proper camelCase (e.g., broadcastChatMessageFields) */
+    broadcastChatMessageFields?: Array<"author_name" | "author_username" | "broadcast_id" | "created_at_ms" | "id" | "relay_source" | "relay_user" | "reply_to" | "text">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"author_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for broadcasts operations
+ *
+ * This client provides methods for interacting with the broadcasts endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all broadcasts related operations.
+ *
+ * @category broadcasts
+ */
+declare class BroadcastsClient {
+    private client;
+    /**
+     * Creates a new broadcasts client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get Muted Chat Users
+     * Returns the users muted in the authenticated broadcaster's chat, with the expiry time of timed mutes. Mutes apply to all of their broadcasts. Expired timed mutes are omitted. Use `expansions=user_id` to include the muted users.
+  
+  
+  
+     * @returns {Promise<GetChatMutedUsersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getChatMutedUsers(options: GetChatMutedUsersOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getChatMutedUsers(options?: GetChatMutedUsersOptions): Promise<GetChatMutedUsersResponse>;
+    /**
+     * Mute or Time Out a User in Chat
+     * Prevents a user from posting messages in all of a broadcaster's chats. Without `broadcast_id` or `host_id`, the user is muted in the authenticated user's own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to mute the user in that host's chats. When `end_at_ms` is provided, the mute expires at that time.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<MuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    muteChatUser(body: MuteChatUserRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    muteChatUser(body: MuteChatUserRequest): Promise<MuteChatUserResponse>;
+    /**
+     * Get a User's Stream Source
+     * Returns one of the authenticated user's stream sources. `id` must be the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param sourceId source_id
+  
+  
+  
+  
+     * @returns {Promise<GetUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getUserSource(id: UserId, sourceId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getUserSource(id: UserId, sourceId: string): Promise<GetUserSourceResponse>;
+    /**
+     * Rename a User's Stream Source
+     * Renames one of the authenticated user's stream sources. `id` must be the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param sourceId source_id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateUserSource(id: UserId, sourceId: string, body: UpdateUserSourceRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateUserSource(id: UserId, sourceId: string, body: UpdateUserSourceRequest): Promise<UpdateUserSourceResponse>;
+    /**
+     * Delete a User's Stream Source
+     * Deletes one of the authenticated user's stream sources. `id` must be the authenticated user. Success is an empty object.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param sourceId source_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteUserSource(id: UserId, sourceId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteUserSource(id: UserId, sourceId: string): Promise<DeleteUserSourceResponse>;
+    /**
+     * Get the Ingest Region
+     * Returns the ingest region nearest the server handling the request. Pass it as `region` when creating a stream source to ingest there.
+  
+  
+  
+     * @returns {Promise<GetRegionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getRegion(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getRegion(): Promise<GetRegionResponse>;
+    /**
+     * Unmute a User in Chat
+     * Allows a muted user to post messages in a broadcaster's chats again. Without `broadcast_id` or `host_id`, the user is unmuted in the authenticated user's own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to unmute the user in that host's chats.
+  
+  
+     * @param userId A 64-bit signed integer.
+  
+  
+  
+  
+     * @returns {Promise<UnmuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unmuteChatUser(userId: string, options: UnmuteChatUserOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unmuteChatUser(userId: string, options?: UnmuteChatUserOptions): Promise<UnmuteChatUserResponse>;
+    /**
+     * Get a Broadcast
+     * Returns a broadcast owned by the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBroadcast(id: string, options: GetBroadcastOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBroadcast(id: string, options?: GetBroadcastOptions): Promise<GetBroadcastResponse>;
+    /**
+     * Update a Broadcast
+     * Changes the title, chat option or live category of one of the authenticated user's broadcasts and returns the broadcast. Send at least one of `title`, `chat_option` and `live_category_id`; fields left out keep their values. A broadcast can be updated before it starts, while it is live and after it has ended. A 409 `conflict` means the broadcast can't be edited, for example because it was deleted or moderated.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateBroadcast(id: string, body: UpdateBroadcastRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateBroadcast(id: string, body: UpdateBroadcastRequest): Promise<UpdateBroadcastResponse>;
+    /**
+     * Delete a Broadcast
+     * Deletes one of the authenticated user's broadcasts, scheduled or ended, including its replay. A running broadcast must be ended first.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<DeleteBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteBroadcast(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteBroadcast(id: string): Promise<DeleteBroadcastResponse>;
+    /**
+     * Get Chat Moderators
+     * Returns the authenticated broadcaster's persistent moderators as User resources. The list applies to all of their current and future broadcast chats.
+  
+  
+  
+     * @returns {Promise<GetChatModeratorsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getChatModerators(options: GetChatModeratorsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getChatModerators(options?: GetChatModeratorsOptions): Promise<GetChatModeratorsResponse>;
+    /**
+     * Add a Chat Moderator
+     * Adds a moderator to the authenticated broadcaster's persistent list and returns the updated moderator user IDs. The list applies to all current and future broadcast chats.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<AddChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    addChatModerator(body: AddChatModeratorRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    addChatModerator(body: AddChatModeratorRequest): Promise<AddChatModeratorResponse>;
+    /**
+     * Get Broadcast Co-hosts
+     * Returns the co-hosts of one of the authenticated user's broadcasts: the users invited to appear on it, whether each has accepted, and whether each is on air. Removed co-hosts are not listed. Look the users up with GET /2/users.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetBroadcastCohostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBroadcastCohosts(id: string, options: GetBroadcastCohostsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBroadcastCohosts(id: string, options?: GetBroadcastCohostsOptions): Promise<GetBroadcastCohostsResponse>;
+    /**
+     * Invite a Broadcast Co-host
+     * Invites a user to co-host one of the authenticated user's broadcasts, before it starts or while it is live. The user is notified and must accept before they can go on air. Only a user who follows the host can be invited. Inviting a user who is already invited changes nothing.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<InviteBroadcastCohostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    inviteBroadcastCohost(id: string, body: InviteBroadcastCohostRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    inviteBroadcastCohost(id: string, body: InviteBroadcastCohostRequest): Promise<InviteBroadcastCohostResponse>;
+    /**
+     * Put a Broadcast Co-host On or Off Air
+     * Puts a co-host of one of the authenticated user's broadcasts on air or takes them off air. Only a co-host who accepted their invite can go on air; otherwise the request is a 409 `conflict`. Before the broadcast starts, `on_air` sets whether the co-host goes on air when it starts. Returns the co-host's `on_air` after the change.
+  
+  
+     * @param userId A 64-bit signed integer.
+  
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateBroadcastCohostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateBroadcastCohost(userId: string, id: string, body: UpdateBroadcastCohostRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateBroadcastCohost(userId: string, id: string, body: UpdateBroadcastCohostRequest): Promise<UpdateBroadcastCohostResponse>;
+    /**
+     * Remove a Broadcast Co-host
+     * Removes a co-host from one of the authenticated user's broadcasts and takes them off air. They must be invited and accept again before they can go back on air. Removing a user who is not a co-host changes nothing.
+  
+  
+     * @param userId A 64-bit signed integer.
+  
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<RemoveBroadcastCohostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    removeBroadcastCohost(userId: string, id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    removeBroadcastCohost(userId: string, id: string): Promise<RemoveBroadcastCohostResponse>;
+    /**
+     * Unmute a User in a Broadcast Chat
+     * Allows a muted user to post messages in a running broadcast chat again. The authenticated user must be the broadcast host or a moderator.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param userId A 64-bit signed integer.
+  
+  
+  
+  
+     * @returns {Promise<UnmuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    unmuteBroadcastChatUser(id: string, userId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    unmuteBroadcastChatUser(id: string, userId: string): Promise<UnmuteBroadcastChatUserResponse>;
+    /**
+     * Mute or Time Out a User in a Broadcast Chat
+     * Prevents a user from posting further messages in a running broadcast chat. When `end_at_ms` is provided, the mute expires at that time. The authenticated user must be the broadcast host or a moderator.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<MuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    muteBroadcastChatUser(id: string, body: MuteBroadcastChatUserRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    muteBroadcastChatUser(id: string, body: MuteBroadcastChatUserRequest): Promise<MuteBroadcastChatUserResponse>;
+    /**
+     * Get a User's Broadcast
+     * Returns one of the authenticated user's broadcasts. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts/:id.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param broadcastId broadcast_id
+  
+  
+  
+  
+     * @returns {Promise<GetUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getUserBroadcast(id: UserId, broadcastId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getUserBroadcast(id: UserId, broadcastId: string): Promise<GetUserBroadcastResponse>;
+    /**
+     * Delete a User's Broadcast
+     * Deletes one of the authenticated user's broadcasts. `id` must be the authenticated user. Deprecated: use DELETE /2/broadcasts/:id.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param broadcastId broadcast_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteUserBroadcast(id: UserId, broadcastId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteUserBroadcast(id: UserId, broadcastId: string): Promise<DeleteUserBroadcastResponse>;
+    /**
+     * List Live Categories
+     * Returns the live categories a host can pick when going live, in display order. Pass a category's `id` as `live_category_id` on POST /2/broadcasts. Ids are permanent; names can change, so store the id and show the current name. The whole list is returned in one response, without paging.
+  
+  
+  
+     * @returns {Promise<ListLiveCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    listLiveCategories(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    listLiveCategories(): Promise<ListLiveCategoriesResponse>;
+    /**
+     * Remove a Chat Moderator
+     * Removes a moderator from the authenticated broadcaster's persistent list and returns the updated moderator user IDs.
+  
+  
+     * @param userId A 64-bit signed integer.
+  
+  
+  
+  
+     * @returns {Promise<RemoveChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    removeChatModerator(userId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    removeChatModerator(userId: string): Promise<RemoveChatModeratorResponse>;
+    /**
+     * Get a Stream Source
+     * Returns one of the authenticated user's stream sources. Poll it after starting an encoder and wait for `is_stream_active` before going live. The stream key is not included; read it with GET /2/sources/:id/stream_key.
+  
+  
+     * @param id Source id (19 digits), from GET /2/sources.
+  
+  
+  
+  
+     * @returns {Promise<GetSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getSource(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getSource(id: string): Promise<GetSourceResponse>;
+    /**
+     * Rename a Stream Source
+     * Renames one of the authenticated user's stream sources.
+  
+  
+     * @param id Source id (19 digits), from GET /2/sources.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateSource(id: string, body: UpdateSourceRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateSource(id: string, body: UpdateSourceRequest): Promise<UpdateSourceResponse>;
+    /**
+     * Delete a Stream Source
+     * Deletes one of the authenticated user's stream sources.
+  
+  
+     * @param id Source id (19 digits), from GET /2/sources.
+  
+  
+  
+  
+     * @returns {Promise<DeleteSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteSource(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteSource(id: string): Promise<DeleteSourceResponse>;
+    /**
+     * List Stream Sources
+     * Returns the authenticated user's RTMP/RTMPS stream sources. A source's `id` is the `source_id` that POST /2/broadcasts and scheduled broadcasts take. Stream keys are not included; read one with GET /2/sources/:id/stream_key.
+  
+  
+  
+     * @returns {Promise<ListSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    listSources(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    listSources(): Promise<ListSourcesResponse>;
+    /**
+     * Create a Stream Source
+     * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. Push an encoder to `rtmps_url` with the returned `stream_key`. This is the only response that includes the stream key; read it later with GET /2/sources/:id/stream_key.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createSource(body: CreateSourceRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createSource(body: CreateSourceRequest): Promise<CreateSourceResponse>;
+    /**
+     * Get a Stream Source's Stream Key
+     * Returns the stream key of one of the authenticated user's stream sources. The stream key is a credential: anyone with it can stream to the source, so keep it out of logs, URLs and client-side code.
+  
+  
+     * @param id Source id (19 digits), from GET /2/sources.
+  
+  
+  
+  
+     * @returns {Promise<GetSourceStreamKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getSourceStreamKey(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getSourceStreamKey(id: string): Promise<GetSourceStreamKeyResponse>;
+    /**
+     * Get a Scheduled Broadcast
+     * Returns a single scheduled broadcast by its alphanumeric broadcast id.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getScheduledBroadcast(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getScheduledBroadcast(id: string): Promise<GetScheduledBroadcastResponse>;
+    /**
+     * Update a Scheduled Broadcast
+     * Updates a scheduled broadcast before it starts. Path `:id` is the broadcast id; the body must include `scheduled_broadcast_id`, `scheduled_start_ms` and `scheduled_end_ms`. Other fields left out keep their values. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateScheduledBroadcast(id: string, body: UpdateScheduledBroadcastRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateScheduledBroadcast(id: string, body: UpdateScheduledBroadcastRequest): Promise<UpdateScheduledBroadcastResponse>;
+    /**
+     * Delete a Scheduled Broadcast
+     * Deletes a scheduled broadcast by its alphanumeric broadcast id.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<DeleteScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteScheduledBroadcast(id: string, options: DeleteScheduledBroadcastOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteScheduledBroadcast(id: string, options?: DeleteScheduledBroadcastOptions): Promise<DeleteScheduledBroadcastResponse>;
+    /**
+     * List a User's Stream Sources
+     * Returns the authenticated user's RTMP/RTMPS stream sources (empty array if none). `id` must be the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<ListUserSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    listUserSources(id: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    listUserSources(id: UserId): Promise<ListUserSourcesResponse>;
+    /**
+     * Create a Stream Source for a User
+     * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. `id` must be the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createUserSource(id: UserId, body: CreateUserSourceRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createUserSource(id: UserId, body: CreateUserSourceRequest): Promise<CreateUserSourceResponse>;
+    /**
+     * List Scheduled Broadcasts
+     * Returns scheduled broadcasts owned by the authenticated user.
+  
+  
+  
+     * @returns {Promise<ListScheduledResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    listScheduled(options: ListScheduledOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    listScheduled(options?: ListScheduledOptions): Promise<ListScheduledResponse>;
+    /**
+     * Create a Scheduled Broadcast
+     * Schedules a broadcast for the authenticated user on one of their sources: `source_id` is required. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createScheduledBroadcast(body: CreateScheduledBroadcastRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createScheduledBroadcast(body: CreateScheduledBroadcastRequest): Promise<CreateScheduledBroadcastResponse>;
+    /**
+     * Remove a Chat Message from a Live Broadcast
+     * Removes a specific chat message from a running broadcast where the authenticated user is the host or a moderator.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param messageId message_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteBroadcastChatMessageResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteBroadcastChatMessage(id: string, messageId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteBroadcastChatMessage(id: string, messageId: string): Promise<DeleteBroadcastChatMessageResponse>;
+    /**
+     * Publish or End a User's Broadcast
+     * Publishes or ends one of the authenticated user's broadcasts. `id` must be the authenticated user. `PUBLISH` takes a broadcast created with POST /2/users/:id/broadcasts live once its source is receiving video, and posts it unless `should_not_tweet` is true. `END` ends the broadcast. Deprecated: use PUT /2/broadcasts/:id/state to end a broadcast.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param broadcastId broadcast_id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateUserBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateUserBroadcastState(id: UserId, broadcastId: string, body: UpdateUserBroadcastStateRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateUserBroadcastState(id: UserId, broadcastId: string, body: UpdateUserBroadcastStateRequest): Promise<UpdateUserBroadcastStateResponse>;
+    /**
+     * Go Live on a Scheduled Broadcast
+     * Publishes a schedule that was created or updated with `manual_publish: true`. Without that flag the coordinator auto-publishes at start and this call is rejected.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GoLiveScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    goLiveScheduledBroadcast(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    goLiveScheduledBroadcast(id: string): Promise<GoLiveScheduledBroadcastResponse>;
+    /**
+     * List Broadcasts
+     * Returns the authenticated user's live-video broadcasts, or selected owned broadcasts when ids are provided.
+  
+  At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagination_token` may be provided.
+  
+  
+  
+     * @returns {Promise<ListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    list(options: ListOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    list(options?: ListOptions): Promise<ListResponse>;
+    /**
+     * Go Live on a Source
+     * Takes one or more of the authenticated user's sources live and returns 201 with the new broadcast. Several sources (`source_id` plus `additional_source_ids`, one per video format) go live together as one broadcast; they must all be RTMP sources in one region, and when one of them is already live its broadcast is returned only if it holds every listed source. The broadcast goes live immediately (state `RUNNING`), even before the encoder sends video, and is ended (`TIMED_OUT`) if no video arrives within 5 minutes. It is announced in a Post unless `should_not_tweet` is true. When the source already has a live broadcast, returns 200 with that broadcast unchanged and ignores the request's `title`, `locale`, `chat_option` and `should_not_tweet`. A missing `tweet_id` means the Post hasn't been created yet, was suppressed with `should_not_tweet`, or could not be created; read it later with GET /2/broadcasts/:id. A 409 `conflict` means the source can't go live right now: either it can't take video before the encoder connects (external HLS sources, or regions where this isn't available), so retry once video is flowing, or another broadcast is live on it, so END that broadcast first. The `detail` says which, and names the live broadcast when known.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createBroadcast(body: CreateBroadcastRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createBroadcast(body: CreateBroadcastRequest): Promise<CreateBroadcastResponse>;
+    /**
+     * List a User's Broadcasts
+     * Returns the authenticated user's broadcasts, 100 per page. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<ListUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    listUser(id: UserId, options: ListUserOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    listUser(id: UserId, options?: ListUserOptions): Promise<ListUserResponse>;
+    /**
+     * Create a Broadcast on a User's Source
+     * Creates a broadcast on one of the authenticated user's sources. `id` must be the authenticated user. The broadcast is `NOT_STARTED` and posts nothing until it is published with PUT /2/users/:id/broadcasts/:broadcast_id/state; one that is never published is deleted after 7 days. When the source already has a running broadcast, that broadcast is returned.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createUserBroadcast(id: UserId, body: CreateUserBroadcastRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createUserBroadcast(id: UserId, body: CreateUserBroadcastRequest): Promise<CreateUserBroadcastResponse>;
+    /**
+     * Get Broadcast Chat History
+     * Returns newest-first chat messages for a broadcast owned by the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBroadcastChat(id: string, options: GetBroadcastChatOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBroadcastChat(id: string, options?: GetBroadcastChatOptions): Promise<GetBroadcastChatResponse>;
+    /**
+     * Send a Chat Message to a Live Broadcast
+     * Posts a chat message to a running broadcast, attributed to the authenticated user.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<SendBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    sendBroadcastChat(id: string, body: SendBroadcastChatRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    sendBroadcastChat(id: string, body: SendBroadcastChatRequest): Promise<SendBroadcastChatResponse>;
+    /**
+     * End a Broadcast
+     * Ends one of the authenticated user's broadcasts. Only `state: END` is supported.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateBroadcastState(id: string, body: UpdateBroadcastStateRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateBroadcastState(id: string, body: UpdateBroadcastStateRequest): Promise<UpdateBroadcastStateResponse>;
+}
+
+/**
+ * Models for trends operations
+ */
+
+/**
+ * Response for getLocations
+ *
+ * @public
+ */
+type GetLocationsResponse = GetTrendsLocationsResponse;
+/**
+ * Response for getByWoeid
+ *
+ * @public
+ */
+type GetByWoeidResponse = GetTrendsByWoeidResponse;
+/**
+ * Response for getPersonalized
+ *
+ * @public
+ */
+type GetPersonalizedResponse = GetTrendsPersonalizedTrendsResponse;
+
+type models$f_GetByWoeidResponse = GetByWoeidResponse;
+type models$f_GetLocationsResponse = GetLocationsResponse;
+type models$f_GetPersonalizedResponse = GetPersonalizedResponse;
+declare namespace models$f {
+  export {
+    models$f_GetByWoeidResponse as GetByWoeidResponse,
+    models$f_GetLocationsResponse as GetLocationsResponse,
+    models$f_GetPersonalizedResponse as GetPersonalizedResponse,
+  };
+}
+
+/**
+ * trends client for the X API.
+ *
+ * This module provides a client for interacting with the trends endpoints of the X API.
+ */
+
+/**
+ * Options for getLocations method
+ *
+ * @public
+ */
+interface GetLocationsOptions {
+    /** A comma separated list of TrendLocation fields to display.
+     * Also accepts: trend_location.fields or proper camelCase (e.g., trendLocationFields) */
+    trendLocationFields?: Array<"country" | "country_code" | "name" | "parent_id" | "place_type" | "woeid">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getByWoeid method
+ *
+ * @public
+ */
+interface GetByWoeidOptions {
+    /** max_trends
+     * Also accepts: max_trends or proper camelCase (e.g., maxTrends) */
+    maxTrends?: number;
+    /** A comma separated list of Trend fields to display.
+     * Also accepts: trend.fields or proper camelCase (e.g., trendFields) */
+    trendFields?: Array<"trend_name" | "tweet_count">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getPersonalized method
+ *
+ * @public
+ */
+interface GetPersonalizedOptions {
+    /** A comma separated list of PersonalizedTrend fields to display.
+     * Also accepts: personalized_trend.fields or proper camelCase (e.g., personalizedTrendFields) */
+    personalizedTrendFields?: Array<"category" | "post_count" | "trend_name" | "trending_since">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for trends operations
+ *
+ * This client provides methods for interacting with the trends endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all trends related operations.
+ *
+ * @category trends
+ */
+declare class TrendsClient {
+    private client;
+    /**
+     * Creates a new trends client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get Trend Locations
+     * Retrieves every location that has trends. Each location has a WOEID to pass to `GET /2/trends/by/woeid/{woeid}`. The list is short and is returned whole, so the route takes no paging parameters.
+  
+  
+  
+     * @returns {Promise<GetLocationsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getLocations(options: GetLocationsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getLocations(options?: GetLocationsOptions): Promise<GetLocationsResponse>;
+    /**
+     * Get Trends by WOEID
+     * Retrieves trending topics for a specific location identified by its WOEID. `meta.location` describes that location: its `woeid` and `name`, and when they are known its `country`, `country_code`, `place_type` (`town`, `country` or `supername`) and `parent_id`, the WOEID of the place that contains it.
+  
+  
+     * @param woeid woeid
+  
+  
+  
+  
+     * @returns {Promise<GetByWoeidResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getByWoeid(woeid: number, options: GetByWoeidOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getByWoeid(woeid: number, options?: GetByWoeidOptions): Promise<GetByWoeidResponse>;
+    /**
+     * Get Personalized Trends
+     * Retrieves personalized trending topics for the authenticated user.
+  
+  
+  
+     * @returns {Promise<GetPersonalizedResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPersonalized(options: GetPersonalizedOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPersonalized(options?: GetPersonalizedOptions): Promise<GetPersonalizedResponse>;
+}
+
+/**
+ * Models for news operations
+ */
+
+/**
+ * Response for get
+ *
+ * @public
+ */
+type GetResponse$3 = GetNewsResponse;
+/**
+ * Response for search
+ *
+ * @public
+ */
+type SearchResponse$2 = SearchNewsResponse;
+
+declare namespace models$e {
+  export {
+    GetResponse$3 as GetResponse,
+    SearchResponse$2 as SearchResponse,
+  };
+}
+
+/**
+ * news client for the X API.
+ *
+ * This module provides a client for interacting with the news endpoints of the X API.
+ */
+
+/**
+ * Options for get method
+ *
+ * @public
+ */
+interface GetOptions$3 {
+    /** A comma separated list of News fields to display.
+     * Also accepts: news.fields or proper camelCase (e.g., newsFields) */
+    newsFields?: Array<"category" | "cluster_posts_results" | "contexts" | "contexts" | "contexts" | "contexts" | "disclaimer" | "hook" | "id" | "keywords" | "name" | "summary" | "updated_at">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for search method
+ *
+ * @public
+ */
+interface SearchOptions$2 {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** max_age_hours
+     * Also accepts: max_age_hours or proper camelCase (e.g., maxAgeHours) */
+    maxAgeHours?: number;
+    /** A comma separated list of News fields to display.
+     * Also accepts: news.fields or proper camelCase (e.g., newsFields) */
+    newsFields?: Array<"category" | "cluster_posts_results" | "contexts" | "contexts" | "contexts" | "contexts" | "disclaimer" | "hook" | "id" | "keywords" | "name" | "summary" | "updated_at">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for news operations
+ *
+ * This client provides methods for interacting with the news endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all news related operations.
+ *
+ * @category news
+ */
+declare class NewsClient {
+    private client;
+    /**
+     * Creates a new news client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get News Stories by ID
+     * Retrieves news story by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    get(id: string, options: GetOptions$3 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    get(id: string, options?: GetOptions$3): Promise<GetResponse$3>;
+    /**
+     * Search News
+     * Retrieves a list of News stories matching the specified search query.
+  
+  
+  
+     * @param query query
+  
+  
+  
+     * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    search(query: string, options: SearchOptions$2 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    search(query: string, options?: SearchOptions$2): Promise<SearchResponse$2>;
+}
+
+/**
+ * Models for account operations
+ */
+
+/**
+ * Response for getDeveloper
+ *
+ * @public
+ */
+type GetDeveloperResponse = GetDeveloperAccountResponse;
+/**
+ * Request for ensure
+ *
+ * @public
+ */
+type EnsureRequest = EnsureAccountRequest;
+/**
+ * Response for ensure
+ *
+ * @public
+ */
+type EnsureResponse = EnsureAccountResponse;
+
+type models$d_EnsureRequest = EnsureRequest;
+type models$d_EnsureResponse = EnsureResponse;
+type models$d_GetDeveloperResponse = GetDeveloperResponse;
+declare namespace models$d {
+  export {
+    models$d_EnsureRequest as EnsureRequest,
+    models$d_EnsureResponse as EnsureResponse,
+    models$d_GetDeveloperResponse as GetDeveloperResponse,
+  };
+}
+
+/**
+ * account client for the X API.
+ *
+ * This module provides a client for interacting with the account endpoints of the X API.
+ */
+
+/**
+ * Client for account operations
+ *
+ * This client provides methods for interacting with the account endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all account related operations.
+ *
+ * @category account
+ */
+declare class AccountClient {
+    private client;
+    /**
+     * Creates a new account client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get Developer Account
+     * Returns the X Developer Platform account that is billed for the authenticated user's API access. A user with no such account gets a resource-not-found error entry.
+  
+  
+  
+     * @returns {Promise<GetDeveloperResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getDeveloper(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getDeveloper(): Promise<GetDeveloperResponse>;
+    /**
+     * Ensure Developer Account
+     * Creates an X Developer Platform account for the authenticated user if they do not already have one, and returns it. Idempotent: when the user already has an account it is returned unchanged with `created` false.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<EnsureResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    ensure(body: EnsureRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    ensure(body: EnsureRequest): Promise<EnsureResponse>;
+}
+
+/**
+ * Models for account activity operations
+ */
+
+/**
+ * Response for deleteSubscription
+ *
+ * @public
+ */
+type DeleteSubscriptionResponse$1 = DeleteAccountActivitySubscriptionResponse;
+/**
+ * Response for getSubscriptions
+ *
+ * @public
+ */
+type GetSubscriptionsResponse$1 = GetAccountActivitySubscriptionsResponse;
+/**
+ * Response for validateSubscription
+ *
+ * @public
+ */
+type ValidateSubscriptionResponse = ValidateAccountActivitySubscriptionResponse;
+/**
+ * Request for createSubscription
+ *
+ * @public
+ */
+type CreateSubscriptionRequest$1 = CreateAccountActivitySubscriptionRequest;
+/**
+ * Response for createSubscription
+ *
+ * @public
+ */
+type CreateSubscriptionResponse$1 = CreateAccountActivitySubscriptionResponse;
+/**
+ * Response for getSubscriptionCount
+ *
+ * @public
+ */
+type GetSubscriptionCountResponse = GetAccountActivitySubscriptionCountResponse;
+
+type models$c_GetSubscriptionCountResponse = GetSubscriptionCountResponse;
+type models$c_ValidateSubscriptionResponse = ValidateSubscriptionResponse;
+declare namespace models$c {
+  export {
+    CreateSubscriptionRequest$1 as CreateSubscriptionRequest,
+    CreateSubscriptionResponse$1 as CreateSubscriptionResponse,
+    DeleteSubscriptionResponse$1 as DeleteSubscriptionResponse,
+    models$c_GetSubscriptionCountResponse as GetSubscriptionCountResponse,
+    GetSubscriptionsResponse$1 as GetSubscriptionsResponse,
+    models$c_ValidateSubscriptionResponse as ValidateSubscriptionResponse,
+  };
+}
+
+/**
+ * account activity client for the X API.
+ *
+ * This module provides a client for interacting with the account activity endpoints of the X API.
+ */
+
+/**
+ * Client for account activity operations
+ *
+ * This client provides methods for interacting with the account activity endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all account activity related operations.
+ *
+ * @category account activity
+ */
+declare class AccountActivityClient {
+    private client;
+    /**
+     * Creates a new account activity client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Delete Subscription
+     * Deletes an Account Activity subscription for the given webhook and user ID.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+     * @param userId user_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteSubscriptionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteSubscription(webhookId: WebhookConfigId, userId: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteSubscription(webhookId: WebhookConfigId, userId: UserId): Promise<DeleteSubscriptionResponse$1>;
+    /**
+     * Get Subscriptions
+     * Retrieves a list of all active subscriptions for a given webhook.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @returns {Promise<GetSubscriptionsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getSubscriptions(webhookId: WebhookConfigId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getSubscriptions(webhookId: WebhookConfigId): Promise<GetSubscriptionsResponse$1>;
+    /**
+     * Validate Subscription
+     * Checks a user's Account Activity subscription for a given webhook.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @returns {Promise<ValidateSubscriptionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    validateSubscription(webhookId: WebhookConfigId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    validateSubscription(webhookId: WebhookConfigId): Promise<ValidateSubscriptionResponse>;
+    /**
+     * Create Subscription
+     * Creates an Account Activity subscription for the user and the given webhook.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateSubscriptionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createSubscription(webhookId: WebhookConfigId, body: CreateSubscriptionRequest$1, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createSubscription(webhookId: WebhookConfigId, body: CreateSubscriptionRequest$1): Promise<CreateSubscriptionResponse$1>;
+    /**
+     * Get Subscription Count
+     * Retrieves a count of currently active Account Activity subscriptions.
+  
+  
+  
+     * @returns {Promise<GetSubscriptionCountResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getSubscriptionCount(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getSubscriptionCount(): Promise<GetSubscriptionCountResponse>;
+}
+
+/**
+ * Response for getOpenApiSpec
+ *
+ * @public
+ */
+type GetOpenApiSpecResponse = Record<string, any>;
+
+type models$b_GetOpenApiSpecResponse = GetOpenApiSpecResponse;
+declare namespace models$b {
+  export {
+    models$b_GetOpenApiSpecResponse as GetOpenApiSpecResponse,
+  };
+}
+
+/**
+ * general client for the X API.
+ *
+ * This module provides a client for interacting with the general endpoints of the X API.
+ */
+
+/**
+ * Client for general operations
+ *
+ * This client provides methods for interacting with the general endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all general related operations.
+ *
+ * @category general
+ */
+declare class GeneralClient {
+    private client;
+    /**
+     * Creates a new general client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get OpenAPI Spec
+     * Retrieves the full OpenAPI Specification in JSON format. (See https://github.com/OAI/OpenAPI-Specification/blob/master/README.md)
+  
+  
+  
+     * @returns {Promise<GetOpenApiSpecResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getOpenApiSpec(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getOpenApiSpec(): Promise<GetOpenApiSpecResponse>;
+}
+
+/**
+ * Models for webhooks operations
+ */
+
+/**
+ * Request for createWebhookReplayJob
+ *
+ * @public
+ */
+type CreateWebhookReplayJobRequest = CreateWebhookReplayJobRequest$1;
+/**
+ * Response for createWebhookReplayJob
+ *
+ * @public
+ */
+type CreateWebhookReplayJobResponse = CreateWebhookReplayJobResponse$1;
+/**
+ * Response for getStreamLinks
+ *
+ * @public
+ */
+type GetStreamLinksResponse = GetWebhooksStreamLinksResponse;
+/**
+ * Response for createStreamLink
+ *
+ * @public
+ */
+type CreateStreamLinkResponse = CreateWebhooksStreamLinkResponse;
+/**
+ * Response for deleteStreamLink
+ *
+ * @public
+ */
+type DeleteStreamLinkResponse = DeleteWebhooksStreamLinkResponse;
+/**
+ * Response for get
+ *
+ * @public
+ */
+type GetResponse$2 = GetWebhooksResponse;
+/**
+ * Request for create
+ *
+ * @public
+ */
+type CreateRequest$1 = CreateWebhooksRequest;
+/**
+ * Response for create
+ *
+ * @public
+ */
+type CreateResponse$1 = CreateWebhooksResponse;
+/**
+ * Response for validate
+ *
+ * @public
+ */
+type ValidateResponse = ValidateWebhooksResponse;
+/**
+ * Response for delete
+ *
+ * @public
+ */
+type DeleteResponse$1 = DeleteWebhooksResponse;
+
+type models$a_CreateStreamLinkResponse = CreateStreamLinkResponse;
+type models$a_CreateWebhookReplayJobRequest = CreateWebhookReplayJobRequest;
+type models$a_CreateWebhookReplayJobResponse = CreateWebhookReplayJobResponse;
+type models$a_DeleteStreamLinkResponse = DeleteStreamLinkResponse;
+type models$a_GetStreamLinksResponse = GetStreamLinksResponse;
+type models$a_ValidateResponse = ValidateResponse;
+declare namespace models$a {
+  export {
+    CreateRequest$1 as CreateRequest,
+    CreateResponse$1 as CreateResponse,
+    models$a_CreateStreamLinkResponse as CreateStreamLinkResponse,
+    models$a_CreateWebhookReplayJobRequest as CreateWebhookReplayJobRequest,
+    models$a_CreateWebhookReplayJobResponse as CreateWebhookReplayJobResponse,
+    DeleteResponse$1 as DeleteResponse,
+    models$a_DeleteStreamLinkResponse as DeleteStreamLinkResponse,
+    GetResponse$2 as GetResponse,
+    models$a_GetStreamLinksResponse as GetStreamLinksResponse,
+    models$a_ValidateResponse as ValidateResponse,
+  };
+}
+
+/**
+ * webhooks client for the X API.
+ *
+ * This module provides a client for interacting with the webhooks endpoints of the X API.
+ */
+
+/**
+ * Options for get method
+ *
+ * @public
+ */
+interface GetOptions$2 {
+    /** A comma separated list of WebhookConfig fields to display.
+     * Also accepts: webhook_config.fields or proper camelCase (e.g., webhookConfigFields) */
+    webhookConfigFields?: Array<"created_at" | "id" | "url" | "valid">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for webhooks operations
+ *
+ * This client provides methods for interacting with the webhooks endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all webhooks related operations.
+ *
+ * @category webhooks
+ */
+declare class WebhooksClient {
+    private client;
+    /**
+     * Creates a new webhooks client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Create Replay Job for Webhook
+     * Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateWebhookReplayJobResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createWebhookReplayJob(body: CreateWebhookReplayJobRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createWebhookReplayJob(body: CreateWebhookReplayJobRequest): Promise<CreateWebhookReplayJobResponse>;
+    /**
+     * Get Stream Links
+     * Get a list of webhook links associated with a filtered stream ruleset.
+  
+  
+  
+     * @returns {Promise<GetStreamLinksResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getStreamLinks(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getStreamLinks(): Promise<GetStreamLinksResponse>;
+    /**
+     * Create Stream Link
+     * Creates a link to deliver FilteredStream events to the given webhook.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @returns {Promise<CreateStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createStreamLink(webhookId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createStreamLink(webhookId: string): Promise<CreateStreamLinkResponse>;
+    /**
+     * Delete Stream Link
+     * Deletes the link delivering FilteredStream events to the given webhook.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteStreamLink(webhookId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteStreamLink(webhookId: string): Promise<DeleteStreamLinkResponse>;
+    /**
+     * Get Webhook
+     * Get a list of webhook configs associated with a client app.
+  
+  
+  
+     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    get(options: GetOptions$2 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    get(options?: GetOptions$2): Promise<GetResponse$2>;
+    /**
+     * Create Webhook
+     * Creates a new webhook configuration.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    create(body: CreateRequest$1, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    create(body: CreateRequest$1): Promise<CreateResponse$1>;
+    /**
+     * Validate Webhook
+     * Triggers a CRC check for a given webhook.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @returns {Promise<ValidateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    validate(webhookId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    validate(webhookId: string): Promise<ValidateResponse>;
+    /**
+     * Delete Webhook
+     * Deletes an existing webhook configuration.
+  
+  
+     * @param webhookId webhook_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    delete(webhookId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    delete(webhookId: string): Promise<DeleteResponse$1>;
+}
+
+/**
+ * Models for direct messages operations
+ */
+
+/**
+ * Request for createByParticipantId
+ *
+ * @public
+ */
+type CreateByParticipantIdRequest = CreateDirectMessagesByParticipantIdRequest;
+/**
+ * Response for createByParticipantId
+ *
+ * @public
+ */
+type CreateByParticipantIdResponse = CreateDirectMessagesByParticipantIdResponse;
+/**
+ * Request for createByConversationId
+ *
+ * @public
+ */
+type CreateByConversationIdRequest = CreateDirectMessagesByConversationIdRequest;
+/**
+ * Response for createByConversationId
+ *
+ * @public
+ */
+type CreateByConversationIdResponse = CreateDirectMessagesByConversationIdResponse;
+/**
+ * Response for getEventsById
+ *
+ * @public
+ */
+type GetEventsByIdResponse = GetDirectMessagesEventsByIdResponse;
+/**
+ * Response for deleteEvents
+ *
+ * @public
+ */
+type DeleteEventsResponse = DeleteDirectMessagesEventsResponse;
+/**
+ * Response for getEventsByConversationId
+ *
+ * @public
+ */
+type GetEventsByConversationIdResponse = GetDirectMessagesEventsByConversationIdResponse;
+/**
+ * Request for createConversation
+ *
+ * @public
+ */
+type CreateConversationRequest = CreateDirectMessagesConversationRequest;
+/**
+ * Response for createConversation
+ *
+ * @public
+ */
+type CreateConversationResponse = CreateDirectMessagesConversationResponse;
+/**
+ * Response for getEventsByParticipantId
+ *
+ * @public
+ */
+type GetEventsByParticipantIdResponse = GetDirectMessagesEventsByParticipantIdResponse;
+/**
+ * Response for getEvents
+ *
+ * @public
+ */
+type GetEventsResponse = GetDirectMessagesEventsResponse;
+
+type models$9_CreateByConversationIdRequest = CreateByConversationIdRequest;
+type models$9_CreateByConversationIdResponse = CreateByConversationIdResponse;
+type models$9_CreateByParticipantIdRequest = CreateByParticipantIdRequest;
+type models$9_CreateByParticipantIdResponse = CreateByParticipantIdResponse;
+type models$9_CreateConversationRequest = CreateConversationRequest;
+type models$9_CreateConversationResponse = CreateConversationResponse;
+type models$9_DeleteEventsResponse = DeleteEventsResponse;
+type models$9_GetEventsByConversationIdResponse = GetEventsByConversationIdResponse;
+type models$9_GetEventsByIdResponse = GetEventsByIdResponse;
+type models$9_GetEventsByParticipantIdResponse = GetEventsByParticipantIdResponse;
+type models$9_GetEventsResponse = GetEventsResponse;
+declare namespace models$9 {
+  export {
+    models$9_CreateByConversationIdRequest as CreateByConversationIdRequest,
+    models$9_CreateByConversationIdResponse as CreateByConversationIdResponse,
+    models$9_CreateByParticipantIdRequest as CreateByParticipantIdRequest,
+    models$9_CreateByParticipantIdResponse as CreateByParticipantIdResponse,
+    models$9_CreateConversationRequest as CreateConversationRequest,
+    models$9_CreateConversationResponse as CreateConversationResponse,
+    models$9_DeleteEventsResponse as DeleteEventsResponse,
+    models$9_GetEventsByConversationIdResponse as GetEventsByConversationIdResponse,
+    models$9_GetEventsByIdResponse as GetEventsByIdResponse,
+    models$9_GetEventsByParticipantIdResponse as GetEventsByParticipantIdResponse,
+    models$9_GetEventsResponse as GetEventsResponse,
+  };
+}
+
+/**
+ * direct messages client for the X API.
+ *
+ * This module provides a client for interacting with the direct messages endpoints of the X API.
+ */
+
+/**
+ * Options for getEventsById method
+ *
+ * @public
+ */
+interface GetEventsByIdOptions {
+    /** A comma separated list of DmEvent fields to display.
+     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
+    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getEventsByConversationId method
+ *
+ * @public
+ */
+interface GetEventsByConversationIdOptions {
     /** max_results
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
     /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** event_types
+     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
+    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
+    /** A comma separated list of DmEvent fields to display.
+     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
+    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getEventsByParticipantId method
+ *
+ * @public
+ */
+interface GetEventsByParticipantIdOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** event_types
+     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
+    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
+    /** A comma separated list of DmEvent fields to display.
+     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
+    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getEvents method
+ *
+ * @public
+ */
+interface GetEventsOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** event_types
+     * Also accepts: event_types or proper camelCase (e.g., eventTypes) */
+    eventTypes?: Array<"MessageCreate" | "ParticipantsJoin" | "ParticipantsLeave">;
+    /** A comma separated list of DmEvent fields to display.
+     * Also accepts: dm_event.fields or proper camelCase (e.g., dmEventFields) */
+    dmEventFields?: Array<"attachments" | "created_at" | "dm_conversation_id" | "entities" | "event_type" | "id" | "text">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"attachments.media_keys" | "attachments.media_keys" | "participant_ids" | "referenced_posts" | "sender_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for direct messages operations
+ *
+ * This client provides methods for interacting with the direct messages endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all direct messages related operations.
+ *
+ * @category direct messages
+ */
+declare class DirectMessagesClient {
+    private client;
+    /**
+     * Creates a new direct messages client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Download DM Media
+     * Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.
+  
+  
+     * @param dmId dm_id
+  
+  
+  
+     * @param mediaId media_id
+  
+  
+  
+     * @param resourceId resource_id
+  
+  
+  
+  
+     * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
+     */
+    dmConversationsMediaDownload(dmId: string, mediaId: string, resourceId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    dmConversationsMediaDownload(dmId: string, mediaId: string, resourceId: string): Promise<ArrayBuffer>;
+    /**
+     * Create DM Message by Participant ID
+     * Sends a new direct message to a specific participant by their ID.
+  
+  
+     * @param participantId participant_id
+  
+  
+  
+  
+     * @param body At least one of `text`, `attachments` is required.
+  
+     * @returns {Promise<CreateByParticipantIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createByParticipantId(participantId: string, body: CreateByParticipantIdRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createByParticipantId(participantId: string, body: CreateByParticipantIdRequest): Promise<CreateByParticipantIdResponse>;
+    /**
+     * Create DM Message by Conversation ID
+     * Sends a new direct message to a specific conversation by its ID.
+  
+  
+     * @param dmConversationId dm_conversation_id
+  
+  
+  
+  
+     * @param body At least one of `text`, `attachments` is required.
+  
+     * @returns {Promise<CreateByConversationIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createByConversationId(dmConversationId: string, body: CreateByConversationIdRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createByConversationId(dmConversationId: string, body: CreateByConversationIdRequest): Promise<CreateByConversationIdResponse>;
+    /**
+     * Get DM Event by ID
+     * Retrieves details of a specific direct message event by its ID.
+  
+  
+     * @param eventId event_id
+  
+  
+  
+  
+     * @returns {Promise<GetEventsByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getEventsById(eventId: string, options: GetEventsByIdOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getEventsById(eventId: string, options?: GetEventsByIdOptions): Promise<GetEventsByIdResponse>;
+    /**
+     * Delete DM Event
+     * Deletes a specific direct message event by its ID, if owned by the authenticated user.
+  
+  
+     * @param eventId event_id
+  
+  
+  
+  
+     * @returns {Promise<DeleteEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteEvents(eventId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteEvents(eventId: string): Promise<DeleteEventsResponse>;
+    /**
+     * Get DM Events by Conversation ID
+     * Retrieves direct message events for a specific conversation by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetEventsByConversationIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getEventsByConversationId(id: string, options: GetEventsByConversationIdOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getEventsByConversationId(id: string, options?: GetEventsByConversationIdOptions): Promise<GetEventsByConversationIdResponse>;
+    /**
+     * Create DM Conversation
+     * Initiates a new direct message conversation with specified participants.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateConversationResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createConversation(body: CreateConversationRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createConversation(body: CreateConversationRequest): Promise<CreateConversationResponse>;
+    /**
+     * Get DM Events by Participant ID
+     * Retrieves direct message events for the one-to-one conversation between the authenticated user and a specific participant.
+  
+  
+     * @param participantId participant_id
+  
+  
+  
+  
+     * @returns {Promise<GetEventsByParticipantIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getEventsByParticipantId(participantId: string, options: GetEventsByParticipantIdOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getEventsByParticipantId(participantId: string, options?: GetEventsByParticipantIdOptions): Promise<GetEventsByParticipantIdResponse>;
+    /**
+     * Get DM Events
+     * Retrieves a list of recent direct message events across all conversations.
+  
+  
+  
+     * @returns {Promise<GetEventsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getEvents(options: GetEventsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getEvents(options?: GetEventsOptions): Promise<GetEventsResponse>;
+}
+
+/**
+ * Models for bots operations
+ */
+
+/**
+ * Response for get
+ *
+ * @public
+ */
+type GetResponse$1 = GetBotsResponse;
+/**
+ * Request for createBot
+ *
+ * @public
+ */
+type CreateBotRequest = CreateBotRequest$1;
+/**
+ * Response for createBot
+ *
+ * @public
+ */
+type CreateBotResponse = CreateBotResponse$1;
+/**
+ * Request for rotateBotToken
+ *
+ * @public
+ */
+type RotateBotTokenRequest = RotateBotTokenRequest$1;
+/**
+ * Response for rotateBotToken
+ *
+ * @public
+ */
+type RotateBotTokenResponse = RotateBotTokenResponse$1;
+/**
+ * Response for revokeBotToken
+ *
+ * @public
+ */
+type RevokeBotTokenResponse = RevokeBotTokenResponse$1;
+/**
+ * Request for updateBot
+ *
+ * @public
+ */
+type UpdateBotRequest = UpdateBotRequest$1;
+/**
+ * Response for updateBot
+ *
+ * @public
+ */
+type UpdateBotResponse = UpdateBotResponse$1;
+/**
+ * Response for deleteBot
+ *
+ * @public
+ */
+type DeleteBotResponse = DeleteBotResponse$1;
+
+type models$8_CreateBotRequest = CreateBotRequest;
+type models$8_CreateBotResponse = CreateBotResponse;
+type models$8_DeleteBotResponse = DeleteBotResponse;
+type models$8_RevokeBotTokenResponse = RevokeBotTokenResponse;
+type models$8_RotateBotTokenRequest = RotateBotTokenRequest;
+type models$8_RotateBotTokenResponse = RotateBotTokenResponse;
+type models$8_UpdateBotRequest = UpdateBotRequest;
+type models$8_UpdateBotResponse = UpdateBotResponse;
+declare namespace models$8 {
+  export {
+    models$8_CreateBotRequest as CreateBotRequest,
+    models$8_CreateBotResponse as CreateBotResponse,
+    models$8_DeleteBotResponse as DeleteBotResponse,
+    GetResponse$1 as GetResponse,
+    models$8_RevokeBotTokenResponse as RevokeBotTokenResponse,
+    models$8_RotateBotTokenRequest as RotateBotTokenRequest,
+    models$8_RotateBotTokenResponse as RotateBotTokenResponse,
+    models$8_UpdateBotRequest as UpdateBotRequest,
+    models$8_UpdateBotResponse as UpdateBotResponse,
+  };
+}
+
+/**
+ * bots client for the X API.
+ *
+ * This module provides a client for interacting with the bots endpoints of the X API.
+ */
+
+/**
+ * Options for get method
+ *
+ * @public
+ */
+interface GetOptions$1 {
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for bots operations
+ *
+ * This client provides methods for interacting with the bots endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all bots related operations.
+ *
+ * @category bots
+ */
+declare class BotsClient {
+    private client;
+    /**
+     * Creates a new bots client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get Bots
+     * Retrieves the bot accounts in the calling app's project. meta.max_bots is the most bots the project can have.
+  
+  
+  
+     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    get(options: GetOptions$1 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    get(options?: GetOptions$1): Promise<GetResponse$1>;
+    /**
+     * Create a Bot
+     * Creates a bot account in the calling app's project and returns its bearer token. Idempotent on handle: repeating the request for a handle that already names one of the project's bots returns that bot with a freshly minted token, revoking the previous one — safe to retry when a response was lost, since the replaced token was never seen. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is created in the user's project instead; its token is still minted for the calling app.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateBotResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createBot(body: CreateBotRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createBot(body: CreateBotRequest): Promise<CreateBotResponse>;
+    /**
+     * Rotate Bot Token
+     * Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<RotateBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    rotateBotToken(id: string, body: RotateBotTokenRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    rotateBotToken(id: string, body: RotateBotTokenRequest): Promise<RotateBotTokenResponse>;
+    /**
+     * Revoke Bot Token
+     * Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<RevokeBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    revokeBotToken(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    revokeBotToken(id: string): Promise<RevokeBotTokenResponse>;
+    /**
+     * Update Bot
+     * Updates a bot's handle, display name, or who may send it Direct Messages.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateBotResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateBot(id: string, body: UpdateBotRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateBot(id: string, body: UpdateBotRequest): Promise<UpdateBotResponse>;
+    /**
+     * Delete Bot
+     * Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<DeleteBotResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteBot(id: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteBot(id: string): Promise<DeleteBotResponse>;
+}
+
+/**
+ * Models for usage operations
+ */
+
+/**
+ * Response for getCredits
+ *
+ * @public
+ */
+type GetCreditsResponse = GetUsageCreditsResponse;
+/**
+ * Response for get
+ *
+ * @public
+ */
+type GetResponse = GetUsageResponse;
+
+type models$7_GetCreditsResponse = GetCreditsResponse;
+type models$7_GetResponse = GetResponse;
+declare namespace models$7 {
+  export {
+    models$7_GetCreditsResponse as GetCreditsResponse,
+    models$7_GetResponse as GetResponse,
+  };
+}
+
+/**
+ * usage client for the X API.
+ *
+ * This module provides a client for interacting with the usage endpoints of the X API.
+ */
+
+/**
+ * Options for get method
+ *
+ * @public
+ */
+interface GetOptions {
+    /** days
+     * Also accepts: days or proper camelCase (e.g., days) */
+    days?: number;
+    /** A comma separated list of Usage fields to display.
+     * Also accepts: usage.fields or proper camelCase (e.g., usageFields) */
+    usageFields?: Array<"cap_reset_day" | "daily_client_app_usage" | "daily_project_usage" | "project_cap" | "project_id" | "project_usage">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for usage operations
+ *
+ * This client provides methods for interacting with the usage endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all usage related operations.
+ *
+ * @category usage
+ */
+declare class UsageClient {
+    private client;
+    /**
+     * Creates a new usage client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get Usage Credits
+     * Returns the payer's developer-platform credit balance in USD. total_balance is max(0, prepaid_balance + free_balance); prepaid_balance may be negative.
+  
+  
+  
+     * @returns {Promise<GetCreditsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getCredits(options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getCredits(): Promise<GetCreditsResponse>;
+    /**
+     * Get Usage
+     * Retrieves usage statistics for Posts over a specified number of days.
+  
+  
+  
+     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    get(options: GetOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    get(options?: GetOptions): Promise<GetResponse>;
+}
+
+/**
+ * Models for lists operations
+ */
+
+/**
+ * Response for getFollowers
+ *
+ * @public
+ */
+type GetFollowersResponse = GetListsFollowersResponse;
+/**
+ * Response for removeMemberByUserId
+ *
+ * @public
+ */
+type RemoveMemberByUserIdResponse = RemoveListsMemberByUserIdResponse;
+/**
+ * Response for getPosts
+ *
+ * @public
+ */
+type GetPostsResponse$1 = GetListsPostsResponse;
+/**
+ * Response for getMembers
+ *
+ * @public
+ */
+type GetMembersResponse = GetListsMembersResponse;
+/**
+ * Request for addMember
+ *
+ * @public
+ */
+type AddMemberRequest = AddListsMemberRequest;
+/**
+ * Response for addMember
+ *
+ * @public
+ */
+type AddMemberResponse = AddListsMemberResponse;
+/**
+ * Response for getById
+ *
+ * @public
+ */
+type GetByIdResponse$2 = GetListsByIdResponse;
+/**
+ * Request for update
+ *
+ * @public
+ */
+type UpdateRequest = UpdateListsRequest;
+/**
+ * Response for update
+ *
+ * @public
+ */
+type UpdateResponse = UpdateListsResponse;
+/**
+ * Response for delete
+ *
+ * @public
+ */
+type DeleteResponse = DeleteListsResponse;
+/**
+ * Request for create
+ *
+ * @public
+ */
+type CreateRequest = CreateListsRequest;
+/**
+ * Response for create
+ *
+ * @public
+ */
+type CreateResponse = CreateListsResponse;
+
+type models$6_AddMemberRequest = AddMemberRequest;
+type models$6_AddMemberResponse = AddMemberResponse;
+type models$6_CreateRequest = CreateRequest;
+type models$6_CreateResponse = CreateResponse;
+type models$6_DeleteResponse = DeleteResponse;
+type models$6_GetFollowersResponse = GetFollowersResponse;
+type models$6_GetMembersResponse = GetMembersResponse;
+type models$6_RemoveMemberByUserIdResponse = RemoveMemberByUserIdResponse;
+type models$6_UpdateRequest = UpdateRequest;
+type models$6_UpdateResponse = UpdateResponse;
+declare namespace models$6 {
+  export {
+    models$6_AddMemberRequest as AddMemberRequest,
+    models$6_AddMemberResponse as AddMemberResponse,
+    models$6_CreateRequest as CreateRequest,
+    models$6_CreateResponse as CreateResponse,
+    models$6_DeleteResponse as DeleteResponse,
+    GetByIdResponse$2 as GetByIdResponse,
+    models$6_GetFollowersResponse as GetFollowersResponse,
+    models$6_GetMembersResponse as GetMembersResponse,
+    GetPostsResponse$1 as GetPostsResponse,
+    models$6_RemoveMemberByUserIdResponse as RemoveMemberByUserIdResponse,
+    models$6_UpdateRequest as UpdateRequest,
+    models$6_UpdateResponse as UpdateResponse,
+  };
+}
+
+/**
+ * lists client for the X API.
+ *
+ * This module provides a client for interacting with the lists endpoints of the X API.
+ */
+
+/**
+ * Options for getFollowers method
+ *
+ * @public
+ */
+interface GetFollowersOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A 64-bit signed integer.
      * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
     paginationToken?: string;
     /** A comma separated list of User fields to display.
@@ -23522,63 +25351,17 @@ interface GetRepostedByOptions {
     [key: string]: any;
 }
 /**
- * Options for getCountsRecent method
+ * Options for getPosts method
  *
  * @public
  */
-interface GetCountsRecentOptions {
-    /** Must be within the last 7 days.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** end_time
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** since_id
-     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
-    sinceId?: string;
-    /** until_id
-     * Also accepts: until_id or proper camelCase (e.g., untilId) */
-    untilId?: string;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
-    nextToken?: string;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** granularity
-     * Also accepts: granularity or proper camelCase (e.g., granularity) */
-    granularity?: "minute" | "hour" | "day";
-    /** search_count.fields
-     * Also accepts: search_count.fields or proper camelCase (e.g., searchCountFields) */
-    searchCountFields?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getPostDrafts method
- *
- * @public
- */
-interface GetPostDraftsOptions {
-    /** The maximum number of drafts to return.
+interface GetPostsOptions$1 {
+    /** max_results
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
-    /** The meta.next_token of the previous page.
+    /** A base32hex-encoded pagination token.
      * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
     paginationToken?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByIds method
- *
- * @public
- */
-interface GetByIdsOptions$1 {
     /** A comma separated list of Post fields to display.
      * Also accepts: post.fields or proper camelCase (e.g., postFields) */
     postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
@@ -23597,6 +25380,52 @@ interface GetByIdsOptions$1 {
     /** A comma separated list of Place fields to display.
      * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
     placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getMembers method
+ *
+ * @public
+ */
+interface GetMembersOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A 64-bit signed integer.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getById method
+ *
+ * @public
+ */
+interface GetByIdOptions$2 {
+    /** A comma separated list of List fields to display.
+     * Also accepts: list.fields or proper camelCase (e.g., listFields) */
+    listFields?: Array<"created_at" | "description" | "follower_count" | "id" | "member_count" | "name" | "private">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"owner_id">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
@@ -23617,53 +25446,454 @@ interface CreateOptions {
     [key: string]: any;
 }
 /**
- * Options for searchRecent method
+ * Client for lists operations
+ *
+ * This client provides methods for interacting with the lists endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all lists related operations.
+ *
+ * @category lists
+ */
+declare class ListsClient {
+    private client;
+    /**
+     * Creates a new lists client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Get List Followers
+     * Retrieves a list of Users who follow a specific List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetFollowersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getFollowers(id: ListId, options: GetFollowersOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getFollowers(id: ListId, options?: GetFollowersOptions): Promise<GetFollowersResponse>;
+    /**
+     * Remove List Member
+     * Removes a User from a List by their ID.
+  
+  
+     * @param id id
+  
+  
+  
+     * @param userId user_id
+  
+  
+  
+  
+     * @returns {Promise<RemoveMemberByUserIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    removeMemberByUserId(id: ListId, userId: UserId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    removeMemberByUserId(id: ListId, userId: UserId): Promise<RemoveMemberByUserIdResponse>;
+    /**
+     * Get List Posts
+     * Retrieves a list of Posts associated with a specific List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPosts(id: ListId, options: GetPostsOptions$1 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPosts(id: ListId, options?: GetPostsOptions$1): Promise<GetPostsResponse$1>;
+    /**
+     * Get List Members
+     * Retrieves a list of Users who are members of a specific List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetMembersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getMembers(id: ListId, options: GetMembersOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getMembers(id: ListId, options?: GetMembersOptions): Promise<GetMembersResponse>;
+    /**
+     * Add List Member
+     * Adds a User to a specific List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<AddMemberResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    addMember(id: ListId, body: AddMemberRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    addMember(id: ListId, body: AddMemberRequest): Promise<AddMemberResponse>;
+    /**
+     * Get List by ID
+     * Retrieves details of a specific List by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getById(id: ListId, options: GetByIdOptions$2 & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getById(id: ListId, options?: GetByIdOptions$2): Promise<GetByIdResponse$2>;
+    /**
+     * Update List
+     * Updates the details of a specific List owned by the authenticated user by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    update(id: ListId, body: UpdateRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    update(id: ListId, body: UpdateRequest): Promise<UpdateResponse>;
+    /**
+     * Delete List
+     * Deletes a specific List owned by the authenticated user by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    delete(id: ListId, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    delete(id: ListId): Promise<DeleteResponse>;
+    /**
+     * Create List
+     * Creates a new List for the authenticated user.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    create(body: CreateRequest, options: CreateOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    create(body: CreateRequest, options?: CreateOptions): Promise<CreateResponse>;
+}
+
+/**
+ * Models for media operations
+ */
+
+/**
+ * Response for getAmplifyPrograms
  *
  * @public
  */
-interface SearchRecentOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
-    nextToken?: string;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** Must be within the last 7 days.
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** end_time
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** since_id
-     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
-    sinceId?: string;
-    /** until_id
-     * Also accepts: until_id or proper camelCase (e.g., untilId) */
-    untilId?: string;
-    /** sort_order
-     * Also accepts: sort_order or proper camelCase (e.g., sortOrder) */
-    sortOrder?: "recency" | "relevancy";
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+type GetAmplifyProgramsResponse = GetAmplifyProgramsResponse$1;
+/**
+ * Response for getByKey
+ *
+ * @public
+ */
+type GetByKeyResponse = GetMediaByMediaKeyResponse;
+/**
+ * Response for getAnalytics
+ *
+ * @public
+ */
+type GetAnalyticsResponse = GetMediaAnalyticsResponse;
+/**
+ * Response for getLibraryCategories
+ *
+ * @public
+ */
+type GetLibraryCategoriesResponse = GetMediaLibraryCategoriesResponse;
+/**
+ * Response for getByKeys
+ *
+ * @public
+ */
+type GetByKeysResponse = GetMediaByMediaKeysResponse;
+/**
+ * Request for createMetadata
+ *
+ * @public
+ */
+type CreateMetadataRequest = CreateMediaMetadataRequest;
+/**
+ * Response for createMetadata
+ *
+ * @public
+ */
+type CreateMetadataResponse = CreateMediaMetadataResponse;
+/**
+ * Request for initializeUpload
+ *
+ * @public
+ */
+type InitializeUploadRequest = InitializeMediaUploadRequest;
+/**
+ * Response for initializeUpload
+ *
+ * @public
+ */
+type InitializeUploadResponse = InitializeMediaUploadResponse;
+/**
+ * Response for getUploadStatus
+ *
+ * @public
+ */
+type GetUploadStatusResponse = GetMediaUploadStatusResponse;
+/**
+ * Request for upload
+ *
+ * @public
+ */
+type UploadRequest = MediaUploadRequest;
+/**
+ * Response for upload
+ *
+ * @public
+ */
+type UploadResponse = MediaUploadResponse;
+/**
+ * Response for getAmplifyProgram
+ *
+ * @public
+ */
+type GetAmplifyProgramResponse = GetAmplifyProgramResponse$1;
+/**
+ * Request for addToLibrary
+ *
+ * @public
+ */
+type AddToLibraryRequest = AddMediaToLibraryRequest;
+/**
+ * Response for addToLibrary
+ *
+ * @public
+ */
+type AddToLibraryResponse = AddMediaToLibraryResponse;
+/**
+ * Request for addPostToAmplifyPrograms
+ *
+ * @public
+ */
+type AddPostToAmplifyProgramsRequest = AddPostToAmplifyProgramsRequest$1;
+/**
+ * Response for addPostToAmplifyPrograms
+ *
+ * @public
+ */
+type AddPostToAmplifyProgramsResponse = AddPostToAmplifyProgramsResponse$1;
+/**
+ * Request for appendUpload
+ *
+ * @public
+ */
+type AppendUploadRequest = AppendMediaUploadRequest;
+/**
+ * Response for appendUpload
+ *
+ * @public
+ */
+type AppendUploadResponse = AppendMediaUploadResponse;
+/**
+ * Response for finalizeUpload
+ *
+ * @public
+ */
+type FinalizeUploadResponse = FinalizeMediaUploadResponse;
+/**
+ * Request for createSubtitles
+ *
+ * @public
+ */
+type CreateSubtitlesRequest = CreateMediaSubtitlesRequest;
+/**
+ * Response for createSubtitles
+ *
+ * @public
+ */
+type CreateSubtitlesResponse = CreateMediaSubtitlesResponse;
+/**
+ * Request for deleteSubtitles
+ *
+ * @public
+ */
+type DeleteSubtitlesRequest = DeleteMediaSubtitlesRequest;
+/**
+ * Response for deleteSubtitles
+ *
+ * @public
+ */
+type DeleteSubtitlesResponse = DeleteMediaSubtitlesResponse;
+/**
+ * Response for getAmplifyProgramPosts
+ *
+ * @public
+ */
+type GetAmplifyProgramPostsResponse = GetAmplifyProgramPostsResponse$1;
+/**
+ * Request for updateInLibrary
+ *
+ * @public
+ */
+type UpdateInLibraryRequest = UpdateMediaInLibraryRequest;
+/**
+ * Response for updateInLibrary
+ *
+ * @public
+ */
+type UpdateInLibraryResponse = UpdateMediaInLibraryResponse;
+/**
+ * Request for removeFromLibrary
+ *
+ * @public
+ */
+type RemoveFromLibraryRequest = RemoveMediaFromLibraryRequest;
+/**
+ * Response for removeFromLibrary
+ *
+ * @public
+ */
+type RemoveFromLibraryResponse = RemoveMediaFromLibraryResponse;
+
+type models$5_AddPostToAmplifyProgramsRequest = AddPostToAmplifyProgramsRequest;
+type models$5_AddPostToAmplifyProgramsResponse = AddPostToAmplifyProgramsResponse;
+type models$5_AddToLibraryRequest = AddToLibraryRequest;
+type models$5_AddToLibraryResponse = AddToLibraryResponse;
+type models$5_AppendUploadRequest = AppendUploadRequest;
+type models$5_AppendUploadResponse = AppendUploadResponse;
+type models$5_CreateMetadataRequest = CreateMetadataRequest;
+type models$5_CreateMetadataResponse = CreateMetadataResponse;
+type models$5_CreateSubtitlesRequest = CreateSubtitlesRequest;
+type models$5_CreateSubtitlesResponse = CreateSubtitlesResponse;
+type models$5_DeleteSubtitlesRequest = DeleteSubtitlesRequest;
+type models$5_DeleteSubtitlesResponse = DeleteSubtitlesResponse;
+type models$5_FinalizeUploadResponse = FinalizeUploadResponse;
+type models$5_GetAmplifyProgramPostsResponse = GetAmplifyProgramPostsResponse;
+type models$5_GetAmplifyProgramResponse = GetAmplifyProgramResponse;
+type models$5_GetAmplifyProgramsResponse = GetAmplifyProgramsResponse;
+type models$5_GetAnalyticsResponse = GetAnalyticsResponse;
+type models$5_GetByKeyResponse = GetByKeyResponse;
+type models$5_GetByKeysResponse = GetByKeysResponse;
+type models$5_GetLibraryCategoriesResponse = GetLibraryCategoriesResponse;
+type models$5_GetUploadStatusResponse = GetUploadStatusResponse;
+type models$5_InitializeUploadRequest = InitializeUploadRequest;
+type models$5_InitializeUploadResponse = InitializeUploadResponse;
+type models$5_RemoveFromLibraryRequest = RemoveFromLibraryRequest;
+type models$5_RemoveFromLibraryResponse = RemoveFromLibraryResponse;
+type models$5_UpdateInLibraryRequest = UpdateInLibraryRequest;
+type models$5_UpdateInLibraryResponse = UpdateInLibraryResponse;
+type models$5_UploadRequest = UploadRequest;
+type models$5_UploadResponse = UploadResponse;
+declare namespace models$5 {
+  export {
+    models$5_AddPostToAmplifyProgramsRequest as AddPostToAmplifyProgramsRequest,
+    models$5_AddPostToAmplifyProgramsResponse as AddPostToAmplifyProgramsResponse,
+    models$5_AddToLibraryRequest as AddToLibraryRequest,
+    models$5_AddToLibraryResponse as AddToLibraryResponse,
+    models$5_AppendUploadRequest as AppendUploadRequest,
+    models$5_AppendUploadResponse as AppendUploadResponse,
+    models$5_CreateMetadataRequest as CreateMetadataRequest,
+    models$5_CreateMetadataResponse as CreateMetadataResponse,
+    models$5_CreateSubtitlesRequest as CreateSubtitlesRequest,
+    models$5_CreateSubtitlesResponse as CreateSubtitlesResponse,
+    models$5_DeleteSubtitlesRequest as DeleteSubtitlesRequest,
+    models$5_DeleteSubtitlesResponse as DeleteSubtitlesResponse,
+    models$5_FinalizeUploadResponse as FinalizeUploadResponse,
+    models$5_GetAmplifyProgramPostsResponse as GetAmplifyProgramPostsResponse,
+    models$5_GetAmplifyProgramResponse as GetAmplifyProgramResponse,
+    models$5_GetAmplifyProgramsResponse as GetAmplifyProgramsResponse,
+    models$5_GetAnalyticsResponse as GetAnalyticsResponse,
+    models$5_GetByKeyResponse as GetByKeyResponse,
+    models$5_GetByKeysResponse as GetByKeysResponse,
+    models$5_GetLibraryCategoriesResponse as GetLibraryCategoriesResponse,
+    models$5_GetUploadStatusResponse as GetUploadStatusResponse,
+    models$5_InitializeUploadRequest as InitializeUploadRequest,
+    models$5_InitializeUploadResponse as InitializeUploadResponse,
+    models$5_RemoveFromLibraryRequest as RemoveFromLibraryRequest,
+    models$5_RemoveFromLibraryResponse as RemoveFromLibraryResponse,
+    models$5_UpdateInLibraryRequest as UpdateInLibraryRequest,
+    models$5_UpdateInLibraryResponse as UpdateInLibraryResponse,
+    models$5_UploadRequest as UploadRequest,
+    models$5_UploadResponse as UploadResponse,
+  };
+}
+
+/**
+ * media client for the X API.
+ *
+ * This module provides a client for interacting with the media endpoints of the X API.
+ */
+
+/**
+ * Options for getByKey method
+ *
+ * @public
+ */
+interface GetByKeyOptions {
     /** A comma separated list of Media fields to display.
      * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
     mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
@@ -23677,191 +25907,70 @@ interface SearchRecentOptions {
 interface GetAnalyticsOptions {
     /** granularity
      * Also accepts: granularity or proper camelCase (e.g., granularity) */
-    granularity?: "hourly" | "weekly" | "daily" | "total";
-    /** A comma separated list of Analytics fields to display.
-     * Also accepts: analytics.fields or proper camelCase (e.g., analyticsFields) */
-    analyticsFields?: Array<"app_install_attempts" | "app_opens" | "bookmarks" | "detail_expands" | "email_tweet" | "engagements" | "follows" | "hashtag_clicks" | "id" | "impressions" | "likes" | "media_views" | "permalink_clicks" | "quote_tweets" | "replies" | "retweets" | "shares" | "timestamp" | "timestamped_metrics" | "unfollows" | "unlikes" | "url_clicks" | "user_profile_clicks">;
+    granularity?: "hourly" | "daily" | "total";
+    /** A comma separated list of MediaAnalytics fields to display.
+     * Also accepts: media_analytics.fields or proper camelCase (e.g., mediaAnalyticsFields) */
+    mediaAnalyticsFields?: Array<"cta_url_clicks" | "cta_watch_clicks" | "media_key" | "play_from_tap" | "playback25" | "playback50" | "playback75" | "playback_complete" | "playback_start" | "timestamp" | "timestamped_metrics" | "video_views" | "watch_time_ms">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getCountsAll method
+ * Options for getLibraryCategories method
  *
  * @public
  */
-interface GetCountsAllOptions {
-    /** start_time
-     * Also accepts: start_time or proper camelCase (e.g., startTime) */
-    startTime?: string;
-    /** end_time
-     * Also accepts: end_time or proper camelCase (e.g., endTime) */
-    endTime?: string;
-    /** since_id
-     * Also accepts: since_id or proper camelCase (e.g., sinceId) */
-    sinceId?: string;
-    /** until_id
-     * Also accepts: until_id or proper camelCase (e.g., untilId) */
-    untilId?: string;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: next_token or proper camelCase (e.g., nextToken) */
-    nextToken?: string;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** granularity
-     * Also accepts: granularity or proper camelCase (e.g., granularity) */
-    granularity?: "minute" | "hour" | "day";
-    /** search_count.fields
-     * Also accepts: search_count.fields or proper camelCase (e.g., searchCountFields) */
-    searchCountFields?: string;
+interface GetLibraryCategoriesOptions {
+    /** Language tag for category descriptions, e.g. `en` or `pt-BR`.
+     * Also accepts: lang or proper camelCase (e.g., lang) */
+    lang?: string;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getReposts method
+ * Options for getByKeys method
  *
  * @public
  */
-interface GetRepostsOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+interface GetByKeysOptions {
     /** A comma separated list of Media fields to display.
      * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
     mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getQuoted method
+ * Options for getUploadStatus method
  *
  * @public
  */
-interface GetQuotedOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** exclude
-     * Also accepts: exclude or proper camelCase (e.g., exclude) */
-    exclude?: Array<"replies" | "retweets">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+interface GetUploadStatusOptions {
+    /** Always STATUS; can be left out.
+     * Also accepts: command or proper camelCase (e.g., command) */
+    command?: "STATUS";
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getById method
+ * Client for media operations
  *
- * @public
- */
-interface GetByIdOptions$2 {
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getLikingUsers method
- *
- * @public
- */
-interface GetLikingUsersOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for posts operations
- *
- * This client provides methods for interacting with the posts endpoints
+ * This client provides methods for interacting with the media endpoints
  * of the X API. It handles authentication, request formatting, and response
- * parsing for all posts related operations.
+ * parsing for all media related operations.
  *
- * @category posts
+ * @category media
  */
-declare class PostsClient {
+declare class MediaClient {
     private client;
     /**
-     * Creates a new posts client instance
+     * Creates a new media client instance
      *
      * @param client - The main X API client instance
      */
@@ -23872,154 +25981,44 @@ declare class PostsClient {
      */
     private _normalizeOptions;
     /**
-     * Search All Posts
-     * Retrieves Posts from the full archive matching a search query.
-  
-  At most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.
+     * Get Amplify Programs
+     * Returns the Amplify pre-roll programs the authenticated user is enrolled in as a publisher.
   
   
   
-     * @param query query
-  
-  
-  
-     * @returns {Promise<SearchAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    searchAll(query: string, options: SearchAllOptions & {
+    getAmplifyPrograms(options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    searchAll(query: string, options?: SearchAllOptions): Promise<SearchAllResponse>;
+    getAmplifyPrograms(): Promise<GetAmplifyProgramsResponse>;
     /**
-     * Get Reposted By
-     * Retrieves a list of Users who reposted a specific Post by its ID.
+     * Get Media by Media Key
+     * Retrieves details of a specific Media file by its media key.
   
   
-     * @param id id
+     * @param mediaKey media_key
   
   
   
   
-     * @returns {Promise<GetRepostedByResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetByKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getRepostedBy(id: PostId, options: GetRepostedByOptions & {
+    getByKey(mediaKey: string, options: GetByKeyOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getRepostedBy(id: PostId, options?: GetRepostedByOptions): Promise<GetRepostedByResponse>;
+    getByKey(mediaKey: string, options?: GetByKeyOptions): Promise<GetByKeyResponse>;
     /**
-     * Get Count of Recent Posts
-     * Retrieves the count of Posts from the last 7 days matching a search query.
-  
-  At most one of `pagination_token`, `next_token` may be provided.
+     * Get Media Analytics
+     * Retrieves analytics data for media.
   
   
   
-     * @param query query
-  
-  
-  
-     * @returns {Promise<GetCountsRecentResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getCountsRecent(query: string, options: GetCountsRecentOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getCountsRecent(query: string, options?: GetCountsRecentOptions): Promise<GetCountsRecentResponse>;
-    /**
-     * Get Post Drafts
-     * Returns the authenticated user's Post drafts, newest first, in the fields of the Create or Edit Post body. thread holds the Posts after the first. A draft with unsupported_content is not listed in full: do not publish it from this list or delete it unless the user asks. Needs the tweet.write scope.
-  
-  
-  
-     * @returns {Promise<GetPostDraftsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getPostDrafts(options: GetPostDraftsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getPostDrafts(options?: GetPostDraftsOptions): Promise<GetPostDraftsResponse>;
-    /**
-     * Create Post Draft
-     * Saves a Post draft to the authenticated user's X account without publishing it. Takes the body of Create or Edit Post, of which a draft stores text, media with tagged users, a reply and the AI and paid partnership disclosures. Any other field that is set is a 400 that names it.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreatePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createPostDraft(body: CreatePostDraftRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createPostDraft(body: CreatePostDraftRequest): Promise<CreatePostDraftResponse>;
-    /**
-     * Get Posts by IDs
-     * Retrieves details of multiple Posts by their IDs.
-  
-  
-  
-     * @param ids ids
-  
-  
-  
-     * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByIds(ids: Array<PostId>, options: GetByIdsOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByIds(ids: Array<PostId>, options?: GetByIdsOptions$1): Promise<GetByIdsResponse$1>;
-    /**
-     * Create or Edit Post
-     * Creates a new Post for the authenticated user, or edits an existing Post when edit_options are provided. Media in media.media_ids is attached in the order given; get the ids by uploading each image with Upload Media, or a video with Initialize Media Upload. Supports paid partnership disclosure via the paid_partnership field. To share a clip of another Post's video, set clip to that Post's id and a range of 5 to 60 seconds.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    create(body: CreateRequest$1, options: CreateOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    create(body: CreateRequest$1, options?: CreateOptions): Promise<CreateResponse$1>;
-    /**
-     * Search Recent Posts
-     * Retrieves Posts from the last 7 days matching a search query.
-  
-  At most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.
-  
-  
-  
-     * @param query query
-  
-  
-  
-     * @returns {Promise<SearchRecentResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    searchRecent(query: string, options: SearchRecentOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    searchRecent(query: string, options?: SearchRecentOptions): Promise<SearchRecentResponse>;
-    /**
-     * Get Post Analytics
-     * Retrieves analytics data for specified Posts within a defined time range.
-  
-  
-  
-     * @param ids ids
+     * @param mediaKeys media_keys
   
   
   
@@ -24033,160 +26032,288 @@ declare class PostsClient {
   
      * @returns {Promise<GetAnalyticsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getAnalytics(ids: Array<AnalyticsId>, startTime: string, endTime: string, options: GetAnalyticsOptions & {
+    getAnalytics(mediaKeys: Array<string>, startTime: string, endTime: string, options: GetAnalyticsOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getAnalytics(ids: Array<AnalyticsId>, startTime: string, endTime: string, options?: GetAnalyticsOptions): Promise<GetAnalyticsResponse>;
+    getAnalytics(mediaKeys: Array<string>, startTime: string, endTime: string, options?: GetAnalyticsOptions): Promise<GetAnalyticsResponse>;
     /**
-     * Delete Post Draft
-     * Deletes one of the authenticated user's Post drafts by its ID. The whole draft is deleted, including any part Get Post Drafts does not list, and cannot be restored. An ID that is not one of the user's drafts also returns deleted: true.
-  
-  
-     * @param id The ID of the draft to delete.
+     * Get Media Library Categories
+     * Returns the video categories a publisher can assign to a media library item and the advertiser categories whose ads can be blocked from running against it.
   
   
   
-  
-     * @returns {Promise<DeletePostDraftResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetLibraryCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    deletePostDraft(id: string, options: {
+    getLibraryCategories(options: GetLibraryCategoriesOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    deletePostDraft(id: string): Promise<DeletePostDraftResponse>;
+    getLibraryCategories(options?: GetLibraryCategoriesOptions): Promise<GetLibraryCategoriesResponse>;
     /**
-     * Get Count of All Posts
-     * Retrieves the count of Posts matching a search query from the full archive.
-  
-  At most one of `pagination_token`, `next_token` may be provided.
+     * Get Media by Media Keys
+     * Retrieves details of Media files by their media keys.
   
   
   
-     * @param query query
+     * @param mediaKeys media_keys
   
   
   
-     * @returns {Promise<GetCountsAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetByKeysResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getCountsAll(query: string, options: GetCountsAllOptions & {
+    getByKeys(mediaKeys: Array<string>, options: GetByKeysOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getCountsAll(query: string, options?: GetCountsAllOptions): Promise<GetCountsAllResponse>;
+    getByKeys(mediaKeys: Array<string>, options?: GetByKeysOptions): Promise<GetByKeysResponse>;
     /**
-     * Get Reposts
-     * Retrieves a list of Posts that repost a specific Post by its ID.
-  
-  
-     * @param id id
+     * Create Media Metadata
+     * Creates metadata for a Media file.
   
   
   
+     * @param body Request body
   
-     * @returns {Promise<GetRepostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<CreateMetadataResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getReposts(id: PostId, options: GetRepostsOptions & {
+    createMetadata(body: CreateMetadataRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getReposts(id: PostId, options?: GetRepostsOptions): Promise<GetRepostsResponse>;
+    createMetadata(body: CreateMetadataRequest): Promise<CreateMetadataResponse>;
     /**
-     * Hide Reply
-     * Hides or unhides a reply to a conversation owned by the authenticated user.
+     * Initialize Media Upload
+     * Starts a chunked media upload and returns its id. Use it for video and for other files too large for one request. For a video on a Post, set media_category to tweet_video, media_type to the file's type (for example video/mp4) and total_bytes to the file's size. Send the file with Append Media Upload, call Finalize Media Upload, then pass the id in media.media_ids on Create or Edit Post.
   
   
-     * @param tweetId tweet_id
+  
+     * @param body Request body
+  
+     * @returns {Promise<InitializeUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    initializeUpload(body: InitializeUploadRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    initializeUpload(body: InitializeUploadRequest): Promise<InitializeUploadResponse>;
+    /**
+     * Get Media Upload Status
+     * Returns how far X has processed an uploaded media file, in processing_info.state: pending, in_progress, succeeded or failed. Call it after Finalize Media Upload returns processing_info, waiting check_after_secs between calls, until the state is succeeded. A failed state means the media can't be used.
+  
+  
+  
+     * @param mediaId The media id from Initialize Media Upload.
+  
+  
+  
+     * @returns {Promise<GetUploadStatusResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getUploadStatus(mediaId: MediaId, options: GetUploadStatusOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getUploadStatus(mediaId: MediaId, options?: GetUploadStatusOptions): Promise<GetUploadStatusResponse>;
+    /**
+     * Upload Media
+     * Uploads a media file in one request and returns its id. Send the file base64-encoded in media (raw bytes in multipart bodies). For a Post, set media_category to tweet_image (JPG, PNG, GIF or WEBP, up to 5 MB) or tweet_gif, then pass the returned id in media.media_ids on Create or Edit Post. DM media uses dm_image or dm_gif. For video, use Initialize Media Upload.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    upload(body: UploadRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    upload(body: UploadRequest): Promise<UploadResponse>;
+    /**
+     * Get Amplify Program
+     * Returns one Amplify pre-roll program the authenticated user is enrolled in as a publisher. A program the user is not enrolled in is reported as not found.
+  
+  
+     * @param programId Identifier of the program.
+  
+  
+  
+  
+     * @returns {Promise<GetAmplifyProgramResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getAmplifyProgram(programId: string, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getAmplifyProgram(programId: string): Promise<GetAmplifyProgramResponse>;
+    /**
+     * Add Media to Library
+     * Adds previously uploaded media to the authenticated user's Media Library with its library metadata. The user must own the media. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<AddToLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    addToLibrary(body: AddToLibraryRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    addToLibrary(body: AddToLibraryRequest): Promise<AddToLibraryResponse>;
+    /**
+     * Add Post to Amplify Programs
+     * Publishes one of the authenticated user's video posts into one or more active Amplify pre-roll programs the user is enrolled in as a publisher.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<AddPostToAmplifyProgramsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    addPostToAmplifyPrograms(body: AddPostToAmplifyProgramsRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    addPostToAmplifyPrograms(body: AddPostToAmplifyProgramsRequest): Promise<AddPostToAmplifyProgramsResponse>;
+    /**
+     * Append Media Upload
+     * Appends one segment of the file to a chunked upload. Send the segment base64-encoded in media (raw bytes in multipart bodies) and its position in the file in segment_index, counting from 0. A segment can be up to 8 MB; in a JSON body keep it to 4 MB or less, because base64 adds a third. After the last segment, call Finalize Media Upload.
+  
+  
+     * @param id The upload id from Initialize Media Upload.
   
   
   
   
      * @param body Request body
   
-     * @returns {Promise<HideReplyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<AppendUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    hideReply(tweetId: PostId, body: HideReplyRequest, options: {
+    appendUpload(id: string, body: AppendUploadRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    hideReply(tweetId: PostId, body: HideReplyRequest): Promise<HideReplyResponse>;
+    appendUpload(id: string, body: AppendUploadRequest): Promise<AppendUploadResponse>;
     /**
-     * Get Quoted Posts
-     * Retrieves a list of Posts that quote a specific Post by its ID.
+     * Finalize Media Upload
+     * Completes a chunked upload once every segment is appended. For video the result carries processing_info: the media can go on a Post only when its state is succeeded, so call Get Media Upload Status until it is. A result without processing_info is ready to use.
   
   
-     * @param id id
+     * @param id The upload id from Initialize Media Upload.
   
   
   
   
-     * @returns {Promise<GetQuotedResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<FinalizeUploadResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getQuoted(id: PostId, options: GetQuotedOptions & {
+    finalizeUpload(id: string, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getQuoted(id: PostId, options?: GetQuotedOptions): Promise<GetQuotedResponse>;
+    finalizeUpload(id: string): Promise<FinalizeUploadResponse>;
     /**
-     * Get Post by ID
-     * Retrieves details of a specific Post by its ID.
-  
-  
-     * @param id id
+     * Create Media Subtitles
+     * Creates subtitles for a specific Media file.
   
   
   
+     * @param body Request body
   
-     * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<CreateSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getById(id: PostId, options: GetByIdOptions$2 & {
+    createSubtitles(body: CreateSubtitlesRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getById(id: PostId, options?: GetByIdOptions$2): Promise<GetByIdResponse$2>;
+    createSubtitles(body: CreateSubtitlesRequest): Promise<CreateSubtitlesResponse>;
     /**
-     * Delete Post
-     * Deletes a specific Post by its ID, if owned by the authenticated user.
-  
-  
-     * @param id id
+     * Delete Media Subtitles
+     * Deletes subtitles for a specific Media file.
   
   
   
+     * @param body Request body
   
-     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<DeleteSubtitlesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    delete(id: PostId, options: {
+    deleteSubtitles(body: DeleteSubtitlesRequest, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    delete(id: PostId): Promise<DeleteResponse$1>;
+    deleteSubtitles(body: DeleteSubtitlesRequest): Promise<DeleteSubtitlesResponse>;
     /**
-     * Get Liking Users
-     * Retrieves a list of Users who liked a specific Post by its ID.
+     * Get Amplify Program Posts
+     * Returns the posts published into an Amplify pre-roll program the authenticated user is enrolled in as a publisher.
   
   
-     * @param id id
+     * @param programId Identifier of the program.
   
   
   
   
-     * @returns {Promise<GetLikingUsersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @returns {Promise<GetAmplifyProgramPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getLikingUsers(id: PostId, options: GetLikingUsersOptions & {
+    getAmplifyProgramPosts(programId: string, options: {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getLikingUsers(id: PostId, options?: GetLikingUsersOptions): Promise<GetLikingUsersResponse>;
+    getAmplifyProgramPosts(programId: string): Promise<GetAmplifyProgramPostsResponse>;
+    /**
+     * Update Media Library Item
+     * Updates the library metadata of an item in the authenticated user's Media Library. Only the fields sent are changed; the others keep their values. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.
+  
+  
+     * @param mediaKey The media key of the library item to update.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UpdateInLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    updateInLibrary(mediaKey: string, body: UpdateInLibraryRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    updateInLibrary(mediaKey: string, body: UpdateInLibraryRequest): Promise<UpdateInLibraryResponse>;
+    /**
+     * Remove Media Library Item
+     * Removes an item from the authenticated user's Media Library. Posts scheduled through the API that have not yet been published and still use the media are cancelled. Published posts and the underlying media are not affected.
+  
+  
+     * @param mediaKey The media key of the library item to remove.
+  
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<RemoveFromLibraryResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    removeFromLibrary(mediaKey: string, body: RemoveFromLibraryRequest, options: {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    removeFromLibrary(mediaKey: string, body: RemoveFromLibraryRequest): Promise<RemoveFromLibraryResponse>;
 }
 
 /**
@@ -24224,18 +26351,18 @@ type DeleteByUuidsResponse = DeleteConnectionsByUuidsResponse;
  */
 type DeleteByEndpointResponse = DeleteConnectionsByEndpointResponse;
 
-type models$9_DeleteAllResponse = DeleteAllResponse;
-type models$9_DeleteByEndpointResponse = DeleteByEndpointResponse;
-type models$9_DeleteByUuidsRequest = DeleteByUuidsRequest;
-type models$9_DeleteByUuidsResponse = DeleteByUuidsResponse;
-type models$9_GetConnectionHistoryResponse = GetConnectionHistoryResponse;
-declare namespace models$9 {
+type models$4_DeleteAllResponse = DeleteAllResponse;
+type models$4_DeleteByEndpointResponse = DeleteByEndpointResponse;
+type models$4_DeleteByUuidsRequest = DeleteByUuidsRequest;
+type models$4_DeleteByUuidsResponse = DeleteByUuidsResponse;
+type models$4_GetConnectionHistoryResponse = GetConnectionHistoryResponse;
+declare namespace models$4 {
   export {
-    models$9_DeleteAllResponse as DeleteAllResponse,
-    models$9_DeleteByEndpointResponse as DeleteByEndpointResponse,
-    models$9_DeleteByUuidsRequest as DeleteByUuidsRequest,
-    models$9_DeleteByUuidsResponse as DeleteByUuidsResponse,
-    models$9_GetConnectionHistoryResponse as GetConnectionHistoryResponse,
+    models$4_DeleteAllResponse as DeleteAllResponse,
+    models$4_DeleteByEndpointResponse as DeleteByEndpointResponse,
+    models$4_DeleteByUuidsRequest as DeleteByUuidsRequest,
+    models$4_DeleteByUuidsResponse as DeleteByUuidsResponse,
+    models$4_GetConnectionHistoryResponse as GetConnectionHistoryResponse,
   };
 }
 
@@ -24358,103 +26485,239 @@ declare class ConnectionsClient {
 }
 
 /**
- * Models for trends operations
+ * Models for spaces operations
  */
 
 /**
- * Response for getByWoeid
+ * Response for search
  *
  * @public
  */
-type GetByWoeidResponse = GetTrendsByWoeidResponse;
+type SearchResponse$1 = SearchSpacesResponse;
 /**
- * Response for getLocations
+ * Response for getByCreatorIds
  *
  * @public
  */
-type GetLocationsResponse = GetTrendsLocationsResponse;
+type GetByCreatorIdsResponse = GetSpacesByCreatorIdsResponse;
 /**
- * Response for getPersonalized
+ * Response for getById
  *
  * @public
  */
-type GetPersonalizedResponse = GetTrendsPersonalizedTrendsResponse;
+type GetByIdResponse$1 = GetSpacesByIdResponse;
+/**
+ * Response for getPosts
+ *
+ * @public
+ */
+type GetPostsResponse = GetSpacesPostsResponse;
+/**
+ * Response for getByIds
+ *
+ * @public
+ */
+type GetByIdsResponse = GetSpacesByIdsResponse;
+/**
+ * Response for getBuyers
+ *
+ * @public
+ */
+type GetBuyersResponse = GetSpacesBuyersResponse;
 
-type models$8_GetByWoeidResponse = GetByWoeidResponse;
-type models$8_GetLocationsResponse = GetLocationsResponse;
-type models$8_GetPersonalizedResponse = GetPersonalizedResponse;
-declare namespace models$8 {
+type models$3_GetBuyersResponse = GetBuyersResponse;
+type models$3_GetByCreatorIdsResponse = GetByCreatorIdsResponse;
+type models$3_GetByIdsResponse = GetByIdsResponse;
+type models$3_GetPostsResponse = GetPostsResponse;
+declare namespace models$3 {
   export {
-    models$8_GetByWoeidResponse as GetByWoeidResponse,
-    models$8_GetLocationsResponse as GetLocationsResponse,
-    models$8_GetPersonalizedResponse as GetPersonalizedResponse,
+    models$3_GetBuyersResponse as GetBuyersResponse,
+    models$3_GetByCreatorIdsResponse as GetByCreatorIdsResponse,
+    GetByIdResponse$1 as GetByIdResponse,
+    models$3_GetByIdsResponse as GetByIdsResponse,
+    models$3_GetPostsResponse as GetPostsResponse,
+    SearchResponse$1 as SearchResponse,
   };
 }
 
 /**
- * trends client for the X API.
+ * spaces client for the X API.
  *
- * This module provides a client for interacting with the trends endpoints of the X API.
+ * This module provides a client for interacting with the spaces endpoints of the X API.
  */
 
 /**
- * Options for getByWoeid method
+ * Options for search method
  *
  * @public
  */
-interface GetByWoeidOptions {
-    /** max_trends
-     * Also accepts: max_trends or proper camelCase (e.g., maxTrends) */
-    maxTrends?: number;
-    /** A comma separated list of Trend fields to display.
-     * Also accepts: trend.fields or proper camelCase (e.g., trendFields) */
-    trendFields?: Array<"trend_name" | "tweet_count">;
+interface SearchOptions$1 {
+    /** state
+     * Also accepts: state or proper camelCase (e.g., state) */
+    state?: "live" | "scheduled" | "all";
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A comma separated list of Space fields to display.
+     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
+    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Topic fields to display.
+     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
+    topicFields?: Array<"description" | "id" | "name">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getLocations method
+ * Options for getByCreatorIds method
  *
  * @public
  */
-interface GetLocationsOptions {
-    /** A comma separated list of TrendLocation fields to display.
-     * Also accepts: trend_location.fields or proper camelCase (e.g., trendLocationFields) */
-    trendLocationFields?: Array<"country" | "country_code" | "name" | "parent_id" | "place_type" | "woeid">;
+interface GetByCreatorIdsOptions {
+    /** A comma separated list of Space fields to display.
+     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
+    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Topic fields to display.
+     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
+    topicFields?: Array<"description" | "id" | "name">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Options for getPersonalized method
+ * Options for getById method
  *
  * @public
  */
-interface GetPersonalizedOptions {
-    /** A comma separated list of PersonalizedTrend fields to display.
-     * Also accepts: personalized_trend.fields or proper camelCase (e.g., personalizedTrendFields) */
-    personalizedTrendFields?: Array<"category" | "post_count" | "trend_name" | "trending_since">;
+interface GetByIdOptions$1 {
+    /** A comma separated list of Space fields to display.
+     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
+    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Topic fields to display.
+     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
+    topicFields?: Array<"description" | "id" | "name">;
     /** Additional request options */
     requestOptions?: RequestOptions;
     /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
     [key: string]: any;
 }
 /**
- * Client for trends operations
+ * Options for getPosts method
  *
- * This client provides methods for interacting with the trends endpoints
+ * @public
+ */
+interface GetPostsOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Media fields to display.
+     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
+    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
+    /** A comma separated list of Poll fields to display.
+     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
+    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
+    /** A comma separated list of Place fields to display.
+     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
+    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getByIds method
+ *
+ * @public
+ */
+interface GetByIdsOptions {
+    /** A comma separated list of Space fields to display.
+     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
+    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of Topic fields to display.
+     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
+    topicFields?: Array<"description" | "id" | "name">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getBuyers method
+ *
+ * @public
+ */
+interface GetBuyersOptions {
+    /** max_results
+     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
+    maxResults?: number;
+    /** A base32hex-encoded pagination token.
+     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
+    paginationToken?: string;
+    /** A comma separated list of User fields to display.
+     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
+    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
+    /** A comma separated list of fields to expand.
+     * Also accepts: expansions or proper camelCase (e.g., expansions) */
+    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
+    /** A comma separated list of Post fields to display.
+     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
+    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for spaces operations
+ *
+ * This client provides methods for interacting with the spaces endpoints
  * of the X API. It handles authentication, request formatting, and response
- * parsing for all trends related operations.
+ * parsing for all spaces related operations.
  *
- * @category trends
+ * @category spaces
  */
-declare class TrendsClient {
+declare class SpacesClient {
     private client;
     /**
-     * Creates a new trends client instance
+     * Creates a new spaces client instance
      *
      * @param client - The main X API client instance
      */
@@ -24465,51 +26728,113 @@ declare class TrendsClient {
      */
     private _normalizeOptions;
     /**
-     * Get Trends by WOEID
-     * Retrieves trending topics for a specific location identified by its WOEID. `meta.location` describes that location: its `woeid` and `name`, and when they are known its `country`, `country_code`, `place_type` (`town`, `country` or `supername`) and `parent_id`, the WOEID of the place that contains it.
-  
-  
-     * @param woeid woeid
+     * Search Spaces
+     * Retrieves a list of Spaces matching the specified search query.
   
   
   
+     * @param query query
   
-     * @returns {Promise<GetByWoeidResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+  
+  
+     * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getByWoeid(woeid: number, options: GetByWoeidOptions & {
+    search(query: string, options: SearchOptions$1 & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getByWoeid(woeid: number, options?: GetByWoeidOptions): Promise<GetByWoeidResponse>;
+    search(query: string, options?: SearchOptions$1): Promise<SearchResponse$1>;
     /**
-     * Get Trend Locations
-     * Retrieves every location that has trends. Each location has a WOEID to pass to `GET /2/trends/by/woeid/{woeid}`. The list is short and is returned whole, so the route takes no paging parameters.
+     * Get Spaces by Creator IDs
+     * Retrieves details of Spaces created by specified User IDs.
   
   
   
-     * @returns {Promise<GetLocationsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     * @param userIds user_ids
+  
+  
+  
+     * @returns {Promise<GetByCreatorIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getLocations(options: GetLocationsOptions & {
+    getByCreatorIds(userIds: Array<string>, options: GetByCreatorIdsOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getLocations(options?: GetLocationsOptions): Promise<GetLocationsResponse>;
+    getByCreatorIds(userIds: Array<string>, options?: GetByCreatorIdsOptions): Promise<GetByCreatorIdsResponse>;
     /**
-     * Get Personalized Trends
-     * Retrieves personalized trending topics for the authenticated user.
+     * Get Space by ID
+     * Retrieves details of a specific Space by its ID.
+  
+  
+     * @param id id
   
   
   
-     * @returns {Promise<GetPersonalizedResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+  
+     * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getPersonalized(options: GetPersonalizedOptions & {
+    getById(id: string, options: GetByIdOptions$1 & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getPersonalized(options?: GetPersonalizedOptions): Promise<GetPersonalizedResponse>;
+    getById(id: string, options?: GetByIdOptions$1): Promise<GetByIdResponse$1>;
+    /**
+     * Get Space Posts
+     * Retrieves a list of Posts shared in a specific Space by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getPosts(id: string, options: GetPostsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getPosts(id: string, options?: GetPostsOptions): Promise<GetPostsResponse>;
+    /**
+     * Get Spaces by IDs
+     * Retrieves details of multiple Spaces by their IDs.
+  
+  
+  
+     * @param ids ids
+  
+  
+  
+     * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getByIds(ids: Array<string>, options: GetByIdsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getByIds(ids: Array<string>, options?: GetByIdsOptions): Promise<GetByIdsResponse>;
+    /**
+     * Get Space Ticket Buyers
+     * Retrieves a list of Users who purchased tickets to a specific Space by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetBuyersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getBuyers(id: string, options: GetBuyersOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getBuyers(id: string, options?: GetBuyersOptions): Promise<GetBuyersResponse>;
 }
 
 /**
@@ -24521,18 +26846,20 @@ declare class TrendsClient {
  *
  * @public
  */
-type GetByIdResponse$1 = GetCommunitiesByIdResponse;
+type GetByIdResponse = GetCommunitiesByIdResponse;
 /**
  * Response for search
  *
  * @public
  */
-type SearchResponse$2 = SearchCommunitiesResponse;
+type SearchResponse = SearchCommunitiesResponse;
 
-declare namespace models$7 {
+type models$2_GetByIdResponse = GetByIdResponse;
+type models$2_SearchResponse = SearchResponse;
+declare namespace models$2 {
   export {
-    GetByIdResponse$1 as GetByIdResponse,
-    SearchResponse$2 as SearchResponse,
+    models$2_GetByIdResponse as GetByIdResponse,
+    models$2_SearchResponse as SearchResponse,
   };
 }
 
@@ -24547,7 +26874,7 @@ declare namespace models$7 {
  *
  * @public
  */
-interface GetByIdOptions$1 {
+interface GetByIdOptions {
     /** A comma separated list of Community fields to display.
      * Also accepts: community.fields or proper camelCase (e.g., communityFields) */
     communityFields?: Array<"access" | "created_at" | "description" | "id" | "join_policy" | "member_count" | "name">;
@@ -24561,7 +26888,7 @@ interface GetByIdOptions$1 {
  *
  * @public
  */
-interface SearchOptions$2 {
+interface SearchOptions {
     /** max_results
      * Also accepts: max_results or proper camelCase (e.g., maxResults) */
     maxResults?: number;
@@ -24613,12 +26940,12 @@ declare class CommunitiesClient {
   
      * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    getById(id: CommunityId, options: GetByIdOptions$1 & {
+    getById(id: CommunityId, options: GetByIdOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    getById(id: CommunityId, options?: GetByIdOptions$1): Promise<GetByIdResponse$1>;
+    getById(id: CommunityId, options?: GetByIdOptions): Promise<GetByIdResponse>;
     /**
      * Search Communities
      * Retrieves a list of Communities matching the specified search query.
@@ -24631,12 +26958,303 @@ declare class CommunitiesClient {
   
      * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
      */
-    search(query: string, options: SearchOptions$2 & {
+    search(query: string, options: SearchOptions & {
         requestOptions: {
             raw: true;
         };
     }): Promise<Response>;
-    search(query: string, options?: SearchOptions$2): Promise<SearchResponse$2>;
+    search(query: string, options?: SearchOptions): Promise<SearchResponse>;
+}
+
+/**
+ * Models for compliance operations
+ */
+
+/**
+ * Response for uploadJobSubmission
+ *
+ * @public
+ */
+type UploadJobSubmissionResponse = UploadComplianceJobSubmissionResponse;
+/**
+ * Response for getJobs
+ *
+ * @public
+ */
+type GetJobsResponse = GetComplianceJobsResponse;
+/**
+ * Request for createJobs
+ *
+ * @public
+ */
+type CreateJobsRequest = CreateComplianceJobsRequest;
+/**
+ * Response for createJobs
+ *
+ * @public
+ */
+type CreateJobsResponse = CreateComplianceJobsResponse;
+/**
+ * Response for getJobsById
+ *
+ * @public
+ */
+type GetJobsByIdResponse = GetComplianceJobsByIdResponse;
+/**
+ * Response for deleteJobsById
+ *
+ * @public
+ */
+type DeleteJobsByIdResponse = DeleteComplianceJobsByIdResponse;
+
+type models$1_CreateJobsRequest = CreateJobsRequest;
+type models$1_CreateJobsResponse = CreateJobsResponse;
+type models$1_DeleteJobsByIdResponse = DeleteJobsByIdResponse;
+type models$1_GetJobsByIdResponse = GetJobsByIdResponse;
+type models$1_GetJobsResponse = GetJobsResponse;
+type models$1_UploadJobSubmissionResponse = UploadJobSubmissionResponse;
+declare namespace models$1 {
+  export {
+    models$1_CreateJobsRequest as CreateJobsRequest,
+    models$1_CreateJobsResponse as CreateJobsResponse,
+    models$1_DeleteJobsByIdResponse as DeleteJobsByIdResponse,
+    models$1_GetJobsByIdResponse as GetJobsByIdResponse,
+    models$1_GetJobsResponse as GetJobsResponse,
+    models$1_UploadJobSubmissionResponse as UploadJobSubmissionResponse,
+  };
+}
+
+/**
+ * compliance client for the X API.
+ *
+ * This module provides a client for interacting with the compliance endpoints of the X API.
+ */
+
+/**
+ * Options for uploadJobSubmission method
+ *
+ * @public
+ */
+interface UploadJobSubmissionOptions {
+    /** A comma separated list of ComplianceJob fields to display.
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for downloadJobResults method
+ *
+ * @public
+ */
+interface DownloadJobResultsOptions {
+    /** A comma separated list of ComplianceJob fields to display.
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getJobs method
+ *
+ * @public
+ */
+interface GetJobsOptions {
+    /** status
+     * Also accepts: status or proper camelCase (e.g., status) */
+    status?: "created" | "in_progress" | "failed" | "complete";
+    /** A comma separated list of ComplianceJob fields to display.
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for createJobs method
+ *
+ * @public
+ */
+interface CreateJobsOptions {
+    /** A comma separated list of ComplianceJob fields to display.
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for getJobsById method
+ *
+ * @public
+ */
+interface GetJobsByIdOptions {
+    /** A comma separated list of ComplianceJob fields to display.
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Options for deleteJobsById method
+ *
+ * @public
+ */
+interface DeleteJobsByIdOptions {
+    /** A comma separated list of ComplianceJob fields to display.
+     * Also accepts: compliance_job.fields or proper camelCase (e.g., complianceJobFields) */
+    complianceJobFields?: Array<"created_at" | "download_expires_at" | "download_url" | "id" | "name" | "resumable" | "status" | "type" | "upload_expires_at" | "upload_url">;
+    /** Additional request options */
+    requestOptions?: RequestOptions;
+    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
+    [key: string]: any;
+}
+/**
+ * Client for compliance operations
+ *
+ * This client provides methods for interacting with the compliance endpoints
+ * of the X API. It handles authentication, request formatting, and response
+ * parsing for all compliance related operations.
+ *
+ * @category compliance
+ */
+declare class ComplianceClient {
+    private client;
+    /**
+     * Creates a new compliance client instance
+     *
+     * @param client - The main X API client instance
+     */
+    constructor(client: Client);
+    /**
+     * Normalize options object to handle both camelCase and original API parameter names
+     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
+     */
+    private _normalizeOptions;
+    /**
+     * Upload Compliance Job Submission
+     * Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param token Signed upload token from the job's upload_url.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<UploadJobSubmissionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    uploadJobSubmission(id: string, token: string, body: any, options: UploadJobSubmissionOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    uploadJobSubmission(id: string, token: string, body: any, options?: UploadJobSubmissionOptions): Promise<UploadJobSubmissionResponse>;
+    /**
+     * Download Compliance Job Results
+     * Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @param token Signed download token from the job's download_url.
+  
+  
+  
+     * @returns {Promise<ArrayBuffer>} Promise resolving to the API response as binary ArrayBuffer, or raw Response if requestOptions.raw is true
+     */
+    downloadJobResults(id: string, token: string, options: DownloadJobResultsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    downloadJobResults(id: string, token: string, options?: DownloadJobResultsOptions): Promise<ArrayBuffer>;
+    /**
+     * Get Compliance Jobs
+     * Retrieves a list of Compliance Jobs filtered by job type and optional status.
+  
+  
+  
+     * @param type type
+  
+  
+  
+     * @returns {Promise<GetJobsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getJobs(type: "tweets" | "users", options: GetJobsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getJobs(type: "tweets" | "users", options?: GetJobsOptions): Promise<GetJobsResponse>;
+    /**
+     * Create Compliance Job
+     * Creates a new Compliance Job for the specified job type.
+  
+  
+  
+     * @param body Request body
+  
+     * @returns {Promise<CreateJobsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    createJobs(body: CreateJobsRequest, options: CreateJobsOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    createJobs(body: CreateJobsRequest, options?: CreateJobsOptions): Promise<CreateJobsResponse>;
+    /**
+     * Get Compliance Job by ID
+     * Retrieves details of a specific Compliance Job by its ID.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<GetJobsByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    getJobsById(id: string, options: GetJobsByIdOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    getJobsById(id: string, options?: GetJobsByIdOptions): Promise<GetJobsByIdResponse>;
+    /**
+     * Cancel Compliance Job
+     * Cancels a Compliance Job that has not finished processing; its status becomes failed and a new job of the same type can be created.
+  
+  
+     * @param id id
+  
+  
+  
+  
+     * @returns {Promise<DeleteJobsByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+     */
+    deleteJobsById(id: string, options: DeleteJobsByIdOptions & {
+        requestOptions: {
+            raw: true;
+        };
+    }): Promise<Response>;
+    deleteJobsById(id: string, options?: DeleteJobsByIdOptions): Promise<DeleteJobsByIdResponse>;
 }
 
 /**
@@ -24686,22 +27304,22 @@ type UpdateSubscriptionResponse = UpdateActivitySubscriptionResponse;
  */
 type DeleteSubscriptionResponse = DeleteActivitySubscriptionResponse;
 
-type models$6_CreateSubscriptionRequest = CreateSubscriptionRequest;
-type models$6_CreateSubscriptionResponse = CreateSubscriptionResponse;
-type models$6_DeleteSubscriptionResponse = DeleteSubscriptionResponse;
-type models$6_DeleteSubscriptionsByIdsResponse = DeleteSubscriptionsByIdsResponse;
-type models$6_GetSubscriptionsResponse = GetSubscriptionsResponse;
-type models$6_UpdateSubscriptionRequest = UpdateSubscriptionRequest;
-type models$6_UpdateSubscriptionResponse = UpdateSubscriptionResponse;
-declare namespace models$6 {
+type models_CreateSubscriptionRequest = CreateSubscriptionRequest;
+type models_CreateSubscriptionResponse = CreateSubscriptionResponse;
+type models_DeleteSubscriptionResponse = DeleteSubscriptionResponse;
+type models_DeleteSubscriptionsByIdsResponse = DeleteSubscriptionsByIdsResponse;
+type models_GetSubscriptionsResponse = GetSubscriptionsResponse;
+type models_UpdateSubscriptionRequest = UpdateSubscriptionRequest;
+type models_UpdateSubscriptionResponse = UpdateSubscriptionResponse;
+declare namespace models {
   export {
-    models$6_CreateSubscriptionRequest as CreateSubscriptionRequest,
-    models$6_CreateSubscriptionResponse as CreateSubscriptionResponse,
-    models$6_DeleteSubscriptionResponse as DeleteSubscriptionResponse,
-    models$6_DeleteSubscriptionsByIdsResponse as DeleteSubscriptionsByIdsResponse,
-    models$6_GetSubscriptionsResponse as GetSubscriptionsResponse,
-    models$6_UpdateSubscriptionRequest as UpdateSubscriptionRequest,
-    models$6_UpdateSubscriptionResponse as UpdateSubscriptionResponse,
+    models_CreateSubscriptionRequest as CreateSubscriptionRequest,
+    models_CreateSubscriptionResponse as CreateSubscriptionResponse,
+    models_DeleteSubscriptionResponse as DeleteSubscriptionResponse,
+    models_DeleteSubscriptionsByIdsResponse as DeleteSubscriptionsByIdsResponse,
+    models_GetSubscriptionsResponse as GetSubscriptionsResponse,
+    models_UpdateSubscriptionRequest as UpdateSubscriptionRequest,
+    models_UpdateSubscriptionResponse as UpdateSubscriptionResponse,
   };
 }
 
@@ -24839,2611 +27457,6 @@ declare class ActivityClient {
         };
     }): Promise<Response>;
     deleteSubscription(subscriptionId: string): Promise<DeleteSubscriptionResponse>;
-}
-
-/**
- * Models for spaces operations
- */
-
-/**
- * Response for getBuyers
- *
- * @public
- */
-type GetBuyersResponse = GetSpacesBuyersResponse;
-/**
- * Response for search
- *
- * @public
- */
-type SearchResponse$1 = SearchSpacesResponse;
-/**
- * Response for getById
- *
- * @public
- */
-type GetByIdResponse = GetSpacesByIdResponse;
-/**
- * Response for getByIds
- *
- * @public
- */
-type GetByIdsResponse = GetSpacesByIdsResponse;
-/**
- * Response for getPosts
- *
- * @public
- */
-type GetPostsResponse = GetSpacesPostsResponse;
-/**
- * Response for getByCreatorIds
- *
- * @public
- */
-type GetByCreatorIdsResponse = GetSpacesByCreatorIdsResponse;
-
-type models$5_GetBuyersResponse = GetBuyersResponse;
-type models$5_GetByCreatorIdsResponse = GetByCreatorIdsResponse;
-type models$5_GetByIdResponse = GetByIdResponse;
-type models$5_GetByIdsResponse = GetByIdsResponse;
-type models$5_GetPostsResponse = GetPostsResponse;
-declare namespace models$5 {
-  export {
-    models$5_GetBuyersResponse as GetBuyersResponse,
-    models$5_GetByCreatorIdsResponse as GetByCreatorIdsResponse,
-    models$5_GetByIdResponse as GetByIdResponse,
-    models$5_GetByIdsResponse as GetByIdsResponse,
-    models$5_GetPostsResponse as GetPostsResponse,
-    SearchResponse$1 as SearchResponse,
-  };
-}
-
-/**
- * spaces client for the X API.
- *
- * This module provides a client for interacting with the spaces endpoints of the X API.
- */
-
-/**
- * Options for getBuyers method
- *
- * @public
- */
-interface GetBuyersOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for search method
- *
- * @public
- */
-interface SearchOptions$1 {
-    /** state
-     * Also accepts: state or proper camelCase (e.g., state) */
-    state?: "live" | "scheduled" | "all";
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A comma separated list of Space fields to display.
-     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
-    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Topic fields to display.
-     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
-    topicFields?: Array<"description" | "id" | "name">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getById method
- *
- * @public
- */
-interface GetByIdOptions {
-    /** A comma separated list of Space fields to display.
-     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
-    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Topic fields to display.
-     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
-    topicFields?: Array<"description" | "id" | "name">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByIds method
- *
- * @public
- */
-interface GetByIdsOptions {
-    /** A comma separated list of Space fields to display.
-     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
-    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Topic fields to display.
-     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
-    topicFields?: Array<"description" | "id" | "name">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getPosts method
- *
- * @public
- */
-interface GetPostsOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A base32hex-encoded pagination token.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"article.cover_media" | "article.media_entities" | "attachments.media_keys" | "attachments.media_source_tweet" | "attachments.poll_ids" | "author_id" | "edit_history_post_ids" | "entities.mentions.username" | "geo.place_id" | "in_reply_to_user_id" | "referenced_posts" | "username">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Media fields to display.
-     * Also accepts: media.fields or proper camelCase (e.g., mediaFields) */
-    mediaFields?: Array<"alt_text" | "duration_ms" | "height" | "media_key" | "non_public_metrics" | "organic_metrics" | "preview_image_url" | "promoted_metrics" | "public_metrics" | "revenue" | "type" | "url" | "variants" | "width">;
-    /** A comma separated list of Poll fields to display.
-     * Also accepts: poll.fields or proper camelCase (e.g., pollFields) */
-    pollFields?: Array<"duration_minutes" | "end_datetime" | "id" | "options" | "voting_status">;
-    /** A comma separated list of Place fields to display.
-     * Also accepts: place.fields or proper camelCase (e.g., placeFields) */
-    placeFields?: Array<"contained_within" | "country" | "country_code" | "full_name" | "geo" | "id" | "name" | "place_type">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getByCreatorIds method
- *
- * @public
- */
-interface GetByCreatorIdsOptions {
-    /** A comma separated list of Space fields to display.
-     * Also accepts: space.fields or proper camelCase (e.g., spaceFields) */
-    spaceFields?: Array<"created_at" | "ended_at" | "id" | "is_ticketed" | "lang" | "participant_count" | "scheduled_start" | "started_at" | "state" | "subscriber_count" | "title" | "updated_at">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"creator_id" | "host_ids" | "invited_user_ids" | "speaker_ids" | "topic_ids">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of Topic fields to display.
-     * Also accepts: topic.fields or proper camelCase (e.g., topicFields) */
-    topicFields?: Array<"description" | "id" | "name">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for spaces operations
- *
- * This client provides methods for interacting with the spaces endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all spaces related operations.
- *
- * @category spaces
- */
-declare class SpacesClient {
-    private client;
-    /**
-     * Creates a new spaces client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Get Space Ticket Buyers
-     * Retrieves a list of Users who purchased tickets to a specific Space by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetBuyersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBuyers(id: string, options: GetBuyersOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBuyers(id: string, options?: GetBuyersOptions): Promise<GetBuyersResponse>;
-    /**
-     * Search Spaces
-     * Retrieves a list of Spaces matching the specified search query.
-  
-  
-  
-     * @param query query
-  
-  
-  
-     * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    search(query: string, options: SearchOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    search(query: string, options?: SearchOptions$1): Promise<SearchResponse$1>;
-    /**
-     * Get Space by ID
-     * Retrieves details of a specific Space by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetByIdResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getById(id: string, options: GetByIdOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getById(id: string, options?: GetByIdOptions): Promise<GetByIdResponse>;
-    /**
-     * Get Spaces by IDs
-     * Retrieves details of multiple Spaces by their IDs.
-  
-  
-  
-     * @param ids ids
-  
-  
-  
-     * @returns {Promise<GetByIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByIds(ids: Array<string>, options: GetByIdsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByIds(ids: Array<string>, options?: GetByIdsOptions): Promise<GetByIdsResponse>;
-    /**
-     * Get Space Posts
-     * Retrieves a list of Posts shared in a specific Space by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetPostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getPosts(id: string, options: GetPostsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getPosts(id: string, options?: GetPostsOptions): Promise<GetPostsResponse>;
-    /**
-     * Get Spaces by Creator IDs
-     * Retrieves details of Spaces created by specified User IDs.
-  
-  
-  
-     * @param userIds user_ids
-  
-  
-  
-     * @returns {Promise<GetByCreatorIdsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getByCreatorIds(userIds: Array<string>, options: GetByCreatorIdsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getByCreatorIds(userIds: Array<string>, options?: GetByCreatorIdsOptions): Promise<GetByCreatorIdsResponse>;
-}
-
-/**
- * Models for news operations
- */
-
-/**
- * Response for search
- *
- * @public
- */
-type SearchResponse = SearchNewsResponse;
-/**
- * Response for get
- *
- * @public
- */
-type GetResponse$2 = GetNewsResponse;
-
-type models$4_SearchResponse = SearchResponse;
-declare namespace models$4 {
-  export {
-    GetResponse$2 as GetResponse,
-    models$4_SearchResponse as SearchResponse,
-  };
-}
-
-/**
- * news client for the X API.
- *
- * This module provides a client for interacting with the news endpoints of the X API.
- */
-
-/**
- * Options for search method
- *
- * @public
- */
-interface SearchOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** max_age_hours
-     * Also accepts: max_age_hours or proper camelCase (e.g., maxAgeHours) */
-    maxAgeHours?: number;
-    /** A comma separated list of News fields to display.
-     * Also accepts: news.fields or proper camelCase (e.g., newsFields) */
-    newsFields?: Array<"category" | "cluster_posts_results" | "contexts" | "contexts" | "contexts" | "contexts" | "disclaimer" | "hook" | "id" | "keywords" | "name" | "summary" | "updated_at">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for get method
- *
- * @public
- */
-interface GetOptions$2 {
-    /** A comma separated list of News fields to display.
-     * Also accepts: news.fields or proper camelCase (e.g., newsFields) */
-    newsFields?: Array<"category" | "cluster_posts_results" | "contexts" | "contexts" | "contexts" | "contexts" | "disclaimer" | "hook" | "id" | "keywords" | "name" | "summary" | "updated_at">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for news operations
- *
- * This client provides methods for interacting with the news endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all news related operations.
- *
- * @category news
- */
-declare class NewsClient {
-    private client;
-    /**
-     * Creates a new news client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Search News
-     * Retrieves a list of News stories matching the specified search query.
-  
-  
-  
-     * @param query query
-  
-  
-  
-     * @returns {Promise<SearchResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    search(query: string, options: SearchOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    search(query: string, options?: SearchOptions): Promise<SearchResponse>;
-    /**
-     * Get News Stories by ID
-     * Retrieves news story by its ID.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    get(id: string, options: GetOptions$2 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    get(id: string, options?: GetOptions$2): Promise<GetResponse$2>;
-}
-
-/**
- * Response for getOpenApiSpec
- *
- * @public
- */
-type GetOpenApiSpecResponse = Record<string, any>;
-
-type models$3_GetOpenApiSpecResponse = GetOpenApiSpecResponse;
-declare namespace models$3 {
-  export {
-    models$3_GetOpenApiSpecResponse as GetOpenApiSpecResponse,
-  };
-}
-
-/**
- * general client for the X API.
- *
- * This module provides a client for interacting with the general endpoints of the X API.
- */
-
-/**
- * Client for general operations
- *
- * This client provides methods for interacting with the general endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all general related operations.
- *
- * @category general
- */
-declare class GeneralClient {
-    private client;
-    /**
-     * Creates a new general client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Get OpenAPI Spec
-     * Retrieves the full OpenAPI Specification in JSON format. (See https://github.com/OAI/OpenAPI-Specification/blob/master/README.md)
-  
-  
-  
-     * @returns {Promise<GetOpenApiSpecResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getOpenApiSpec(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getOpenApiSpec(): Promise<GetOpenApiSpecResponse>;
-}
-
-/**
- * Models for webhooks operations
- */
-
-/**
- * Response for validate
- *
- * @public
- */
-type ValidateResponse = ValidateWebhooksResponse;
-/**
- * Response for delete
- *
- * @public
- */
-type DeleteResponse = DeleteWebhooksResponse;
-/**
- * Response for getStreamLinks
- *
- * @public
- */
-type GetStreamLinksResponse = GetWebhooksStreamLinksResponse;
-/**
- * Response for get
- *
- * @public
- */
-type GetResponse$1 = GetWebhooksResponse;
-/**
- * Request for create
- *
- * @public
- */
-type CreateRequest = CreateWebhooksRequest;
-/**
- * Response for create
- *
- * @public
- */
-type CreateResponse = CreateWebhooksResponse;
-/**
- * Response for createStreamLink
- *
- * @public
- */
-type CreateStreamLinkResponse = CreateWebhooksStreamLinkResponse;
-/**
- * Response for deleteStreamLink
- *
- * @public
- */
-type DeleteStreamLinkResponse = DeleteWebhooksStreamLinkResponse;
-/**
- * Request for createWebhookReplayJob
- *
- * @public
- */
-type CreateWebhookReplayJobRequest = CreateWebhookReplayJobRequest$1;
-/**
- * Response for createWebhookReplayJob
- *
- * @public
- */
-type CreateWebhookReplayJobResponse = CreateWebhookReplayJobResponse$1;
-
-type models$2_CreateRequest = CreateRequest;
-type models$2_CreateResponse = CreateResponse;
-type models$2_CreateStreamLinkResponse = CreateStreamLinkResponse;
-type models$2_CreateWebhookReplayJobRequest = CreateWebhookReplayJobRequest;
-type models$2_CreateWebhookReplayJobResponse = CreateWebhookReplayJobResponse;
-type models$2_DeleteResponse = DeleteResponse;
-type models$2_DeleteStreamLinkResponse = DeleteStreamLinkResponse;
-type models$2_GetStreamLinksResponse = GetStreamLinksResponse;
-type models$2_ValidateResponse = ValidateResponse;
-declare namespace models$2 {
-  export {
-    models$2_CreateRequest as CreateRequest,
-    models$2_CreateResponse as CreateResponse,
-    models$2_CreateStreamLinkResponse as CreateStreamLinkResponse,
-    models$2_CreateWebhookReplayJobRequest as CreateWebhookReplayJobRequest,
-    models$2_CreateWebhookReplayJobResponse as CreateWebhookReplayJobResponse,
-    models$2_DeleteResponse as DeleteResponse,
-    models$2_DeleteStreamLinkResponse as DeleteStreamLinkResponse,
-    GetResponse$1 as GetResponse,
-    models$2_GetStreamLinksResponse as GetStreamLinksResponse,
-    models$2_ValidateResponse as ValidateResponse,
-  };
-}
-
-/**
- * webhooks client for the X API.
- *
- * This module provides a client for interacting with the webhooks endpoints of the X API.
- */
-
-/**
- * Options for get method
- *
- * @public
- */
-interface GetOptions$1 {
-    /** A comma separated list of WebhookConfig fields to display.
-     * Also accepts: webhook_config.fields or proper camelCase (e.g., webhookConfigFields) */
-    webhookConfigFields?: Array<"created_at" | "id" | "url" | "valid">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for webhooks operations
- *
- * This client provides methods for interacting with the webhooks endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all webhooks related operations.
- *
- * @category webhooks
- */
-declare class WebhooksClient {
-    private client;
-    /**
-     * Creates a new webhooks client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Validate Webhook
-     * Triggers a CRC check for a given webhook.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @returns {Promise<ValidateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    validate(webhookId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    validate(webhookId: string): Promise<ValidateResponse>;
-    /**
-     * Delete Webhook
-     * Deletes an existing webhook configuration.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    delete(webhookId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    delete(webhookId: string): Promise<DeleteResponse>;
-    /**
-     * Get Stream Links
-     * Get a list of webhook links associated with a filtered stream ruleset.
-  
-  
-  
-     * @returns {Promise<GetStreamLinksResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getStreamLinks(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getStreamLinks(): Promise<GetStreamLinksResponse>;
-    /**
-     * Get Webhook
-     * Get a list of webhook configs associated with a client app.
-  
-  
-  
-     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    get(options: GetOptions$1 & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    get(options?: GetOptions$1): Promise<GetResponse$1>;
-    /**
-     * Create Webhook
-     * Creates a new webhook configuration.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    create(body: CreateRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    create(body: CreateRequest): Promise<CreateResponse>;
-    /**
-     * Create Stream Link
-     * Creates a link to deliver FilteredStream events to the given webhook.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @returns {Promise<CreateStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createStreamLink(webhookId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createStreamLink(webhookId: string): Promise<CreateStreamLinkResponse>;
-    /**
-     * Delete Stream Link
-     * Deletes the link delivering FilteredStream events to the given webhook.
-  
-  
-     * @param webhookId webhook_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteStreamLinkResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteStreamLink(webhookId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteStreamLink(webhookId: string): Promise<DeleteStreamLinkResponse>;
-    /**
-     * Create Replay Job for Webhook
-     * Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateWebhookReplayJobResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createWebhookReplayJob(body: CreateWebhookReplayJobRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createWebhookReplayJob(body: CreateWebhookReplayJobRequest): Promise<CreateWebhookReplayJobResponse>;
-}
-
-/**
- * Models for bots operations
- */
-
-/**
- * Request for rotateBotToken
- *
- * @public
- */
-type RotateBotTokenRequest = RotateBotTokenRequest$1;
-/**
- * Response for rotateBotToken
- *
- * @public
- */
-type RotateBotTokenResponse = RotateBotTokenResponse$1;
-/**
- * Response for revokeBotToken
- *
- * @public
- */
-type RevokeBotTokenResponse = RevokeBotTokenResponse$1;
-/**
- * Response for get
- *
- * @public
- */
-type GetResponse = GetBotsResponse;
-/**
- * Request for createBot
- *
- * @public
- */
-type CreateBotRequest = CreateBotRequest$1;
-/**
- * Response for createBot
- *
- * @public
- */
-type CreateBotResponse = CreateBotResponse$1;
-/**
- * Request for updateBot
- *
- * @public
- */
-type UpdateBotRequest = UpdateBotRequest$1;
-/**
- * Response for updateBot
- *
- * @public
- */
-type UpdateBotResponse = UpdateBotResponse$1;
-/**
- * Response for deleteBot
- *
- * @public
- */
-type DeleteBotResponse = DeleteBotResponse$1;
-
-type models$1_CreateBotRequest = CreateBotRequest;
-type models$1_CreateBotResponse = CreateBotResponse;
-type models$1_DeleteBotResponse = DeleteBotResponse;
-type models$1_GetResponse = GetResponse;
-type models$1_RevokeBotTokenResponse = RevokeBotTokenResponse;
-type models$1_RotateBotTokenRequest = RotateBotTokenRequest;
-type models$1_RotateBotTokenResponse = RotateBotTokenResponse;
-type models$1_UpdateBotRequest = UpdateBotRequest;
-type models$1_UpdateBotResponse = UpdateBotResponse;
-declare namespace models$1 {
-  export {
-    models$1_CreateBotRequest as CreateBotRequest,
-    models$1_CreateBotResponse as CreateBotResponse,
-    models$1_DeleteBotResponse as DeleteBotResponse,
-    models$1_GetResponse as GetResponse,
-    models$1_RevokeBotTokenResponse as RevokeBotTokenResponse,
-    models$1_RotateBotTokenRequest as RotateBotTokenRequest,
-    models$1_RotateBotTokenResponse as RotateBotTokenResponse,
-    models$1_UpdateBotRequest as UpdateBotRequest,
-    models$1_UpdateBotResponse as UpdateBotResponse,
-  };
-}
-
-/**
- * bots client for the X API.
- *
- * This module provides a client for interacting with the bots endpoints of the X API.
- */
-
-/**
- * Options for get method
- *
- * @public
- */
-interface GetOptions {
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for bots operations
- *
- * This client provides methods for interacting with the bots endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all bots related operations.
- *
- * @category bots
- */
-declare class BotsClient {
-    private client;
-    /**
-     * Creates a new bots client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * Rotate Bot Token
-     * Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<RotateBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    rotateBotToken(id: string, body: RotateBotTokenRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    rotateBotToken(id: string, body: RotateBotTokenRequest): Promise<RotateBotTokenResponse>;
-    /**
-     * Revoke Bot Token
-     * Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<RevokeBotTokenResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    revokeBotToken(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    revokeBotToken(id: string): Promise<RevokeBotTokenResponse>;
-    /**
-     * Get Bots
-     * Retrieves the bot accounts in the calling app's project. meta.max_bots is the most bots the project can have.
-  
-  
-  
-     * @returns {Promise<GetResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    get(options: GetOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    get(options?: GetOptions): Promise<GetResponse>;
-    /**
-     * Create a Bot
-     * Creates a bot account in the calling app's project and returns its bearer token. Idempotent on handle: repeating the request for a handle that already names one of the project's bots returns that bot with a freshly minted token, revoking the previous one — safe to retry when a response was lost, since the replaced token was never seen. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is created in the user's project instead; its token is still minted for the calling app.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateBotResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createBot(body: CreateBotRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createBot(body: CreateBotRequest): Promise<CreateBotResponse>;
-    /**
-     * Update Bot
-     * Updates a bot's handle, display name, or who may send it Direct Messages.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateBotResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateBot(id: string, body: UpdateBotRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateBot(id: string, body: UpdateBotRequest): Promise<UpdateBotResponse>;
-    /**
-     * Delete Bot
-     * Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<DeleteBotResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteBot(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteBot(id: string): Promise<DeleteBotResponse>;
-}
-
-/**
- * Models for broadcasts operations
- */
-
-/**
- * Response for listUser
- *
- * @public
- */
-type ListUserResponse = ListUserBroadcastsResponse;
-/**
- * Request for createUserBroadcast
- *
- * @public
- */
-type CreateUserBroadcastRequest = CreateUserBroadcastRequest$1;
-/**
- * Response for createUserBroadcast
- *
- * @public
- */
-type CreateUserBroadcastResponse = CreateUserBroadcastResponse$1;
-/**
- * Response for deleteBroadcastChatMessage
- *
- * @public
- */
-type DeleteBroadcastChatMessageResponse = DeleteBroadcastChatMessageResponse$1;
-/**
- * Response for listScheduled
- *
- * @public
- */
-type ListScheduledResponse = ListScheduledBroadcastsResponse;
-/**
- * Request for createScheduledBroadcast
- *
- * @public
- */
-type CreateScheduledBroadcastRequest = CreateScheduledBroadcastRequest$1;
-/**
- * Response for createScheduledBroadcast
- *
- * @public
- */
-type CreateScheduledBroadcastResponse = CreateScheduledBroadcastResponse$1;
-/**
- * Response for list
- *
- * @public
- */
-type ListResponse = ListBroadcastsResponse;
-/**
- * Request for createBroadcast
- *
- * @public
- */
-type CreateBroadcastRequest = CreateBroadcastRequest$1;
-/**
- * Response for createBroadcast
- *
- * @public
- */
-type CreateBroadcastResponse = CreateBroadcastResponse$1;
-/**
- * Response for removeChatModerator
- *
- * @public
- */
-type RemoveChatModeratorResponse = RemoveChatModeratorResponse$1;
-/**
- * Response for getBroadcastCohosts
- *
- * @public
- */
-type GetBroadcastCohostsResponse = GetBroadcastCohostsResponse$1;
-/**
- * Request for inviteBroadcastCohost
- *
- * @public
- */
-type InviteBroadcastCohostRequest = InviteBroadcastCohostRequest$1;
-/**
- * Response for inviteBroadcastCohost
- *
- * @public
- */
-type InviteBroadcastCohostResponse = InviteBroadcastCohostResponse$1;
-/**
- * Response for listSources
- *
- * @public
- */
-type ListSourcesResponse = ListSourcesResponse$1;
-/**
- * Request for createSource
- *
- * @public
- */
-type CreateSourceRequest = CreateSourceRequest$1;
-/**
- * Response for createSource
- *
- * @public
- */
-type CreateSourceResponse = CreateSourceResponse$1;
-/**
- * Response for unmuteChatUser
- *
- * @public
- */
-type UnmuteChatUserResponse = UnmuteChatUserResponse$1;
-/**
- * Request for updateBroadcastState
- *
- * @public
- */
-type UpdateBroadcastStateRequest = UpdateBroadcastStateRequest$1;
-/**
- * Response for updateBroadcastState
- *
- * @public
- */
-type UpdateBroadcastStateResponse = UpdateBroadcastStateResponse$1;
-/**
- * Response for goLiveScheduledBroadcast
- *
- * @public
- */
-type GoLiveScheduledBroadcastResponse = GoLiveScheduledBroadcastResponse$1;
-/**
- * Response for getChatMutedUsers
- *
- * @public
- */
-type GetChatMutedUsersResponse = GetChatMutedUsersResponse$1;
-/**
- * Request for muteChatUser
- *
- * @public
- */
-type MuteChatUserRequest = MuteChatUserRequest$1;
-/**
- * Response for muteChatUser
- *
- * @public
- */
-type MuteChatUserResponse = MuteChatUserResponse$1;
-/**
- * Request for updateUserBroadcastState
- *
- * @public
- */
-type UpdateUserBroadcastStateRequest = UpdateUserBroadcastStateRequest$1;
-/**
- * Response for updateUserBroadcastState
- *
- * @public
- */
-type UpdateUserBroadcastStateResponse = UpdateUserBroadcastStateResponse$1;
-/**
- * Response for getUserSource
- *
- * @public
- */
-type GetUserSourceResponse = GetUserSourceResponse$1;
-/**
- * Request for updateUserSource
- *
- * @public
- */
-type UpdateUserSourceRequest = UpdateUserSourceRequest$1;
-/**
- * Response for updateUserSource
- *
- * @public
- */
-type UpdateUserSourceResponse = UpdateUserSourceResponse$1;
-/**
- * Response for deleteUserSource
- *
- * @public
- */
-type DeleteUserSourceResponse = DeleteUserSourceResponse$1;
-/**
- * Response for listLiveCategories
- *
- * @public
- */
-type ListLiveCategoriesResponse = ListLiveCategoriesResponse$1;
-/**
- * Response for getUserBroadcast
- *
- * @public
- */
-type GetUserBroadcastResponse = GetUserBroadcastResponse$1;
-/**
- * Response for deleteUserBroadcast
- *
- * @public
- */
-type DeleteUserBroadcastResponse = DeleteUserBroadcastResponse$1;
-/**
- * Request for updateBroadcastCohost
- *
- * @public
- */
-type UpdateBroadcastCohostRequest = UpdateBroadcastCohostRequest$1;
-/**
- * Response for updateBroadcastCohost
- *
- * @public
- */
-type UpdateBroadcastCohostResponse = UpdateBroadcastCohostResponse$1;
-/**
- * Response for removeBroadcastCohost
- *
- * @public
- */
-type RemoveBroadcastCohostResponse = RemoveBroadcastCohostResponse$1;
-/**
- * Response for getBroadcastChat
- *
- * @public
- */
-type GetBroadcastChatResponse = GetBroadcastChatResponse$1;
-/**
- * Request for sendBroadcastChat
- *
- * @public
- */
-type SendBroadcastChatRequest = SendBroadcastChatRequest$1;
-/**
- * Response for sendBroadcastChat
- *
- * @public
- */
-type SendBroadcastChatResponse = SendBroadcastChatResponse$1;
-/**
- * Response for getBroadcast
- *
- * @public
- */
-type GetBroadcastResponse = GetBroadcastResponse$1;
-/**
- * Request for updateBroadcast
- *
- * @public
- */
-type UpdateBroadcastRequest = UpdateBroadcastRequest$1;
-/**
- * Response for updateBroadcast
- *
- * @public
- */
-type UpdateBroadcastResponse = UpdateBroadcastResponse$1;
-/**
- * Response for deleteBroadcast
- *
- * @public
- */
-type DeleteBroadcastResponse = DeleteBroadcastResponse$1;
-/**
- * Response for getSource
- *
- * @public
- */
-type GetSourceResponse = GetSourceResponse$1;
-/**
- * Request for updateSource
- *
- * @public
- */
-type UpdateSourceRequest = UpdateSourceRequest$1;
-/**
- * Response for updateSource
- *
- * @public
- */
-type UpdateSourceResponse = UpdateSourceResponse$1;
-/**
- * Response for deleteSource
- *
- * @public
- */
-type DeleteSourceResponse = DeleteSourceResponse$1;
-/**
- * Response for getSourceStreamKey
- *
- * @public
- */
-type GetSourceStreamKeyResponse = GetSourceStreamKeyResponse$1;
-/**
- * Response for listUserSources
- *
- * @public
- */
-type ListUserSourcesResponse = ListUserSourcesResponse$1;
-/**
- * Request for createUserSource
- *
- * @public
- */
-type CreateUserSourceRequest = CreateUserSourceRequest$1;
-/**
- * Response for createUserSource
- *
- * @public
- */
-type CreateUserSourceResponse = CreateUserSourceResponse$1;
-/**
- * Response for unmuteBroadcastChatUser
- *
- * @public
- */
-type UnmuteBroadcastChatUserResponse = UnmuteBroadcastChatUserResponse$1;
-/**
- * Request for muteBroadcastChatUser
- *
- * @public
- */
-type MuteBroadcastChatUserRequest = MuteBroadcastChatUserRequest$1;
-/**
- * Response for muteBroadcastChatUser
- *
- * @public
- */
-type MuteBroadcastChatUserResponse = MuteBroadcastChatUserResponse$1;
-/**
- * Response for getScheduledBroadcast
- *
- * @public
- */
-type GetScheduledBroadcastResponse = GetScheduledBroadcastResponse$1;
-/**
- * Request for updateScheduledBroadcast
- *
- * @public
- */
-type UpdateScheduledBroadcastRequest = UpdateScheduledBroadcastRequest$1;
-/**
- * Response for updateScheduledBroadcast
- *
- * @public
- */
-type UpdateScheduledBroadcastResponse = UpdateScheduledBroadcastResponse$1;
-/**
- * Response for deleteScheduledBroadcast
- *
- * @public
- */
-type DeleteScheduledBroadcastResponse = DeleteScheduledBroadcastResponse$1;
-/**
- * Response for getRegion
- *
- * @public
- */
-type GetRegionResponse = GetRegionResponse$1;
-/**
- * Response for getChatModerators
- *
- * @public
- */
-type GetChatModeratorsResponse = GetChatModeratorsResponse$1;
-/**
- * Request for addChatModerator
- *
- * @public
- */
-type AddChatModeratorRequest = AddChatModeratorRequest$1;
-/**
- * Response for addChatModerator
- *
- * @public
- */
-type AddChatModeratorResponse = AddChatModeratorResponse$1;
-
-type models_AddChatModeratorRequest = AddChatModeratorRequest;
-type models_AddChatModeratorResponse = AddChatModeratorResponse;
-type models_CreateBroadcastRequest = CreateBroadcastRequest;
-type models_CreateBroadcastResponse = CreateBroadcastResponse;
-type models_CreateScheduledBroadcastRequest = CreateScheduledBroadcastRequest;
-type models_CreateScheduledBroadcastResponse = CreateScheduledBroadcastResponse;
-type models_CreateSourceRequest = CreateSourceRequest;
-type models_CreateSourceResponse = CreateSourceResponse;
-type models_CreateUserBroadcastRequest = CreateUserBroadcastRequest;
-type models_CreateUserBroadcastResponse = CreateUserBroadcastResponse;
-type models_CreateUserSourceRequest = CreateUserSourceRequest;
-type models_CreateUserSourceResponse = CreateUserSourceResponse;
-type models_DeleteBroadcastChatMessageResponse = DeleteBroadcastChatMessageResponse;
-type models_DeleteBroadcastResponse = DeleteBroadcastResponse;
-type models_DeleteScheduledBroadcastResponse = DeleteScheduledBroadcastResponse;
-type models_DeleteSourceResponse = DeleteSourceResponse;
-type models_DeleteUserBroadcastResponse = DeleteUserBroadcastResponse;
-type models_DeleteUserSourceResponse = DeleteUserSourceResponse;
-type models_GetBroadcastChatResponse = GetBroadcastChatResponse;
-type models_GetBroadcastCohostsResponse = GetBroadcastCohostsResponse;
-type models_GetBroadcastResponse = GetBroadcastResponse;
-type models_GetChatModeratorsResponse = GetChatModeratorsResponse;
-type models_GetChatMutedUsersResponse = GetChatMutedUsersResponse;
-type models_GetRegionResponse = GetRegionResponse;
-type models_GetScheduledBroadcastResponse = GetScheduledBroadcastResponse;
-type models_GetSourceResponse = GetSourceResponse;
-type models_GetSourceStreamKeyResponse = GetSourceStreamKeyResponse;
-type models_GetUserBroadcastResponse = GetUserBroadcastResponse;
-type models_GetUserSourceResponse = GetUserSourceResponse;
-type models_GoLiveScheduledBroadcastResponse = GoLiveScheduledBroadcastResponse;
-type models_InviteBroadcastCohostRequest = InviteBroadcastCohostRequest;
-type models_InviteBroadcastCohostResponse = InviteBroadcastCohostResponse;
-type models_ListLiveCategoriesResponse = ListLiveCategoriesResponse;
-type models_ListResponse = ListResponse;
-type models_ListScheduledResponse = ListScheduledResponse;
-type models_ListSourcesResponse = ListSourcesResponse;
-type models_ListUserResponse = ListUserResponse;
-type models_ListUserSourcesResponse = ListUserSourcesResponse;
-type models_MuteBroadcastChatUserRequest = MuteBroadcastChatUserRequest;
-type models_MuteBroadcastChatUserResponse = MuteBroadcastChatUserResponse;
-type models_MuteChatUserRequest = MuteChatUserRequest;
-type models_MuteChatUserResponse = MuteChatUserResponse;
-type models_RemoveBroadcastCohostResponse = RemoveBroadcastCohostResponse;
-type models_RemoveChatModeratorResponse = RemoveChatModeratorResponse;
-type models_SendBroadcastChatRequest = SendBroadcastChatRequest;
-type models_SendBroadcastChatResponse = SendBroadcastChatResponse;
-type models_UnmuteBroadcastChatUserResponse = UnmuteBroadcastChatUserResponse;
-type models_UnmuteChatUserResponse = UnmuteChatUserResponse;
-type models_UpdateBroadcastCohostRequest = UpdateBroadcastCohostRequest;
-type models_UpdateBroadcastCohostResponse = UpdateBroadcastCohostResponse;
-type models_UpdateBroadcastRequest = UpdateBroadcastRequest;
-type models_UpdateBroadcastResponse = UpdateBroadcastResponse;
-type models_UpdateBroadcastStateRequest = UpdateBroadcastStateRequest;
-type models_UpdateBroadcastStateResponse = UpdateBroadcastStateResponse;
-type models_UpdateScheduledBroadcastRequest = UpdateScheduledBroadcastRequest;
-type models_UpdateScheduledBroadcastResponse = UpdateScheduledBroadcastResponse;
-type models_UpdateSourceRequest = UpdateSourceRequest;
-type models_UpdateSourceResponse = UpdateSourceResponse;
-type models_UpdateUserBroadcastStateRequest = UpdateUserBroadcastStateRequest;
-type models_UpdateUserBroadcastStateResponse = UpdateUserBroadcastStateResponse;
-type models_UpdateUserSourceRequest = UpdateUserSourceRequest;
-type models_UpdateUserSourceResponse = UpdateUserSourceResponse;
-declare namespace models {
-  export {
-    models_AddChatModeratorRequest as AddChatModeratorRequest,
-    models_AddChatModeratorResponse as AddChatModeratorResponse,
-    models_CreateBroadcastRequest as CreateBroadcastRequest,
-    models_CreateBroadcastResponse as CreateBroadcastResponse,
-    models_CreateScheduledBroadcastRequest as CreateScheduledBroadcastRequest,
-    models_CreateScheduledBroadcastResponse as CreateScheduledBroadcastResponse,
-    models_CreateSourceRequest as CreateSourceRequest,
-    models_CreateSourceResponse as CreateSourceResponse,
-    models_CreateUserBroadcastRequest as CreateUserBroadcastRequest,
-    models_CreateUserBroadcastResponse as CreateUserBroadcastResponse,
-    models_CreateUserSourceRequest as CreateUserSourceRequest,
-    models_CreateUserSourceResponse as CreateUserSourceResponse,
-    models_DeleteBroadcastChatMessageResponse as DeleteBroadcastChatMessageResponse,
-    models_DeleteBroadcastResponse as DeleteBroadcastResponse,
-    models_DeleteScheduledBroadcastResponse as DeleteScheduledBroadcastResponse,
-    models_DeleteSourceResponse as DeleteSourceResponse,
-    models_DeleteUserBroadcastResponse as DeleteUserBroadcastResponse,
-    models_DeleteUserSourceResponse as DeleteUserSourceResponse,
-    models_GetBroadcastChatResponse as GetBroadcastChatResponse,
-    models_GetBroadcastCohostsResponse as GetBroadcastCohostsResponse,
-    models_GetBroadcastResponse as GetBroadcastResponse,
-    models_GetChatModeratorsResponse as GetChatModeratorsResponse,
-    models_GetChatMutedUsersResponse as GetChatMutedUsersResponse,
-    models_GetRegionResponse as GetRegionResponse,
-    models_GetScheduledBroadcastResponse as GetScheduledBroadcastResponse,
-    models_GetSourceResponse as GetSourceResponse,
-    models_GetSourceStreamKeyResponse as GetSourceStreamKeyResponse,
-    models_GetUserBroadcastResponse as GetUserBroadcastResponse,
-    models_GetUserSourceResponse as GetUserSourceResponse,
-    models_GoLiveScheduledBroadcastResponse as GoLiveScheduledBroadcastResponse,
-    models_InviteBroadcastCohostRequest as InviteBroadcastCohostRequest,
-    models_InviteBroadcastCohostResponse as InviteBroadcastCohostResponse,
-    models_ListLiveCategoriesResponse as ListLiveCategoriesResponse,
-    models_ListResponse as ListResponse,
-    models_ListScheduledResponse as ListScheduledResponse,
-    models_ListSourcesResponse as ListSourcesResponse,
-    models_ListUserResponse as ListUserResponse,
-    models_ListUserSourcesResponse as ListUserSourcesResponse,
-    models_MuteBroadcastChatUserRequest as MuteBroadcastChatUserRequest,
-    models_MuteBroadcastChatUserResponse as MuteBroadcastChatUserResponse,
-    models_MuteChatUserRequest as MuteChatUserRequest,
-    models_MuteChatUserResponse as MuteChatUserResponse,
-    models_RemoveBroadcastCohostResponse as RemoveBroadcastCohostResponse,
-    models_RemoveChatModeratorResponse as RemoveChatModeratorResponse,
-    models_SendBroadcastChatRequest as SendBroadcastChatRequest,
-    models_SendBroadcastChatResponse as SendBroadcastChatResponse,
-    models_UnmuteBroadcastChatUserResponse as UnmuteBroadcastChatUserResponse,
-    models_UnmuteChatUserResponse as UnmuteChatUserResponse,
-    models_UpdateBroadcastCohostRequest as UpdateBroadcastCohostRequest,
-    models_UpdateBroadcastCohostResponse as UpdateBroadcastCohostResponse,
-    models_UpdateBroadcastRequest as UpdateBroadcastRequest,
-    models_UpdateBroadcastResponse as UpdateBroadcastResponse,
-    models_UpdateBroadcastStateRequest as UpdateBroadcastStateRequest,
-    models_UpdateBroadcastStateResponse as UpdateBroadcastStateResponse,
-    models_UpdateScheduledBroadcastRequest as UpdateScheduledBroadcastRequest,
-    models_UpdateScheduledBroadcastResponse as UpdateScheduledBroadcastResponse,
-    models_UpdateSourceRequest as UpdateSourceRequest,
-    models_UpdateSourceResponse as UpdateSourceResponse,
-    models_UpdateUserBroadcastStateRequest as UpdateUserBroadcastStateRequest,
-    models_UpdateUserBroadcastStateResponse as UpdateUserBroadcastStateResponse,
-    models_UpdateUserSourceRequest as UpdateUserSourceRequest,
-    models_UpdateUserSourceResponse as UpdateUserSourceResponse,
-  };
-}
-
-/**
- * broadcasts client for the X API.
- *
- * This module provides a client for interacting with the broadcasts endpoints of the X API.
- */
-
-/**
- * Options for listUser method
- *
- * @public
- */
-interface ListUserOptions {
-    /** `next_token.offset` from the previous page. Empty reads the first page.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for listScheduled method
- *
- * @public
- */
-interface ListScheduledOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** oldest_start_time
-     * Also accepts: oldest_start_time or proper camelCase (e.g., oldestStartTime) */
-    oldestStartTime?: string;
-    /** newest_start_time
-     * Also accepts: newest_start_time or proper camelCase (e.g., newestStartTime) */
-    newestStartTime?: string;
-    /** pagination_token
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for list method
- *
- * @public
- */
-interface ListOptions {
-    /** Comma-separated broadcast IDs to retrieve instead of listing broadcasts.
-     * Also accepts: ids or proper camelCase (e.g., ids) */
-    ids?: Array<string>;
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** pagination_token
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of Broadcast fields to display.
-     * Also accepts: broadcast.fields or proper camelCase (e.g., broadcastFields) */
-    broadcastFields?: Array<"available_for_replay" | "broadcast_id" | "chat_option" | "created_at_ms" | "end_ms" | "height" | "id" | "image_url" | "image_url_medium" | "image_url_small" | "is_high_latency" | "language" | "live_category_id" | "media_key" | "scheduled_end_ms" | "scheduled_start_ms" | "share_url" | "source_id" | "start_ms" | "state" | "title" | "total_watched" | "total_watching" | "tweet_id" | "twitter_user_id" | "updated_at_ms" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getBroadcastCohosts method
- *
- * @public
- */
-interface GetBroadcastCohostsOptions {
-    /** A comma separated list of BroadcastCohost fields to display.
-     * Also accepts: broadcast_cohost.fields or proper camelCase (e.g., broadcastCohostFields) */
-    broadcastCohostFields?: Array<"on_air" | "state" | "user_id">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for unmuteChatUser method
- *
- * @public
- */
-interface UnmuteChatUserOptions {
-    /** A live broadcast whose host's chats the user is unmuted in. Cannot be combined with `host_id`.
-     * Also accepts: broadcast_id or proper camelCase (e.g., broadcastId) */
-    broadcastId?: string;
-    /** The host whose chats the user is unmuted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`. A 64-bit signed integer.
-     * Also accepts: host_id or proper camelCase (e.g., hostId) */
-    hostId?: string;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getChatMutedUsers method
- *
- * @public
- */
-interface GetChatMutedUsersOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** pagination_token
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of BroadcastChatMute fields to display.
-     * Also accepts: broadcast_chat_mute.fields or proper camelCase (e.g., broadcastChatMuteFields) */
-    broadcastChatMuteFields?: Array<"end_at_ms">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"user_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getBroadcastChat method
- *
- * @public
- */
-interface GetBroadcastChatOptions {
-    /** max_results
-     * Also accepts: max_results or proper camelCase (e.g., maxResults) */
-    maxResults?: number;
-    /** A 64-bit signed integer.
-     * Also accepts: pagination_token or proper camelCase (e.g., paginationToken) */
-    paginationToken?: string;
-    /** A comma separated list of BroadcastChatMessage fields to display.
-     * Also accepts: broadcast_chat_message.fields or proper camelCase (e.g., broadcastChatMessageFields) */
-    broadcastChatMessageFields?: Array<"author_name" | "author_username" | "broadcast_id" | "created_at_ms" | "id" | "relay_source" | "relay_user" | "reply_to" | "text">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"author_id">;
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getBroadcast method
- *
- * @public
- */
-interface GetBroadcastOptions {
-    /** A comma separated list of Broadcast fields to display.
-     * Also accepts: broadcast.fields or proper camelCase (e.g., broadcastFields) */
-    broadcastFields?: Array<"available_for_replay" | "broadcast_id" | "chat_option" | "created_at_ms" | "end_ms" | "height" | "id" | "image_url" | "image_url_medium" | "image_url_small" | "is_high_latency" | "language" | "live_category_id" | "media_key" | "scheduled_end_ms" | "scheduled_start_ms" | "share_url" | "source_id" | "start_ms" | "state" | "title" | "total_watched" | "total_watching" | "tweet_id" | "twitter_user_id" | "updated_at_ms" | "width">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for deleteScheduledBroadcast method
- *
- * @public
- */
-interface DeleteScheduledBroadcastOptions {
-    /** Deprecated: recurring schedules are being retired and `true` will be rejected.
-     * Also accepts: roll_forward or proper camelCase (e.g., rollForward) */
-    rollForward?: boolean;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Options for getChatModerators method
- *
- * @public
- */
-interface GetChatModeratorsOptions {
-    /** A comma separated list of User fields to display.
-     * Also accepts: user.fields or proper camelCase (e.g., userFields) */
-    userFields?: Array<"active_follower_count" | "confirmed_email" | "connection_status" | "created_at" | "description" | "entities" | "id" | "is_identity_verified" | "location" | "name" | "org_only" | "parody" | "profile_banner_url" | "profile_image_url" | "protected" | "public_metrics" | "receives_your_chat" | "receives_your_dm" | "subscriber_count" | "subscribes_to_you" | "subscription" | "subscription_type" | "url" | "username" | "verified" | "verified_followers_count" | "verified_type" | "withheld">;
-    /** A comma separated list of fields to expand.
-     * Also accepts: expansions or proper camelCase (e.g., expansions) */
-    expansions?: Array<"affiliation" | "most_recent_post_id" | "pinned_post_id">;
-    /** A comma separated list of Post fields to display.
-     * Also accepts: post.fields or proper camelCase (e.g., postFields) */
-    postFields?: Array<"article" | "article_title" | "attachments" | "card_uri" | "community_id" | "context_annotations" | "conversation_id" | "created_at" | "display_text_range" | "edit_controls" | "entities" | "geo" | "id" | "lang" | "matched_media_notes" | "media_metadata" | "non_public_metrics" | "note_post" | "note_request_suggestions" | "organic_metrics" | "paid_partnership" | "possibly_sensitive" | "promoted_metrics" | "public_metrics" | "reply_settings" | "scopes" | "source" | "suggested_source_links" | "suggested_source_links_with_counts" | "text" | "withheld">;
-    /** Additional request options */
-    requestOptions?: RequestOptions;
-    /** Allow original API parameter names (e.g., 'tweet.fields', 'user.fields') and proper camelCase (e.g., 'tweetFields', 'userFields') */
-    [key: string]: any;
-}
-/**
- * Client for broadcasts operations
- *
- * This client provides methods for interacting with the broadcasts endpoints
- * of the X API. It handles authentication, request formatting, and response
- * parsing for all broadcasts related operations.
- *
- * @category broadcasts
- */
-declare class BroadcastsClient {
-    private client;
-    /**
-     * Creates a new broadcasts client instance
-     *
-     * @param client - The main X API client instance
-     */
-    constructor(client: Client);
-    /**
-     * Normalize options object to handle both camelCase and original API parameter names
-     * Only accepts: proper camelCase (tweetFields) and original API format (tweet.fields)
-     */
-    private _normalizeOptions;
-    /**
-     * List a User's Broadcasts
-     * Returns the authenticated user's broadcasts, 100 per page. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<ListUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    listUser(id: UserId, options: ListUserOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    listUser(id: UserId, options?: ListUserOptions): Promise<ListUserResponse>;
-    /**
-     * Create a Broadcast on a User's Source
-     * Creates a broadcast on one of the authenticated user's sources. `id` must be the authenticated user. The broadcast is `NOT_STARTED` and posts nothing until it is published with PUT /2/users/:id/broadcasts/:broadcast_id/state; one that is never published is deleted after 7 days. When the source already has a running broadcast, that broadcast is returned.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createUserBroadcast(id: UserId, body: CreateUserBroadcastRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createUserBroadcast(id: UserId, body: CreateUserBroadcastRequest): Promise<CreateUserBroadcastResponse>;
-    /**
-     * Remove a Chat Message from a Live Broadcast
-     * Removes a specific chat message from a running broadcast where the authenticated user is the host or a moderator.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param messageId message_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteBroadcastChatMessageResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteBroadcastChatMessage(id: string, messageId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteBroadcastChatMessage(id: string, messageId: string): Promise<DeleteBroadcastChatMessageResponse>;
-    /**
-     * List Scheduled Broadcasts
-     * Returns scheduled broadcasts owned by the authenticated user.
-  
-  
-  
-     * @returns {Promise<ListScheduledResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    listScheduled(options: ListScheduledOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    listScheduled(options?: ListScheduledOptions): Promise<ListScheduledResponse>;
-    /**
-     * Create a Scheduled Broadcast
-     * Schedules a broadcast for the authenticated user on one of their sources: `source_id` is required. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createScheduledBroadcast(body: CreateScheduledBroadcastRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createScheduledBroadcast(body: CreateScheduledBroadcastRequest): Promise<CreateScheduledBroadcastResponse>;
-    /**
-     * List Broadcasts
-     * Returns the authenticated user's live-video broadcasts, or selected owned broadcasts when ids are provided.
-  
-  At most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagination_token` may be provided.
-  
-  
-  
-     * @returns {Promise<ListResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    list(options: ListOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    list(options?: ListOptions): Promise<ListResponse>;
-    /**
-     * Go Live on a Source
-     * Takes one or more of the authenticated user's sources live and returns 201 with the new broadcast. Several sources (`source_id` plus `additional_source_ids`, one per video format) go live together as one broadcast; they must all be RTMP sources in one region, and when one of them is already live its broadcast is returned only if it holds every listed source. The broadcast goes live immediately (state `RUNNING`), even before the encoder sends video, and is ended (`TIMED_OUT`) if no video arrives within 5 minutes. It is announced in a Post unless `should_not_tweet` is true. When the source already has a live broadcast, returns 200 with that broadcast unchanged and ignores the request's `title`, `locale`, `chat_option` and `should_not_tweet`. A missing `tweet_id` means the Post hasn't been created yet, was suppressed with `should_not_tweet`, or could not be created; read it later with GET /2/broadcasts/:id. A 409 `conflict` means the source can't go live right now: either it can't take video before the encoder connects (external HLS sources, or regions where this isn't available), so retry once video is flowing, or another broadcast is live on it, so END that broadcast first. The `detail` says which, and names the live broadcast when known.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createBroadcast(body: CreateBroadcastRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createBroadcast(body: CreateBroadcastRequest): Promise<CreateBroadcastResponse>;
-    /**
-     * Remove a Chat Moderator
-     * Removes a moderator from the authenticated broadcaster's persistent list and returns the updated moderator user IDs.
-  
-  
-     * @param userId A 64-bit signed integer.
-  
-  
-  
-  
-     * @returns {Promise<RemoveChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    removeChatModerator(userId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    removeChatModerator(userId: string): Promise<RemoveChatModeratorResponse>;
-    /**
-     * Get Broadcast Co-hosts
-     * Returns the co-hosts of one of the authenticated user's broadcasts: the users invited to appear on it, whether each has accepted, and whether each is on air. Removed co-hosts are not listed. Look the users up with GET /2/users.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetBroadcastCohostsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBroadcastCohosts(id: string, options: GetBroadcastCohostsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBroadcastCohosts(id: string, options?: GetBroadcastCohostsOptions): Promise<GetBroadcastCohostsResponse>;
-    /**
-     * Invite a Broadcast Co-host
-     * Invites a user to co-host one of the authenticated user's broadcasts, before it starts or while it is live. The user is notified and must accept before they can go on air. Only a user who follows the host can be invited. Inviting a user who is already invited changes nothing.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<InviteBroadcastCohostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    inviteBroadcastCohost(id: string, body: InviteBroadcastCohostRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    inviteBroadcastCohost(id: string, body: InviteBroadcastCohostRequest): Promise<InviteBroadcastCohostResponse>;
-    /**
-     * List Stream Sources
-     * Returns the authenticated user's RTMP/RTMPS stream sources. A source's `id` is the `source_id` that POST /2/broadcasts and scheduled broadcasts take. Stream keys are not included; read one with GET /2/sources/:id/stream_key.
-  
-  
-  
-     * @returns {Promise<ListSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    listSources(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    listSources(): Promise<ListSourcesResponse>;
-    /**
-     * Create a Stream Source
-     * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. Push an encoder to `rtmps_url` with the returned `stream_key`. This is the only response that includes the stream key; read it later with GET /2/sources/:id/stream_key.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createSource(body: CreateSourceRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createSource(body: CreateSourceRequest): Promise<CreateSourceResponse>;
-    /**
-     * Unmute a User in Chat
-     * Allows a muted user to post messages in a broadcaster's chats again. Without `broadcast_id` or `host_id`, the user is unmuted in the authenticated user's own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to unmute the user in that host's chats.
-  
-  
-     * @param userId A 64-bit signed integer.
-  
-  
-  
-  
-     * @returns {Promise<UnmuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unmuteChatUser(userId: string, options: UnmuteChatUserOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unmuteChatUser(userId: string, options?: UnmuteChatUserOptions): Promise<UnmuteChatUserResponse>;
-    /**
-     * End a Broadcast
-     * Ends one of the authenticated user's broadcasts. Only `state: END` is supported.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateBroadcastState(id: string, body: UpdateBroadcastStateRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateBroadcastState(id: string, body: UpdateBroadcastStateRequest): Promise<UpdateBroadcastStateResponse>;
-    /**
-     * Go Live on a Scheduled Broadcast
-     * Publishes a schedule that was created or updated with `manual_publish: true`. Without that flag the coordinator auto-publishes at start and this call is rejected.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GoLiveScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    goLiveScheduledBroadcast(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    goLiveScheduledBroadcast(id: string): Promise<GoLiveScheduledBroadcastResponse>;
-    /**
-     * Get Muted Chat Users
-     * Returns the users muted in the authenticated broadcaster's chat, with the expiry time of timed mutes. Mutes apply to all of their broadcasts. Expired timed mutes are omitted. Use `expansions=user_id` to include the muted users.
-  
-  
-  
-     * @returns {Promise<GetChatMutedUsersResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getChatMutedUsers(options: GetChatMutedUsersOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getChatMutedUsers(options?: GetChatMutedUsersOptions): Promise<GetChatMutedUsersResponse>;
-    /**
-     * Mute or Time Out a User in Chat
-     * Prevents a user from posting messages in all of a broadcaster's chats. Without `broadcast_id` or `host_id`, the user is muted in the authenticated user's own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to mute the user in that host's chats. When `end_at_ms` is provided, the mute expires at that time.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<MuteChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    muteChatUser(body: MuteChatUserRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    muteChatUser(body: MuteChatUserRequest): Promise<MuteChatUserResponse>;
-    /**
-     * Publish or End a User's Broadcast
-     * Publishes or ends one of the authenticated user's broadcasts. `id` must be the authenticated user. `PUBLISH` takes a broadcast created with POST /2/users/:id/broadcasts live once its source is receiving video, and posts it unless `should_not_tweet` is true. `END` ends the broadcast. Deprecated: use PUT /2/broadcasts/:id/state to end a broadcast.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param broadcastId broadcast_id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateUserBroadcastStateResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateUserBroadcastState(id: UserId, broadcastId: string, body: UpdateUserBroadcastStateRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateUserBroadcastState(id: UserId, broadcastId: string, body: UpdateUserBroadcastStateRequest): Promise<UpdateUserBroadcastStateResponse>;
-    /**
-     * Get a User's Stream Source
-     * Returns one of the authenticated user's stream sources. `id` must be the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param sourceId source_id
-  
-  
-  
-  
-     * @returns {Promise<GetUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getUserSource(id: UserId, sourceId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getUserSource(id: UserId, sourceId: string): Promise<GetUserSourceResponse>;
-    /**
-     * Rename a User's Stream Source
-     * Renames one of the authenticated user's stream sources. `id` must be the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param sourceId source_id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateUserSource(id: UserId, sourceId: string, body: UpdateUserSourceRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateUserSource(id: UserId, sourceId: string, body: UpdateUserSourceRequest): Promise<UpdateUserSourceResponse>;
-    /**
-     * Delete a User's Stream Source
-     * Deletes one of the authenticated user's stream sources. `id` must be the authenticated user. Success is an empty object.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param sourceId source_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteUserSource(id: UserId, sourceId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteUserSource(id: UserId, sourceId: string): Promise<DeleteUserSourceResponse>;
-    /**
-     * List Live Categories
-     * Returns the live categories a host can pick when going live, in display order. Pass a category's `id` as `live_category_id` on POST /2/broadcasts. Ids are permanent; names can change, so store the id and show the current name. The whole list is returned in one response, without paging.
-  
-  
-  
-     * @returns {Promise<ListLiveCategoriesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    listLiveCategories(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    listLiveCategories(): Promise<ListLiveCategoriesResponse>;
-    /**
-     * Get a User's Broadcast
-     * Returns one of the authenticated user's broadcasts. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts/:id.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param broadcastId broadcast_id
-  
-  
-  
-  
-     * @returns {Promise<GetUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getUserBroadcast(id: UserId, broadcastId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getUserBroadcast(id: UserId, broadcastId: string): Promise<GetUserBroadcastResponse>;
-    /**
-     * Delete a User's Broadcast
-     * Deletes one of the authenticated user's broadcasts. `id` must be the authenticated user. Deprecated: use DELETE /2/broadcasts/:id.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param broadcastId broadcast_id
-  
-  
-  
-  
-     * @returns {Promise<DeleteUserBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteUserBroadcast(id: UserId, broadcastId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteUserBroadcast(id: UserId, broadcastId: string): Promise<DeleteUserBroadcastResponse>;
-    /**
-     * Put a Broadcast Co-host On or Off Air
-     * Puts a co-host of one of the authenticated user's broadcasts on air or takes them off air. Only a co-host who accepted their invite can go on air; otherwise the request is a 409 `conflict`. Before the broadcast starts, `on_air` sets whether the co-host goes on air when it starts. Returns the co-host's `on_air` after the change.
-  
-  
-     * @param userId A 64-bit signed integer.
-  
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateBroadcastCohostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateBroadcastCohost(userId: string, id: string, body: UpdateBroadcastCohostRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateBroadcastCohost(userId: string, id: string, body: UpdateBroadcastCohostRequest): Promise<UpdateBroadcastCohostResponse>;
-    /**
-     * Remove a Broadcast Co-host
-     * Removes a co-host from one of the authenticated user's broadcasts and takes them off air. They must be invited and accept again before they can go back on air. Removing a user who is not a co-host changes nothing.
-  
-  
-     * @param userId A 64-bit signed integer.
-  
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<RemoveBroadcastCohostResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    removeBroadcastCohost(userId: string, id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    removeBroadcastCohost(userId: string, id: string): Promise<RemoveBroadcastCohostResponse>;
-    /**
-     * Get Broadcast Chat History
-     * Returns newest-first chat messages for a broadcast owned by the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBroadcastChat(id: string, options: GetBroadcastChatOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBroadcastChat(id: string, options?: GetBroadcastChatOptions): Promise<GetBroadcastChatResponse>;
-    /**
-     * Send a Chat Message to a Live Broadcast
-     * Posts a chat message to a running broadcast, attributed to the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<SendBroadcastChatResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    sendBroadcastChat(id: string, body: SendBroadcastChatRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    sendBroadcastChat(id: string, body: SendBroadcastChatRequest): Promise<SendBroadcastChatResponse>;
-    /**
-     * Get a Broadcast
-     * Returns a broadcast owned by the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getBroadcast(id: string, options: GetBroadcastOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getBroadcast(id: string, options?: GetBroadcastOptions): Promise<GetBroadcastResponse>;
-    /**
-     * Update a Broadcast
-     * Changes the title, chat option or live category of one of the authenticated user's broadcasts and returns the broadcast. Send at least one of `title`, `chat_option` and `live_category_id`; fields left out keep their values. A broadcast can be updated before it starts, while it is live and after it has ended. A 409 `conflict` means the broadcast can't be edited, for example because it was deleted or moderated.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateBroadcast(id: string, body: UpdateBroadcastRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateBroadcast(id: string, body: UpdateBroadcastRequest): Promise<UpdateBroadcastResponse>;
-    /**
-     * Delete a Broadcast
-     * Deletes one of the authenticated user's broadcasts, scheduled or ended, including its replay. A running broadcast must be ended first.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<DeleteBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteBroadcast(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteBroadcast(id: string): Promise<DeleteBroadcastResponse>;
-    /**
-     * Get a Stream Source
-     * Returns one of the authenticated user's stream sources. Poll it after starting an encoder and wait for `is_stream_active` before going live. The stream key is not included; read it with GET /2/sources/:id/stream_key.
-  
-  
-     * @param id Source id (19 digits), from GET /2/sources.
-  
-  
-  
-  
-     * @returns {Promise<GetSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getSource(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getSource(id: string): Promise<GetSourceResponse>;
-    /**
-     * Rename a Stream Source
-     * Renames one of the authenticated user's stream sources.
-  
-  
-     * @param id Source id (19 digits), from GET /2/sources.
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateSource(id: string, body: UpdateSourceRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateSource(id: string, body: UpdateSourceRequest): Promise<UpdateSourceResponse>;
-    /**
-     * Delete a Stream Source
-     * Deletes one of the authenticated user's stream sources.
-  
-  
-     * @param id Source id (19 digits), from GET /2/sources.
-  
-  
-  
-  
-     * @returns {Promise<DeleteSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteSource(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteSource(id: string): Promise<DeleteSourceResponse>;
-    /**
-     * Get a Stream Source's Stream Key
-     * Returns the stream key of one of the authenticated user's stream sources. The stream key is a credential: anyone with it can stream to the source, so keep it out of logs, URLs and client-side code.
-  
-  
-     * @param id Source id (19 digits), from GET /2/sources.
-  
-  
-  
-  
-     * @returns {Promise<GetSourceStreamKeyResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getSourceStreamKey(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getSourceStreamKey(id: string): Promise<GetSourceStreamKeyResponse>;
-    /**
-     * List a User's Stream Sources
-     * Returns the authenticated user's RTMP/RTMPS stream sources (empty array if none). `id` must be the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<ListUserSourcesResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    listUserSources(id: UserId, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    listUserSources(id: UserId): Promise<ListUserSourcesResponse>;
-    /**
-     * Create a Stream Source for a User
-     * Creates a persistent RTMP/RTMPS ingest point for the authenticated user. `id` must be the authenticated user.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<CreateUserSourceResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    createUserSource(id: UserId, body: CreateUserSourceRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    createUserSource(id: UserId, body: CreateUserSourceRequest): Promise<CreateUserSourceResponse>;
-    /**
-     * Unmute a User in a Broadcast Chat
-     * Allows a muted user to post messages in a running broadcast chat again. The authenticated user must be the broadcast host or a moderator.
-  
-  
-     * @param id id
-  
-  
-  
-     * @param userId A 64-bit signed integer.
-  
-  
-  
-  
-     * @returns {Promise<UnmuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    unmuteBroadcastChatUser(id: string, userId: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    unmuteBroadcastChatUser(id: string, userId: string): Promise<UnmuteBroadcastChatUserResponse>;
-    /**
-     * Mute or Time Out a User in a Broadcast Chat
-     * Prevents a user from posting further messages in a running broadcast chat. When `end_at_ms` is provided, the mute expires at that time. The authenticated user must be the broadcast host or a moderator.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<MuteBroadcastChatUserResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    muteBroadcastChatUser(id: string, body: MuteBroadcastChatUserRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    muteBroadcastChatUser(id: string, body: MuteBroadcastChatUserRequest): Promise<MuteBroadcastChatUserResponse>;
-    /**
-     * Get a Scheduled Broadcast
-     * Returns a single scheduled broadcast by its alphanumeric broadcast id.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<GetScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getScheduledBroadcast(id: string, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getScheduledBroadcast(id: string): Promise<GetScheduledBroadcastResponse>;
-    /**
-     * Update a Scheduled Broadcast
-     * Updates a scheduled broadcast before it starts. Path `:id` is the broadcast id; the body must include `scheduled_broadcast_id`, `scheduled_start_ms` and `scheduled_end_ms`. Other fields left out keep their values. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<UpdateScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    updateScheduledBroadcast(id: string, body: UpdateScheduledBroadcastRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    updateScheduledBroadcast(id: string, body: UpdateScheduledBroadcastRequest): Promise<UpdateScheduledBroadcastResponse>;
-    /**
-     * Delete a Scheduled Broadcast
-     * Deletes a scheduled broadcast by its alphanumeric broadcast id.
-  
-  
-     * @param id id
-  
-  
-  
-  
-     * @returns {Promise<DeleteScheduledBroadcastResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    deleteScheduledBroadcast(id: string, options: DeleteScheduledBroadcastOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    deleteScheduledBroadcast(id: string, options?: DeleteScheduledBroadcastOptions): Promise<DeleteScheduledBroadcastResponse>;
-    /**
-     * Get the Ingest Region
-     * Returns the ingest region nearest the server handling the request. Pass it as `region` when creating a stream source to ingest there.
-  
-  
-  
-     * @returns {Promise<GetRegionResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getRegion(options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getRegion(): Promise<GetRegionResponse>;
-    /**
-     * Get Chat Moderators
-     * Returns the authenticated broadcaster's persistent moderators as User resources. The list applies to all of their current and future broadcast chats.
-  
-  
-  
-     * @returns {Promise<GetChatModeratorsResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    getChatModerators(options: GetChatModeratorsOptions & {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    getChatModerators(options?: GetChatModeratorsOptions): Promise<GetChatModeratorsResponse>;
-    /**
-     * Add a Chat Moderator
-     * Adds a moderator to the authenticated broadcaster's persistent list and returns the updated moderator user IDs. The list applies to all current and future broadcast chats.
-  
-  
-  
-     * @param body Request body
-  
-     * @returns {Promise<AddChatModeratorResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
-     */
-    addChatModerator(body: AddChatModeratorRequest, options: {
-        requestOptions: {
-            raw: true;
-        };
-    }): Promise<Response>;
-    addChatModerator(body: AddChatModeratorRequest): Promise<AddChatModeratorResponse>;
 }
 
 /**
@@ -27598,54 +27611,54 @@ declare class Client {
     readonly maxRetries: number;
     /** HTTP client for making requests */
     readonly httpClient: HttpClient;
-    /** lists client */
-    readonly lists: ListsClient;
-    /** usage client */
-    readonly usage: UsageClient;
-    /** direct messages client */
-    readonly directMessages: DirectMessagesClient;
+    /** users client */
+    readonly users: UsersClient;
+    /** posts client */
+    readonly posts: PostsClient;
     /** community notes client */
     readonly communityNotes: CommunityNotesClient;
     /** articles client */
     readonly articles: ArticlesClient;
-    /** users client */
-    readonly users: UsersClient;
-    /** account client */
-    readonly account: AccountClient;
-    /** calls client */
-    readonly calls: CallsClient;
     /** stream client */
     readonly stream: StreamClient;
-    /** compliance client */
-    readonly compliance: ComplianceClient;
-    /** account activity client */
-    readonly accountActivity: AccountActivityClient;
-    /** media client */
-    readonly media: MediaClient;
     /** chat client */
     readonly chat: ChatClient;
-    /** posts client */
-    readonly posts: PostsClient;
-    /** connections client */
-    readonly connections: ConnectionsClient;
+    /** calls client */
+    readonly calls: CallsClient;
+    /** broadcasts client */
+    readonly broadcasts: BroadcastsClient;
     /** trends client */
     readonly trends: TrendsClient;
-    /** communities client */
-    readonly communities: CommunitiesClient;
-    /** activity client */
-    readonly activity: ActivityClient;
-    /** spaces client */
-    readonly spaces: SpacesClient;
     /** news client */
     readonly news: NewsClient;
+    /** account client */
+    readonly account: AccountClient;
+    /** account activity client */
+    readonly accountActivity: AccountActivityClient;
     /** general client */
     readonly general: GeneralClient;
     /** webhooks client */
     readonly webhooks: WebhooksClient;
+    /** direct messages client */
+    readonly directMessages: DirectMessagesClient;
     /** bots client */
     readonly bots: BotsClient;
-    /** broadcasts client */
-    readonly broadcasts: BroadcastsClient;
+    /** usage client */
+    readonly usage: UsageClient;
+    /** lists client */
+    readonly lists: ListsClient;
+    /** media client */
+    readonly media: MediaClient;
+    /** connections client */
+    readonly connections: ConnectionsClient;
+    /** spaces client */
+    readonly spaces: SpacesClient;
+    /** communities client */
+    readonly communities: CommunitiesClient;
+    /** compliance client */
+    readonly compliance: ComplianceClient;
+    /** activity client */
+    readonly activity: ActivityClient;
     /**
      * Creates a new X API client instance
      *
@@ -28301,4 +28314,4 @@ declare class EventPaginator extends Paginator<any> {
     get events(): any[];
 }
 
-export { models$h as Account, models$d as AccountActivity, AccountActivityClient, AccountClient, models$6 as Activity, ActivityClient, ApiError, ApiResponse, models$j as Articles, ArticlesClient, models$1 as Bots, BotsClient, models as Broadcasts, BroadcastsClient, models$g as Calls, CallsClient, models$b as Chat, ChatClient, Client, ClientConfig, models$7 as Communities, CommunitiesClient, models$k as CommunityNotes, CommunityNotesClient, models$e as Compliance, ComplianceClient, models$9 as Connections, ConnectionsClient, CryptoUtils, models$l as DirectMessages, DirectMessagesClient, EventPaginator, models$3 as General, GeneralClient, HttpClient, RequestOptions$1 as HttpClientRequestOptions, HttpResponse, models$n as Lists, ListsClient, models$c as Media, MediaClient, models$4 as News, NewsClient, OAuth1, OAuth1AccessToken, OAuth1Config, OAuth1RequestToken, OAuth2, OAuth2Config, OAuth2Token, PaginatedResponse, PaginationMeta, Paginator, PostPaginator, models$a as Posts, PostsClient, RequestOptions, schemas as Schemas, models$5 as Spaces, SpacesClient, models$f as Stream, StreamClient, StreamIdleTimeoutError, StreamListener, models$8 as Trends, TrendsClient, TweetStreamListener, models$m as Usage, UsageClient, UserPaginator, models$i as Users, UsersClient, models$2 as Webhooks, WebhooksClient, generateCodeChallenge, generateCodeVerifier, generateNonce, generateTimestamp, hmacSha1, httpClient };
+export { models$d as Account, models$c as AccountActivity, AccountActivityClient, AccountClient, models as Activity, ActivityClient, ApiError, ApiResponse, models$k as Articles, ArticlesClient, models$8 as Bots, BotsClient, models$g as Broadcasts, BroadcastsClient, models$h as Calls, CallsClient, models$i as Chat, ChatClient, Client, ClientConfig, models$2 as Communities, CommunitiesClient, models$l as CommunityNotes, CommunityNotesClient, models$1 as Compliance, ComplianceClient, models$4 as Connections, ConnectionsClient, CryptoUtils, models$9 as DirectMessages, DirectMessagesClient, EventPaginator, models$b as General, GeneralClient, HttpClient, RequestOptions$1 as HttpClientRequestOptions, HttpResponse, models$6 as Lists, ListsClient, models$5 as Media, MediaClient, models$e as News, NewsClient, OAuth1, OAuth1AccessToken, OAuth1Config, OAuth1RequestToken, OAuth2, OAuth2Config, OAuth2Token, PaginatedResponse, PaginationMeta, Paginator, PostPaginator, models$m as Posts, PostsClient, RequestOptions, schemas as Schemas, models$3 as Spaces, SpacesClient, models$j as Stream, StreamClient, StreamIdleTimeoutError, StreamListener, models$f as Trends, TrendsClient, TweetStreamListener, models$7 as Usage, UsageClient, UserPaginator, models$n as Users, UsersClient, models$a as Webhooks, WebhooksClient, generateCodeChallenge, generateCodeVerifier, generateNonce, generateTimestamp, hmacSha1, httpClient };

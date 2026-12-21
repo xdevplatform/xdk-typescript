@@ -30,12 +30,12 @@ describe('CommunityNotesClient Structure', () => {
 
   
   
-  it('should have searchWritten method with correct signature', () => {
+  it('should have searchEligiblePosts method with correct signature', () => {
     // Check method exists
-    expect(CommunityNotesClient.prototype).toHaveProperty('searchWritten');
+    expect(CommunityNotesClient.prototype).toHaveProperty('searchEligiblePosts');
     
     // Check method is callable
-    const method = communityNotesClient.searchWritten;
+    const method = communityNotesClient.searchEligiblePosts;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -61,16 +61,16 @@ describe('CommunityNotesClient Structure', () => {
     }
   });
 
-  it('should have searchWritten method with return type annotation', () => {
-    const method = communityNotesClient.searchWritten;
+  it('should have searchEligiblePosts method with return type annotation', () => {
+    const method = communityNotesClient.searchEligiblePosts;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
   
-  it('should have searchWritten method with pagination parameters', () => {
-    const method = communityNotesClient.searchWritten;
+  it('should have searchEligiblePosts method with pagination parameters', () => {
+    const method = communityNotesClient.searchEligiblePosts;
     const methodString = method.toString();
     const paramsMatch = methodString.match(/\(([^)]*)\)/);
     const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
@@ -128,12 +128,12 @@ describe('CommunityNotesClient Structure', () => {
   
 
   
-  it('should have searchEligiblePosts method with correct signature', () => {
+  it('should have delete method with correct signature', () => {
     // Check method exists
-    expect(CommunityNotesClient.prototype).toHaveProperty('searchEligiblePosts');
+    expect(CommunityNotesClient.prototype).toHaveProperty('delete');
     
     // Check method is callable
-    const method = communityNotesClient.searchEligiblePosts;
+    const method = communityNotesClient.delete;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -144,7 +144,7 @@ describe('CommunityNotesClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'testMode',
+      'id',
       
     ];
     
@@ -159,31 +159,13 @@ describe('CommunityNotesClient Structure', () => {
     }
   });
 
-  it('should have searchEligiblePosts method with return type annotation', () => {
-    const method = communityNotesClient.searchEligiblePosts;
+  it('should have delete method with return type annotation', () => {
+    const method = communityNotesClient.delete;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
-  
-  it('should have searchEligiblePosts method with pagination parameters', () => {
-    const method = communityNotesClient.searchEligiblePosts;
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Should have pagination-related parameters (check for common pagination param names)
-    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
-    const hasPaginationParam = paginationKeywords.some(keyword => 
-      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
-    );
-    // Note: Some pagination methods may use options object instead of individual params
-    // This test is lenient to account for different pagination patterns
-    if (params.length > 0) {
-      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
-    }
-  });
   
 
   
@@ -265,12 +247,12 @@ describe('CommunityNotesClient Structure', () => {
   
 
   
-  it('should have delete method with correct signature', () => {
+  it('should have searchWritten method with correct signature', () => {
     // Check method exists
-    expect(CommunityNotesClient.prototype).toHaveProperty('delete');
+    expect(CommunityNotesClient.prototype).toHaveProperty('searchWritten');
     
     // Check method is callable
-    const method = communityNotesClient.delete;
+    const method = communityNotesClient.searchWritten;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -281,7 +263,7 @@ describe('CommunityNotesClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'id',
+      'testMode',
       
     ];
     
@@ -296,13 +278,31 @@ describe('CommunityNotesClient Structure', () => {
     }
   });
 
-  it('should have delete method with return type annotation', () => {
-    const method = communityNotesClient.delete;
+  it('should have searchWritten method with return type annotation', () => {
+    const method = communityNotesClient.searchWritten;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
+  
+  it('should have searchWritten method with pagination parameters', () => {
+    const method = communityNotesClient.searchWritten;
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Should have pagination-related parameters (check for common pagination param names)
+    const paginationKeywords = ['pagination', 'token', 'max', 'results', 'next', 'cursor', 'limit', 'page'];
+    const hasPaginationParam = paginationKeywords.some(keyword => 
+      params.some(p => p.toLowerCase().includes(keyword.toLowerCase()))
+    );
+    // Note: Some pagination methods may use options object instead of individual params
+    // This test is lenient to account for different pagination patterns
+    if (params.length > 0) {
+      expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
+    }
+  });
   
 
   
@@ -310,17 +310,17 @@ describe('CommunityNotesClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'searchWritten',
+      'searchEligiblePosts',
       
       'getQuota',
       
-      'searchEligiblePosts',
+      'delete',
       
       'evaluate',
       
       'create',
       
-      'delete',
+      'searchWritten',
       
     ];
 

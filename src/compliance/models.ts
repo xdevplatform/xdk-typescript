@@ -20,24 +20,6 @@ export type UploadJobSubmissionResponse = Schemas.UploadComplianceJobSubmissionR
 
 
 /**
- * Response for getJobsById
- *
- * @public
- */
-export type GetJobsByIdResponse = Schemas.GetComplianceJobsByIdResponse;
-
-
-
-/**
- * Response for deleteJobsById
- *
- * @public
- */
-export type DeleteJobsByIdResponse = Schemas.DeleteComplianceJobsByIdResponse;
-
-
-
-/**
  * Response for getJobs
  *
  * @public
@@ -59,4 +41,22 @@ export type CreateJobsRequest = Schemas.CreateComplianceJobsRequest;
  * @public
  */
 export type CreateJobsResponse = Schemas.CreateComplianceJobsResponse;
+
+
+
+/**
+ * Response for getJobsById
+ *
+ * @public
+ */
+export type GetJobsByIdResponse = Schemas.GetComplianceJobsByIdResponse;
+
+
+
+/**
+ * Response for deleteJobsById
+ *
+ * @public
+ */
+export type DeleteJobsByIdResponse = Schemas.DeleteComplianceJobsByIdResponse;
 

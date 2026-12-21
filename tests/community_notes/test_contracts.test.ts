@@ -54,7 +54,7 @@ describe('CommunityNotesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for searchWritten', async () => {
+  it('should have correct request structure for searchEligiblePosts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -95,7 +95,7 @@ describe('CommunityNotesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (communityNotesClient as any)['searchWritten'];
+      const method = (communityNotesClient as any)['searchEligiblePosts'];
       const result = await method.apply(communityNotesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -107,7 +107,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/notes/search/notes_written';
+      const expectedPath = '/2/notes/search/posts_eligible_for_notes';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -120,7 +120,7 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for searchWritten', async () => {
+  it('should handle required parameters correctly for searchEligiblePosts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -139,7 +139,7 @@ describe('CommunityNotesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (communityNotesClient as any)['searchWritten'];
+      const method = (communityNotesClient as any)['searchEligiblePosts'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -164,7 +164,7 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for searchWritten', async () => {
+  it('should validate response structure for searchEligiblePosts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -201,7 +201,7 @@ describe('CommunityNotesClient Contracts', () => {
       ];
       const options: any = {};
 
-      const method = (communityNotesClient as any)['searchWritten'];
+      const method = (communityNotesClient as any)['searchEligiblePosts'];
       const result = await method.apply(communityNotesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -218,9 +218,9 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for searchWritten', async () => {
+  it('should execute real TCP loopback roundtrip for searchEligiblePosts', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"id\":\"1234567890\",\"info\":{\"text\":\"Hello from XDK!\"},\"scoring_status\":{},\"status\":\"test_value\",\"test_result\":{}}],\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":[{\"article\":{},\"article_title\":{},\"attachments\":{},\"author_id\":\"test_value\",\"card_uri\":\"test_value\",\"community_id\":\"test_value\",\"context_annotations\":[{\"domain\":{\"id\":\"test_value\",\"name\":\"test_value\"},\"entity\":{\"id\":\"test_value\",\"name\":\"test_value\"}}],\"conversation_id\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"display_text_range\":[1],\"edit_controls\":{},\"edit_history_post_ids\":[\"test_value\"],\"entities\":{},\"geo\":{},\"id\":\"1234567890\",\"in_reply_to_user_id\":\"test_value\",\"lang\":\"test_value\",\"matched_media_notes\":[{}],\"media_metadata\":[{}],\"non_public_metrics\":{},\"note_post\":{\"text\":\"Hello from XDK!\"},\"note_request_suggestions\":[{}],\"organic_metrics\":{},\"paid_partnership\":true,\"possibly_sensitive\":true,\"promoted_metrics\":{},\"public_metrics\":{\"bookmark_count\":1,\"impression_count\":1,\"like_count\":1,\"quote_count\":1,\"reply_count\":1,\"repost_count\":1},\"referenced_posts\":[{\"id\":\"1234567890\",\"type\":\"retweeted\"}],\"reply_settings\":\"test_value\",\"scopes\":{\"followers\":true},\"source\":\"test_value\",\"suggested_source_links\":[\"test_value\"],\"suggested_source_links_with_counts\":[{}],\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\",\"withheld\":{\"copyright\":true,\"country_codes\":[\"test_value\"]}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -242,7 +242,7 @@ describe('CommunityNotesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackCommunityNotes as any)['searchWritten'];
+    const method = (loopbackCommunityNotes as any)['searchEligiblePosts'];
     const result = await method.apply(loopbackCommunityNotes, callArgs);
     expect(result).toBeDefined();
 
@@ -444,7 +444,7 @@ describe('CommunityNotesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for searchEligiblePosts', async () => {
+  it('should have correct request structure for delete', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -476,7 +476,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      true,
+      'test_value',
       
       
       ];
@@ -485,7 +485,7 @@ describe('CommunityNotesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (communityNotesClient as any)['searchEligiblePosts'];
+      const method = (communityNotesClient as any)['delete'];
       const result = await method.apply(communityNotesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -497,7 +497,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/notes/search/posts_eligible_for_notes';
+      const expectedPath = '/2/notes/{id}';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -510,7 +510,7 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for searchEligiblePosts', async () => {
+  it('should handle required parameters correctly for delete', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -529,7 +529,7 @@ describe('CommunityNotesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (communityNotesClient as any)['searchEligiblePosts'];
+      const method = (communityNotesClient as any)['delete'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -537,7 +537,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      true,
+      'test_value',
       
       
       ];
@@ -554,7 +554,7 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for searchEligiblePosts', async () => {
+  it('should validate response structure for delete', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -585,13 +585,13 @@ describe('CommunityNotesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      true,
+      'test_value',
       
       
       ];
       const options: any = {};
 
-      const method = (communityNotesClient as any)['searchEligiblePosts'];
+      const method = (communityNotesClient as any)['delete'];
       const result = await method.apply(communityNotesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -608,9 +608,9 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for searchEligiblePosts', async () => {
+  it('should execute real TCP loopback roundtrip for delete', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":[{\"article\":{},\"article_title\":{},\"attachments\":{},\"author_id\":\"test_value\",\"card_uri\":\"test_value\",\"community_id\":\"test_value\",\"context_annotations\":[{\"domain\":{\"id\":\"test_value\",\"name\":\"test_value\"},\"entity\":{\"id\":\"test_value\",\"name\":\"test_value\"}}],\"conversation_id\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"display_text_range\":[1],\"edit_controls\":{},\"edit_history_post_ids\":[\"test_value\"],\"entities\":{},\"geo\":{},\"id\":\"1234567890\",\"in_reply_to_user_id\":\"test_value\",\"lang\":\"test_value\",\"matched_media_notes\":[{}],\"media_metadata\":[{}],\"non_public_metrics\":{},\"note_post\":{\"text\":\"Hello from XDK!\"},\"note_request_suggestions\":[{}],\"organic_metrics\":{},\"paid_partnership\":true,\"possibly_sensitive\":true,\"promoted_metrics\":{},\"public_metrics\":{\"bookmark_count\":1,\"impression_count\":1,\"like_count\":1,\"quote_count\":1,\"reply_count\":1,\"repost_count\":1},\"referenced_posts\":[{\"id\":\"1234567890\",\"type\":\"retweeted\"}],\"reply_settings\":\"test_value\",\"scopes\":{\"followers\":true},\"source\":\"test_value\",\"suggested_source_links\":[\"test_value\"],\"suggested_source_links_with_counts\":[{}],\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\",\"withheld\":{\"copyright\":true,\"country_codes\":[\"test_value\"]}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+    const fullMockJson = "{\"data\":{\"deleted\":true}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -621,9 +621,9 @@ describe('CommunityNotesClient Contracts', () => {
       
       
       
+      'test_id',
       
       
-      true,
       
       
       
@@ -632,7 +632,7 @@ describe('CommunityNotesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackCommunityNotes as any)['searchEligiblePosts'];
+    const method = (loopbackCommunityNotes as any)['delete'];
     const result = await method.apply(loopbackCommunityNotes, callArgs);
     expect(result).toBeDefined();
 
@@ -640,7 +640,7 @@ describe('CommunityNotesClient Contracts', () => {
 
     const recorded = loopbackServer.lastRequest();
     expect(recorded).toBeDefined();
-    expect(recorded!.method).toBe('GET');
+    expect(recorded!.method).toBe('DELETE');
     
     expect(recorded!.firstHeader('authorization')).toBeTruthy();
     
@@ -1029,7 +1029,7 @@ describe('CommunityNotesClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for delete', async () => {
+  it('should have correct request structure for searchWritten', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1061,7 +1061,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_value',
+      true,
       
       
       ];
@@ -1070,7 +1070,7 @@ describe('CommunityNotesClient Contracts', () => {
       const options: any = {};
       
       // Call the method
-      const method = (communityNotesClient as any)['delete'];
+      const method = (communityNotesClient as any)['searchWritten'];
       const result = await method.apply(communityNotesClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -1082,7 +1082,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/notes/{id}';
+      const expectedPath = '/2/notes/search/notes_written';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -1095,7 +1095,7 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for delete', async () => {
+  it('should handle required parameters correctly for searchWritten', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1114,7 +1114,7 @@ describe('CommunityNotesClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (communityNotesClient as any)['delete'];
+      const method = (communityNotesClient as any)['searchWritten'];
       
       
       // Method has required parameters - verify it can be called with proper args
@@ -1122,7 +1122,7 @@ describe('CommunityNotesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_value',
+      true,
       
       
       ];
@@ -1139,7 +1139,7 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for delete', async () => {
+  it('should validate response structure for searchWritten', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1170,13 +1170,13 @@ describe('CommunityNotesClient Contracts', () => {
       const requiredArgs: any[] = [
       
       
-      'test_value',
+      true,
       
       
       ];
       const options: any = {};
 
-      const method = (communityNotesClient as any)['delete'];
+      const method = (communityNotesClient as any)['searchWritten'];
       const result = await method.apply(communityNotesClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -1193,9 +1193,9 @@ describe('CommunityNotesClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for delete', async () => {
+  it('should execute real TCP loopback roundtrip for searchWritten', async () => {
     loopbackServer.reset();
-    const fullMockJson = "{\"data\":{\"deleted\":true}}";
+    const fullMockJson = "{\"data\":[{\"id\":\"1234567890\",\"info\":{\"text\":\"Hello from XDK!\"},\"scoring_status\":{},\"status\":\"test_value\",\"test_result\":{}}],\"meta\":{\"result_count\":1}}";
     
     loopbackServer.setResponder(() =>
       MockResponse.json(200, fullMockJson)
@@ -1206,9 +1206,9 @@ describe('CommunityNotesClient Contracts', () => {
       
       
       
-      'test_id',
       
       
+      true,
       
       
       
@@ -1217,7 +1217,7 @@ describe('CommunityNotesClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackCommunityNotes as any)['delete'];
+    const method = (loopbackCommunityNotes as any)['searchWritten'];
     const result = await method.apply(loopbackCommunityNotes, callArgs);
     expect(result).toBeDefined();
 
@@ -1225,7 +1225,7 @@ describe('CommunityNotesClient Contracts', () => {
 
     const recorded = loopbackServer.lastRequest();
     expect(recorded).toBeDefined();
-    expect(recorded!.method).toBe('DELETE');
+    expect(recorded!.method).toBe('GET');
     
     expect(recorded!.firstHeader('authorization')).toBeTruthy();
     

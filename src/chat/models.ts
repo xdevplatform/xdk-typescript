@@ -8,144 +8,35 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
- * Request for unmuteConversation
+ * Request for addUserPublicKey
  *
  * @public
  */
-export type UnmuteConversationRequest = Schemas.UnmuteChatConversationRequest;
+export type AddUserPublicKeyRequest = Schemas.AddUserPublicKeyRequest;
 
 
 /**
- * Response for unmuteConversation
+ * Response for addUserPublicKey
  *
  * @public
  */
-export type UnmuteConversationResponse = Schemas.UnmuteChatConversationResponse;
-
+export type AddUserPublicKeyResponse = Schemas.AddUserPublicKeyResponse;
 
 
 /**
- * Response for getConversations
+ * Request for addGroupMembers
  *
  * @public
  */
-export type GetConversationsResponse = Schemas.GetChatConversationsResponse;
-
+export type AddGroupMembersRequest = Schemas.AddChatGroupMembersRequest;
 
 
 /**
- * Response for sendTypingIndicator
+ * Response for addGroupMembers
  *
  * @public
  */
-export type SendTypingIndicatorResponse = Schemas.SendChatTypingIndicatorResponse;
-
-
-/**
- * Request for archiveConversation
- *
- * @public
- */
-export type ArchiveConversationRequest = Schemas.ArchiveChatConversationRequest;
-
-
-/**
- * Response for archiveConversation
- *
- * @public
- */
-export type ArchiveConversationResponse = Schemas.ArchiveChatConversationResponse;
-
-
-/**
- * Request for unarchiveConversationLegacy
- *
- * @public
- */
-export type UnarchiveConversationLegacyRequest = Schemas.UnarchiveChatConversationLegacyRequest;
-
-
-/**
- * Response for unarchiveConversationLegacy
- *
- * @public
- */
-export type UnarchiveConversationLegacyResponse = Schemas.UnarchiveChatConversationLegacyResponse;
-
-
-/**
- * Request for rejectGroupAdminRequest
- *
- * @public
- */
-export type RejectGroupAdminRequestRequest = Schemas.RejectChatGroupAdminRequestRequest;
-
-
-/**
- * Response for rejectGroupAdminRequest
- *
- * @public
- */
-export type RejectGroupAdminRequestResponse = Schemas.RejectChatGroupAdminRequestResponse;
-
-
-/**
- * Request for enableGroupInvite
- *
- * @public
- */
-export type EnableGroupInviteRequest = Schemas.EnableChatGroupInviteRequest;
-
-
-/**
- * Response for enableGroupInvite
- *
- * @public
- */
-export type EnableGroupInviteResponse = Schemas.EnableChatGroupInviteResponse;
-
-
-
-/**
- * Response for getConversationPinnedMessages
- *
- * @public
- */
-export type GetConversationPinnedMessagesResponse = Schemas.GetChatConversationPinnedMessagesResponse;
-
-
-/**
- * Request for removeGroupAdmins
- *
- * @public
- */
-export type RemoveGroupAdminsRequest = Schemas.RemoveChatGroupAdminsRequest;
-
-
-/**
- * Response for removeGroupAdmins
- *
- * @public
- */
-export type RemoveGroupAdminsResponse = Schemas.RemoveChatGroupAdminsResponse;
-
-
-
-/**
- * Response for getMessageRequests
- *
- * @public
- */
-export type GetMessageRequestsResponse = Schemas.GetChatMessageRequestsResponse;
-
-
-
-/**
- * Response for markConversationUnread
- *
- * @public
- */
-export type MarkConversationUnreadResponse = Schemas.MarkChatConversationUnreadResponse;
+export type AddGroupMembersResponse = Schemas.AddChatGroupMembersResponse;
 
 
 /**
@@ -181,172 +72,6 @@ export type DeleteConversationResponse = Schemas.DeleteChatConversationResponse;
 
 
 /**
- * Request for markConversationRead
- *
- * @public
- */
-export type MarkConversationReadRequest = Schemas.MarkChatConversationReadRequest;
-
-
-/**
- * Response for markConversationRead
- *
- * @public
- */
-export type MarkConversationReadResponse = Schemas.MarkChatConversationReadResponse;
-
-
-
-
-
-/**
- * Response for getSettings
- *
- * @public
- */
-export type GetSettingsResponse = Schemas.GetChatSettingsResponse;
-
-
-/**
- * Request for updateSettings
- *
- * @public
- */
-export type UpdateSettingsRequest = Schemas.UpdateChatSettingsRequest;
-
-
-/**
- * Response for updateSettings
- *
- * @public
- */
-export type UpdateSettingsResponse = Schemas.UpdateChatSettingsResponse;
-
-
-/**
- * Request for updateConversationScreenCapture
- *
- * @public
- */
-export type UpdateConversationScreenCaptureRequest = Schemas.UpdateChatConversationScreenCaptureRequest;
-
-
-/**
- * Response for updateConversationScreenCapture
- *
- * @public
- */
-export type UpdateConversationScreenCaptureResponse = Schemas.UpdateChatConversationScreenCaptureResponse;
-
-
-/**
- * Request for mediaUploadFinalize
- *
- * @public
- */
-export type MediaUploadFinalizeRequest = Schemas.ChatMediaUploadFinalizeRequest;
-
-
-/**
- * Response for mediaUploadFinalize
- *
- * @public
- */
-export type MediaUploadFinalizeResponse = Schemas.ChatMediaUploadFinalizeResponse;
-
-
-/**
- * Request for mediaUploadInitialize
- *
- * @public
- */
-export type MediaUploadInitializeRequest = Schemas.ChatMediaUploadInitializeRequest;
-
-
-/**
- * Response for mediaUploadInitialize
- *
- * @public
- */
-export type MediaUploadInitializeResponse = Schemas.ChatMediaUploadInitializeResponse;
-
-
-
-/**
- * Response for initializeGroup
- *
- * @public
- */
-export type InitializeGroupResponse = Schemas.InitializeChatGroupResponse;
-
-
-/**
- * Request for updateGroupAdminSettings
- *
- * @public
- */
-export type UpdateGroupAdminSettingsRequest = Schemas.UpdateChatGroupAdminSettingsRequest;
-
-
-/**
- * Response for updateGroupAdminSettings
- *
- * @public
- */
-export type UpdateGroupAdminSettingsResponse = Schemas.UpdateChatGroupAdminSettingsResponse;
-
-
-
-/**
- * Response for getGroupAdminRequests
- *
- * @public
- */
-export type GetGroupAdminRequestsResponse = Schemas.GetChatGroupAdminRequestsResponse;
-
-
-/**
- * Request for createGroupAdminRequest
- *
- * @public
- */
-export type CreateGroupAdminRequestRequest = Schemas.CreateChatGroupAdminRequestRequest;
-
-
-/**
- * Response for createGroupAdminRequest
- *
- * @public
- */
-export type CreateGroupAdminRequestResponse = Schemas.CreateChatGroupAdminRequestResponse;
-
-
-
-/**
- * Response for getConversationKeys
- *
- * @public
- */
-export type GetConversationKeysResponse = Schemas.GetChatConversationKeysResponse;
-
-
-/**
- * Request for addConversationKeys
- *
- * @public
- */
-export type AddConversationKeysRequest = Schemas.AddConversationKeysRequest;
-
-
-/**
- * Response for addConversationKeys
- *
- * @public
- */
-export type AddConversationKeysResponse = Schemas.AddConversationKeysResponse;
-
-
-/**
  * Request for removeGroupMembers
  *
  * @public
@@ -363,126 +88,51 @@ export type RemoveGroupMembersResponse = Schemas.RemoveChatGroupMembersResponse;
 
 
 /**
- * Request for rejectGroupJoinRequests
+ * Request for createConversation
  *
  * @public
  */
-export type RejectGroupJoinRequestsRequest = Schemas.RejectChatGroupJoinRequestsRequest;
+export type CreateConversationRequest = Schemas.CreateChatConversationRequest;
 
 
 /**
- * Response for rejectGroupJoinRequests
+ * Response for createConversation
  *
  * @public
  */
-export type RejectGroupJoinRequestsResponse = Schemas.RejectChatGroupJoinRequestsResponse;
-
+export type CreateConversationResponse = Schemas.CreateChatConversationResponse;
 
 
 /**
- * Response for getGroupInvite
+ * Request for muteConversation
  *
  * @public
  */
-export type GetGroupInviteResponse = Schemas.GetChatGroupInviteResponse;
+export type MuteConversationRequest = Schemas.MuteChatConversationRequest;
 
 
 /**
- * Request for addUserPublicKey
+ * Response for muteConversation
  *
  * @public
  */
-export type AddUserPublicKeyRequest = Schemas.AddUserPublicKeyRequest;
+export type MuteConversationResponse = Schemas.MuteChatConversationResponse;
 
 
 /**
- * Response for addUserPublicKey
+ * Request for rejectGroupAdminRequest
  *
  * @public
  */
-export type AddUserPublicKeyResponse = Schemas.AddUserPublicKeyResponse;
-
+export type RejectGroupAdminRequestRequest = Schemas.RejectChatGroupAdminRequestRequest;
 
 
 /**
- * Response for acceptMessageRequest
+ * Response for rejectGroupAdminRequest
  *
  * @public
  */
-export type AcceptMessageRequestResponse = Schemas.AcceptChatMessageRequestResponse;
-
-
-/**
- * Request for deleteMessages
- *
- * @public
- */
-export type DeleteMessagesRequest = Schemas.DeleteChatMessagesRequest;
-
-
-/**
- * Response for deleteMessages
- *
- * @public
- */
-export type DeleteMessagesResponse = Schemas.DeleteChatMessagesResponse;
-
-
-/**
- * Request for deleteConversationMessageTtl
- *
- * @public
- */
-export type DeleteConversationMessageTtlRequest = Schemas.DeleteChatConversationMessageTtlRequest;
-
-
-/**
- * Response for deleteConversationMessageTtl
- *
- * @public
- */
-export type DeleteConversationMessageTtlResponse = Schemas.DeleteChatConversationMessageTtlResponse;
-
-
-
-/**
- * Response for getConversationEvents
- *
- * @public
- */
-export type GetConversationEventsResponse = Schemas.GetChatConversationEventsResponse;
-
-
-/**
- * Request for createGroupJoinRequest
- *
- * @public
- */
-export type CreateGroupJoinRequestRequest = Schemas.CreateChatGroupJoinRequestRequest;
-
-
-/**
- * Response for createGroupJoinRequest
- *
- * @public
- */
-export type CreateGroupJoinRequestResponse = Schemas.CreateChatGroupJoinRequestResponse;
-
-
-/**
- * Request for unarchiveConversation
- *
- * @public
- */
-export type UnarchiveConversationRequest = Schemas.UnarchiveChatConversationRequest;
-
-
-/**
- * Response for unarchiveConversation
- *
- * @public
- */
-export type UnarchiveConversationResponse = Schemas.UnarchiveChatConversationResponse;
+export type RejectGroupAdminRequestResponse = Schemas.RejectChatGroupAdminRequestResponse;
 
 
 /**
@@ -502,6 +152,136 @@ export type ApproveGroupAdminRequestResponse = Schemas.ApproveChatGroupAdminRequ
 
 
 /**
+ * Request for rejectGroupJoinRequests
+ *
+ * @public
+ */
+export type RejectGroupJoinRequestsRequest = Schemas.RejectChatGroupJoinRequestsRequest;
+
+
+/**
+ * Response for rejectGroupJoinRequests
+ *
+ * @public
+ */
+export type RejectGroupJoinRequestsResponse = Schemas.RejectChatGroupJoinRequestsResponse;
+
+
+/**
+ * Request for removeGroupAdmins
+ *
+ * @public
+ */
+export type RemoveGroupAdminsRequest = Schemas.RemoveChatGroupAdminsRequest;
+
+
+/**
+ * Response for removeGroupAdmins
+ *
+ * @public
+ */
+export type RemoveGroupAdminsResponse = Schemas.RemoveChatGroupAdminsResponse;
+
+
+/**
+ * Request for sendMessage
+ *
+ * @public
+ */
+export type SendMessageRequest = Schemas.SendChatMessageRequest;
+
+
+/**
+ * Response for sendMessage
+ *
+ * @public
+ */
+export type SendMessageResponse = Schemas.SendChatMessageResponse;
+
+
+
+/**
+ * Response for markConversationUnread
+ *
+ * @public
+ */
+export type MarkConversationUnreadResponse = Schemas.MarkChatConversationUnreadResponse;
+
+
+/**
+ * Request for mediaUploadFinalize
+ *
+ * @public
+ */
+export type MediaUploadFinalizeRequest = Schemas.ChatMediaUploadFinalizeRequest;
+
+
+/**
+ * Response for mediaUploadFinalize
+ *
+ * @public
+ */
+export type MediaUploadFinalizeResponse = Schemas.ChatMediaUploadFinalizeResponse;
+
+
+/**
+ * Request for updateGroupAdminSettings
+ *
+ * @public
+ */
+export type UpdateGroupAdminSettingsRequest = Schemas.UpdateChatGroupAdminSettingsRequest;
+
+
+/**
+ * Response for updateGroupAdminSettings
+ *
+ * @public
+ */
+export type UpdateGroupAdminSettingsResponse = Schemas.UpdateChatGroupAdminSettingsResponse;
+
+
+/**
+ * Request for archiveConversation
+ *
+ * @public
+ */
+export type ArchiveConversationRequest = Schemas.ArchiveChatConversationRequest;
+
+
+/**
+ * Response for archiveConversation
+ *
+ * @public
+ */
+export type ArchiveConversationResponse = Schemas.ArchiveChatConversationResponse;
+
+
+/**
+ * Request for unarchiveConversationLegacy
+ *
+ * @public
+ */
+export type UnarchiveConversationLegacyRequest = Schemas.UnarchiveChatConversationLegacyRequest;
+
+
+/**
+ * Response for unarchiveConversationLegacy
+ *
+ * @public
+ */
+export type UnarchiveConversationLegacyResponse = Schemas.UnarchiveChatConversationLegacyResponse;
+
+
+
+/**
+ * Response for acceptMessageRequest
+ *
+ * @public
+ */
+export type AcceptMessageRequestResponse = Schemas.AcceptChatMessageRequestResponse;
+
+
+/**
  * Request for disableGroupInvite
  *
  * @public
@@ -515,6 +295,72 @@ export type DisableGroupInviteRequest = Schemas.DisableChatGroupInviteRequest;
  * @public
  */
 export type DisableGroupInviteResponse = Schemas.DisableChatGroupInviteResponse;
+
+
+/**
+ * Request for addGroupAdmins
+ *
+ * @public
+ */
+export type AddGroupAdminsRequest = Schemas.AddChatGroupAdminsRequest;
+
+
+/**
+ * Response for addGroupAdmins
+ *
+ * @public
+ */
+export type AddGroupAdminsResponse = Schemas.AddChatGroupAdminsResponse;
+
+
+/**
+ * Request for mediaUploadInitialize
+ *
+ * @public
+ */
+export type MediaUploadInitializeRequest = Schemas.ChatMediaUploadInitializeRequest;
+
+
+/**
+ * Response for mediaUploadInitialize
+ *
+ * @public
+ */
+export type MediaUploadInitializeResponse = Schemas.ChatMediaUploadInitializeResponse;
+
+
+/**
+ * Request for unmuteConversation
+ *
+ * @public
+ */
+export type UnmuteConversationRequest = Schemas.UnmuteChatConversationRequest;
+
+
+/**
+ * Response for unmuteConversation
+ *
+ * @public
+ */
+export type UnmuteConversationResponse = Schemas.UnmuteChatConversationResponse;
+
+
+
+/**
+ * Response for getGroupInvite
+ *
+ * @public
+ */
+export type GetGroupInviteResponse = Schemas.GetChatGroupInviteResponse;
+
+
+
+/**
+ * Response for getMessageRequest
+ *
+ * @public
+ */
+export type GetMessageRequestResponse = Schemas.GetChatMessageRequestResponse;
 
 
 
@@ -558,84 +404,247 @@ export type DeleteConversationLegacyRequest = Schemas.DeleteChatConversationLega
 export type DeleteConversationLegacyResponse = Schemas.DeleteChatConversationLegacyResponse;
 
 
+
 /**
- * Request for createConversation
+ * Response for getSettings
  *
  * @public
  */
-export type CreateConversationRequest = Schemas.CreateChatConversationRequest;
+export type GetSettingsResponse = Schemas.GetChatSettingsResponse;
 
 
 /**
- * Response for createConversation
+ * Request for updateSettings
  *
  * @public
  */
-export type CreateConversationResponse = Schemas.CreateChatConversationResponse;
+export type UpdateSettingsRequest = Schemas.UpdateChatSettingsRequest;
 
 
 /**
- * Request for sendMessage
+ * Response for updateSettings
  *
  * @public
  */
-export type SendMessageRequest = Schemas.SendChatMessageRequest;
+export type UpdateSettingsResponse = Schemas.UpdateChatSettingsResponse;
 
 
 /**
- * Response for sendMessage
+ * Request for deleteConversationMessageTtl
  *
  * @public
  */
-export type SendMessageResponse = Schemas.SendChatMessageResponse;
+export type DeleteConversationMessageTtlRequest = Schemas.DeleteChatConversationMessageTtlRequest;
 
 
 /**
- * Request for addGroupAdmins
+ * Response for deleteConversationMessageTtl
  *
  * @public
  */
-export type AddGroupAdminsRequest = Schemas.AddChatGroupAdminsRequest;
+export type DeleteConversationMessageTtlResponse = Schemas.DeleteChatConversationMessageTtlResponse;
+
 
 
 /**
- * Response for addGroupAdmins
+ * Response for initializeGroup
  *
  * @public
  */
-export type AddGroupAdminsResponse = Schemas.AddChatGroupAdminsResponse;
+export type InitializeGroupResponse = Schemas.InitializeChatGroupResponse;
 
 
 /**
- * Request for addGroupMembers
+ * Request for enableGroupInvite
  *
  * @public
  */
-export type AddGroupMembersRequest = Schemas.AddChatGroupMembersRequest;
+export type EnableGroupInviteRequest = Schemas.EnableChatGroupInviteRequest;
 
 
 /**
- * Response for addGroupMembers
+ * Response for enableGroupInvite
  *
  * @public
  */
-export type AddGroupMembersResponse = Schemas.AddChatGroupMembersResponse;
+export type EnableGroupInviteResponse = Schemas.EnableChatGroupInviteResponse;
+
 
 
 /**
- * Request for muteConversation
+ * Response for getConversationKeys
  *
  * @public
  */
-export type MuteConversationRequest = Schemas.MuteChatConversationRequest;
+export type GetConversationKeysResponse = Schemas.GetChatConversationKeysResponse;
 
 
 /**
- * Response for muteConversation
+ * Request for addConversationKeys
  *
  * @public
  */
-export type MuteConversationResponse = Schemas.MuteChatConversationResponse;
+export type AddConversationKeysRequest = Schemas.AddConversationKeysRequest;
+
+
+/**
+ * Response for addConversationKeys
+ *
+ * @public
+ */
+export type AddConversationKeysResponse = Schemas.AddConversationKeysResponse;
+
+
+/**
+ * Request for unarchiveConversation
+ *
+ * @public
+ */
+export type UnarchiveConversationRequest = Schemas.UnarchiveChatConversationRequest;
+
+
+/**
+ * Response for unarchiveConversation
+ *
+ * @public
+ */
+export type UnarchiveConversationResponse = Schemas.UnarchiveChatConversationResponse;
+
+
+
+/**
+ * Response for getConversations
+ *
+ * @public
+ */
+export type GetConversationsResponse = Schemas.GetChatConversationsResponse;
+
+
+
+/**
+ * Response for getConversationPinnedMessages
+ *
+ * @public
+ */
+export type GetConversationPinnedMessagesResponse = Schemas.GetChatConversationPinnedMessagesResponse;
+
+
+
+
+
+/**
+ * Response for getConversationEvents
+ *
+ * @public
+ */
+export type GetConversationEventsResponse = Schemas.GetChatConversationEventsResponse;
+
+
+/**
+ * Request for updateConversationScreenCapture
+ *
+ * @public
+ */
+export type UpdateConversationScreenCaptureRequest = Schemas.UpdateChatConversationScreenCaptureRequest;
+
+
+/**
+ * Response for updateConversationScreenCapture
+ *
+ * @public
+ */
+export type UpdateConversationScreenCaptureResponse = Schemas.UpdateChatConversationScreenCaptureResponse;
+
+
+/**
+ * Request for markConversationRead
+ *
+ * @public
+ */
+export type MarkConversationReadRequest = Schemas.MarkChatConversationReadRequest;
+
+
+/**
+ * Response for markConversationRead
+ *
+ * @public
+ */
+export type MarkConversationReadResponse = Schemas.MarkChatConversationReadResponse;
+
+
+/**
+ * Request for createGroupJoinRequest
+ *
+ * @public
+ */
+export type CreateGroupJoinRequestRequest = Schemas.CreateChatGroupJoinRequestRequest;
+
+
+/**
+ * Response for createGroupJoinRequest
+ *
+ * @public
+ */
+export type CreateGroupJoinRequestResponse = Schemas.CreateChatGroupJoinRequestResponse;
+
+
+
+/**
+ * Response for getMessageRequests
+ *
+ * @public
+ */
+export type GetMessageRequestsResponse = Schemas.GetChatMessageRequestsResponse;
+
+
+/**
+ * Request for deleteMessages
+ *
+ * @public
+ */
+export type DeleteMessagesRequest = Schemas.DeleteChatMessagesRequest;
+
+
+/**
+ * Response for deleteMessages
+ *
+ * @public
+ */
+export type DeleteMessagesResponse = Schemas.DeleteChatMessagesResponse;
+
+
+
+/**
+ * Response for getGroupAdminRequests
+ *
+ * @public
+ */
+export type GetGroupAdminRequestsResponse = Schemas.GetChatGroupAdminRequestsResponse;
+
+
+/**
+ * Request for createGroupAdminRequest
+ *
+ * @public
+ */
+export type CreateGroupAdminRequestRequest = Schemas.CreateChatGroupAdminRequestRequest;
+
+
+/**
+ * Response for createGroupAdminRequest
+ *
+ * @public
+ */
+export type CreateGroupAdminRequestResponse = Schemas.CreateChatGroupAdminRequestResponse;
+
+
+
+/**
+ * Response for sendTypingIndicator
+ *
+ * @public
+ */
+export type SendTypingIndicatorResponse = Schemas.SendChatTypingIndicatorResponse;
 
 
 /**
@@ -652,13 +661,4 @@ export type UpdateConversationMessageTtlRequest = Schemas.UpdateChatConversation
  * @public
  */
 export type UpdateConversationMessageTtlResponse = Schemas.UpdateChatConversationMessageTtlResponse;
-
-
-
-/**
- * Response for getMessageRequest
- *
- * @public
- */
-export type GetMessageRequestResponse = Schemas.GetChatMessageRequestResponse;
 

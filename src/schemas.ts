@@ -1871,6 +1871,19 @@ export interface ComplianceJob {
 
 
 /**
+ * Schema type for ConnectedAppKeysRequiredProblem
+ *
+ * @public
+ */
+export interface ConnectedAppKeysRequiredProblem {
+  detail: string;
+  status?: number;
+  title: string;
+  type: "https://api.x.com/2/problems/connected-app-keys-required";
+}
+
+
+/**
  * Schema type for Connection
  *
  * @public
@@ -10315,7 +10328,7 @@ export interface PostWithheldComplianceSchema {
  *
  * @public
  */
-export type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | MissingScopesProblem | UnsupportedAuthenticationProblem | ClientForbiddenProblem | CreditsDepletedProblem | SpendCapReachedProblem | UsageCappedProblem | UserSuspendedProblem | UserDeactivatedProblem | ResponseTooLargeProblem | IdempotencyKeyMismatchProblem | IdempotencyConflictProblem | IdempotencyResponseUnavailableProblem | GenericProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
+export type Problem = ResourceNotFoundProblem | InvalidRequestProblem | NotAuthorizedForResourceProblem | NotAuthorizedForFieldProblem | FieldUnauthorizedProblem | FieldHydrationFailureProblem | ResourceUnavailableProblem | DisallowedResourceProblem | RecipientNotMessageableProblem | InternalErrorProblem | MissingScopesProblem | UnsupportedAuthenticationProblem | ClientForbiddenProblem | CreditsDepletedProblem | SpendCapReachedProblem | UsageCappedProblem | UserSuspendedProblem | UserDeactivatedProblem | ResponseTooLargeProblem | IdempotencyKeyMismatchProblem | IdempotencyConflictProblem | IdempotencyResponseUnavailableProblem | GenericProblem | TooManyRequestsProblem | ChatPermissionsUnavailableProblem | ConversationKeyOutOfDateProblem | EncryptionRequiredProblem | MessageRequestNotSupportedProblem | RecipientKeyChangedProblem | RecipientXchatSetupRequiredProblem | UnencryptedSendNotAllowedProblem | XchatSetupRequiredProblem | ConnectedAppKeysRequiredProblem | DmBadAttachmentProblem | DmBadCtaProblem | DmBadCustomProfileProblem | DmBadMediaProblem | DmBadQuickReplyProblem | DmBadUrlProblem | DmConversationNameTooLongProblem | DmConversationNotFoundProblem | DmDuplicateProblem | DmInactiveDeviceProblem | DmNotDeliveredProblem | DmNotFoundProblem | DmNotOwnerProblem | DmParticipantNotAddedProblem | DmParticipantNotFoundProblem | DmParticipantRestrictedProblem | DmParticipantUnavailableProblem | DmRateLimitedProblem | DmRecipientBlocksSenderProblem | DmRecipientCannotReceiveProblem | DmRecipientEncryptedUnavailableProblem | DmRecipientNotAcceptingProblem | DmRecipientNotFoundProblem | DmRecipientRestrictsGroupsProblem | DmRecipientUnavailableProblem | DmRequestInProgressProblem | DmSafetyLimitedProblem | DmSafetyRejectedProblem | DmSenderBlocksRecipientProblem | DmSenderDeclinedDmsProblem | DmSenderDmsClosedProblem | DmSenderEncryptedUnavailableProblem | DmSenderNotInConversationProblem | DmSenderNotPermittedProblem | DmSenderNotVerifiedProblem | DmSenderPhoneRequiredProblem | DmSenderReadOnlyProblem | DmSenderUnavailableProblem | DmTextEmptyProblem | DmTextTooLongProblem | DmTooFewParticipantsProblem | DmTooManyParticipantsProblem | DmUnsupportedMessageProblem | DuplicateRuleProblem | InvalidRuleProblem;
 
 
 /**
