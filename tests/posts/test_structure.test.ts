@@ -30,12 +30,12 @@ describe('PostsClient Structure', () => {
 
   
   
-  it('should have getPostDrafts method with correct signature', () => {
+  it('should have getRepostedBy method with correct signature', () => {
     // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getPostDrafts');
+    expect(PostsClient.prototype).toHaveProperty('getRepostedBy');
     
     // Check method is callable
-    const method = postsClient.getPostDrafts;
+    const method = postsClient.getRepostedBy;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -45,6 +45,8 @@ describe('PostsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'id',
       
     ];
     
@@ -59,16 +61,16 @@ describe('PostsClient Structure', () => {
     }
   });
 
-  it('should have getPostDrafts method with return type annotation', () => {
-    const method = postsClient.getPostDrafts;
+  it('should have getRepostedBy method with return type annotation', () => {
+    const method = postsClient.getRepostedBy;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
   
-  it('should have getPostDrafts method with pagination parameters', () => {
-    const method = postsClient.getPostDrafts;
+  it('should have getRepostedBy method with pagination parameters', () => {
+    const method = postsClient.getRepostedBy;
     const methodString = method.toString();
     const paramsMatch = methodString.match(/\(([^)]*)\)/);
     const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
@@ -84,168 +86,6 @@ describe('PostsClient Structure', () => {
       expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
     }
   });
-  
-
-  
-  it('should have createPostDraft method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('createPostDraft');
-    
-    // Check method is callable
-    const method = postsClient.createPostDraft;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have createPostDraft method with return type annotation', () => {
-    const method = postsClient.createPostDraft;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getCountsAll method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getCountsAll');
-    
-    // Check method is callable
-    const method = postsClient.getCountsAll;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'query',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getCountsAll method with return type annotation', () => {
-    const method = postsClient.getCountsAll;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getById method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getById');
-    
-    // Check method is callable
-    const method = postsClient.getById;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getById method with return type annotation', () => {
-    const method = postsClient.getById;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have delete method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('delete');
-    
-    // Check method is callable
-    const method = postsClient.delete;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have delete method with return type annotation', () => {
-    const method = postsClient.delete;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
   
 
   
@@ -367,12 +207,12 @@ describe('PostsClient Structure', () => {
   
 
   
-  it('should have getByIds method with correct signature', () => {
+  it('should have getAnalytics method with correct signature', () => {
     // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getByIds');
+    expect(PostsClient.prototype).toHaveProperty('getAnalytics');
     
     // Check method is callable
-    const method = postsClient.getByIds;
+    const method = postsClient.getAnalytics;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -385,6 +225,10 @@ describe('PostsClient Structure', () => {
       
       'ids',
       
+      'startTime',
+      
+      'endTime',
+      
     ];
     
     for (const requiredParam of requiredParams) {
@@ -398,8 +242,8 @@ describe('PostsClient Structure', () => {
     }
   });
 
-  it('should have getByIds method with return type annotation', () => {
-    const method = postsClient.getByIds;
+  it('should have getAnalytics method with return type annotation', () => {
+    const method = postsClient.getAnalytics;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -408,12 +252,12 @@ describe('PostsClient Structure', () => {
   
 
   
-  it('should have create method with correct signature', () => {
+  it('should have getPostDrafts method with correct signature', () => {
     // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('create');
+    expect(PostsClient.prototype).toHaveProperty('getPostDrafts');
     
     // Check method is callable
-    const method = postsClient.create;
+    const method = postsClient.getPostDrafts;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -437,57 +281,16 @@ describe('PostsClient Structure', () => {
     }
   });
 
-  it('should have create method with return type annotation', () => {
-    const method = postsClient.create;
+  it('should have getPostDrafts method with return type annotation', () => {
+    const method = postsClient.getPostDrafts;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
   
-
-  
-  it('should have getQuoted method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getQuoted');
-    
-    // Check method is callable
-    const method = postsClient.getQuoted;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getQuoted method with return type annotation', () => {
-    const method = postsClient.getQuoted;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-  it('should have getQuoted method with pagination parameters', () => {
-    const method = postsClient.getQuoted;
+  it('should have getPostDrafts method with pagination parameters', () => {
+    const method = postsClient.getPostDrafts;
     const methodString = method.toString();
     const paramsMatch = methodString.match(/\(([^)]*)\)/);
     const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
@@ -503,6 +306,127 @@ describe('PostsClient Structure', () => {
       expect(hasPaginationParam || params.some(p => p.includes('options'))).toBe(true);
     }
   });
+  
+
+  
+  it('should have createPostDraft method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('createPostDraft');
+    
+    // Check method is callable
+    const method = postsClient.createPostDraft;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have createPostDraft method with return type annotation', () => {
+    const method = postsClient.createPostDraft;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getCountsRecent method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('getCountsRecent');
+    
+    // Check method is callable
+    const method = postsClient.getCountsRecent;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'query',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getCountsRecent method with return type annotation', () => {
+    const method = postsClient.getCountsRecent;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getCountsAll method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('getCountsAll');
+    
+    // Check method is callable
+    const method = postsClient.getCountsAll;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'query',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getCountsAll method with return type annotation', () => {
+    const method = postsClient.getCountsAll;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
   
 
   
@@ -606,47 +530,6 @@ describe('PostsClient Structure', () => {
   
 
   
-  it('should have deletePostDraft method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('deletePostDraft');
-    
-    // Check method is callable
-    const method = postsClient.deletePostDraft;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'id',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have deletePostDraft method with return type annotation', () => {
-    const method = postsClient.deletePostDraft;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
   it('should have searchRecent method with correct signature', () => {
     // Check method exists
     expect(PostsClient.prototype).toHaveProperty('searchRecent');
@@ -706,53 +589,12 @@ describe('PostsClient Structure', () => {
   
 
   
-  it('should have getCountsRecent method with correct signature', () => {
+  it('should have getQuoted method with correct signature', () => {
     // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getCountsRecent');
+    expect(PostsClient.prototype).toHaveProperty('getQuoted');
     
     // Check method is callable
-    const method = postsClient.getCountsRecent;
-    expect(typeof method).toBe('function');
-    
-    // Check method signature by examining parameter count
-    const methodString = method.toString();
-    const paramsMatch = methodString.match(/\(([^)]*)\)/);
-    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
-    
-    // Check required parameters exist (convert to camelCase for TypeScript)
-    const requiredParams = [
-      
-      'query',
-      
-    ];
-    
-    for (const requiredParam of requiredParams) {
-      // Check if parameter exists (may be in camelCase or snake_case)
-      const paramExists = params.some(p => 
-        p === requiredParam || 
-        p.toLowerCase() === requiredParam.toLowerCase() ||
-        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
-      );
-      expect(paramExists).toBe(true);
-    }
-  });
-
-  it('should have getCountsRecent method with return type annotation', () => {
-    const method = postsClient.getCountsRecent;
-    expect(typeof method).toBe('function');
-    // TypeScript will enforce return types at compile time
-    // This test ensures the method exists and is callable
-  });
-
-  
-
-  
-  it('should have getRepostedBy method with correct signature', () => {
-    // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getRepostedBy');
-    
-    // Check method is callable
-    const method = postsClient.getRepostedBy;
+    const method = postsClient.getQuoted;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -778,16 +620,16 @@ describe('PostsClient Structure', () => {
     }
   });
 
-  it('should have getRepostedBy method with return type annotation', () => {
-    const method = postsClient.getRepostedBy;
+  it('should have getQuoted method with return type annotation', () => {
+    const method = postsClient.getQuoted;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
   });
 
   
-  it('should have getRepostedBy method with pagination parameters', () => {
-    const method = postsClient.getRepostedBy;
+  it('should have getQuoted method with pagination parameters', () => {
+    const method = postsClient.getQuoted;
     const methodString = method.toString();
     const paramsMatch = methodString.match(/\(([^)]*)\)/);
     const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
@@ -806,12 +648,12 @@ describe('PostsClient Structure', () => {
   
 
   
-  it('should have getAnalytics method with correct signature', () => {
+  it('should have getById method with correct signature', () => {
     // Check method exists
-    expect(PostsClient.prototype).toHaveProperty('getAnalytics');
+    expect(PostsClient.prototype).toHaveProperty('getById');
     
     // Check method is callable
-    const method = postsClient.getAnalytics;
+    const method = postsClient.getById;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -822,11 +664,7 @@ describe('PostsClient Structure', () => {
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
       
-      'ids',
-      
-      'startTime',
-      
-      'endTime',
+      'id',
       
     ];
     
@@ -841,8 +679,170 @@ describe('PostsClient Structure', () => {
     }
   });
 
-  it('should have getAnalytics method with return type annotation', () => {
-    const method = postsClient.getAnalytics;
+  it('should have getById method with return type annotation', () => {
+    const method = postsClient.getById;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have delete method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('delete');
+    
+    // Check method is callable
+    const method = postsClient.delete;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have delete method with return type annotation', () => {
+    const method = postsClient.delete;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have getByIds method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('getByIds');
+    
+    // Check method is callable
+    const method = postsClient.getByIds;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'ids',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have getByIds method with return type annotation', () => {
+    const method = postsClient.getByIds;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have create method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('create');
+    
+    // Check method is callable
+    const method = postsClient.create;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have create method with return type annotation', () => {
+    const method = postsClient.create;
+    expect(typeof method).toBe('function');
+    // TypeScript will enforce return types at compile time
+    // This test ensures the method exists and is callable
+  });
+
+  
+
+  
+  it('should have deletePostDraft method with correct signature', () => {
+    // Check method exists
+    expect(PostsClient.prototype).toHaveProperty('deletePostDraft');
+    
+    // Check method is callable
+    const method = postsClient.deletePostDraft;
+    expect(typeof method).toBe('function');
+    
+    // Check method signature by examining parameter count
+    const methodString = method.toString();
+    const paramsMatch = methodString.match(/\(([^)]*)\)/);
+    const params = paramsMatch ? paramsMatch[1].split(',').map(p => p.trim().split(':')[0].trim()).filter(p => p) : [];
+    
+    // Check required parameters exist (convert to camelCase for TypeScript)
+    const requiredParams = [
+      
+      'id',
+      
+    ];
+    
+    for (const requiredParam of requiredParams) {
+      // Check if parameter exists (may be in camelCase or snake_case)
+      const paramExists = params.some(p => 
+        p === requiredParam || 
+        p.toLowerCase() === requiredParam.toLowerCase() ||
+        p.replace(/_/g, '') === requiredParam.replace(/_/g, '')
+      );
+      expect(paramExists).toBe(true);
+    }
+  });
+
+  it('should have deletePostDraft method with return type annotation', () => {
+    const method = postsClient.deletePostDraft;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -855,39 +855,39 @@ describe('PostsClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'getPostDrafts',
-      
-      'createPostDraft',
-      
-      'getCountsAll',
-      
-      'getById',
-      
-      'delete',
+      'getRepostedBy',
       
       'searchAll',
       
       'getLikingUsers',
       
-      'getByIds',
+      'getAnalytics',
       
-      'create',
+      'getPostDrafts',
       
-      'getQuoted',
+      'createPostDraft',
+      
+      'getCountsRecent',
+      
+      'getCountsAll',
       
       'getReposts',
       
       'hideReply',
       
-      'deletePostDraft',
-      
       'searchRecent',
       
-      'getCountsRecent',
+      'getQuoted',
       
-      'getRepostedBy',
+      'getById',
       
-      'getAnalytics',
+      'delete',
+      
+      'getByIds',
+      
+      'create',
+      
+      'deletePostDraft',
       
     ];
 

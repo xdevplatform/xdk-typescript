@@ -9,11 +9,45 @@ import type * as Schemas from '../schemas.js';
 
 
 /**
+ * Response for getQuota
+ *
+ * @public
+ */
+export type GetQuotaResponse = Schemas.GetCommunityNotesQuotaResponse;
+
+
+/**
+ * Request for evaluate
+ *
+ * @public
+ */
+export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
+
+
+/**
+ * Response for evaluate
+ *
+ * @public
+ */
+export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
+
+
+
+/**
  * Response for searchWritten
  *
  * @public
  */
 export type SearchWrittenResponse = Schemas.SearchCommunityNotesWrittenResponse;
+
+
+
+/**
+ * Response for searchEligiblePosts
+ *
+ * @public
+ */
+export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
 
 
 
@@ -39,38 +73,4 @@ export type CreateRequest = Schemas.CreateCommunityNotesRequest;
  * @public
  */
 export type CreateResponse = Schemas.CreateCommunityNotesResponse;
-
-
-/**
- * Request for evaluate
- *
- * @public
- */
-export type EvaluateRequest = Schemas.EvaluateCommunityNotesRequest;
-
-
-/**
- * Response for evaluate
- *
- * @public
- */
-export type EvaluateResponse = Schemas.EvaluateCommunityNotesResponse;
-
-
-
-/**
- * Response for searchEligiblePosts
- *
- * @public
- */
-export type SearchEligiblePostsResponse = Schemas.SearchEligiblePostsResponse;
-
-
-
-/**
- * Response for getQuota
- *
- * @public
- */
-export type GetQuotaResponse = Schemas.GetCommunityNotesQuotaResponse;
 

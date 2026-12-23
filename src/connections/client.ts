@@ -12,14 +12,14 @@ import { Client, ApiResponse, RequestOptions, normalizeFields, transformKeysToSn
 import type * as Schemas from '../schemas.js';
 import {
 
-DeleteAllResponse,
+DeleteByEndpointResponse,
 
 GetConnectionHistoryResponse,
 DeleteByUuidsRequest,
 
 DeleteByUuidsResponse,
 
-DeleteByEndpointResponse,
+DeleteAllResponse,
 } from './models.js';
 
 
@@ -121,15 +121,23 @@ export class ConnectionsClient {
 
 
   /**
-   * Terminate All Connections
-   * Terminates all active streaming connections for the authenticated application.
+   * Terminate Connections by Endpoint
+   * Terminates all streaming connections for a specific endpoint ID for the authenticated application.
+
+
+   * @param endpointId endpoint_id
 
 
 
-   * @returns {Promise<DeleteAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+
+   * @returns {Promise<DeleteByEndpointResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    deleteAll(
+    deleteByEndpoint(
+        
+        
+        endpointId: "filtered_stream" | "sample_stream" | "sample10_stream" | "firehose_stream" | "tweets_compliance_stream" | "users_compliance_stream" | "tweet_label_stream" | "firehose_stream_lang_en" | "firehose_stream_lang_ja" | "firehose_stream_lang_ko" | "firehose_stream_lang_pt" | "likes_firehose_stream" | "likes_sample10_stream" | "likes_compliance_stream",
+        
         
         
         
@@ -138,14 +146,22 @@ export class ConnectionsClient {
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    deleteAll(
+    deleteByEndpoint(
+        
+        
+        endpointId: "filtered_stream" | "sample_stream" | "sample10_stream" | "firehose_stream" | "tweets_compliance_stream" | "users_compliance_stream" | "tweet_label_stream" | "firehose_stream_lang_en" | "firehose_stream_lang_ja" | "firehose_stream_lang_ko" | "firehose_stream_lang_pt" | "likes_firehose_stream" | "likes_sample10_stream" | "likes_compliance_stream",
         
         
         
         
-    ): Promise<DeleteAllResponse>;
+        
+    ): Promise<DeleteByEndpointResponse>;
     // Implementation
-    async deleteAll(
+    async deleteByEndpoint(
+        
+        
+        
+        endpointId: "filtered_stream" | "sample_stream" | "sample10_stream" | "firehose_stream" | "tweets_compliance_stream" | "users_compliance_stream" | "tweet_label_stream" | "firehose_stream_lang_en" | "firehose_stream_lang_ja" | "firehose_stream_lang_ko" | "firehose_stream_lang_pt" | "likes_firehose_stream" | "likes_sample10_stream" | "likes_compliance_stream",
         
         
         
@@ -154,14 +170,18 @@ export class ConnectionsClient {
         
         
         
-    ): Promise<DeleteAllResponse | Response> {
+    ): Promise<DeleteByEndpointResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/connections/all';
+        let path = '/2/connections/{endpoint_id}';
+        
+        
+        path = path.replace('{endpoint_id}', encodeURIComponent(String(endpointId)));
+        
         
 
         // Build query parameters
@@ -188,7 +208,7 @@ export class ConnectionsClient {
             
         };
 
-        return this.client.request<DeleteAllResponse>(
+        return this.client.request<DeleteByEndpointResponse>(
             'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions
@@ -470,23 +490,15 @@ export class ConnectionsClient {
 
 
   /**
-   * Terminate Connections by Endpoint
-   * Terminates all streaming connections for a specific endpoint ID for the authenticated application.
-
-
-   * @param endpointId endpoint_id
+   * Terminate All Connections
+   * Terminates all active streaming connections for the authenticated application.
 
 
 
-
-   * @returns {Promise<DeleteByEndpointResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
+   * @returns {Promise<DeleteAllResponse>} Promise resolving to the API response, or raw Response if requestOptions.raw is true
    */
     // Overload 1: raw: true returns Response
-    deleteByEndpoint(
-        
-        
-        endpointId: "filtered_stream" | "sample_stream" | "sample10_stream" | "firehose_stream" | "tweets_compliance_stream" | "users_compliance_stream" | "tweet_label_stream" | "firehose_stream_lang_en" | "firehose_stream_lang_ja" | "firehose_stream_lang_ko" | "firehose_stream_lang_pt" | "likes_firehose_stream" | "likes_sample10_stream" | "likes_compliance_stream",
-        
+    deleteAll(
         
         
         
@@ -495,22 +507,14 @@ export class ConnectionsClient {
         
     ): Promise<Response>;
     // Overload 2: Default behavior returns parsed response
-    deleteByEndpoint(
-        
-        
-        endpointId: "filtered_stream" | "sample_stream" | "sample10_stream" | "firehose_stream" | "tweets_compliance_stream" | "users_compliance_stream" | "tweet_label_stream" | "firehose_stream_lang_en" | "firehose_stream_lang_ja" | "firehose_stream_lang_ko" | "firehose_stream_lang_pt" | "likes_firehose_stream" | "likes_sample10_stream" | "likes_compliance_stream",
+    deleteAll(
         
         
         
         
-        
-    ): Promise<DeleteByEndpointResponse>;
+    ): Promise<DeleteAllResponse>;
     // Implementation
-    async deleteByEndpoint(
-        
-        
-        
-        endpointId: "filtered_stream" | "sample_stream" | "sample10_stream" | "firehose_stream" | "tweets_compliance_stream" | "users_compliance_stream" | "tweet_label_stream" | "firehose_stream_lang_en" | "firehose_stream_lang_ja" | "firehose_stream_lang_ko" | "firehose_stream_lang_pt" | "likes_firehose_stream" | "likes_sample10_stream" | "likes_compliance_stream",
+    async deleteAll(
         
         
         
@@ -519,18 +523,14 @@ export class ConnectionsClient {
         
         
         
-    ): Promise<DeleteByEndpointResponse | Response> {
+    ): Promise<DeleteAllResponse | Response> {
         // Normalize options to handle both camelCase and original API parameter names
         
         const requestOptions = {};
         
 
         // Build the path with path parameters
-        let path = '/2/connections/{endpoint_id}';
-        
-        
-        path = path.replace('{endpoint_id}', encodeURIComponent(String(endpointId)));
-        
+        let path = '/2/connections/all';
         
 
         // Build query parameters
@@ -557,7 +557,7 @@ export class ConnectionsClient {
             
         };
 
-        return this.client.request<DeleteByEndpointResponse>(
+        return this.client.request<DeleteAllResponse>(
             'DELETE',
             path + (params.toString() ? `?${params.toString()}` : ''),
             finalRequestOptions

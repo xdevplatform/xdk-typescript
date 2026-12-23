@@ -30,12 +30,12 @@ describe('ConnectionsClient Structure', () => {
 
   
   
-  it('should have deleteAll method with correct signature', () => {
+  it('should have deleteByEndpoint method with correct signature', () => {
     // Check method exists
-    expect(ConnectionsClient.prototype).toHaveProperty('deleteAll');
+    expect(ConnectionsClient.prototype).toHaveProperty('deleteByEndpoint');
     
     // Check method is callable
-    const method = connectionsClient.deleteAll;
+    const method = connectionsClient.deleteByEndpoint;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -45,6 +45,8 @@ describe('ConnectionsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
+      
+      'endpointId',
       
     ];
     
@@ -59,8 +61,8 @@ describe('ConnectionsClient Structure', () => {
     }
   });
 
-  it('should have deleteAll method with return type annotation', () => {
-    const method = connectionsClient.deleteAll;
+  it('should have deleteByEndpoint method with return type annotation', () => {
+    const method = connectionsClient.deleteByEndpoint;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -165,12 +167,12 @@ describe('ConnectionsClient Structure', () => {
   
 
   
-  it('should have deleteByEndpoint method with correct signature', () => {
+  it('should have deleteAll method with correct signature', () => {
     // Check method exists
-    expect(ConnectionsClient.prototype).toHaveProperty('deleteByEndpoint');
+    expect(ConnectionsClient.prototype).toHaveProperty('deleteAll');
     
     // Check method is callable
-    const method = connectionsClient.deleteByEndpoint;
+    const method = connectionsClient.deleteAll;
     expect(typeof method).toBe('function');
     
     // Check method signature by examining parameter count
@@ -180,8 +182,6 @@ describe('ConnectionsClient Structure', () => {
     
     // Check required parameters exist (convert to camelCase for TypeScript)
     const requiredParams = [
-      
-      'endpointId',
       
     ];
     
@@ -196,8 +196,8 @@ describe('ConnectionsClient Structure', () => {
     }
   });
 
-  it('should have deleteByEndpoint method with return type annotation', () => {
-    const method = connectionsClient.deleteByEndpoint;
+  it('should have deleteAll method with return type annotation', () => {
+    const method = connectionsClient.deleteAll;
     expect(typeof method).toBe('function');
     // TypeScript will enforce return types at compile time
     // This test ensures the method exists and is callable
@@ -210,13 +210,13 @@ describe('ConnectionsClient Structure', () => {
   it('should have all expected methods', () => {
     const expectedMethods = [
       
-      'deleteAll',
+      'deleteByEndpoint',
       
       'getConnectionHistory',
       
       'deleteByUuids',
       
-      'deleteByEndpoint',
+      'deleteAll',
       
     ];
 

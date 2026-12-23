@@ -27,15 +27,6 @@ export type DeleteResponse = Schemas.DeleteWebhooksResponse;
 
 
 /**
- * Response for getStreamLinks
- *
- * @public
- */
-export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
-
-
-
-/**
  * Response for get
  *
  * @public
@@ -91,4 +82,13 @@ export type CreateStreamLinkResponse = Schemas.CreateWebhooksStreamLinkResponse;
  * @public
  */
 export type DeleteStreamLinkResponse = Schemas.DeleteWebhooksStreamLinkResponse;
+
+
+
+/**
+ * Response for getStreamLinks
+ *
+ * @public
+ */
+export type GetStreamLinksResponse = Schemas.GetWebhooksStreamLinksResponse;
 

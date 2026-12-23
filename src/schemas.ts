@@ -8632,6 +8632,8 @@ export interface LinkCallCalendarResponse {
 export interface LinkCallCalendarResponseData {
   /** Email address of the linked calendar account, when reported. */
   accountEmail?: string;
+  /** Whether events from this linked calendar are excluded from availability checks, when reported. */
+  excludeFromBusy?: boolean;
   /** Opaque identifier for this linked calendar row, when reported. */
   linkId?: string;
   /** When the calendar was linked (RFC 3339). */
@@ -8644,6 +8646,8 @@ export interface LinkCallCalendarResponseData {
   source: string;
   /** State of the link: linked or revoked. */
   status: string;
+  /** Whether this linked calendar is the write-back target for scheduled calls, when reported. */
+  writeTarget?: boolean;
 }
 
 
@@ -8675,6 +8679,45 @@ export interface ListBroadcastsResponse {
   data?: Array<Broadcast>;
   errors?: Array<Problem>;
   meta?: { nextToken?: string; resultCount?: number; };
+}
+
+
+/**
+ * Schema type for ListCallCalendarsResponse
+ *
+ * @public
+ */
+export interface ListCallCalendarsResponse {
+  data?: Array<ListCallCalendarsResponseData>;
+  errors?: Array<Problem>;
+  meta?: { resultCount?: number; };
+}
+
+
+/**
+ * Schema type for ListCallCalendarsResponseData
+ *
+ * @public
+ */
+export interface ListCallCalendarsResponseData {
+  /** Email address of the linked calendar account, when reported. */
+  accountEmail?: string;
+  /** Whether events from this linked calendar are excluded from availability checks, when reported. */
+  excludeFromBusy?: boolean;
+  /** Opaque identifier for this linked calendar row, when reported. */
+  linkId?: string;
+  /** When the calendar was linked (RFC 3339). */
+  linkedAt?: string;
+  /** Calendar provider that was linked: google or outlook. */
+  provider: string;
+  /** Whether the linked calendar is read-only, when reported. */
+  readOnly?: boolean;
+  /** How the calendar was linked: grok or direct. */
+  source: string;
+  /** State of the link: linked or revoked. */
+  status: string;
+  /** Whether this linked calendar is the write-back target for scheduled calls, when reported. */
+  writeTarget?: boolean;
 }
 
 
@@ -12246,6 +12289,28 @@ export interface UnlikePostResponse {
 export interface UnlikePostResponseData {
   /** Whether the Post is liked. */
   liked: boolean;
+}
+
+
+/**
+ * Schema type for UnlinkCallCalendarResponse
+ *
+ * @public
+ */
+export interface UnlinkCallCalendarResponse {
+  data?: UnlinkCallCalendarResponseData;
+  errors?: Array<Problem>;
+}
+
+
+/**
+ * Schema type for UnlinkCallCalendarResponseData
+ *
+ * @public
+ */
+export interface UnlinkCallCalendarResponseData {
+  /** Whether the calendar link was unlinked. */
+  unlinked: boolean;
 }
 
 

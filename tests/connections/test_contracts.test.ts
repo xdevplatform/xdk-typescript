@@ -54,7 +54,7 @@ describe('ConnectionsClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for deleteAll', async () => {
+  it('should have correct request structure for deleteByEndpoint', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -85,13 +85,17 @@ describe('ConnectionsClient Contracts', () => {
       // Build required parameter arguments
       const requiredArgs: any[] = [
       
+      
+      'test_endpoint_id',
+      
+      
       ];
       
       // Build options object (empty for required params test, optional params go here)
       const options: any = {};
       
       // Call the method
-      const method = (connectionsClient as any)['deleteAll'];
+      const method = (connectionsClient as any)['deleteByEndpoint'];
       const result = await method.apply(connectionsClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -103,7 +107,7 @@ describe('ConnectionsClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/connections/all';
+      const expectedPath = '/2/connections/{endpoint_id}';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -116,7 +120,7 @@ describe('ConnectionsClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for deleteAll', async () => {
+  it('should handle required parameters correctly for deleteByEndpoint', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -135,12 +139,16 @@ describe('ConnectionsClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (connectionsClient as any)['deleteAll'];
+      const method = (connectionsClient as any)['deleteByEndpoint'];
       
       
       // Method has required parameters - verify it can be called with proper args
       // Build required parameter arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
+      
+      
+      'test_endpoint_id',
+      
       
       ];
       
@@ -156,7 +164,7 @@ describe('ConnectionsClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for deleteAll', async () => {
+  it('should validate response structure for deleteByEndpoint', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -186,10 +194,14 @@ describe('ConnectionsClient Contracts', () => {
       // Build arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
       
+      
+      'test_endpoint_id',
+      
+      
       ];
       const options: any = {};
 
-      const method = (connectionsClient as any)['deleteAll'];
+      const method = (connectionsClient as any)['deleteByEndpoint'];
       const result = await method.apply(connectionsClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -206,7 +218,7 @@ describe('ConnectionsClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for deleteAll', async () => {
+  it('should execute real TCP loopback roundtrip for deleteByEndpoint', async () => {
     loopbackServer.reset();
     const fullMockJson = "{\"data\":{\"failed_kills\":1,\"results\":[{\"success\":true,\"uuid\":\"test_value\"}],\"successful_kills\":1}}";
     
@@ -219,6 +231,10 @@ describe('ConnectionsClient Contracts', () => {
       
       
       
+      'test_endpointId',
+      
+      
+      
       
       
       
@@ -226,7 +242,7 @@ describe('ConnectionsClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackConnections as any)['deleteAll'];
+    const method = (loopbackConnections as any)['deleteByEndpoint'];
     const result = await method.apply(loopbackConnections, callArgs);
     expect(result).toBeDefined();
 
@@ -619,7 +635,7 @@ describe('ConnectionsClient Contracts', () => {
   });
 
   
-  it('should have correct request structure for deleteByEndpoint', async () => {
+  it('should have correct request structure for deleteAll', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -650,17 +666,13 @@ describe('ConnectionsClient Contracts', () => {
       // Build required parameter arguments
       const requiredArgs: any[] = [
       
-      
-      'test_endpoint_id',
-      
-      
       ];
       
       // Build options object (empty for required params test, optional params go here)
       const options: any = {};
       
       // Call the method
-      const method = (connectionsClient as any)['deleteByEndpoint'];
+      const method = (connectionsClient as any)['deleteAll'];
       const result = await method.apply(connectionsClient, [...requiredArgs, options]);
       
       // Verify the request was made
@@ -672,7 +684,7 @@ describe('ConnectionsClient Contracts', () => {
       const requestOptions = callArgs[1] as RequestInit;
       
       // Check URL structure - path parameters are replaced in the URL
-      const expectedPath = '/2/connections/{endpoint_id}';
+      const expectedPath = '/2/connections/all';
       // Path parameters are replaced with actual values, so check for the base path structure
       const basePath = expectedPath.split('{')[0];
       expect(url).toContain(basePath);
@@ -685,7 +697,7 @@ describe('ConnectionsClient Contracts', () => {
     }
   });
 
-  it('should handle required parameters correctly for deleteByEndpoint', async () => {
+  it('should handle required parameters correctly for deleteAll', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -704,16 +716,12 @@ describe('ConnectionsClient Contracts', () => {
     } as Response);
 
     try {
-      const method = (connectionsClient as any)['deleteByEndpoint'];
+      const method = (connectionsClient as any)['deleteAll'];
       
       
       // Method has required parameters - verify it can be called with proper args
       // Build required parameter arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
-      
-      
-      'test_endpoint_id',
-      
       
       ];
       
@@ -729,7 +737,7 @@ describe('ConnectionsClient Contracts', () => {
     }
   });
 
-  it('should validate response structure for deleteByEndpoint', async () => {
+  it('should validate response structure for deleteAll', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -759,14 +767,10 @@ describe('ConnectionsClient Contracts', () => {
       // Build arguments (all required params are direct args in TypeScript)
       const requiredArgs: any[] = [
       
-      
-      'test_endpoint_id',
-      
-      
       ];
       const options: any = {};
 
-      const method = (connectionsClient as any)['deleteByEndpoint'];
+      const method = (connectionsClient as any)['deleteAll'];
       const result = await method.apply(connectionsClient, [...requiredArgs, options]);
 
       // Verify response object has expected structure
@@ -783,7 +787,7 @@ describe('ConnectionsClient Contracts', () => {
     }
   });
 
-  it('should execute real TCP loopback roundtrip for deleteByEndpoint', async () => {
+  it('should execute real TCP loopback roundtrip for deleteAll', async () => {
     loopbackServer.reset();
     const fullMockJson = "{\"data\":{\"failed_kills\":1,\"results\":[{\"success\":true,\"uuid\":\"test_value\"}],\"successful_kills\":1}}";
     
@@ -796,10 +800,6 @@ describe('ConnectionsClient Contracts', () => {
       
       
       
-      'test_endpointId',
-      
-      
-      
       
       
       
@@ -807,7 +807,7 @@ describe('ConnectionsClient Contracts', () => {
       {},
     ];
 
-    const method = (loopbackConnections as any)['deleteByEndpoint'];
+    const method = (loopbackConnections as any)['deleteAll'];
     const result = await method.apply(loopbackConnections, callArgs);
     expect(result).toBeDefined();
 

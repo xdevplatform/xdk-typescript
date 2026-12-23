@@ -30,11 +30,15 @@ describe('PostsClient Pagination', () => {
   });
 
   
-  it('should create paginator for getPostDrafts', () => {
-    const method = (postsClient as any)['getPostDrafts'];
+  it('should create paginator for getRepostedBy', () => {
+    const method = (postsClient as any)['getRepostedBy'];
     
     // Should be able to create paginator without error
     const params: any = {
+      
+      
+      id: 'test_value',
+      
       
       maxResults: 10
     };
@@ -44,7 +48,7 @@ describe('PostsClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getPostDrafts', async () => {
+  it('should paginate through pages for getRepostedBy', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -96,10 +100,14 @@ describe('PostsClient Pagination', () => {
     });
 
     try {
-      const method = (postsClient as any)['getPostDrafts'];
+      const method = (postsClient as any)['getRepostedBy'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
+      
+      
+      'test_value',
+      
       
       ];
       
@@ -134,7 +142,7 @@ describe('PostsClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getPostDrafts', async () => {
+  it('should handle pagination parameters correctly for getRepostedBy', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -154,10 +162,14 @@ describe('PostsClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (postsClient as any)['getPostDrafts'];
+      const method = (postsClient as any)['getRepostedBy'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
+      
+      
+      'test_value',
+      
       
       ];
       
@@ -513,15 +525,11 @@ describe('PostsClient Pagination', () => {
   });
 
   
-  it('should create paginator for getQuoted', () => {
-    const method = (postsClient as any)['getQuoted'];
+  it('should create paginator for getPostDrafts', () => {
+    const method = (postsClient as any)['getPostDrafts'];
     
     // Should be able to create paginator without error
     const params: any = {
-      
-      
-      id: 'test_value',
-      
       
       maxResults: 10
     };
@@ -531,7 +539,7 @@ describe('PostsClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getQuoted', async () => {
+  it('should paginate through pages for getPostDrafts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -583,14 +591,10 @@ describe('PostsClient Pagination', () => {
     });
 
     try {
-      const method = (postsClient as any)['getQuoted'];
+      const method = (postsClient as any)['getPostDrafts'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
-      
-      
-      'test_value',
-      
       
       ];
       
@@ -625,7 +629,7 @@ describe('PostsClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getQuoted', async () => {
+  it('should handle pagination parameters correctly for getPostDrafts', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -645,14 +649,10 @@ describe('PostsClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (postsClient as any)['getQuoted'];
+      const method = (postsClient as any)['getPostDrafts'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
-      
-      
-      'test_value',
-      
       
       ];
       
@@ -1008,8 +1008,8 @@ describe('PostsClient Pagination', () => {
   });
 
   
-  it('should create paginator for getRepostedBy', () => {
-    const method = (postsClient as any)['getRepostedBy'];
+  it('should create paginator for getQuoted', () => {
+    const method = (postsClient as any)['getQuoted'];
     
     // Should be able to create paginator without error
     const params: any = {
@@ -1026,7 +1026,7 @@ describe('PostsClient Pagination', () => {
     expect(typeof method).toBe('function');
   });
 
-  it('should paginate through pages for getRepostedBy', async () => {
+  it('should paginate through pages for getQuoted', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1078,7 +1078,7 @@ describe('PostsClient Pagination', () => {
     });
 
     try {
-      const method = (postsClient as any)['getRepostedBy'];
+      const method = (postsClient as any)['getQuoted'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
@@ -1120,7 +1120,7 @@ describe('PostsClient Pagination', () => {
     }
   });
 
-  it('should handle pagination parameters correctly for getRepostedBy', async () => {
+  it('should handle pagination parameters correctly for getQuoted', async () => {
     // Mock validateAuthentication to bypass auth checks (like Python mocks session)
     const originalValidateAuth = client.validateAuthentication;
     client.validateAuthentication = jest.fn();
@@ -1140,7 +1140,7 @@ describe('PostsClient Pagination', () => {
     } as Response);
 
     try {
-      const method = (postsClient as any)['getRepostedBy'];
+      const method = (postsClient as any)['getQuoted'];
       
       // Build required parameters as direct arguments (both path and required query params)
       const requiredArgs: any[] = [
